@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-28",
+  "round": 3,
+  "verdict": "revise",
+  "quality_score": 84,
+  "summary": "经过两轮修订后整体已很扎实：事实、数字、指标几乎逐条可核对到原文，关系方向与类型基本正确，r1/r2 指出的问题（DeepSeek V4 Flash developed_by、partners_with 会谈、ComputeWise 类型、事件拆分、WorldGPT compared_with 等）均已正确修复。剩余问题集中在个体语义：两处关系粒度错配/孤立实体，以及一处指标命名可能误读原文含义。",
+  "findings": [
+    {
+      "article_id": "2026-11-28-0",
+      "severity": "medium",
+      "problem": "关系 \"Trainium3 --compared_with--> AMD\"（weight 0.55）的 source/target 粒度错配。其证据 \"对标Nvidia TMA和AMD的TDM\" 描述的是 Trainium 微架构里的 Descriptor Generation Engine（DGE）分别对标 Nvidia 的 TMA 和 AMD 的 TDM——这是芯片内某个机制（DGE）与另外两家机制级部件（TMA/TDM）的对比，抽取后却把整块芯片 \"Trainium3\" 与公司实体 \"AMD\" 连成 compared_with，跨越了两个粒度层级，读起来变成 \"Trainium3 与 AMD 公司直接对比\"，与原文不符。",
+      "fix": "删除 \"Trainium3 --compared_with--> AMD\" 这一条跨粒度关系；若认为这一机制对标信息值得保留，应把 DGE 作为独立机制实体、取 \"DGE --compared_with--> (TMA|TDM)\" 或在事件证据中承载该对标，不要用芯片级实体对厂商级实体建 compared_with。"
+    },
+    {
+      "article_id": "2026-11-28-1",
+      "severity": "medium",
+      "problem": "实体 \"DeepSeek\"（company）是全图唯一的孤立实体（正是确定性审计报的那 1%）：它的唯一证据 \"继DeepSeek之后\" 来自文章最后\"意义\"段落的句式化背景提及（\"继DeepSeek之后，又一个国家级的持牌银行实验室…\"），本篇没有给它连任何一条关系边（DeepSeek 公司与 DeepSeek V4 Flash 模型是不同实体，二者未建边）。纯粹提及且无连接的实体只会成为悬空噪音节点。",
+      "fix": "删除本篇的 \"DeepSeek\" company 实体（它是类比性背景提法，不是本篇参与主体，跨文章连通不需要靠这种无边节点）；若确要保留，必须补一条能被证据直接支撑的边（如 Sber --follows/responds_to--> DeepSeek 之类的语义没有合适词表类型时就不建边，直接删除实体）。"
+    },
+    {
+      "article_id": "2026-11-28-9",
+      "severity": "medium",
+      "problem": "指标 \"相对 π0.5 基线提升: 70.8%\" 可能误读了原文。原文 \"在其ManipArena自报结果上超过多任务微调的π0.5基线70.8%\" 语义上更自然是指 WALL-OSS-1.0 的 ManipArena 自报分数超过 π0.5 基线的 70.8（70.8 更可能是基线数值/满分参考，而不是提升幅度），且原文明说这是\"自报\"、未按任务拆分、未说明尝试次数。把它命名成\"相对基线提升 70.8%\"会把一个可能指绝对基准值的数字解读成提升比例，存在事实误导风险。",
+      "fix": "回原文（GlobeNewswire / 厂商声明）核实 70.8 的准确语义。若它是 π0.5 基线的分数，指标应改为 \"ManipArena 自报得分\"并注明 >π0.5 基线 70.8，不要写成\"提升 70.8%\"；若确为提升幅度也请在指标名里明确是\"绝对分差值\"而非百分比倍差，并标注数据为公司自报、未经独立复测。"
+    },
+    {
+      "article_id": "2026-11-28-0",
+      "severity": "low",
+      "problem": "事件1 \"SemiAnalysis 以第一性原理微基准拆解 AWS Trainium3 推理 TCO\" 的 participants 里把 \"AWS\" 的 role 标为 \"partner\"。但本篇是 SemiAnalysis 对 AWS 硬件做第三方评测分析，AWS 是被研究对象的拥有者，不是本次研究活动的合作方，\"partner\" 角色会让事件读成联合研究。",
+      "fix": "把事件1中 AWS 的 role 从 \"partner\" 改为 \"object\"（被分析对象）或 \"related\"，与 Trainium3 一致，避免暗示 SemiAnalysis 与 AWS 存在合作关系。"
+    }
+  ],
+  "lessons": [
+    "句式化的背景/类比提及（如『继某公司之后』『对标某厂商』）只说明提及、不构成参与，单独成为无法连边的孤立实体时应当删除实体或用恰当机制级粒度建模，不要抽成跨粒度/无边的节点。",
+    "芯片/服务内某个子机制（DGE、TMA、TDM 等）的相互对标，不能抽成父级实体（整块芯片、整家公司）之间的 compared_with；子机制的对标要么以机制为实体承载，要么留在事件证据里，避免粒度错配。",
+    "原文含义含糊的数值（如『超过某基线 70.8』是参考值还是提升幅度）在指标命名时须忠实原文语序并标注\"自报/未复测\"等限定，不得擅自解读为提升比例，否则会误导读者。"
+  ]
+}

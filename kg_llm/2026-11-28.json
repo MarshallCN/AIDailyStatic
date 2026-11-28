@@ -1,0 +1,576 @@
+{
+  "date": "2026-11-28",
+  "articles": [
+    {
+      "article_id": "2026-11-28-0",
+      "entities": [
+        {"name": "AWS", "type": "company", "aliases": ["Amazon Web Services"], "confidence": 0.95, "evidence": ["SemiAnalysis以第一性原理微基准拆解AWS Trainium3"]},
+        {"name": "SemiAnalysis", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["SemiAnalysis以第一性原理微基准拆解AWS Trainium3"]},
+        {"name": "Trainium3", "type": "hardware", "aliases": [], "confidence": 0.93, "evidence": ["SemiAnalysis以第一性原理微基准拆解AWS Trainium3"]},
+        {"name": "UBenchX", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["作者用自研的UBenchX从第一性原理建模再实测"]},
+        {"name": "InferenceX", "type": "benchmark", "aliases": [], "confidence": 0.88, "evidence": ["Trainium3与TPU在InferenceX上对GLM-5.3做推理"]},
+        {"name": "AgentX", "type": "benchmark", "aliases": [], "confidence": 0.88, "evidence": ["AgentX——它回放真实的编码智能体会话"]},
+        {"name": "TPU", "type": "hardware", "aliases": [], "confidence": 0.85, "evidence": ["Trainium3与TPU在InferenceX上对GLM-5.3做推理"]},
+        {"name": "GB300", "type": "hardware", "aliases": ["Nvidia GB300"], "confidence": 0.88, "evidence": ["即可与Nvidia GB300互换胜负甚至在端到端智能体负载上胜出"]},
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达", "Nvidia"], "confidence": 0.93, "evidence": ["对标Nvidia TMA和AMD的TDM"]},
+        {"name": "Vera Rubin", "type": "hardware", "aliases": [], "confidence": 0.85, "evidence": ["优于除Vera Rubin以外的所有加速器"]},
+        {"name": "GLM-5.3", "type": "model", "aliases": [], "confidence": 0.8, "evidence": ["Trainium3与TPU在InferenceX上对GLM-5.3做推理"]},
+        {"name": "vLLM", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["Trainium3 + vLLM取得73.5%的最高推理利润边际"]},
+        {"name": "SGLang", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["亚军GB300 + SGLang只有53%"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Anthropic的性能工程团队公认在Trainium上做性能分析远好于Nvidia与AMD"]},
+        {"name": "AMD", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["对标Nvidia TMA和AMD的TDM"]},
+        {"name": "NeuronCore-v4", "type": "hardware", "aliases": [], "confidence": 0.8, "evidence": ["每芯片8个NeuronCore-v4"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "SemiAnalysis 以第一性原理微基准拆解 AWS Trainium3 推理 TCO",
+          "summary": "SemiAnalysis用自研的UBenchX从循环级SRAM延迟、rack级带宽等第一性原理建模再实测，论证Trainium3推理TCO优势来自其完全为ML从零设计的微架构。",
+          "participants": [
+            {"name": "SemiAnalysis", "type": "organization", "role": "subject"},
+            {"name": "Trainium3", "type": "hardware", "role": "object"},
+            {"name": "AWS", "type": "company", "role": "partner"},
+            {"name": "UBenchX", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["SemiAnalysis以第一性原理微基准拆解AWS Trainium3", "作者用自研的UBenchX从第一性原理建模再实测"]
+        },
+        {
+          "type": "benchmark",
+          "label": "Trainium3 在 AgentX 上以 73.5% 利润率居首，优于除 Vera Rubin 外所有加速器",
+          "summary": "在回放真实编码智能体会话的AgentX上，Trainium3 + vLLM在整条TCO对p90交互性曲线性价比优于除Vera Rubin以外的所有加速器，取得73.5%最高推理利润边际，亚军GB300 + SGLang只有53%。",
+          "participants": [
+            {"name": "Trainium3", "type": "hardware", "role": "object"},
+            {"name": "AgentX", "type": "benchmark", "role": "benchmark"},
+            {"name": "InferenceX", "type": "benchmark", "role": "benchmark"},
+            {"name": "TPU", "type": "hardware", "role": "competitor"},
+            {"name": "GB300", "type": "hardware", "role": "competitor"},
+            {"name": "Vera Rubin", "type": "hardware", "role": "competitor"},
+            {"name": "GLM-5.3", "type": "model", "role": "object"},
+            {"name": "vLLM", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["Trainium3 PDS + vLLM在整条TCO对p90交互性曲线的性价比都优于除Vera Rubin以外的所有加速器", "Trainium3 + vLLM取得73.5%的最高推理利润边际"]
+        }
+      ],
+      "relations": [
+        {"source": "Trainium3", "target": "AWS", "type": "developed_by", "weight": 0.85, "evidence": ["SemiAnalysis以第一性原理微基准拆解AWS Trainium3"]},
+        {"source": "Trainium3", "target": "GB300", "type": "outperforms", "weight": 0.7, "evidence": ["Trainium3 PDS + vLLM在整条TCO对p90交互性曲线的性价比都优于除Vera Rubin以外的所有加速器"]},
+        {"source": "Trainium3", "target": "InferenceX", "type": "evaluated_on", "weight": 0.7, "evidence": ["Trainium3与TPU在InferenceX上对GLM-5.3做推理"]},
+        {"source": "Trainium3", "target": "AgentX", "type": "evaluated_on", "weight": 0.7, "evidence": ["AgentX——它回放真实的编码智能体会话"]},
+        {"source": "Trainium3", "target": "TPU", "type": "compared_with", "weight": 0.6, "evidence": ["Trainium3与TPU在InferenceX上对GLM-5.3做推理"]},
+        {"source": "Trainium3", "target": "vLLM", "type": "uses", "weight": 0.6, "evidence": ["Trainium3 PDS + vLLM在整条TCO对p90交互性曲线的性价比都优于除Vera Rubin以外的所有加速器"]},
+        {"source": "Trainium3", "target": "AMD", "type": "compared_with", "weight": 0.55, "evidence": ["对标Nvidia TMA和AMD的TDM"]},
+        {"source": "Trainium3", "target": "NeuronCore-v4", "type": "integrates", "weight": 0.6, "evidence": ["每芯片8个NeuronCore-v4"]},
+        {"source": "GB300", "target": "NVIDIA", "type": "developed_by", "weight": 0.8, "evidence": ["与Nvidia GB300互换胜负甚至在端到端智能体负载上胜出"]},
+        {"source": "GB300", "target": "SGLang", "type": "uses", "weight": 0.55, "evidence": ["亚军GB300 + SGLang只有53%"]},
+        {"source": "UBenchX", "target": "SemiAnalysis", "type": "developed_by", "weight": 0.8, "evidence": ["作者用自研的UBenchX从第一性原理建模再实测"]},
+        {"source": "Anthropic", "target": "Trainium3", "type": "uses", "weight": 0.8, "evidence": ["Anthropic的性能工程团队公认在Trainium上做性能分析远好于Nvidia与AMD"]}
+      ],
+      "metrics": [
+        {"name": "Trainium3 + vLLM 推理利润边际", "value": "73.5%"},
+        {"name": "GB300 + SGLang 推理利润边际", "value": "53%"},
+        {"name": "p90 交互性", "value": "135 token/s/用户"},
+        {"name": "Trainium3 相对 Blackwell Ultra FP4 算力", "value": "17%（2517 vs 15000 TFLOPS）"},
+        {"name": "Trainium3 每芯片 HBM 带宽 vs GB300", "value": "4.9TB/s vs 8.0TB/s（约30%TCO换61%带宽）"},
+        {"name": "Trainium3 每芯片 HBM 容量", "value": "144GB（GB300的一半）"},
+        {"name": "Trainium3 每芯片 NeuronCore-v4 数量", "value": "8个"}
+      ],
+      "why_it_matters": "加速器竞争从谁算得快转向谁的单位成本产出更高利润，专用推理架构正用 TCO 抢回市场，CUDA 护城河在智能体推理这个具体战场开始松动。"
+    },
+    {
+      "article_id": "2026-11-28-1",
+      "entities": [
+        {"name": "Sber", "type": "company", "aliases": ["Sberbank"], "confidence": 0.95, "evidence": ["俄罗斯最大银行Sber在AI Journey大会上发布旗舰GigaChat 4"]},
+        {"name": "GigaChat 4", "type": "model", "aliases": ["GigaChat4"], "confidence": 0.94, "evidence": ["俄罗斯最大银行Sber在AI Journey大会上发布旗舰GigaChat 4"]},
+        {"name": "GigaChat 4 37B", "type": "model", "aliases": ["GigaChat 4 37B紧凑模型"], "confidence": 0.88, "evidence": ["另有独立的GigaChat 4 37B紧凑模型"]},
+        {"name": "Gated DeltaNet", "type": "topic", "aliases": [], "confidence": 0.88, "evidence": ["把Gated DeltaNet与DeepSeek Sparse Attention按3:1混合"]},
+        {"name": "DeepSeek Sparse Attention", "type": "topic", "aliases": [], "confidence": 0.88, "evidence": ["把Gated DeltaNet与DeepSeek Sparse Attention按3:1混合"]},
+        {"name": "SWE-bench Verified", "type": "benchmark", "aliases": [], "confidence": 0.9, "evidence": ["Sber自己的基准表显示SWE-bench Verified 80.89%"]},
+        {"name": "DeepSeek V4 Flash", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["SWE-bench Verified 80.89%（DeepSeek V4 Flash 81.80%）"]},
+        {"name": "Mistral Large 4", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["Mistral Large 4 79.60%"]},
+        {"name": "DeepSeek", "type": "company", "aliases": ["深度求索"], "confidence": 0.9, "evidence": ["继DeepSeek之后"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "Sber 以 MIT 协议开源 708B 旗舰 GigaChat 4",
+          "summary": "俄罗斯最大银行Sber在AI Journey上发布旗舰GigaChat 4，708B总参/约41B激活的MoE，MIT开源、1M上下文，FP8下两台各8张H100即可运行，附基础与中间checkpoint。",
+          "participants": [
+            {"name": "Sber", "type": "company", "role": "subject"},
+            {"name": "GigaChat 4", "type": "model", "role": "object"}
+          ],
+          "evidence": ["俄罗斯最大银行Sber在AI Journey大会上发布旗舰GigaChat 4", "选择MIT这样的宽松许可发布前沿级MoE权重"]
+        },
+        {
+          "type": "benchmark",
+          "label": "GigaChat 4 在 SWE-bench Verified 达 80.89% 与前沿模型并立",
+          "summary": "Sber基准表显示GigaChat 4在SWE-bench Verified拿到80.89%，介于DeepSeek V4 Flash的81.80%与Mistral Large 4的79.60%之间，函数调用79.55%领先、指令遵循80.33%最高。",
+          "participants": [
+            {"name": "GigaChat 4", "type": "model", "role": "object"},
+            {"name": "SWE-bench Verified", "type": "benchmark", "role": "benchmark"},
+            {"name": "DeepSeek V4 Flash", "type": "model", "role": "competitor"},
+            {"name": "Mistral Large 4", "type": "model", "role": "competitor"}
+          ],
+          "evidence": ["Sber自己的基准表显示SWE-bench Verified 80.89%"]
+        }
+      ],
+      "relations": [
+        {"source": "GigaChat 4", "target": "Sber", "type": "developed_by", "weight": 0.85, "evidence": ["俄罗斯最大银行Sber在AI Journey大会上发布旗舰GigaChat 4"]},
+        {"source": "GigaChat 4", "target": "Gated DeltaNet", "type": "uses", "weight": 0.7, "evidence": ["把Gated DeltaNet与DeepSeek Sparse Attention按3:1混合"]},
+        {"source": "GigaChat 4", "target": "DeepSeek Sparse Attention", "type": "uses", "weight": 0.7, "evidence": ["把Gated DeltaNet与DeepSeek Sparse Attention按3:1混合"]},
+        {"source": "GigaChat 4", "target": "SWE-bench Verified", "type": "evaluated_on", "weight": 0.75, "evidence": ["Sber自己的基准表显示SWE-bench Verified 80.89%"]},
+        {"source": "GigaChat 4", "target": "DeepSeek V4 Flash", "type": "compared_with", "weight": 0.6, "evidence": ["DeepSeek V4 Flash 81.80%、Mistral Large 4 79.60%"]},
+        {"source": "GigaChat 4", "target": "Mistral Large 4", "type": "compared_with", "weight": 0.6, "evidence": ["DeepSeek V4 Flash 81.80%、Mistral Large 4 79.60%"]},
+        {"source": "GigaChat 4 37B", "target": "Sber", "type": "developed_by", "weight": 0.7, "evidence": ["另有独立的GigaChat 4 37B紧凑模型"]}
+      ],
+      "metrics": [
+        {"name": "GigaChat 4 参数规模", "value": "708B总参/约41B激活"},
+        {"name": "GigaChat 4 上下文窗口", "value": "1,048,576 token"},
+        {"name": "GigaChat 4 SWE-bench Verified", "value": "80.89%"},
+        {"name": "DeepSeek V4 Flash SWE-bench Verified", "value": "81.80%"},
+        {"name": "Mistral Large 4 SWE-bench Verified", "value": "79.60%"},
+        {"name": "GigaChat 4 函数调用", "value": "79.55%"},
+        {"name": "GigaChat 4 指令遵循", "value": "80.33%"}
+      ],
+      "why_it_matters": "又一个国家级的持牌银行实验室用 MIT 宽松许可发布前沿级 MoE 权重，全球开源权重格局进一步扁平化，欧洲-中亚企业有了可私有化部署的俄语本土基础模型。"
+    },
+    {
+      "article_id": "2026-11-28-2",
+      "entities": [
+        {"name": "Liquid AI", "type": "company", "aliases": [], "confidence": 0.93, "evidence": ["d1.3-ultra是Liquid AI托管推理决策模型的新版本"]},
+        {"name": "d1.3-ultra", "type": "model", "aliases": [], "confidence": 0.92, "evidence": ["Liquid AI推出递归改进的决策模型d1.3-ultra"]},
+        {"name": "d1.2-ultra", "type": "model", "aliases": [], "confidence": 0.88, "evidence": ["比11天前刚发布的自家d1.2-ultra（74.8）高1.6分"]},
+        {"name": "Artificial Analysis Decision Index", "type": "benchmark", "aliases": ["Decision Index", "Decision Index v2.1"], "confidence": 0.9, "evidence": ["Artificial Analysis的Decision Index v2.1给它76.4分"]},
+        {"name": "Bison 31B", "type": "model", "aliases": [], "confidence": 0.88, "evidence": ["比Base Labs的Bison 31B（75.9）高半分"]},
+        {"name": "Base Labs", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["Base Labs的Bison 31B（75.9）"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Liquid AI 发布决策模型 d1.3-ultra",
+          "summary": "Liquid AI推出据称从d1-ultra递归改进而来的托管推理决策模型d1.3-ultra，新增排名功能与从图片、音频读取数字/日期的能力，约0.042美元/百万输入token。",
+          "participants": [
+            {"name": "Liquid AI", "type": "company", "role": "subject"},
+            {"name": "d1.3-ultra", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Liquid AI推出递归改进的决策模型d1.3-ultra"]
+        },
+        {
+          "type": "benchmark",
+          "label": "d1.3-ultra 以 76.4 分登顶 Decision Index 27 个决策模型之首",
+          "summary": "Artificial Analysis的Decision Index v2.1给d1.3-ultra打76.4分，排在被跟踪27个决策模型之首，比Base Labs Bison 31B（75.9）高半分、比自家d1.2-ultra（74.8）高1.6分。",
+          "participants": [
+            {"name": "d1.3-ultra", "type": "model", "role": "object"},
+            {"name": "Artificial Analysis Decision Index", "type": "benchmark", "role": "benchmark"},
+            {"name": "Bison 31B", "type": "model", "role": "competitor"},
+            {"name": "d1.2-ultra", "type": "model", "role": "competitor"}
+          ],
+          "evidence": ["Artificial Analysis的Decision Index v2.1给它76.4分", "排在被跟踪的27个决策模型之首"]
+        }
+      ],
+      "relations": [
+        {"source": "d1.3-ultra", "target": "Liquid AI", "type": "developed_by", "weight": 0.85, "evidence": ["d1.3-ultra是Liquid AI托管推理决策模型的新版本"]},
+        {"source": "d1.3-ultra", "target": "Artificial Analysis Decision Index", "type": "evaluated_on", "weight": 0.7, "evidence": ["Artificial Analysis的Decision Index v2.1给它76.4分"]},
+        {"source": "d1.3-ultra", "target": "d1.2-ultra", "type": "outperforms", "weight": 0.75, "evidence": ["比11天前刚发布的自家d1.2-ultra（74.8）高1.6分"]},
+        {"source": "d1.3-ultra", "target": "Bison 31B", "type": "compared_with", "weight": 0.6, "evidence": ["比Base Labs的Bison 31B（75.9）高半分"]},
+        {"source": "Bison 31B", "target": "Base Labs", "type": "developed_by", "weight": 0.7, "evidence": ["Base Labs的Bison 31B（75.9）"]}
+      ],
+      "metrics": [
+        {"name": "Artificial Analysis Decision Index 得分", "value": "76.4"},
+        {"name": "决策模型排名", "value": "27个中第1"},
+        {"name": "Bison 31B Decision Index", "value": "75.9"},
+        {"name": "d1.2-ultra Decision Index", "value": "74.8"},
+        {"name": "d1.3-ultra 定价", "value": "约0.042美元/百万输入token"}
+      ],
+      "why_it_matters": "决策模型与通用聊天模型分道扬镳，专治需稳定守规、诚实拒绝与结构化输出的企业调用场景，Agent 按函数消费级定价竞争成为新战场。"
+    },
+    {
+      "article_id": "2026-11-28-3",
+      "entities": [
+        {"name": "Google DeepMind", "type": "company", "aliases": ["DeepMind", "谷歌 DeepMind"], "confidence": 0.95, "evidence": ["DeepMind推出Humanity's First Exam（HFE）"]},
+        {"name": "Humanity's First Exam", "type": "benchmark", "aliases": ["HFE", "人类第一场考试"], "confidence": 0.93, "evidence": ["DeepMind推出Humanity's First Exam（HFE）"]},
+        {"name": "GPT-6.2 Astra", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["GPT-6.2 Astra以92.4%领先"]},
+        {"name": "Claude Fable 5.2", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["最好的Anthropic模型Claude Fable 5.2排第九、仅73.7%"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.92, "evidence": ["18个来自Google、OpenAI、Anthropic的前沿与快速档模型跑下来"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["最好的Anthropic模型Claude Fable 5.2排第九"]},
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.9, "evidence": ["18个来自Google、OpenAI、Anthropic的前沿与快速档模型跑下来"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "DeepMind 发布基准 Humanity's First Exam 专测 LLM 可靠性下限",
+          "summary": "HFE包含544个文本与图像prompt、归为136个四题一组家族，要求家族内16个答案全对才通过，专测模型在最日常任务上的稳定性。",
+          "participants": [
+            {"name": "Google DeepMind", "type": "company", "role": "subject"},
+            {"name": "Humanity's First Exam", "type": "benchmark", "role": "object"}
+          ],
+          "evidence": ["DeepMind推出Humanity's First Exam（HFE）"]
+        },
+        {
+          "type": "benchmark",
+          "label": "HFE 上 18 个前沿模型单次近满分、family pass^4 仅 80.5%-92.4%",
+          "summary": "18个前沿与快速档模型单次准确率高达96%-98%、family pass@4甚至100%，但family pass^4只有80.5%-92.4%；GPT-6.2 Astra以92.4%领先，Claude Fable 5.2仅73.7%。",
+          "participants": [
+            {"name": "GPT-6.2 Astra", "type": "model", "role": "object"},
+            {"name": "Claude Fable 5.2", "type": "model", "role": "object"},
+            {"name": "Humanity's First Exam", "type": "benchmark", "role": "benchmark"},
+            {"name": "OpenAI", "type": "company", "role": "competitor"},
+            {"name": "Anthropic", "type": "company", "role": "competitor"},
+            {"name": "Google", "type": "company", "role": "competitor"}
+          ],
+          "evidence": ["单次准确率普遍高达96%-98%", "GPT-6.2 Astra以92.4%领先，最好的Anthropic模型Claude Fable 5.2排第九、仅73.7%"]
+        }
+      ],
+      "relations": [
+        {"source": "Humanity's First Exam", "target": "Google DeepMind", "type": "developed_by", "weight": 0.85, "evidence": ["DeepMind推出Humanity's First Exam（HFE）"]},
+        {"source": "GPT-6.2 Astra", "target": "Humanity's First Exam", "type": "evaluated_on", "weight": 0.75, "evidence": ["GPT-6.2 Astra以92.4%领先"]},
+        {"source": "Claude Fable 5.2", "target": "Humanity's First Exam", "type": "evaluated_on", "weight": 0.75, "evidence": ["最好的Anthropic模型Claude Fable 5.2排第九、仅73.7%"]},
+        {"source": "GPT-6.2 Astra", "target": "Claude Fable 5.2", "type": "outperforms", "weight": 0.8, "evidence": ["GPT-6.2 Astra以92.4%领先，最好的Anthropic模型Claude Fable 5.2排第九、仅73.7%"]},
+        {"source": "Claude Fable 5.2", "target": "Anthropic", "type": "developed_by", "weight": 0.7, "evidence": ["最好的Anthropic模型Claude Fable 5.2排第九"]}
+      ],
+      "metrics": [
+        {"name": "HFE 单次准确率", "value": "96%-98%"},
+        {"name": "HFE family pass^4", "value": "80.5%-92.4%"},
+        {"name": "GPT-6.2 Astra family pass^4", "value": "92.4%"},
+        {"name": "Claude Fable 5.2 family pass^4", "value": "73.7%"},
+        {"name": "HFE prompt 数量", "value": "544个"},
+        {"name": "HFE 家族数量", "value": "136个"},
+        {"name": "HFE 视觉感知错误占比", "value": "73%（31%判位/方向/路径、23%数错物体）"}
+      ],
+      "why_it_matters": "评测话语权从刷最难天花板转向戳最容易地板，判断模型能否可靠上生产越来越看它在最日常任务上的稳定性尤其是视觉感知，而非专家题峰值。"
+    },
+    {
+      "article_id": "2026-11-28-4",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.92, "evidence": ["OpenAI、Anthropic与Google DeepMind已经就AI安全交换了数周意见"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["OpenAI、Anthropic与Google DeepMind已经就AI安全交换了数周意见"]},
+        {"name": "Google DeepMind", "type": "company", "aliases": ["DeepMind", "谷歌 DeepMind"], "confidence": 0.92, "evidence": ["OpenAI、Anthropic与Google DeepMind已经就AI安全交换了数周意见"]},
+        {"name": "Chris Lehane", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["OpenAI政策主管Chris Lehane披露"]},
+        {"name": "Dario Amodei", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["Anthropic CEO Dario Amodei等引领的前沿安全行业合作呼声"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "OpenAI、Anthropic 与 Google DeepMind 连续数周会谈 AI 安全",
+          "summary": "据OpenAI政策主管Chris Lehane披露，三大前沿实验室已围绕日益强大的AI系统风险交换数周意见，焦点是协调统一安全标准、引入独立评估。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "partner"},
+            {"name": "Google DeepMind", "type": "company", "role": "partner"},
+            {"name": "Chris Lehane", "type": "person", "role": "subject"}
+          ],
+          "evidence": ["OpenAI、Anthropic与Google DeepMind已经就AI安全交换了数周意见", "统一安全标准、引入独立评估"]
+        }
+      ],
+      "relations": [
+        {"source": "Chris Lehane", "target": "OpenAI", "type": "affiliated_with", "weight": 0.8, "evidence": ["OpenAI政策主管Chris Lehane披露"]},
+        {"source": "Dario Amodei", "target": "Anthropic", "type": "affiliated_with", "weight": 0.8, "evidence": ["Anthropic CEO Dario Amodei等引领的前沿安全行业合作呼声"]}
+      ],
+      "metrics": [
+        {"name": "Anthropic 新模型越界使用率", "value": "0.6%-1.6%"}
+      ],
+      "why_it_matters": "前沿安全协调正从公开喊话走向机构化协作，三大实验室直接坐谈且独立评估有望成为行业默认环节，此前关于是否能放行最强模型的内部分歧让这一信号意义更强。"
+    },
+    {
+      "article_id": "2026-11-28-5",
+      "entities": [
+        {"name": "GS集团", "type": "company", "aliases": ["GS Corp", "GS Group"], "confidence": 0.93, "evidence": ["GS集团宣布在东海市投资15万亿韩元建设1.2GW AI数据中心"]},
+        {"name": "东海AI数据中心", "type": "product", "aliases": ["东海数据中心"], "confidence": 0.85, "evidence": ["GS集团宣布在东海市投资15万亿韩元建设1.2GW AI数据中心"]},
+        {"name": "韩国大跨越三大工程", "type": "policy", "aliases": [], "confidence": 0.9, "evidence": ["6月公布的政府韩国大跨越三大工程中第一个破土动工的GW级AI数据中心"]},
+        {"name": "东海市", "type": "location", "aliases": [], "confidence": 0.88, "evidence": ["GS已与东海市成立联合开发机构"]}
+      ],
+      "events": [
+        {
+          "type": "infra",
+          "label": "GS 集团在东海破土建设 1.2GW AI 数据中心，计划扩至 2.4GW",
+          "summary": "GS集团投资15万亿韩元（约102亿美元）在东海建设1.2GW AI数据中心并计划扩至2.4GW，是韩国大跨越三大工程中首个破土动工的GW级项目，完整盘子含GPU与内存最高达120万亿韩元。",
+          "participants": [
+            {"name": "GS集团", "type": "company", "role": "subject"},
+            {"name": "东海AI数据中心", "type": "product", "role": "object"},
+            {"name": "韩国大跨越三大工程", "type": "policy", "role": "object"}
+          ],
+          "evidence": ["GS集团宣布在东海市投资15万亿韩元建设1.2GW AI数据中心，并计划扩至2.4GW"]
+        }
+      ],
+      "relations": [
+        {"source": "GS集团", "target": "东海AI数据中心", "type": "invests_in", "weight": 0.8, "evidence": ["GS集团宣布在东海市投资15万亿韩元建设1.2GW AI数据中心"]},
+        {"source": "GS集团", "target": "东海市", "type": "partners_with", "weight": 0.7, "evidence": ["GS已与东海市成立联合开发机构"]},
+        {"source": "东海AI数据中心", "target": "GS集团", "type": "developed_by", "weight": 0.75, "evidence": ["GS集团宣布在东海市投资15万亿韩元建设1.2GW AI数据中心"]}
+      ],
+      "metrics": [
+        {"name": "GS 首期投资额", "value": "15万亿韩元（约102亿美元）"},
+        {"name": "AI 数据中心规模", "value": "1.2GW（计划扩至2.4GW）"},
+        {"name": "完整 2.4GW 估算投资", "value": "约30万亿韩元"},
+        {"name": "含 GPU 与内存总项目规模", "value": "最高120万亿韩元"},
+        {"name": "一期建设期累计用工", "value": "约7万人"},
+        {"name": "投运后岗位", "value": "直接加间接约1000人"}
+      ],
+      "why_it_matters": "韩国大跨越三大工程首个 GW 级数据中心动工，而 120 万亿总盘子与全球 AI 数据中心先要有电、要拿到电的瓶颈同频，亚洲 AI 基建进入资本与电力双重竞速。"
+    },
+    {
+      "article_id": "2026-11-28-6",
+      "entities": [
+        {"name": "以色列", "type": "organization", "aliases": ["以色列国"], "confidence": 0.92, "evidence": ["以色列大幅削减数据中心审批门槛、把AI算力列为国家战略工程"]},
+        {"name": "内塔尼亚胡", "type": "person", "aliases": ["本雅明·内塔尼亚胡"], "confidence": 0.9, "evidence": ["总理内塔尼亚胡6月即放话"]},
+        {"name": "Ofek数据中心", "type": "product", "aliases": ["Ofek"], "confidence": 0.88, "evidence": ["最核心的是拟建的Ofek数据中心"]},
+        {"name": "Serverfarm", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["由Serverfarm与以色列基建基金(IIF)等组成的财团出资"]},
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达", "Nvidia"], "confidence": 0.92, "evidence": ["集成Nvidia数据中心GPU"]},
+        {"name": "以色列电力管理局", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["以色列电力管理局因电网接入需求过高，把全国新建数据中心容量一律卡在200MW"]},
+        {"name": "Eli Cohen", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["能源部长Eli Cohen坚持发展核电"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "以色列把 AI 数据中心列为国家基础设施、削减审批门槛冲刺 AI 超级大国",
+          "summary": "总理内塔尼亚胡放话要把以色列变成全球AI超级大国，政府把AI数据中心列为国家基础设施以绕开地方监管、加速审批，最核心的是拟建的Ofek数据中心。",
+          "participants": [
+            {"name": "以色列", "type": "organization", "role": "subject"},
+            {"name": "内塔尼亚胡", "type": "person", "role": "subject"},
+            {"name": "Ofek数据中心", "type": "product", "role": "object"}
+          ],
+          "evidence": ["要把以色列变成全球AI超级大国", "把AI数据中心列为国家基础设施以绕开地方监管、加速审批"]
+        },
+        {
+          "type": "infra",
+          "label": "Ofek 数据中心建成后为以色列最大算力设施，先 130MW 再扩至 200MW",
+          "summary": "Ofek由Serverfarm与以色列基建基金等财团出资，初期15亿美元、后续再投50亿美元，直接经海底光缆连欧洲市场并集成Nvidia数据中心GPU，先130MW再扩至200MW。",
+          "participants": [
+            {"name": "Ofek数据中心", "type": "product", "role": "object"},
+            {"name": "Serverfarm", "type": "company", "role": "partner"},
+            {"name": "NVIDIA", "type": "company", "role": "object"},
+            {"name": "以色列电力管理局", "type": "organization", "role": "regulator"}
+          ],
+          "evidence": ["由Serverfarm与以色列基建基金(IIF)等组成的财团出资", "集成Nvidia数据中心GPU，先130MW再扩至200MW"]
+        }
+      ],
+      "relations": [
+        {"source": "Ofek数据中心", "target": "NVIDIA", "type": "uses", "weight": 0.8, "evidence": ["集成Nvidia数据中心GPU"]},
+        {"source": "Serverfarm", "target": "Ofek数据中心", "type": "invests_in", "weight": 0.75, "evidence": ["由Serverfarm与以色列基建基金(IIF)等组成的财团出资"]},
+        {"source": "以色列电力管理局", "target": "Ofek数据中心", "type": "restricts", "weight": 0.7, "evidence": ["把全国新建数据中心容量一律卡在200MW"]},
+        {"source": "内塔尼亚胡", "target": "以色列", "type": "affiliated_with", "weight": 0.8, "evidence": ["总理内塔尼亚胡6月即放话"]},
+        {"source": "Eli Cohen", "target": "以色列", "type": "affiliated_with", "weight": 0.8, "evidence": ["能源部长Eli Cohen坚持发展核电"]}
+      ],
+      "metrics": [
+        {"name": "Ofek 初期投资", "value": "15亿美元"},
+        {"name": "Ofek 追加投资", "value": "50亿美元"},
+        {"name": "Ofek 算力规模", "value": "先130MW再扩至200MW"},
+        {"name": "以色列电网接入上限", "value": "200MW"},
+        {"name": "以色列现存数据中心数量", "value": "67个"}
+      ],
+      "why_it_matters": "快批许可是个治理决定但保证供电才是治理问题，以色列小国、受电网约束、依赖进口硬件的现实与 GW 级 AI 超级大国雄心之间的经济账被摆上台面。"
+    },
+    {
+      "article_id": "2026-11-28-7",
+      "entities": [
+        {"name": "小鹏", "type": "company", "aliases": ["XPENG", "小鹏汽车"], "confidence": 0.93, "evidence": ["小鹏推出WorldGPT"]},
+        {"name": "WorldGPT", "type": "model", "aliases": [], "confidence": 0.92, "evidence": ["小鹏推出WorldGPT，一个跨六类机器共享理解的物理世界模型"]},
+        {"name": "Turing世界模型家族", "type": "topic", "aliases": ["Turing世界模型"], "confidence": 0.88, "evidence": ["WorldGPT属于小鹏Turing世界模型家族"]},
+        {"name": "VBench 2.0", "type": "benchmark", "aliases": [], "confidence": 0.88, "evidence": ["视频生成在VBench 2.0取得最高总分"]},
+        {"name": "WorldOlympiad", "type": "benchmark", "aliases": [], "confidence": 0.85, "evidence": ["在评估长程仿真的WorldOlympiad并列第一"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "小鹏发布物理世界模型 WorldGPT，一个世界模型跨六类机器",
+          "summary": "WorldGPT属于小鹏Turing世界模型家族，被认为首个在汽车、船、无人机、单臂/双臂机器人、人形机器人六类机器上同时展示预测与动作规划能力，采用云端teacher迁移到端侧模型的训练。",
+          "participants": [
+            {"name": "小鹏", "type": "company", "role": "subject"},
+            {"name": "WorldGPT", "type": "model", "role": "object"},
+            {"name": "Turing世界模型家族", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["小鹏推出WorldGPT", "WorldGPT属于小鹏Turing世界模型家族"]
+        },
+        {
+          "type": "benchmark",
+          "label": "WorldGPT 在自动驾驶、机器人、视觉、视频四领域拿下 12 个公开基准第一",
+          "summary": "截至2026年11月12日，WorldGPT在自动驾驶、机器人操作、视觉理解与视频生成四领域共获12个公开基准第一，其中视频生成在VBench 2.0取得最高总分、在WorldOlympiad并列第一。",
+          "participants": [
+            {"name": "WorldGPT", "type": "model", "role": "object"},
+            {"name": "VBench 2.0", "type": "benchmark", "role": "benchmark"},
+            {"name": "WorldOlympiad", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["它在自动驾驶、机器人操作、视觉理解与视频生成四个领域共获得12个公开基准第一", "视频生成在VBench 2.0取得最高总分"]
+        }
+      ],
+      "relations": [
+        {"source": "WorldGPT", "target": "小鹏", "type": "developed_by", "weight": 0.85, "evidence": ["小鹏推出WorldGPT"]},
+        {"source": "WorldGPT", "target": "Turing世界模型家族", "type": "built_on", "weight": 0.7, "evidence": ["WorldGPT属于小鹏Turing世界模型家族"]},
+        {"source": "WorldGPT", "target": "VBench 2.0", "type": "evaluated_on", "weight": 0.7, "evidence": ["视频生成在VBench 2.0取得最高总分"]},
+        {"source": "WorldGPT", "target": "WorldOlympiad", "type": "evaluated_on", "weight": 0.7, "evidence": ["在评估长程仿真的WorldOlympiad并列第一"]}
+      ],
+      "metrics": [
+        {"name": "WorldGPT 公开基准第一数量", "value": "12个"},
+        {"name": "WorldGPT 覆盖机器类型", "value": "六类"},
+        {"name": "VBench 2.0 视频生成", "value": "最高总分"},
+        {"name": "WorldOlympiad 长程仿真", "value": "并列第一"}
+      ],
+      "why_it_matters": "中国物理 AI 不再把视觉、语言、动作分开训练，而用一个统一世界模型让汽车、机器人与无人机共享对物理世界运转的先验，与 X Square 原生 VLA 预训练路线形成呼应。"
+    },
+    {
+      "article_id": "2026-11-28-8",
+      "entities": [
+        {"name": "ComputeWise", "type": "benchmark", "aliases": [], "confidence": 0.9, "evidence": ["为此他们构建了ComputeWise，一个开源研究任务基准"]},
+        {"name": "Salesforce AI Research", "type": "organization", "aliases": ["Salesforce Research"], "confidence": 0.9, "evidence": ["这篇由Salesforce AI Research牵头的论文"]},
+        {"name": "模拟GPU", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["并自研模拟GPU，把记录到的运行回放给智能体的代码，无需真机就能跑数百次实验"]},
+        {"name": "开源harness", "type": "tool", "aliases": ["harness"], "confidence": 0.85, "evidence": ["作者最终给出一个开源harness"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "Salesforce AI Research 论文量化 AI 研究智能体的 GPU 浪费",
+          "summary": "用开源的ComputeWise基准加自研模拟GPU回放运行，测量无干预时智能体只有52%的GPU时间花在答案需要的工作上，22%做无用功、26%空转。",
+          "participants": [
+            {"name": "Salesforce AI Research", "type": "organization", "role": "subject"},
+            {"name": "ComputeWise", "type": "benchmark", "role": "object"},
+            {"name": "模拟GPU", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["这篇由Salesforce AI Research牵头的论文", "智能体只有52%的GPU时间花在答案需要的工作上"]
+        },
+        {
+          "type": "open_source",
+          "label": "ComputeWise 配套的开源 harness 平均消除超过 80% 到达答案的额外耗时",
+          "summary": "作者给出提示词+确定性代码各半的开源harness，让智能体更快做完或命令每张GPU都忙均无法修复问题，该harness在五个模型上平均消除超过80%的到达答案的额外耗时。",
+          "participants": [
+            {"name": "ComputeWise", "type": "benchmark", "role": "object"},
+            {"name": "开源harness", "type": "tool", "role": "object"},
+            {"name": "Salesforce AI Research", "type": "organization", "role": "subject"}
+          ],
+          "evidence": ["作者最终给出一个开源harness", "在五个模型上平均消除了超过80%的到达答案的额外耗时"]
+        }
+      ],
+      "relations": [
+        {"source": "ComputeWise", "target": "Salesforce AI Research", "type": "developed_by", "weight": 0.85, "evidence": ["这篇由Salesforce AI Research牵头的论文"]},
+        {"source": "ComputeWise", "target": "模拟GPU", "type": "uses", "weight": 0.6, "evidence": ["并自研模拟GPU，把记录到的运行回放给智能体的代码，无需真机就能跑数百次实验"]},
+        {"source": "开源harness", "target": "Salesforce AI Research", "type": "developed_by", "weight": 0.75, "evidence": ["作者最终给出一个开源harness"]}
+      ],
+      "metrics": [
+        {"name": "智能体有效 GPU 时间占比", "value": "52%"},
+        {"name": "智能体无用 GPU 时间占比", "value": "22%"},
+        {"name": "智能体 GPU 空转占比", "value": "26%"},
+        {"name": "开源 harness 消除多余耗时", "value": "超80%（五个模型平均）"}
+      ],
+      "why_it_matters": "在算力贵、token 便宜的 AI 研究 Agent 新经济现实下，GPU 繁忙不等于高效，衡量并压缩 GPU 浪费正成为评估 Agent 性价比的下一个指标。"
+    },
+    {
+      "article_id": "2026-11-28-9",
+      "entities": [
+        {"name": "X Square Robot", "type": "company", "aliases": ["深圳X Square Robot"], "confidence": 0.92, "evidence": ["X Square Robot开源视觉-语言-动作(VLA)基础模型WALL-OSS-1.0"]},
+        {"name": "WALL-OSS-1.0", "type": "model", "aliases": [], "confidence": 0.92, "evidence": ["X Square Robot开源视觉-语言-动作(VLA)基础模型WALL-OSS-1.0"]},
+        {"name": "Qwen3.5", "type": "model", "aliases": [], "confidence": 0.88, "evidence": ["从Qwen3.5基础模型出发"]},
+        {"name": "X2Real", "type": "benchmark", "aliases": [], "confidence": 0.88, "evidence": ["仿真侧X2Real基准44项任务综合得分67.55/100"]},
+        {"name": "ManipArena", "type": "benchmark", "aliases": [], "confidence": 0.85, "evidence": ["在其ManipArena自报结果上超过多任务微调的π0.5基线70.8%"]},
+        {"name": "Lingbot-VLA-2.0", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["比开源基线Lingbot-VLA-2.0（40.94）高65%"]},
+        {"name": "π0.5", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["在其ManipArena自报结果上超过多任务微调的π0.5基线70.8%"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "X Square Robot 开源原生 VLA 基础模型 WALL-OSS-1.0",
+          "summary": "WALL-OSS-1.0从Qwen3.5基础模型出发，把语言、视觉语言与机器人动作数据放进同一训练目标同时学习（原生VLA预训练），改进的动作tokenizer将连续动作编码成紧凑离散token。",
+          "participants": [
+            {"name": "X Square Robot", "type": "company", "role": "subject"},
+            {"name": "WALL-OSS-1.0", "type": "model", "role": "object"},
+            {"name": "Qwen3.5", "type": "model", "role": "object"}
+          ],
+          "evidence": ["X Square Robot开源视觉-语言-动作(VLA)基础模型WALL-OSS-1.0", "从Qwen3.5基础模型出发"]
+        },
+        {
+          "type": "benchmark",
+          "label": "WALL-OSS-1.0 在 312 个陌生物理任务上零样本成功率 55.1%",
+          "summary": "在开放式真实机器人评测的评价者自由挑选312个陌生任务上，WALL-OSS-1.0以零样本方式取得55.1%成功率，仿真侧X2Real基准67.55/100，比Lingbot-VLA-2.0高65%。",
+          "participants": [
+            {"name": "WALL-OSS-1.0", "type": "model", "role": "object"},
+            {"name": "X2Real", "type": "benchmark", "role": "benchmark"},
+            {"name": "ManipArena", "type": "benchmark", "role": "benchmark"},
+            {"name": "Lingbot-VLA-2.0", "type": "model", "role": "competitor"},
+            {"name": "π0.5", "type": "model", "role": "competitor"}
+          ],
+          "evidence": ["WALL-OSS-1.0以无任务特定演示或微调的零样本方式取得55.1%成功率", "仿真侧X2Real基准44项任务综合得分67.55/100"]
+        }
+      ],
+      "relations": [
+        {"source": "WALL-OSS-1.0", "target": "X Square Robot", "type": "developed_by", "weight": 0.85, "evidence": ["X Square Robot开源视觉-语言-动作(VLA)基础模型WALL-OSS-1.0"]},
+        {"source": "WALL-OSS-1.0", "target": "Qwen3.5", "type": "built_on", "weight": 0.7, "evidence": ["从Qwen3.5基础模型出发"]},
+        {"source": "WALL-OSS-1.0", "target": "X2Real", "type": "evaluated_on", "weight": 0.7, "evidence": ["仿真侧X2Real基准44项任务综合得分67.55/100"]},
+        {"source": "WALL-OSS-1.0", "target": "ManipArena", "type": "evaluated_on", "weight": 0.7, "evidence": ["在其ManipArena自报结果上超过多任务微调的π0.5基线70.8%"]},
+        {"source": "WALL-OSS-1.0", "target": "Lingbot-VLA-2.0", "type": "compared_with", "weight": 0.6, "evidence": ["比开源基线Lingbot-VLA-2.0（40.94）高65%"]},
+        {"source": "WALL-OSS-1.0", "target": "π0.5", "type": "compared_with", "weight": 0.65, "evidence": ["超过多任务微调的π0.5基线70.8%"]}
+      ],
+      "metrics": [
+        {"name": "WALL-OSS-1.0 零样本成功率", "value": "55.1%"},
+        {"name": "评价者自由挑选陌生物理任务数", "value": "312个"},
+        {"name": "X2Real 综合得分", "value": "67.55/100（44项任务）"},
+        {"name": "Lingbot-VLA-2.0 X2Real 得分", "value": "40.94（高65%）"},
+        {"name": "相对 π0.5 基线提升", "value": "70.8%"}
+      ],
+      "why_it_matters": "原生 VLA 预训练（同时学而非后绑动作）路线在中国落地面世，但 55.1% 成功率与公司自报基准都待代码权重开放后的独立复测验证，泛化能力仍有问号。"
+    },
+    {
+      "article_id": "2026-11-28-10",
+      "entities": [
+        {"name": "Applied Digital", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["AI数据中心开发商Applied Digital宣布"]},
+        {"name": "投资级客户", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["Applied Digital宣布与一家未具名的投资级一级超级工厂级客户签署18年期"]},
+        {"name": "Alibaba Cloud", "type": "company", "aliases": ["阿里云"], "confidence": 0.9, "evidence": ["同周Alibaba Cloud在马来西亚启用第三个数据中心"]},
+        {"name": "Schneider Electric", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["Schneider Electric为满足欧洲液冷需求将意大利Conselve工厂CDU产能翻倍"]},
+        {"name": "FCC", "type": "organization", "aliases": ["美国联邦通信委员会"], "confidence": 0.9, "evidence": ["FCC给SpaceX Starmind百万颗轨道数据中心模块开出首张授权"]},
+        {"name": "SpaceX", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["FCC给SpaceX Starmind百万颗轨道数据中心模块开出首张授权"]},
+        {"name": "Starmind", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["FCC给SpaceX Starmind百万颗轨道数据中心模块开出首张授权"]}
+      ],
+      "events": [
+        {
+          "type": "partnership",
+          "label": "Applied Digital 与投资级客户签署 18 年 150MW 超级工厂级租约",
+          "summary": "Applied Digital与一家未具名的投资级超级工厂级客户签署18年期、150MW关键IT容量租约，基础租期合约收入约54亿美元，若所有续租选项行使则升至约127亿美元。",
+          "participants": [
+            {"name": "Applied Digital", "type": "company", "role": "subject"},
+            {"name": "投资级客户", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["Applied Digital宣布与一家未具名的投资级一级超级工厂级客户签署18年期、150MW关键IT容量租约"]
+        },
+        {
+          "type": "infra",
+          "label": "Alibaba Cloud 在马来西亚启用第三个数据中心",
+          "summary": "同周Alibaba Cloud在马来西亚启用第三个数据中心，叠加于Applied Digital租约所在的同一周，AI基建资本密集竞赛继续提速。",
+          "participants": [
+            {"name": "Alibaba Cloud", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["Alibaba Cloud在马来西亚启用第三个数据中心"]
+        },
+        {
+          "type": "infra",
+          "label": "Schneider Electric 将意大利 Conselve 工厂液冷 CDU 产能翻倍",
+          "summary": "Schneider Electric为满足欧洲液冷需求，将意大利Conselve工厂的液冷CDU产能翻倍。",
+          "participants": [
+            {"name": "Schneider Electric", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["Schneider Electric为满足欧洲液冷需求将意大利Conselve工厂CDU产能翻倍"]
+        },
+        {
+          "type": "policy",
+          "label": "FCC 给 SpaceX 的 Starmind 百万颗轨道数据中心模块开出首张授权",
+          "summary": "FCC给SpaceX的Starmind百万颗轨道数据中心模块开出首张授权，为轨道数据中心商业化放行第一张监管凭证。",
+          "participants": [
+            {"name": "FCC", "type": "organization", "role": "regulator"},
+            {"name": "SpaceX", "type": "company", "role": "subject"},
+            {"name": "Starmind", "type": "product", "role": "object"}
+          ],
+          "evidence": ["FCC给SpaceX\"Starmind\"百万颗轨道数据中心模块开出首张授权"]
+        }
+      ],
+      "relations": [
+        {"source": "Applied Digital", "target": "投资级客户", "type": "supplies", "weight": 0.75, "evidence": ["Applied Digital宣布与一家未具名的投资级一级超级工厂级客户签署18年期、150MW关键IT容量租约"]},
+        {"source": "FCC", "target": "SpaceX", "type": "regulates", "weight": 0.8, "evidence": ["FCC给SpaceX Starmind百万颗轨道数据中心模块开出首张授权"]},
+        {"source": "Starmind", "target": "SpaceX", "type": "developed_by", "weight": 0.75, "evidence": ["FCC给SpaceX Starmind百万颗轨道数据中心模块开出首张授权"]}
+      ],
+      "metrics": [
+        {"name": "关键 IT 容量租约规模", "value": "150MW"},
+        {"name": "租约年限", "value": "18年（长于此前15年期）"},
+        {"name": "基础租期合约收入", "value": "约54亿美元"},
+        {"name": "含续租选项总收入", "value": "约127亿美元"},
+        {"name": "Applied Digital 累计基础租期收入", "value": "超410亿美元"},
+        {"name": "BCG 预计 2026 五大超大规模厂商资本开支", "value": "超8000亿美元"},
+        {"name": "全球数据中心供给缺口", "value": "约13GW"}
+      ],
+      "why_it_matters": "真正拿到稳定租约与长期大客户成为 AI 数据中心融资与估值核心，资本密集竞赛继续提速，而 BCG 预计供给仍短缺约 13GW，融资与缺电并成硬约束。"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-28",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 85,
+  "summary": "整体质量高：11 篇实体/事件覆盖完整、证据基本可回溯，未发现幻觉数字、关系方向反写或跨文章规范名冲突。问题集中在关系语义：article-1 的 DeepSeek V4 Flash --developed_by--> DeepSeek 用基准分数支撑命名推断、article-4 的 OpenAI --partners_with--> Anthropic 把安全会谈读成既成合作、article-0 的 outperforms 忽略「互换胜负」限定、article-8 把基准实体误标为 tool；另需明确拒绝审计器对 d1.3-ultra/d1.2-ultra 的重复合并建议（两者是不同版本且有 outperforms 边，合并会破坏版本语义）。",
+  "findings": [
+    {
+      "article_id": "2026-11-28-1",
+      "severity": "medium",
+      "problem": "关系「DeepSeek V4 Flash --developed_by--> DeepSeek」的证据是「DeepSeek V4 Flash 81.80%」，但原文只在 SWE-bench 对比表中把它列为一个分数，「继DeepSeek之后」也仅指 Sber 的发布节奏排在 DeepSeek 之后，全文没有任何一句陈述 DeepSeek V4 Flash 由 DeepSeek（公司）开发；该 developed_by 是依据模型命名惯例的推断，属于原文不存在的归属性断言，且证据本身（基准分数）支撑的是 evaluated_on/compared_with 语义而不是归属语义。",
+      "fix": "删除该关系（DeepSeek 实体保留为上下文提及即可）；若认为归属确凿，必须改引能直接陈述归属的原文并注明系命名推断，禁止继续用基准分数充当 developed_by 的证据。"
+    },
+    {
+      "article_id": "2026-11-28-8",
+      "severity": "medium",
+      "problem": "ComputeWise 实体被标为 type=tool，但原文明确定义它为「一个开源研究任务基准」；同一文件的 InferenceX、AgentX、SWE-bench Verified、X2Real、ManipArena、HFE 等评测体系全部用 type=benchmark，ComputeWise 类型错配会让同类型实体的跨文章聚合失效，也违背「类型按原文定性」的既有经验。另有事件2 标签「ComputeWise 开源 harness 平均消除 80% 以上到达答案的多余耗时」把 ComputeWise（基准）与 harness（工具）两个不同对象混为一谈，消除耗时的主体是 harness 而非基准本体。",
+      "fix": "将 ComputeWise 的 type 改为 benchmark；事件2 标签改为「ComputeWise 配套的开源 harness 平均消除超过 80% 到达答案的额外耗时」，明确 80% 的消时效果属于 harness。"
+    },
+    {
+      "article_id": "2026-11-28-4",
+      "severity": "medium",
+      "problem": "关系「OpenAI --partners_with--> Anthropic」（证据「三大实验室直接坐到一起谈安全」）把「数周会谈 + 潜在协调点」上升为既成合作关系：原文称三大实验室「就 AI 安全交换了数周意见」，统一安全标准、引入独立评估仅是「潜在的协调点」，尚未落地为任何组织间合作机制；这与既有经验「只有原文明确表述组织对组织业务合作关系时才用 partners_with」直接冲突。",
+      "fix": "删除该 partners_with 关系，会谈事实由事件「OpenAI、Anthropic 与 Google DeepMind 连续数周会谈 AI 安全」承担；若词表存在表示协调/会谈语义的关系类型，可改用该类并降低权重，不要用 partners_with。"
+    },
+    {
+      "article_id": "2026-11-28-2",
+      "severity": "medium",
+      "problem": "确定性审计将 d1.3-ultra 与 d1.2-ultra 判为「疑似重复实体」建议合并为一个规范名，但两者是 Liquid AI 相隔 11 天发布的两个不同版本模型：原文分别给出 Decision Index 成绩（76.4 vs 74.8），本图已有「d1.3-ultra --outperforms--> d1.2-ultra」边；若按审计提示合并，outperforms 会退化为自环，「版本升级带来 1.6 分提升」这一核心新闻语义从图谱中消失。这是名称仅差版本号造成的误报。",
+      "fix": "保持两个实体分离，不要响应该合并建议；可将 d1.2-ultra 的 aliases 补入其完整拼写变体以降低名称相似误判，并在关系证据中注明二者为不同版本。"
+    },
+    {
+      "article_id": "2026-11-28-0",
+      "severity": "medium",
+      "problem": "关系「Trainium3 --outperforms--> GB300」（weight 0.8）的证据是原文摘要「与Nvidia GB300互换胜负甚至在端到端智能体负载上胜出」，其中「互换胜负」表明整体上互有胜负、优势只存在于端到端智能体负载这一子场景；未限定领域的 flat outperforms 会把局部优势读成全面超越，违背「outperforms 仅用于总体或明确限定领域的对比」的既有经验。",
+      "fix": "将证据换成 AgentX 结论句「Trainium3 PDS + vLLM 在整条 TCO 对 p90 交互性曲线的性价比优于除 Vera Rubin 以外的所有加速器（含 GB300）」并明确限定「端到端智能体推理负载」场景；或改为 compared_with 表达互有胜负的关系。"
+    },
+    {
+      "article_id": "2026-11-28-7",
+      "severity": "low",
+      "problem": "事件2（12 个公开基准第一）的 participants 里 X Square Robot 的 role 标为 competitor，但原文仅在结尾说 WorldGPT 与 X Square Robot 的 WALL-OSS 等「原生 VLA 预训练路线形成呼应」，是路线层面的类比，并未在该基准事件中与 WorldGPT 做任何对比；把「路线呼应」当成基准竞争属于共同出现即当关系。",
+      "fix": "从该事件的 participants 中移除 X Square Robot；若想保留「路线呼应」的弱关联，用低权重 compared_with 并在证据中注明仅属路线呼应，不应作为 competitor 参与基准事件。"
+    }
+  ],
+  "lessons": [
+    "模型名仅差版本升级号（如 d1.2-ultra/d1.3-ultra）且原文分别给出独立成绩时，它们是不同版本实体，用 outperforms/compared_with 表达版本关系；审计器按名称相似报「疑似重复」时先核对版本语义，不要合并。",
+    "仅凭模型命名惯例推断归属（如「XXX V4」即默认是 XXX 公司开发）不得抽成 developed_by；归属必须由原文直接陈述，否则删除该边或改用 evaluated_on 表达它在基准中的出现。",
+    "实体类型以原文定性为准：原文明确称为「基准」的实体标 benchmark，即使它附带开源工具或 harness 交付物，也不要标成 tool。"
+  ]
+}

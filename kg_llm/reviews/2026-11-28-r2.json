@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-28",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 78,
+  "summary": "整体抽取事实准确、证据扎实，实体与指标几乎逐条可核对到原文。主要问题：个别关系由含糊的「呼应/对标」表述拼凑而成（共同出现当关系），一篇聚合型新闻把三家公司的独立进展压成一个事件，以及一处实体类型错配。",
+  "findings": [
+    {
+      "article_id": "2026-11-28-7",
+      "severity": "medium",
+      "problem": "关系 \"WorldGPT --compared_with--> X Square Robot\"（权重仅0.3）的证据只有原文结尾一句「与X Square Robot的WALL-OSS等原生VLA预训练路线形成呼应」。\"形成呼应\"只是作者对业界路线的背景提及，WorldGPT 与 X Square Robot 之间没有任何可比结果、报价或评测，属于共同出现当成了关系。",
+      "fix": "删除该关系。WorldGPT 这一篇里不建立与 X Square Robot 的关系；X Square Robot 及其 WALL-OSS 的实体信息留给 2026-11-28-9 自己承载，跨文连通通过规范名一致（已一致）实现即可。"
+    },
+    {
+      "article_id": "2026-11-28-10",
+      "severity": "medium",
+      "problem": "事件 \"同周AI基建竞赛提速：Alibaba Cloud 启用第三个数据中心、Schneider 翻倍 CDU、FCC 授权 SpaceX 轨道数据中心\" 把一个事件拆成了三家互不相关主体（Alibaba Cloud、Schneider Electric、FCC/SpaceX）的独立进展压在一个 summary 里。这三件事在原文是并列的三条独立新闻，主题与主体各不相同，压成一个事件丢失粒度，属于聚合式切分不当。",
+      "fix": "拆成三个独立事件：①Alibaba Cloud 在马来西亚启用第三个数据中心；②Schneider Electric 将意大利 Conselve 工厂液冷 CDU 产能翻倍；③FCC 给 SpaceX 的 Starmind 百万颗轨道数据中心模块开出首张授权。每个事件各自带独立证据，第三个事件里 SpaceX/Starmind/FCC 的关系只归属该事件。"
+    },
+    {
+      "article_id": "2026-11-28-5",
+      "severity": "medium",
+      "problem": "实体 \"东海市\" 被标成 type=organization，但它是一个城市/地名（Gyeongju 地区的行政区域），不是组织实体，类型错配会让图谱把地名当成法人主体。",
+      "fix": "把 \"东海市\" 的 type 改为 location（或在你的类型体系里用地区/地点类），并保留它作为 \"GS集团 --partners_with--> 东海市\" 的目标——关系本身成立（双方成立联合开发机构），只是实体类型需要纠正。"
+    }
+  ],
+  "lessons": [
+    "「相呼应」「对标」「呼应某路线」这类含糊表述只是背景提及或主题关联，不足以构成 compared_with / partners_with / uses 等关系；没有可核对的具体可比结果或合作动作不要建关系。",
+    "聚合/周报类新闻中多家公司并列出现在同一篇文章时，每一家主体的独立进展（各自主体、各自证据）必须拆成单独事件，不能压成一个事件。"
+  ]
+}
