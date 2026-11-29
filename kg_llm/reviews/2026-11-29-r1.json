@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-29",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 78,
+  "summary": "事实与证据整体忠实（数字、方向、措辞均对得上原文，无幻觉），但存在多处建模问题：把一个招标过程建成具名实体并挂错误关系的类型、把模型家族拆成多个同级实体、关系类型与事件切分偏粗。semantic 层面应修 4 个 medium 级问题后方可发布。",
+  "findings": [
+    {
+      "article_id": "2026-11-29-4",
+      "severity": "medium",
+      "problem": "实体 \"美国陆军AI数据中心招标\" 被建成 type=\"policy\" 的一等实体，既非真实主体也非对象，实际是一个招标过程/事件。由此派生的关系 \"美国陆军AI数据中心招标 --uses--> 小型先进核反应堆\" 与 \"--uses--> 电网级储能\" 语义也不对：原文只是把核反应堆、储能列为『招标可允许的技术选项/基础设施清单』，并非陆军当前『使用』它们。这制造了一个幽灵实体并把可选清单误当成当前依赖关系。",
+      "fix": "删除实体 \"美国陆军AI数据中心招标\"，把招标作为 event（subject=美国陆军）保留；小型先进核反应堆与电网级储能作为招标技术要求放进该 event 的 summary 或 metrics，不要给它们挂 uses 关系，也不要让招标本身成为关系端点。"
+    },
+    {
+      "article_id": "2026-11-29-6",
+      "severity": "medium",
+      "problem": "Chariot-1 模型家族被碎片化成三个并列的 model 实体：\"Chariot-1\"、\"Chariot-1 LLM\"、\"Chariot-1 TTS\"，且各自挂了一条 developed_by 关系。原文中 Chariot-1 是一个产品家族，LLM 与 TTS 是其变体/组件，三个同名系实体破坏了图谱连通性与规范化。",
+      "fix": "合并为单个模型实体 \"Chariot-1\"（type=model），把 LLM（110B MoE）与 TTS 作为其 component 变体写入 aliases 或单独保留一条 Chariot-1 --has_component--> 关系，而不是三个平级的 model 节点各自 developed_by。"
+    },
+    {
+      "article_id": "2026-11-29-5",
+      "severity": "medium",
+      "problem": "关系 \"Google --invests_in--> Farciennes数据中心\" 类型用错。invests_in 表示对第三方/股权的投资，而这里是 Google 为自己建造其自有的 AI 数据中心（10 亿欧元是建设成本），是开发/承建自身设施，不是股权投资。",
+      "fix": "把该关系改为表示占有的开发类关系，如 \"Google --develops--> Farciennes数据中心\" 或 \"--operates--> ／ --owns-->\"；invests_in 仅在确为股权/对外投资时使用。"
+    },
+    {
+      "article_id": "2026-11-29-7",
+      "severity": "medium",
+      "problem": "事件 \"代理商务在支付盘显著放量\" 把三个互相独立的来源/主体强压进一个事件：Stripe 的 7 天代理支出数据、Shopify 总裁的 AI 代理销售增幅、Forter 的 Meta Muse 订单占比。三者是不同机构的不同数据点，合并成一个 event 造成事件切分不当。",
+      "fix": "拆开：Stripe 数据作为本事件主体（由 Stripe/Tedeschi 支撑）；Shopify 与 Forter/Meta Muse 分别作为独立事件（或各自挂给 Stripe 事件之外的关系与 metric），不要把互不相干的三条证据塞进一个事件下。"
+    },
+    {
+      "article_id": "2026-11-29-1",
+      "severity": "low",
+      "problem": "关系 \"Qwen --uses--> Hugging Face\" 语义反/含混：原文只是说 Qwen 的衍生模型托管在 Hugging Face 上（151,448 个），即 Qwen 被 HF 托管/分发，不是 Qwen『使用』HF 作为工具。uses 方向不成立。",
+      "fix": "改为 \"Qwen --hosted_on--> Hugging Face\" 体现托管关系，或直接删除；不要用 uses 表示『某平台承载了某模型』。"
+    },
+    {
+      "article_id": "2026-11-29-14",
+      "severity": "low",
+      "problem": "关系 \"李飞飞 --affiliated_with--> Google\" 把 2018 年的历史任职（时任 Google Cloud）当成了当前关联，且该 Google 指 2018 年的雇主的旧关系，与本文其它内容（AMD/World Labs）无现时连通，容易让读者误判其当前归属。",
+      "fix": "要么删除这条过时 affiliation（用事件里描述历史立场即可），要么给关系加时间限定；避免用当前式 affiliated_with 表达 2018 年的历史任职。"
+    }
+  ],
+  "lessons": [
+    "招标、征求方案、活动等流程用 event 建模，不要建成具名实体；清单中『可选的』技术/设施（如核反应堆、储能）是用作需求约束而非 uses 关系，不要在实体上挂当前依赖边。",
+    "同一模型产品家族（含 LLM/TTS/多规模变体）合并为单一 model 实体并在 aliases 或 component 关系中表达变体，不要拆成多个平级的同名 model 节点。",
+    "不要把来自多个独立来源或机构的数据点（如 Stripe、Shopify、Forter）强行合并进同一个事件；按数据来源拆分事件，或让每个来源各有自己的关系与 metric。"
+  ]
+}

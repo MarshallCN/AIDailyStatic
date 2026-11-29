@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-29",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 82,
+  "summary": "实体与事件抽取整体扎实，多数字段与原文逐条核对无误，未发现事实性幻觉或关系方向反转；主要问题集中在关系类型与目标对象选用不当——采购技术清单被建成 targets 关系、政策计划实体被当作合作对象、投资关系目标错写到母公司，均为语义失真。",
+  "findings": [
+    {
+      "article_id": "2026-11-29-4",
+      "severity": "medium",
+      "problem": "关系 '美国陆军 --targets--> 小型先进核反应堆' 与 '美国陆军 --targets--> 电网级储能' 用错关系类型。'targets' 读作攻击/对准语义，会让人误解为陆军在军事上针对这些装备；原文是陆军招标要求数据中心必须附带发电设施，并把小型先进核反应堆、电网级储能等列入可接受的技术清单，属采购约束而非实体间的真实关系。",
+      "fix": "删除这两条 target 关系（或改用不含攻击语义的 procurement/includes 类型）；招标的技术清单、功率上限与备用电力要求等应保留在事件和 metrics 里，不要为清单上的装备与招标方建立关系边。"
+    },
+    {
+      "article_id": "2026-11-29-6",
+      "severity": "medium",
+      "problem": "实体 IndiaAI 已被标注为 'policy' 类型，却又为该实体建立关系 'Chariot Artificial Intelligence --partners_with--> IndiaAI'。政策/计划类实体不应与公司建立合作关系；原文仅称 Chariot 是 IndiaAI 计划下首批获选开发主权基础模型的四个团队之一，不存在平等的 partnership。",
+      "fix": "删除这条 partners_with 关系。若要保留公司-计划关联，改用 'Chariot Artificial Intelligence --affiliated_with--> IndiaAI'，或把被选中的事实记入 launch 事件的参与方 role，避免把政策计划当成合作对象。"
+    },
+    {
+      "article_id": "2026-11-29-3",
+      "severity": "medium",
+      "problem": "关系 '韩国国家增长基金 --invests_in--> 现代汽车集团' 的目标对象不精确。原文是基金向现代汽车集团在新万金的 AI 计算项目（项目公司 HMG AI Factory）注资，并非直接给母公司现代汽车集团；该条与已存在的 '韩国国家增长基金 --invests_in--> HMG AI Factory' 语义重复，且指向了错误的层级。",
+      "fix": "删除指向现代汽车集团的 invests_in 关系，保留指向项目公司 HMG AI Factory 的那条；母公司层面已由 HMG AI Factory --subsidiary_of--> 现代汽车集团 表达，无需再向母公司重复建投资边。"
+    }
+  ],
+  "lessons": [
+    "招标/采购类新闻中，不要为技术清单上的装备（核反应堆、储能、燃气轮机等）与招标方建立 'targets' 关系；'targets' 表攻击/对准语义，采购需求与技术清单应记入事件和 metrics 而非关系边。",
+    "国家计划/倡议实体（如 IndiaAI）应标为 policy 类型，不与公司建立 partners_with 关系；公司团队获选/归属该计划应改用 affiliated_with 或记入事件参与方。",
+    "投资类新闻中 invests_in 的目标应是最贴近资金的层级（项目公司/SPV），不要写到母公司；若资金经项目公司承接，母公司层级用 subsidiary_of 表达即可。"
+  ]
+}

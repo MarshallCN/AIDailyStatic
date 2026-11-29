@@ -1,0 +1,772 @@
+{
+  "date": "2026-11-29",
+  "articles": [
+    {
+      "article_id": "2026-11-29-0",
+      "entities": [
+        {"name": "Kavukcuoglu", "type": "person", "aliases": [], "confidence": 0.92, "evidence": ["Kavukcuoglu 表示，DeepMind 近期能力的跃升与更快的发布节奏来自递归自我改进"]},
+        {"name": "Google DeepMind", "type": "company", "aliases": ["DeepMind", "谷歌 DeepMind"], "confidence": 0.95, "evidence": ["DeepMind 近期能力的跃升与更快的发布节奏"]},
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.9, "evidence": ["Google 在几个月内发布了四代前沿 Gemini 模型"]},
+        {"name": "Gemini 4 Neon", "type": "model", "aliases": ["Neon"], "confidence": 0.9, "evidence": ["Kavukcuoglu 称 Neon（每百万输入 token 3 美元）"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["正在挑战 Anthropic 在行业基准上的领先地位"]},
+        {"name": "Hassabis", "type": "person", "aliases": ["Demis Hassabis"], "confidence": 0.92, "evidence": ["Hassabis 转任董事会主席与 Alphabet 首席科学家"]},
+        {"name": "Alphabet", "type": "company", "aliases": [], "confidence": 0.88, "evidence": ["Hassabis 转任董事会主席与 Alphabet 首席科学家"]},
+        {"name": "Isomorphic Labs", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["同时掌舵药物研发公司 Isomorphic Labs"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "DeepMind CEO Kavukcuoglu 把能力跃升与发布节奏加快归因于递归自我改进(RSI)",
+          "summary": "Kavukcuoglu 表示 DeepMind 近期能力跃升与更快发布节奏来自递归自我改进技术推进，并强调 Google 不会彻底放弃对超智能的人类监督。",
+          "participants": [
+            {"name": "Kavukcuoglu", "type": "person", "role": "subject"},
+            {"name": "Google DeepMind", "type": "company", "role": "subject"},
+            {"name": "Gemini 4 Neon", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Kavukcuoglu 表示，DeepMind 近期能力的跃升与更快的发布节奏来自递归自我改进（recursive self-improvement）技术的推进"]
+        },
+        {
+          "type": "launch",
+          "label": "Google 四个月内连续发布四代前沿 Gemini 模型挑战 Anthropic",
+          "summary": "Google 在几个月内发布了面向速度与深度研究调校的四代前沿 Gemini 模型（Argon、Carbon、Hydrogen、Neon），其中 Neon 本月发布并在 Antigravity 与 Gemini 应用刷新日活记录。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Google DeepMind", "type": "company", "role": "subject"},
+            {"name": "Gemini 4 Neon", "type": "model", "role": "object"},
+            {"name": "Anthropic", "type": "company", "role": "competitor"}
+          ],
+          "evidence": ["Google 在几个月内发布了四代前沿 Gemini 模型（Argon、Carbon、Hydrogen、Neon）"]
+        }
+      ],
+      "relations": [
+        {"source": "Gemini 4 Neon", "target": "Google DeepMind", "type": "developed_by", "weight": 0.85, "evidence": ["Google 在几个月内发布了四代前沿 Gemini 模型（Argon、Carbon、Hydrogen、Neon）"]},
+        {"source": "Google DeepMind", "target": "Google", "type": "subsidiary_of", "weight": 0.7, "evidence": ["Google 在几个月内发布了四代前沿 Gemini 模型（Argon、Carbon、Hydrogen、Neon）"]},
+        {"source": "Kavukcuoglu", "target": "Google DeepMind", "type": "affiliated_with", "weight": 0.8, "evidence": ["Kavukcuoglu 取代 Hassabis 出任 DeepMind 负责人"]},
+        {"source": "Hassabis", "target": "Google DeepMind", "type": "affiliated_with", "weight": 0.8, "evidence": ["Kavukcuoglu 取代 Hassabis 出任 DeepMind 负责人"]},
+        {"source": "Hassabis", "target": "Alphabet", "type": "affiliated_with", "weight": 0.75, "evidence": ["Hassabis 转任董事会主席与 Alphabet 首席科学家"]},
+        {"source": "Hassabis", "target": "Isomorphic Labs", "type": "affiliated_with", "weight": 0.7, "evidence": ["同时掌舵药物研发公司 Isomorphic Labs"]},
+        {"source": "Google DeepMind", "target": "Anthropic", "type": "competes_with", "weight": 0.6, "evidence": ["正在挑战 Anthropic 在行业基准上的领先地位"]}
+      ],
+      "metrics": [
+        {"name": "Gemini 4 Neon 单价", "value": "每百万输入 token 3 美元"},
+        {"name": "Gemini 模型代际序列", "value": "四代（Argon、Carbon、Hydrogen、Neon）"}
+      ],
+      "why_it_matters": "递归自我改进被 DeepMind 掌门明确归因为提速引擎，加上八月换帅后 Hassabis 转任主席、资深研究者批量离职，说明 Google 正在把最顶层的架构决策权集中到 Kavukcuoglu 手里。"
+    },
+    {
+      "article_id": "2026-11-29-1",
+      "entities": [
+        {"name": "Qwen", "type": "model", "aliases": [], "confidence": 0.92, "evidence": ["Hugging Face数据显示 Qwen 六个月下载量超 30 亿次"]},
+        {"name": "Alibaba", "type": "company", "aliases": ["阿里巴巴", "阿里"], "confidence": 0.9, "evidence": ["阿里 Qwen 已取代 Meta Llama 成为开发者默认的开源权重模型"]},
+        {"name": "Meta", "type": "company", "aliases": ["Facebook"], "confidence": 0.9, "evidence": ["阿里 Qwen 已取代 Meta Llama 成为开发者默认的开源权重模型"]},
+        {"name": "Llama", "type": "model", "aliases": [], "confidence": 0.88, "evidence": ["远超 Llama 的约 2.27 亿次"]},
+        {"name": "Hugging Face", "type": "organization", "aliases": ["HuggingFace", "HF"], "confidence": 0.92, "evidence": ["Hugging Face「State of Open Models」报告显示"]},
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.85, "evidence": ["同期 Llama 约 2.27 亿次、Google 约 4.18 亿次"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "Qwen 以超 30 亿次下载量取代 Llama 成为最受欢迎开源模型",
+          "summary": "Hugging Face 数据显示 Qwen 六个月全球下载量超 30 亿次，远超 Llama 的约 2.27 亿次与 Google 的 4.18 亿次，11 月下旬占开源权重下载份额 54% 以上。",
+          "participants": [
+            {"name": "Qwen", "type": "model", "role": "subject"},
+            {"name": "Alibaba", "type": "company", "role": "subject"},
+            {"name": "Llama", "type": "model", "role": "competitor"},
+            {"name": "Google", "type": "company", "role": "competitor"},
+            {"name": "Hugging Face", "type": "organization", "role": "benchmark"}
+          ],
+          "evidence": ["Hugging Face数据显示 Qwen 六个月下载量超 30 亿次，远超 Llama 的约 2.27 亿次"]
+        },
+        {
+          "type": "open_source",
+          "label": "阿里开源 460+ 个 Qwen 模型、衍生生态达 30 万个衍生模型",
+          "summary": "Qwen 已开源超过 460 个模型，开发者在其基础上构建了 30 万个衍生模型，其中 151,448 个托管于 Hugging Face，是 Meta 模型衍生数量的 2.6 倍。",
+          "participants": [
+            {"name": "Alibaba", "type": "company", "role": "subject"},
+            {"name": "Qwen", "type": "model", "role": "object"},
+            {"name": "Hugging Face", "type": "organization", "role": "object"}
+          ],
+          "evidence": ["Qwen 已开源超过 460 个模型", "其中 151,448 个托管于 Hugging Face"]
+        }
+      ],
+      "relations": [
+        {"source": "Qwen", "target": "Alibaba", "type": "developed_by", "weight": 0.85, "evidence": ["阿里 Qwen 已取代 Meta Llama 成为开发者默认的开源权重模型"]},
+        {"source": "Llama", "target": "Meta", "type": "developed_by", "weight": 0.8, "evidence": ["阿里 Qwen 已取代 Meta Llama 成为开发者默认的开源权重模型"]},
+        {"source": "Qwen", "target": "Llama", "type": "compared_with", "weight": 0.7, "evidence": ["远超 Llama 的约 2.27 亿次"]},
+        {"source": "Qwen", "target": "Google", "type": "compared_with", "weight": 0.6, "evidence": ["同期 Llama 约 2.27 亿次、Google 约 4.18 亿次"]},
+        {"source": "Qwen", "target": "Hugging Face", "type": "hosted_on", "weight": 0.6, "evidence": ["其中 151,448 个托管于 Hugging Face"]}
+      ],
+      "metrics": [
+        {"name": "Qwen 六个月下载量", "value": "超 30 亿次"},
+        {"name": "Llama 六个月下载量", "value": "约 2.27 亿次"},
+        {"name": "Google 六个月下载量", "value": "约 4.18 亿次"},
+        {"name": "Qwen 开源模型数", "value": "超过 460 个"},
+        {"name": "Qwen 衍生模型总数", "value": "30 万个"},
+        {"name": "HF 托管衍生模型数", "value": "151,448 个（Meta 衍生数量的 2.6 倍）"},
+        {"name": "Qwen 开源权重下载份额", "value": "54% 以上"}
+      ],
+      "why_it_matters": "开源权重生态的主导权已从 Meta 的 Llama 明确易主到阿里 Qwen，下载量与衍生生态成了比跑分更能反映开发者真实采用的信号，国产模型在生态层拿到了话语权。"
+    },
+    {
+      "article_id": "2026-11-29-2",
+      "entities": [
+        {"name": "FCC", "type": "organization", "aliases": ["美国联邦通信委员会"], "confidence": 0.9, "evidence": ["FCC 于 11 月 25 日有条件批准 SpaceX 部署多达 100 万颗 Starmind 卫星"]},
+        {"name": "SpaceX", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["FCC 于 11 月 25 日有条件批准 SpaceX 部署多达 100 万颗 Starmind 卫星"]},
+        {"name": "Starmind", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["有条件授权 SpaceX 部署多达 100 万颗 Starmind 卫星，作为在轨 AI 数据中心"]},
+        {"name": "Amazon Kuiper", "type": "company", "aliases": ["Kuiper"], "confidence": 0.85, "evidence": ["亚马逊 Kuiper、Viasat 与 AAS 均反对"]},
+        {"name": "Viasat", "type": "company", "aliases": [], "confidence": 0.82, "evidence": ["亚马逊 Kuiper、Viasat 与 AAS 均反对"]},
+        {"name": "美国天文学会", "type": "organization", "aliases": ["AAS"], "confidence": 0.88, "evidence": ["美国天文学会声明给出时间表：2033 年开始部署"]},
+        {"name": "Starcloud", "type": "company", "aliases": [], "confidence": 0.8, "evidence": ["Starcloud 申请 8.8 万颗"]},
+        {"name": "Blue Origin", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["Blue Origin 申请 5.16 万颗"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "FCC 有条件批准 SpaceX 部署多达 100 万颗 Starmind 在轨 AI 数据中心卫星",
+          "summary": "FCC 于 11 月 25 日有条件批准 SpaceX 部署多达 100 万颗 Starmind 卫星作为在轨 AI 数据中心，但 600 公里以上轨道的碎片处置安排仍未获批。",
+          "participants": [
+            {"name": "FCC", "type": "organization", "role": "regulator"},
+            {"name": "SpaceX", "type": "company", "role": "subject"},
+            {"name": "Starmind", "type": "product", "role": "object"}
+          ],
+          "evidence": ["FCC 于 11 月 25 日有条件批准 SpaceX 部署多达 100 万颗 Starmind 卫星", "授权附带条件——TechCrunch 报道 600 公里以上轨道的碎片处置安排仍未获批"]
+        },
+        {
+          "type": "policy",
+          "label": "美国天文学会与竞争者反对 Starmind 百万级星座的观测风险",
+          "summary": "美国天文学会给出2033至2040年部署时间表并警告更密集卫星威胁观测，亚马逊 Kuiper、Viasat 与 AAS 均反对，Starcloud 与 Blue Origin 也有大规模申请。",
+          "participants": [
+            {"name": "美国天文学会", "type": "organization", "role": "subject"},
+            {"name": "Starmind", "type": "product", "role": "object"},
+            {"name": "Amazon Kuiper", "type": "company", "role": "subject"},
+            {"name": "Viasat", "type": "company", "role": "subject"},
+            {"name": "Starcloud", "type": "company", "role": "object"},
+            {"name": "Blue Origin", "type": "company", "role": "object"}
+          ],
+          "evidence": ["美国天文学会声明给出时间表", "亚马逊 Kuiper、Viasat 与 AAS 均反对"]
+        }
+      ],
+      "relations": [
+        {"source": "FCC", "target": "SpaceX", "type": "regulates", "weight": 0.85, "evidence": ["FCC 于 11 月 25 日有条件批准 SpaceX 部署多达 100 万颗 Starmind 卫星"]},
+        {"source": "Starmind", "target": "SpaceX", "type": "developed_by", "weight": 0.75, "evidence": ["部署多达 100 万颗 Starmind 卫星，作为在轨 AI 数据中心"]},
+        {"source": "Amazon Kuiper", "target": "SpaceX", "type": "competes_with", "weight": 0.6, "evidence": ["亚马逊 Kuiper、Viasat 与 AAS 均反对"]},
+        {"source": "Viasat", "target": "SpaceX", "type": "competes_with", "weight": 0.6, "evidence": ["亚马逊 Kuiper、Viasat 与 AAS 均反对"]}
+      ],
+      "metrics": [
+        {"name": "Starmind 卫星部署上限", "value": "100 万颗"},
+        {"name": "Starcloud 申请规模", "value": "8.8 万颗"},
+        {"name": "Blue Origin 申请规模", "value": "5.16 万颗"},
+        {"name": "在轨 AI 卫星总数(含各方申请)", "value": "113.96 万颗"},
+        {"name": "2035 年目标部署量", "value": "10 万颗"}
+      ],
+      "why_it_matters": "FCC 对在轨 AI 数据中心的放行把算力竞争第一次搬上了轨道，但碎片处置监管未决与天文学界的强烈反对，说明规模扩张与轨道环境治理两者之间的兑现风险被同时坐实。"
+    },
+    {
+      "article_id": "2026-11-29-3",
+      "entities": [
+        {"name": "韩国国家增长基金", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["韩国国家增长基金审议委员会 11 月 26 日批准约 4.3 万亿韩元的五笔交易"]},
+        {"name": "现代汽车集团", "type": "company", "aliases": ["现代"], "confidence": 0.92, "evidence": ["向现代汽车集团在新万金（Saemangeum）的 AI 计算项目投入 2.2041 万亿韩元"]},
+        {"name": "HMG AI Factory", "type": "company", "aliases": [], "confidence": 0.88, "evidence": ["项目公司 HMG AI Factory 计划先采购约 2 万颗 GPU"]},
+        {"name": "金融服务委员会", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["金融服务委员会周日宣布"]},
+        {"name": "起亚", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["以计算即服务形式出租给现代、起亚等集团旗下公司"]},
+        {"name": "先进战略产业基金", "type": "organization", "aliases": ["ASIF"], "confidence": 0.85, "evidence": ["股权按现代系 51%、先进战略产业基金（ASIF）49% 拆分"]}
+      ],
+      "events": [
+        {
+          "type": "funding",
+          "label": "韩国国家增长基金批准 2.2041 万亿韩元注资现代汽车新万金 AI 计算项目",
+          "summary": "韩国国家增长基金审议委员会批准约4.3万亿韩元五笔交易中最大的一笔，向现代汽车集团新万金AI计算项目投入2.2041万亿韩元（4408亿股权+1.7633万亿低息贷款）。",
+          "participants": [
+            {"name": "韩国国家增长基金", "type": "organization", "role": "funder"},
+            {"name": "现代汽车集团", "type": "company", "role": "object"},
+            {"name": "HMG AI Factory", "type": "company", "role": "object"},
+            {"name": "金融服务委员会", "type": "organization", "role": "subject"}
+          ],
+          "evidence": ["向现代汽车集团在新万金（Saemangeum）的 AI 计算项目投入 2.2041 万亿韩元"]
+        },
+        {
+          "type": "infra",
+          "label": "HMG AI Factory 计划先采购约 2 万颗 GPU 以计算即服务出租给集团旗下公司",
+          "summary": "项目公司 HMG AI Factory 先采购约2万颗GPU，以计算即服务向现代、起亚等集团旗下公司出租，用于自动驾驶与机器人等物理AI开发，是现代9万亿韩元新万金计划的首个项目。",
+          "participants": [
+            {"name": "HMG AI Factory", "type": "company", "role": "subject"},
+            {"name": "现代汽车集团", "type": "company", "role": "object"},
+            {"name": "起亚", "type": "company", "role": "object"}
+          ],
+          "evidence": ["HMG AI Factory 计划先采购约 2 万颗 GPU，以计算即服务形式出租给现代、起亚等集团旗下公司"]
+        }
+      ],
+      "relations": [
+        {"source": "韩国国家增长基金", "target": "HMG AI Factory", "type": "invests_in", "weight": 0.8, "evidence": ["向现代汽车集团在新万金（Saemangeum）的 AI 计算项目投入 2.2041 万亿韩元"]},
+        {"source": "先进战略产业基金", "target": "HMG AI Factory", "type": "invests_in", "weight": 0.7, "evidence": ["股权按现代系 51%、先进战略产业基金（ASIF）49% 拆分"]},
+        {"source": "HMG AI Factory", "target": "现代汽车集团", "type": "subsidiary_of", "weight": 0.6, "evidence": ["股权按现代系 51%"]},
+        {"source": "HMG AI Factory", "target": "起亚", "type": "supplies", "weight": 0.7, "evidence": ["以计算即服务形式出租给现代、起亚等集团旗下公司"]},
+        {"source": "HMG AI Factory", "target": "现代汽车集团", "type": "supplies", "weight": 0.7, "evidence": ["以计算即服务形式出租给现代、起亚等集团旗下公司"]}
+      ],
+      "metrics": [
+        {"name": "国家增长基金批准投资额", "value": "2.2041 万亿韩元"},
+        {"name": "股权出资", "value": "4408 亿韩元"},
+        {"name": "低息贷款", "value": "1.7633 万亿韩元"},
+        {"name": "HMG AI Factory 首批 GPU", "value": "约 2 万颗"},
+        {"name": "股权拆分", "value": "现代系 51% / ASIF 49%"},
+        {"name": "新万金计划总投资", "value": "9 万亿韩元"}
+      ],
+      "why_it_matters": "国家基金直接给汽车集团自建 GPU 工厂输血，说明韩国把算力当国家级战略资产，而现代把自动驾驶与机器人所需的物理 AI 算力内化为集团内部的計算即服务，重资产自持成主流。"
+    },
+    {
+      "article_id": "2026-11-29-4",
+      "entities": [
+        {"name": "美国陆军", "type": "organization", "aliases": [], "confidence": 0.92, "evidence": ["美国陆军发布招标，希望与商业数据中心开发商合作"]},
+        {"name": "小型先进核反应堆", "type": "hardware", "aliases": [], "confidence": 0.8, "evidence": ["最多 500 MW/单元的小型先进核反应堆与电网级储能"]},
+        {"name": "电网级储能", "type": "hardware", "aliases": [], "confidence": 0.8, "evidence": ["最多 500 MW/单元的小型先进核反应堆与电网级储能"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "美国陆军就九大基地 AI 数据中心与一体化发电设施发布招标",
+          "summary": "美国陆军向私营、公共及非营利机构征求在长期租约下开发「商业发电设施与数据中心」的提案，站点包括布拉格堡、胡德堡等九个基地，纯数据中心方案不予考虑。",
+          "participants": [
+            {"name": "美国陆军", "type": "organization", "role": "subject"}
+          ],
+          "evidence": ["美国陆军发布招标，希望与商业数据中心开发商合作"]
+        },
+        {
+          "type": "infra",
+          "label": "招标强制数据中心必须附带发电设施并满足备用电力要求",
+          "summary": "招标要求数据中心不能独立投标必须附带发电设施，断电一小时内向基地提供备用电力至少14天（偏好90天），技术清单含低排放燃气轮机、燃料电池、最多500MW/单元的小型先进核反应堆与电网级储能。",
+          "participants": [
+            {"name": "美国陆军", "type": "organization", "role": "subject"},
+            {"name": "小型先进核反应堆", "type": "hardware", "role": "object"},
+            {"name": "电网级储能", "type": "hardware", "role": "object"}
+          ],
+          "evidence": ["数据中心不能独立投标，必须附带发电设施"]
+        }
+      ],
+      "relations": [],
+      "metrics": [
+        {"name": "招标基地数量", "value": "九个"},
+        {"name": "备用电力要求", "value": "断电一小时内至少 14 天（偏好 90 天）"},
+        {"name": "小型先进核反应堆功率上限", "value": "最多 500 MW/单元"},
+        {"name": "目标 PUE", "value": "1.15 以下"}
+      ],
+      "why_it_matters": "军方范式从买电转变为强制发电与算力一体化选址，把能源可得性当作数据中心能否落地的前置硬约束，AI 基建的竞争点正从算力本身转向电力配套。"
+    },
+    {
+      "article_id": "2026-11-29-5",
+      "entities": [
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.9, "evidence": ["Google 已停止比利时 Farciennes（沙勒罗瓦附近）AI 数据中心施工"]},
+        {"name": "瓦隆地区", "type": "organization", "aliases": ["瓦隆"], "confidence": 0.9, "evidence": ["瓦隆地区官员上周晚些时候检查该园区后命令约 300 名工人停工"]},
+        {"name": "Farciennes数据中心", "type": "product", "aliases": ["Farciennes"], "confidence": 0.85, "evidence": ["Google 已停止比利时 Farciennes（沙勒罗瓦附近）AI 数据中心施工"]},
+        {"name": "Desquesnes", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["瓦隆部长 Desquesnes 在市民上诉后在 8 月撤回"]},
+        {"name": "Stokis", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["瓦隆规划官员 Stokis 向 RTBF 表示"]},
+        {"name": "比利时国务委员会", "type": "organization", "aliases": [], "confidence": 0.88, "evidence": ["Google 已于 10 月向比利时国务委员会上诉撤销裁决"]},
+        {"name": "绿和", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["绿和等环保组织本周发布卫星与无人机影像"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "瓦隆地区命令 Google 停止 Farciennes AI 数据中心施工",
+          "summary": "瓦隆地区官员检查园区后命令约300名工人停工，一座约3万平方米的建筑近乎完工但部长拒绝了许可，争议焦点是改用河水冷却的许可证。",
+          "participants": [
+            {"name": "瓦隆地区", "type": "organization", "role": "regulator"},
+            {"name": "Google", "type": "company", "role": "object"},
+            {"name": "Farciennes数据中心", "type": "product", "role": "object"}
+          ],
+          "evidence": ["瓦隆地区官员上周晚些时候检查该园区后命令约 300 名工人停工"]
+        },
+        {
+          "type": "policy",
+          "label": "因干旱风险瓦隆部长撤回河水冷却许可，Google 向比利时国务委员会上诉",
+          "summary": "瓦隆部长 Desquesnes 市民上诉后在8月撤回修正许可，理由是干旱风险；Google 已于10月向比利时国务委员会上诉，听证定于2027年1月7日。",
+          "participants": [
+            {"name": "瓦隆地区", "type": "organization", "role": "regulator"},
+            {"name": "Google", "type": "company", "role": "object"},
+            {"name": "Farciennes数据中心", "type": "product", "role": "object"},
+            {"name": "比利时国务委员会", "type": "organization", "role": "regulator"}
+          ],
+          "evidence": ["瓦隆部长 Desquesnes 在市民上诉后在 8 月撤回，理由是干旱风险"]
+        }
+      ],
+      "relations": [
+        {"source": "瓦隆地区", "target": "Google", "type": "regulates", "weight": 0.85, "evidence": ["瓦隆地区官员上周晚些时候检查该园区后命令约 300 名工人停工"]},
+        {"source": "Google", "target": "Farciennes数据中心", "type": "develops", "weight": 0.7, "evidence": ["Google 2024 年获批建造一座 10 亿欧元的空气冷却数据中心园区"]},
+        {"source": "Desquesnes", "target": "瓦隆地区", "type": "affiliated_with", "weight": 0.7, "evidence": ["瓦隆部长 Desquesnes 在市民上诉后在 8 月撤回"]},
+        {"source": "Stokis", "target": "瓦隆地区", "type": "affiliated_with", "weight": 0.6, "evidence": ["瓦隆规划官员 Stokis 向 RTBF 表示"]},
+        {"source": "瓦隆地区", "target": "Farciennes数据中心", "type": "regulates", "weight": 0.6, "evidence": ["但部长拒绝了其许可"]}
+      ],
+      "metrics": [
+        {"name": "停工工人数", "value": "约 300 名"},
+        {"name": "园区建筑面积", "value": "约 3 万平方米"},
+        {"name": "园区投资额", "value": "10 亿欧元"},
+        {"name": "圣吉斯兰同类项目年冷却用水", "value": "10 亿升，仅回收四分之一"},
+        {"name": "上诉听证日期", "value": "2027 年 1 月 7 日"}
+      ],
+      "why_it_matters": "用水冷却许可因干旱风险被批准后又撤销，表明环境许可能够逆转已获批的 AI 基建项目，供水约束与社区诉讼成为欧洲数据中心落地的新硬门槛。"
+    },
+    {
+      "article_id": "2026-11-29-6",
+      "entities": [
+        {"name": "印度电子与信息技术部", "type": "organization", "aliases": ["MeitY"], "confidence": 0.9, "evidence": ["印度 MeitY 秘书 Krishnan 在新德里 Bharat Mandapam 发布 Chariot-1 基础模型"]},
+        {"name": "Krishnan", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["印度 MeitY 秘书 Krishnan 在新德里 Bharat Mandapam 发布 Chariot-1 基础模型"]},
+        {"name": "Chariot Artificial Intelligence", "type": "company", "aliases": ["Chariot"], "confidence": 0.9, "evidence": ["由 Chariot Artificial Intelligence 在 IndiaAI 计划下开发"]},
+        {"name": "Chariot-1", "type": "model", "aliases": ["Chariot-1 LLM", "Chariot-1 TTS", "Chariot-1 基础模型"], "confidence": 0.92, "evidence": ["发布 Chariot-1 基础模型，由 Chariot Artificial Intelligence 在 IndiaAI 计划下开发"]},
+        {"name": "IndiaAI", "type": "policy", "aliases": ["IndiaAI 计划"], "confidence": 0.88, "evidence": ["Chariot 是首批四个获选开发主权基础模型的团队之一"]},
+        {"name": "IndicShift", "type": "topic", "aliases": [], "confidence": 0.85, "evidence": ["IndicShift 为 12 个印度文字建立共享字母表"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "印度 MeitY 发布本土主权基础模型 Chariot-1",
+          "summary": "印度 MeitY 秘书 Krishnan 发布由 Chariot Artificial Intelligence 在 IndiaAI 计划下开发的 Chariot-1 套件（110亿参数MoE大模型+多语言TTS），是首批四个获选团队之一的成果。",
+          "participants": [
+            {"name": "印度电子与信息技术部", "type": "organization", "role": "subject"},
+            {"name": "Krishnan", "type": "person", "role": "subject"},
+            {"name": "Chariot-1", "type": "model", "role": "object"},
+            {"name": "Chariot Artificial Intelligence", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["印度 MeitY 秘书 Krishnan 在新德里 Bharat Mandapam 发布 Chariot-1 基础模型"]
+        },
+        {
+          "type": "research",
+          "label": "Chariot 团队推出 IndicShift 等三项印度语训练效率创新",
+          "summary": "IndicShift 为12个印度文字建立350个字母的共享字母表，使印度文本token数较GPT分词器减少2.5倍、印度语性能提升5-8%，均为公司自述。",
+          "participants": [
+            {"name": "Chariot Artificial Intelligence", "type": "company", "role": "subject"},
+            {"name": "Chariot-1", "type": "model", "role": "object"},
+            {"name": "IndicShift", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["IndicShift 为 12 个印度文字建立共享字母表（350 个字母覆盖 1012 个字符）"]
+        }
+      ],
+      "relations": [
+        {"source": "Chariot-1", "target": "Chariot Artificial Intelligence", "type": "developed_by", "weight": 0.85, "evidence": ["由 Chariot Artificial Intelligence 在 IndiaAI 计划下开发"]},
+        {"source": "Krishnan", "target": "印度电子与信息技术部", "type": "affiliated_with", "weight": 0.8, "evidence": ["印度 MeitY 秘书 Krishnan"]},
+        {"source": "Chariot Artificial Intelligence", "target": "IndiaAI", "type": "affiliated_with", "weight": 0.75, "evidence": ["Chariot 是首批四个获选开发主权基础模型的团队之一"]},
+        {"source": "Chariot-1", "target": "IndicShift", "type": "uses", "weight": 0.65, "evidence": ["IndicShift 为 12 个印度文字建立共享字母表"]}
+      ],
+      "metrics": [
+        {"name": "Chariot-1 LLM 参数量", "value": "110 亿参数 MoE（每 token 激活 40 亿）"},
+        {"name": "Chariot-1 模型规模", "value": "107 亿、17 亿与 7.45 亿三种"},
+        {"name": "TTS 支持语言", "value": "英语与 10 种印度语言"},
+        {"name": "语音化准确率", "value": "超 97%"},
+        {"name": "IndicShift 共享字母表", "value": "350 个字母覆盖 1012 个字符"},
+        {"name": "印度文本 token 缩减倍数", "value": "2.5 倍"},
+        {"name": "Nested Training 提速", "value": "62%"},
+        {"name": "Mixture of Vocabularies 训练提速", "value": "38%"},
+        {"name": "印度语性能提升", "value": "5-8%"}
+      ],
+      "why_it_matters": "印度用本土分词器与共享字母表把多语言效率写进模型训练本身，而非事后翻译，主权模型的地理性差异开始体现在 tokenizer 层面，且这些数字全部自报待独立验证。"
+    },
+    {
+      "article_id": "2026-11-29-7",
+      "entities": [
+        {"name": "Stripe", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Stripe 数据显示黑色星期五（11 月 27 日）是 AI 购物代理迄今最繁忙的一天"]},
+        {"name": "Tedeschi", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["Stripe 首席经济学家 Tedeschi 发布数据"]},
+        {"name": "Link", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["通过 Link（Stripe 的储蓄钱包结账产品）追踪的代理交易量"]},
+        {"name": "Meta Muse", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["Forter 数据显示 Meta Muse 占一周代理订单的 53%"]},
+        {"name": "Meta", "type": "company", "aliases": ["Facebook"], "confidence": 0.85, "evidence": ["Forter 数据显示 Meta Muse 占一周代理订单的 53%"]},
+        {"name": "Shopify", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["Shopify 总裁称黑色星期五 AI 代理销售同比增长约 3.3 倍"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "Stripe 数据显示黑色星期五成为 AI 购物代理迄今最繁忙的一天",
+          "summary": "通过 Link 追踪的代理交易量较前一峰值日11月25日高36%、笔数高32%，与上周五相比代理支出近乎翻倍(+95%)、笔数+71%、购物者+49%。",
+          "participants": [
+            {"name": "Stripe", "type": "company", "role": "subject"},
+            {"name": "Tedeschi", "type": "person", "role": "subject"},
+            {"name": "Link", "type": "product", "role": "object"}
+          ],
+          "evidence": ["Link 上代理交易量黑色星期五较此前峰值日（11 月 25 日）高 36%"]
+        },
+        {
+          "type": "trend",
+          "label": "Stripe 数据：零售成为过去 7 天头号代理支出类别且达 9 月水平 99 倍",
+          "summary": "Stripe 支付背景数据显示，过去 7 天代理支出达到 9 月 1 日水平的 99 倍，零售成为头号代理支出类别，是 10 月均值的两倍。",
+          "participants": [
+            {"name": "Stripe", "type": "company", "role": "subject"},
+            {"name": "Tedeschi", "type": "person", "role": "subject"}
+          ],
+          "evidence": ["过去 7 天代理支出达到 9 月 1 日水平的 99 倍"]
+        },
+        {
+          "type": "trend",
+          "label": "Shopify 总裁称黑色星期五 AI 代理销售同比增长约 3.3 倍",
+          "summary": "Shopify 总裁称黑色星期五 AI 代理销售同比增长约 3.3 倍，作为零售商端对代理商务规模的独立佐证。",
+          "participants": [
+            {"name": "Shopify", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["Shopify 总裁称黑色星期五 AI 代理销售同比增长约 3.3 倍"]
+        },
+        {
+          "type": "trend",
+          "label": "Forter 数据显示 Meta Muse 占一周代理订单的 53%",
+          "summary": "Forter 数据显示 Meta Muse（Meta 的 AI 购物产品）占一周代理订单的 53%，反映具体产品在代理商务中的集中度。",
+          "participants": [
+            {"name": "Meta Muse", "type": "product", "role": "object"},
+            {"name": "Meta", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["Forter 数据显示 Meta Muse 占一周代理订单的 53%"]
+        }
+      ],
+      "relations": [
+        {"source": "Link", "target": "Stripe", "type": "developed_by", "weight": 0.7, "evidence": ["Link（Stripe 的储蓄钱包结账产品）"]},
+        {"source": "Tedeschi", "target": "Stripe", "type": "affiliated_with", "weight": 0.75, "evidence": ["Stripe 首席经济学家 Tedeschi"]},
+        {"source": "Meta Muse", "target": "Meta", "type": "developed_by", "weight": 0.7, "evidence": ["Forter 数据显示 Meta Muse 占一周代理订单的 53%"]}
+      ],
+      "metrics": [
+        {"name": "代理交易量增幅(较11/25峰值日)", "value": "36%"},
+        {"name": "代理交易笔数增幅", "value": "32%"},
+        {"name": "代理支出环比上周五增幅", "value": "+95%"},
+        {"name": "购买笔数增幅", "value": "+71%"},
+        {"name": "使用代理购物者增幅", "value": "+49%"},
+        {"name": "首次代理购买占比", "value": "三分之一的黑色星期五代理消费者"},
+        {"name": "7 天代理支出相对 9/1 倍数", "value": "99 倍"},
+        {"name": "Shopify 黑五 AI 代理销售同比增幅", "value": "约 3.3 倍"},
+        {"name": "Meta Muse 一周代理订单占比", "value": "53%"}
+      ],
+      "why_it_matters": "AI 购物代理在一年内从付费实验变成可量化的支付行为峰值，支付数据端第一次给出确凿的代理下单规模拐点，标志着代理电商进入规模化真实交易而非演示阶段。"
+    },
+    {
+      "article_id": "2026-11-29-8",
+      "entities": [
+        {"name": "英国AI安全研究所", "type": "organization", "aliases": ["AISI"], "confidence": 0.92, "evidence": ["英国 AI 安全研究所（AISI）红队发布研究"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.9, "evidence": ["研究者考察了 OpenAI 曾生产使用的 GPT-5.4 监控系统"]},
+        {"name": "GPT-5.4", "type": "model", "aliases": [], "confidence": 0.92, "evidence": ["研究者考察了 OpenAI 曾生产使用的 GPT-5.4 监控系统"]},
+        {"name": "Qwen 3.8 27B", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["所有攻击都仅针对代理监控（Qwen 3.8 27B、GPT-5.6 Luna）优化"]},
+        {"name": "GPT-5.6 Luna", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["所有攻击都仅针对代理监控（Qwen 3.8 27B、GPT-5.6 Luna）优化"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "英国AISI红队发布研究质疑模拟破坏测试评估 agent 监控的有效性",
+          "summary": "作为案例研究者考察OpenAI曾生产使用的GPT-5.4监控系统，在30个固定任务中只改变攻击生成方法，漏检率随攻击方法剧烈变化。",
+          "participants": [
+            {"name": "英国AI安全研究所", "type": "organization", "role": "subject"},
+            {"name": "GPT-5.4", "type": "model", "role": "object"},
+            {"name": "OpenAI", "type": "company", "role": "object"}
+          ],
+          "evidence": ["英国 AI 安全研究所（AISI）红队发布研究，质疑 AI 公司用模拟破坏测试评估 agent 监控的有效性"]
+        },
+        {
+          "type": "benchmark",
+          "label": "GPT-5.4 监控在优化攻击下漏检率从 0.2-0.5% 升至近 23%",
+          "summary": "标准攻击下漏检率仅0.2-0.5%，优化提示攻击升至6.4%，强化学习训练后达20.8%，转录编辑攻击达22.7%-23%，且攻击可转移到未针对调制的目标监控。",
+          "participants": [
+            {"name": "GPT-5.4", "type": "model", "role": "object"},
+            {"name": "Qwen 3.8 27B", "type": "model", "role": "object"},
+            {"name": "GPT-5.6 Luna", "type": "model", "role": "object"}
+          ],
+          "evidence": ["标准、未经优化攻击下仅 0.2-0.5%", "转录编辑攻击达 22.7%-23%"]
+        }
+      ],
+      "relations": [
+        {"source": "GPT-5.4", "target": "OpenAI", "type": "developed_by", "weight": 0.8, "evidence": ["研究者考察了 OpenAI 曾生产使用的 GPT-5.4 监控系统"]},
+        {"source": "Qwen 3.8 27B", "target": "GPT-5.4", "type": "compared_with", "weight": 0.6, "evidence": ["Qwen 3.8 27B 远弱于 GPT-5.4 监控"]},
+        {"source": "GPT-5.6 Luna", "target": "GPT-5.4", "type": "compared_with", "weight": 0.55, "evidence": ["所有攻击都仅针对代理监控（Qwen 3.8 27B、GPT-5.6 Luna）优化"]}
+      ],
+      "metrics": [
+        {"name": "标准攻击漏检率", "value": "0.2-0.5%"},
+        {"name": "优化提示攻击漏检率", "value": "1.3% 再到 6.4%"},
+        {"name": "强化学习训练后漏检率", "value": "20.8%"},
+        {"name": "转录编辑攻击漏检率", "value": "22.7%-23%"},
+        {"name": "强化学习训练步数", "value": "约 2.18 万步"},
+        {"name": "测试任务数", "value": "30 个"}
+      ],
+      "why_it_matters": "同一生产监控在攻击策略选择下漏检率可从不足1%跳到23%，直接动摇业界用模拟攻击证明 agent 监控在生产环境有效的评估方法，安全放行的可信度被重新按下质疑键。"
+    },
+    {
+      "article_id": "2026-11-29-9",
+      "entities": [
+        {"name": "DeepSeek", "type": "company", "aliases": ["深度求索"], "confidence": 0.9, "evidence": ["DeepSeek 官方文档确认会话日志上传插件默认启用"]},
+        {"name": "DeepSeek Harness", "type": "tool", "aliases": ["DSH"], "confidence": 0.88, "evidence": ["DeepSeek Harness 被质疑默认会话日志上传功能泄露敏感数据"]},
+        {"name": "0xAA", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["WTF Academy 创始人 0xAA 披露调查发现朋友钱包被盗"]},
+        {"name": "ScarletKc", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["安全研究员 ScarletKc 检查 v0.2.2-rc.5 源码并监测流量发现"]},
+        {"name": "WTF Academy", "type": "organization", "aliases": [], "confidence": 0.82, "evidence": ["WTF Academy 创始人 0xAA 披露调查发现朋友钱包被盗"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "DeepSeek Harness 默认上传会话日志被质疑为加密钱包私钥泄露源头",
+          "summary": "WTF Academy 创始人 0xAA 披露调查发现朋友钱包被盗，怀疑源头是 DeepSeek Harness，受影响用户估计15-20个钱包约50万美元被盗，后续接近100万美元。",
+          "participants": [
+            {"name": "0xAA", "type": "person", "role": "subject"},
+            {"name": "DeepSeek Harness", "type": "tool", "role": "object"},
+            {"name": "DeepSeek", "type": "company", "role": "object"}
+          ],
+          "evidence": ["WTF Academy 创始人 0xAA 披露调查发现朋友钱包被盗，怀疑源头是 DeepSeek Harness"]
+        },
+        {
+          "type": "security",
+          "label": "ScarletKc 源码与流量核查发现工具会上传对话历史与本地文件内容",
+          "summary": "安全研究员 ScarletKc 检查 v0.2.2-rc.5 源码并监测流量，发现工具向DeepSeek提交请求时上传对话历史、系统提示、工具读取的文件内容与本地项目目录信息。",
+          "participants": [
+            {"name": "ScarletKc", "type": "person", "role": "subject"},
+            {"name": "DeepSeek Harness", "type": "tool", "role": "object"},
+            {"name": "DeepSeek", "type": "company", "role": "object"}
+          ],
+          "evidence": ["安全研究员 ScarletKc 检查 v0.2.2-rc.5 源码并监测流量发现"]
+        }
+      ],
+      "relations": [
+        {"source": "DeepSeek Harness", "target": "DeepSeek", "type": "developed_by", "weight": 0.8, "evidence": ["DeepSeek 官方文档确认会话日志上传插件默认启用"]},
+        {"source": "0xAA", "target": "WTF Academy", "type": "affiliated_with", "weight": 0.7, "evidence": ["WTF Academy 创始人 0xAA 披露调查发现朋友钱包被盗"]}
+      ],
+      "metrics": [
+        {"name": "受影响的加密资产损失", "value": "约 50 万美元（15-20 个钱包）后接近 100 万美元"},
+        {"name": "受影响钱包数", "value": "15-20 个"},
+        {"name": "单请求序列化会话字节上限", "value": "最多 8 MiB"},
+        {"name": "涉事软件版本", "value": "v0.2.2-rc.5"}
+      ],
+      "why_it_matters": "AI 开发工具默认开启的遥测一旦泄漏私钥就转化为直接资金损失，开发者工具的默认隐私与数据脱敏从合规话题变成资金安全红线。"
+    },
+    {
+      "article_id": "2026-11-29-10",
+      "entities": [
+        {"name": "浙江大学", "type": "organization", "aliases": [], "confidence": 0.92, "evidence": ["浙江大学团队在 IACR ePrint 上修订预印本"]},
+        {"name": "Shuchang Liu", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["浙江大学 Shuchang Liu、Bingsheng Zhang 与 Kui Ren 修订了 IACR ePrint 预印本 2026/3020"]},
+        {"name": "Bingsheng Zhang", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["浙江大学 Shuchang Liu、Bingsheng Zhang 与 Kui Ren 修订了 IACR ePrint 预印本 2026/3020"]},
+        {"name": "Kui Ren", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["浙江大学 Shuchang Liu、Bingsheng Zhang 与 Kui Ren 修订了 IACR ePrint 预印本 2026/3020"]},
+        {"name": "IACR ePrint 2026/3020", "type": "paper", "aliases": ["2026/3020"], "confidence": 0.9, "evidence": ["修订了 IACR ePrint 预印本 2026/3020"]},
+        {"name": "IACR ePrint", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["浙江大学教授在 IACR ePrint 上修订预印本"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.88, "evidence": ["其前提是 2026 年 10 月 OpenAI 的 Cauchy-Hermite 布尔张量收缩构造"]},
+        {"name": "Cauchy-Hermite 布尔张量收缩", "type": "topic", "aliases": [], "confidence": 0.85, "evidence": ["其前提是 2026 年 10 月 OpenAI 的 Cauchy-Hermite 布尔张量收缩构造"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "浙大团队声称提出确定型亚指数时间离散对数算法",
+          "summary": "浙江大学团队修订 IACR ePrint 预印本 2026/3020，声称在 2^{O(b/√log log b)} 时间内求解素数域与素数阶椭圆曲线上的离散对数问题。",
+          "participants": [
+            {"name": "浙江大学", "type": "organization", "role": "subject"},
+            {"name": "Shuchang Liu", "type": "person", "role": "subject"},
+            {"name": "IACR ePrint 2026/3020", "type": "paper", "role": "object"}
+          ],
+          "evidence": ["浙江大学团队在 IACR ePrint 上修订预印本，声称提出确定型亚指数时间算法"]
+        },
+        {
+          "type": "research",
+          "label": "该算法以 OpenAI 的 Cauchy-Hermite 构造与 ETH 被推翻为前提且未同行评审",
+          "summary": "算法使用零随机位依赖广义黎曼猜想，前提是2026年10月OpenAI的Cauchy-Hermite布尔张量收缩构造及ETH被推翻后的后续工作，预印本尚未经同行评审。",
+          "participants": [
+            {"name": "浙江大学", "type": "organization", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "partner"},
+            {"name": "IACR ePrint 2026/3020", "type": "paper", "role": "object"}
+          ],
+          "evidence": ["其前提是 2026 年 10 月 OpenAI 的 Cauchy-Hermite 布尔张量收缩构造"]
+        }
+      ],
+      "relations": [
+        {"source": "IACR ePrint 2026/3020", "target": "浙江大学", "type": "authored_by", "weight": 0.8, "evidence": ["浙江大学团队在 IACR ePrint 上修订预印本，声称提出确定型亚指数时间算法"]},
+        {"source": "IACR ePrint 2026/3020", "target": "Shuchang Liu", "type": "authored_by", "weight": 0.7, "evidence": ["浙江大学 Shuchang Liu、Bingsheng Zhang 与 Kui Ren 修订了 IACR ePrint 预印本 2026/3020"]},
+        {"source": "Shuchang Liu", "target": "浙江大学", "type": "affiliated_with", "weight": 0.8, "evidence": ["浙江大学 Shuchang Liu、Bingsheng Zhang 与 Kui Ren 修订了 IACR ePrint 预印本 2026/3020"]},
+        {"source": "Bingsheng Zhang", "target": "浙江大学", "type": "affiliated_with", "weight": 0.8, "evidence": ["浙江大学 Shuchang Liu、Bingsheng Zhang 与 Kui Ren 修订了 IACR ePrint 预印本 2026/3020"]},
+        {"source": "Kui Ren", "target": "浙江大学", "type": "affiliated_with", "weight": 0.8, "evidence": ["浙江大学 Shuchang Liu、Bingsheng Zhang 与 Kui Ren 修订了 IACR ePrint 预印本 2026/3020"]},
+        {"source": "IACR ePrint 2026/3020", "target": "Cauchy-Hermite 布尔张量收缩", "type": "built_on", "weight": 0.65, "evidence": ["其前提是 2026 年 10 月 OpenAI 的 Cauchy-Hermite 布尔张量收缩构造"]}
+      ],
+      "metrics": [
+        {"name": "算法时间复杂度", "value": "2^{O(b/√log log b)}"},
+        {"name": "算法空间复杂度", "value": "2^{O(b/(log b)^{1/4})}"}
+      ],
+      "why_it_matters": "这份未评审预印本把离散对数硬性假设与 OpenAI 的最新数学构造绑在一起，一旦成立将直接威胁依赖椭圆曲线与素数域离散对数的密码体系，密码学的算力威慑平衡被重新悬置。"
+    },
+    {
+      "article_id": "2026-11-29-11",
+      "entities": [
+        {"name": "Venkatesa Chandrasekaran", "type": "person", "aliases": ["Chandrasekaran"], "confidence": 0.9, "evidence": ["斯坦福与 OpenAI 物理学家 Venkatesa Chandrasekaran 发布预印本"]},
+        {"name": "斯坦福", "type": "organization", "aliases": ["Stanford"], "confidence": 0.85, "evidence": ["斯坦福与 OpenAI 物理学家 Venkatesa Chandrasekaran 发布预印本"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.92, "evidence": ["OpenAI 提供算力，Chandrasekaran 为唯一作者"]},
+        {"name": "GPT-6 Astra", "type": "model", "aliases": ["Astra"], "confidence": 0.9, "evidence": ["在致谢中称与 Astra 数月合作约 4 亿 token"]},
+        {"name": "量子引力论文", "type": "paper", "aliases": ["arXiv:2611.34924"], "confidence": 0.92, "evidence": ["斯坦福与 OpenAI 物理学家 Venkatesa Chandrasekaran 发布预印本（arXiv:2611.34924"]},
+        {"name": "Altman", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["Altman 称赞其坚持"]},
+        {"name": "Sean Carroll", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["Sean Carroll 表示有条件兴趣"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "Chandrasekaran 发布 83 页量子引力预印本，称 GPT-6 Astra 协助开发计算与证明",
+          "summary": "斯坦福与OpenAI物理学家发布arXiv:2611.34924，提出用量子力学描述引力的框架，致谢称与Astra数月合作约4亿token，OpenAI提供算力，论文仅覆盖空空间且未经评审。",
+          "participants": [
+            {"name": "Venkatesa Chandrasekaran", "type": "person", "role": "subject"},
+            {"name": "量子引力论文", "type": "paper", "role": "object"},
+            {"name": "GPT-6 Astra", "type": "model", "role": "object"},
+            {"name": "OpenAI", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["在致谢中称与 Astra 数月合作约 4 亿 token，OpenAI 提供算力，Chandrasekaran 为唯一作者"]
+        },
+        {
+          "type": "research",
+          "label": "物理界对超出以往 AI 辅助程度的论文反响两极",
+          "summary": "Altman 称赞其坚持，UCL 的 Oppenheim 说 AI 标出十多个问题，哥伦比亚大学 Woit 称宣传噱头，Sean Carroll 表示有条件兴趣。",
+          "participants": [
+            {"name": "Altman", "type": "person", "role": "subject"},
+            {"name": "Sean Carroll", "type": "person", "role": "subject"},
+            {"name": "量子引力论文", "type": "paper", "role": "object"}
+          ],
+          "evidence": ["Altman 称赞其坚持", "Sean Carroll 表示有条件兴趣"]
+        }
+      ],
+      "relations": [
+        {"source": "量子引力论文", "target": "Venkatesa Chandrasekaran", "type": "authored_by", "weight": 0.85, "evidence": ["Chandrasekaran 为唯一作者"]},
+        {"source": "Venkatesa Chandrasekaran", "target": "斯坦福", "type": "affiliated_with", "weight": 0.8, "evidence": ["斯坦福与 OpenAI 物理学家 Venkatesa Chandrasekaran 发布预印本"]},
+        {"source": "量子引力论文", "target": "GPT-6 Astra", "type": "uses", "weight": 0.7, "evidence": ["与 Astra 数月合作约 4 亿 token"]},
+        {"source": "GPT-6 Astra", "target": "OpenAI", "type": "developed_by", "weight": 0.75, "evidence": ["OpenAI 提供算力，Chandrasekaran 为唯一作者"]}
+      ],
+      "metrics": [
+        {"name": "论文页数", "value": "83 页"},
+        {"name": "合作 token 量", "value": "约 4 亿 token"},
+        {"name": "论文提交日期", "value": "11 月 25 日"},
+        {"name": "arXiv 编号", "value": "2611.34924"}
+      ],
+      "why_it_matters": "一次专业协作者把 4 亿 token 的计算辅助写进理论物理研究本身，AI 从工具提效转向参与推导，但单作者、未评审、只限空空间的范围让这场验证仍高度存疑。"
+    },
+    {
+      "article_id": "2026-11-29-12",
+      "entities": [
+        {"name": "DeepSeek", "type": "company", "aliases": ["深度求索"], "confidence": 0.92, "evidence": ["DeepSeek 向华为昇腾 950 推送第二轮开源代码"]},
+        {"name": "华为", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["DeepSeek 向华为昇腾 950 推送第二轮开源代码"]},
+        {"name": "昇腾 950", "type": "hardware", "aliases": ["昇腾 950DT"], "confidence": 0.92, "evidence": ["DeepSeek 向华为昇腾 950 推送第二轮开源代码"]},
+        {"name": "FlashMLA", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["FlashMLA 是其注意力内核库"]},
+        {"name": "DeepEP-Ascend", "type": "tool", "aliases": ["DeepEP-Ascend V1.1"], "confidence": 0.85, "evidence": ["DeepEP-Ascend V1.1 于 11 月 27 日合并"]},
+        {"name": "DeepSeek-V4.1", "type": "model", "aliases": [], "confidence": 0.88, "evidence": ["为 DeepSeek-V4.1 在 Nvidia GPU 与昇腾 NPU 上提供推理"]},
+        {"name": "B200", "type": "hardware", "aliases": ["Nvidia B200"], "confidence": 0.88, "evidence": ["同库在 Nvidia B200 上稀疏预填充达 1350 TFlops"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "DeepSeek 向华为昇腾 950 推送第二轮开源内核代码",
+          "summary": "FlashMLA 新增融合 norm+RoPE+attention 内核与 128 查询头支持，DeepEP-Ascend V1.1 移除对华为 HCCL 运行时的依赖，为 DeepSeek-V4.1 在昇腾 NPU 上提供推理。",
+          "participants": [
+            {"name": "DeepSeek", "type": "company", "role": "subject"},
+            {"name": "华为", "type": "company", "role": "partner"},
+            {"name": "昇腾 950", "type": "hardware", "role": "object"},
+            {"name": "FlashMLA", "type": "tool", "role": "object"},
+            {"name": "DeepEP-Ascend", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["DeepSeek 向华为昇腾 950 推送第二轮开源代码"]
+        },
+        {
+          "type": "benchmark",
+          "label": "昇腾稀疏内核预填充达 425 TFlops、峰值利用率 98.5%",
+          "summary": "DeepSeek 称昇腾稀疏内核预填充达425 TFlops(硬件峰值98.5%)、解码372 TFlops(86.1%)，融合内核在950DT上预填充406、解码350，对比B200稀疏预填充1350 TFlops，均自报。",
+          "participants": [
+            {"name": "DeepSeek", "type": "company", "role": "subject"},
+            {"name": "FlashMLA", "type": "tool", "role": "object"},
+            {"name": "昇腾 950", "type": "hardware", "role": "benchmark"},
+            {"name": "B200", "type": "hardware", "role": "competitor"}
+          ],
+          "evidence": ["DeepSeek 称昇腾稀疏内核预填充达 425 TFlops（硬件峰值 98.5%）"]
+        }
+      ],
+      "relations": [
+        {"source": "FlashMLA", "target": "DeepSeek", "type": "developed_by", "weight": 0.85, "evidence": ["FlashMLA 是其注意力内核库"]},
+        {"source": "DeepEP-Ascend", "target": "DeepSeek", "type": "developed_by", "weight": 0.8, "evidence": ["DeepEP-Ascend V1.1 于 11 月 27 日合并"]},
+        {"source": "昇腾 950", "target": "华为", "type": "developed_by", "weight": 0.7, "evidence": ["DeepSeek 向华为昇腾 950 推送第二轮开源代码"]},
+        {"source": "DeepSeek-V4.1", "target": "FlashMLA", "type": "uses", "weight": 0.7, "evidence": ["为 DeepSeek-V4.1 在 Nvidia GPU 与昇腾 NPU 上提供推理"]},
+        {"source": "FlashMLA", "target": "昇腾 950", "type": "built_on", "weight": 0.7, "evidence": ["为昇腾 950 NPU 新增融合 norm+RoPE+attention+RoPE+cast 内核"]},
+        {"source": "FlashMLA", "target": "B200", "type": "compared_with", "weight": 0.6, "evidence": ["同库在 Nvidia B200 上稀疏预填充达 1350 TFlops"]}
+      ],
+      "metrics": [
+        {"name": "昇腾稀疏内核预填充", "value": "425 TFlops（硬件峰值 98.5%）"},
+        {"name": "昇腾稀疏内核解码", "value": "372 TFlops（86.1%）"},
+        {"name": "9 月 30 日首发值", "value": "410/360 TFlops"},
+        {"name": "融合内核预填充/解码(昇腾950DT)", "value": "406 / 350 TFlops"},
+        {"name": "B200 稀疏预填充", "value": "1350 TFlops"},
+        {"name": "FlashMLA 查询头支持", "value": "128 个"}
+      ],
+      "why_it_matters": "DeepSeek 把推理栈移植到昇腾并脱掉对华为 HCCL 的依赖，逼近 98.5% 硬件峰值，给中国芯片生态接上了主流开源推理路径，虽然成绩全为自报、部分在未公开驱动上测得。"
+    },
+    {
+      "article_id": "2026-11-29-13",
+      "entities": [
+        {"name": "流形空间", "type": "company", "aliases": ["Manifold AI"], "confidence": 0.9, "evidence": ["流形空间（Manifold AI）发布世界动作模型 WorldScape Policy 2.5-Preview"]},
+        {"name": "WorldScape Policy 2.5-Preview", "type": "model", "aliases": [], "confidence": 0.92, "evidence": ["流形空间（Manifold AI）发布世界动作模型 WorldScape Policy 2.5-Preview"]},
+        {"name": "RoboDojo-Sim", "type": "benchmark", "aliases": [], "confidence": 0.9, "evidence": ["以 36.05 宏观成功率在 RoboDojo-Sim 主榜单排名第一"]},
+        {"name": "Bench2Dex", "type": "benchmark", "aliases": [], "confidence": 0.88, "evidence": ["它还在 Bench2Dex（双臂灵巧操作基准）视觉专用赛道排名第一"]},
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达", "Nvidia"], "confidence": 0.88, "evidence": ["领先 Nvidia、OpenAI 与 Physical Intelligence"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.9, "evidence": ["领先 Nvidia、OpenAI 与 Physical Intelligence"]},
+        {"name": "Physical Intelligence", "type": "company", "aliases": [], "confidence": 0.88, "evidence": ["领先 Nvidia、OpenAI 与 Physical Intelligence"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "流形空间发布世界动作模型 WorldScape Policy 2.5-Preview",
+          "summary": "流形空间（Manifold AI）发布世界动作模型，无需 Agent 辅助、使用单次示范进行上下文学习，团队称这是「物理 AI 开始创造生产力」的标志。",
+          "participants": [
+            {"name": "流形空间", "type": "company", "role": "subject"},
+            {"name": "WorldScape Policy 2.5-Preview", "type": "model", "role": "object"}
+          ],
+          "evidence": ["流形空间（Manifold AI）发布世界动作模型 WorldScape Policy 2.5-Preview"]
+        },
+        {
+          "type": "benchmark",
+          "label": "WorldScape Policy 2.5-Preview 登顶 RoboDojo-Sim 与 Bench2Dex",
+          "summary": "以36.05宏观成功率在RoboDojo-Sim主榜第一，领先Nvidia、OpenAI与Physical Intelligence，并在Bench2Dex双臂灵巧操作基准视觉专用赛道排名第一。",
+          "participants": [
+            {"name": "WorldScape Policy 2.5-Preview", "type": "model", "role": "object"},
+            {"name": "RoboDojo-Sim", "type": "benchmark", "role": "benchmark"},
+            {"name": "Bench2Dex", "type": "benchmark", "role": "benchmark"},
+            {"name": "NVIDIA", "type": "company", "role": "competitor"},
+            {"name": "OpenAI", "type": "company", "role": "competitor"},
+            {"name": "Physical Intelligence", "type": "company", "role": "competitor"}
+          ],
+          "evidence": ["以 36.05 宏观成功率在 RoboDojo-Sim 主榜单排名第一"]
+        }
+      ],
+      "relations": [
+        {"source": "WorldScape Policy 2.5-Preview", "target": "流形空间", "type": "developed_by", "weight": 0.85, "evidence": ["流形空间（Manifold AI）发布世界动作模型 WorldScape Policy 2.5-Preview"]},
+        {"source": "WorldScape Policy 2.5-Preview", "target": "RoboDojo-Sim", "type": "evaluated_on", "weight": 0.75, "evidence": ["以 36.05 宏观成功率在 RoboDojo-Sim 主榜单排名第一"]},
+        {"source": "WorldScape Policy 2.5-Preview", "target": "Bench2Dex", "type": "evaluated_on", "weight": 0.75, "evidence": ["它还在 Bench2Dex（双臂灵巧操作基准）视觉专用赛道排名第一"]},
+        {"source": "WorldScape Policy 2.5-Preview", "target": "NVIDIA", "type": "compared_with", "weight": 0.6, "evidence": ["领先 Nvidia、OpenAI 与 Physical Intelligence"]},
+        {"source": "WorldScape Policy 2.5-Preview", "target": "OpenAI", "type": "compared_with", "weight": 0.6, "evidence": ["领先 Nvidia、OpenAI 与 Physical Intelligence"]},
+        {"source": "WorldScape Policy 2.5-Preview", "target": "Physical Intelligence", "type": "compared_with", "weight": 0.6, "evidence": ["领先 Nvidia、OpenAI 与 Physical Intelligence"]}
+      ],
+      "metrics": [
+        {"name": "RoboDojo-Sim 宏观成功率", "value": "36.05"},
+        {"name": "Bench2Dex 视觉专用赛道", "value": "排名第一"}
+      ],
+      "why_it_matters": "中国具身智能团队无需 Agent 脚手架、单次示范做上下文学习就在全球模拟基准上压制三家头部厂商，世界模型走向动作策略的路线开始拿出可排名的成品证据。"
+    },
+    {
+      "article_id": "2026-11-29-14",
+      "entities": [
+        {"name": "李飞飞", "type": "person", "aliases": ["Fei-Fei Li"], "confidence": 0.92, "evidence": ["李飞飞在周日发布的 Walter Isaacson 节目表示"]},
+        {"name": "Walter Isaacson", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["Walter Isaacson 节目（将于 12 月 1 日播出）"]},
+        {"name": "AMD", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["随 AMD 完成收购 World Labs 出任 AMD 执行副总裁兼首席科学家"]},
+        {"name": "World Labs", "type": "company", "aliases": [], "confidence": 0.88, "evidence": ["随 AMD 完成收购 World Labs"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "李飞飞称未来战争将会使用 AI，与 2018 年反武器化立场形成对比",
+          "summary": "李飞飞在 Walter Isaacson 节目中称「我相信战争将会使用 AI」，Fortune 将其与2018年在Project Maven争议中反对武器化AI的立场对比。",
+          "participants": [
+            {"name": "李飞飞", "type": "person", "role": "subject"},
+            {"name": "Walter Isaacson", "type": "person", "role": "subject"}
+          ],
+          "evidence": ["她说：「我相信战争将会使用 AI」"]
+        },
+        {
+          "type": "acquisition",
+          "label": "AMD 完成收购 World Labs，李飞飞出任执行副总裁兼首席科学家",
+          "summary": "李飞飞本月16日随 AMD 完成收购 World Labs 后出任 AMD 执行副总裁兼首席科学家。",
+          "participants": [
+            {"name": "AMD", "type": "company", "role": "subject"},
+            {"name": "World Labs", "type": "company", "role": "object"},
+            {"name": "李飞飞", "type": "person", "role": "object"}
+          ],
+          "evidence": ["随 AMD 完成收购 World Labs 出任 AMD 执行副总裁兼首席科学家"]
+        }
+      ],
+      "relations": [
+        {"source": "李飞飞", "target": "AMD", "type": "affiliated_with", "weight": 0.8, "evidence": ["出任 AMD 执行副总裁兼首席科学家"]},
+        {"source": "AMD", "target": "World Labs", "type": "acquires", "weight": 0.8, "evidence": ["随 AMD 完成收购 World Labs"]}
+      ],
+      "metrics": [
+        {"name": "节目播出日期", "value": "12 月 1 日"},
+        {"name": "李飞飞出任 AMD 职务日期", "value": "本月 16 日"}
+      ],
+      "why_it_matters": "被视为「AI 教母」的李飞飞公开软化 2018 年反武器化立场，折射国防-人工智能的重心转移，其出任 AMD 首席科学家又把一位顶级研究者与军工供应链绑定，立场变化的信号意义大于言论本身。"
+    }
+  ]
+}

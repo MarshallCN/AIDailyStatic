@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-29",
+  "round": 3,
+  "verdict": "revise",
+  "quality_score": 80,
+  "summary": "r1/r2 的问题多数已修复（targets 边、幽灵招标实体、Chariot-1 碎片化、事件强并、uses/hosted_on、过时 affiliation 均已处理），逐条核对未发现事实幻觉或关系方向反转；但 2026-11-29-4 删除错边后没有补任何合法边，整篇文章零关系成为孤岛（high），另有 2026-11-29-2 用「反对」证据支撑竞争关系、2026-11-29-5 事件链缺诉讼结局、2026-11-29-8 的 compared_with 证据错配等语义问题。",
+  "findings": [
+    {
+      "article_id": "2026-11-29-4",
+      "severity": "high",
+      "problem": "经 r1/r2 两轮删错边（targets 关系、幽灵实体「美国陆军AI数据中心招标」）后，这篇文章现在关系数为 0（确定性审计已标出 2026-11-29-4(0) 未达标），只剩 3 个实体和 2 个事件，没有任何实体间连接。「陆军—九个基地—发电设施」的事实骨架在图里是断的：原文明确说陆军是九个基地的持有者/出租方、正在寻求与商业数据中心开发商合作，这些合法可建边的事实随错边一起被删掉了。",
+      "fix": "删除错边后必须补回原文支持的合法边，不要留白收场：(1) 把原文具名的基地抽为 location 实体（布拉格堡、胡德堡、Pine Bluff 兵工厂、Tooele 兵工厂），建 美国陆军 --owns--> 布拉格堡 等至少 2-3 条边；(2) 或建「商业发电设施与数据中心一体化项目」实体并连 美国陆军 --requests--> 项目。技术清单装备（小型先进核反应堆、电网级储能）按 r2 意见仍不建边，保留在事件与 metrics 中。"
+    },
+    {
+      "article_id": "2026-11-29-2",
+      "severity": "medium",
+      "problem": "关系 \"Amazon Kuiper --competes_with--> SpaceX\" 与 \"Viasat --competes_with--> SpaceX\" 的唯一证据是「亚马逊 Kuiper、Viasat 与 AAS 均反对」。反对 FCC 许可审批不等于存在市场竞争关系——反对动机可以是轨道占用、频谱争议与观测干扰，原文没有任何一句说明 Kuiper/Viasat 与 SpaceX 在业务上构成竞争；而原文中最明确的反对主体美国天文学会反而没有任何关系边。",
+      "fix": "若保留竞争断言必须补原文中支撑业务重叠的表述（本文没有，应删边）；反对语义应由反对类关系或事件承载——把 AAS、Kuiper、Viasat 全部保留为 policy 事件「竞争者反对 Starmind 星座」的参与者即可，并为美国天文学会补一条能体现其反对角色的边，不要用两条证据不足的 competes_with 顶替。"
+    },
+    {
+      "article_id": "2026-11-29-8",
+      "severity": "medium",
+      "problem": "关系 \"GPT-5.6 Luna --compared_with--> GPT-5.4\" 的证据「所有攻击都仅针对代理监控（Qwen 3.8 27B、GPT-5.6 Luna）优化」只说明 Luna 是被攻击优化的代理监控之一，其中不含 Luna 与 GPT-5.4 的任何比较。原文里明确的横向比较只发生在 Qwen 3.8 27B 与 GPT-5.4 之间（「Qwen 3.8 27B 远弱于 GPT-5.4 监控」），Luna 与 GPT-5.4 的真实语义是「代理替身」（攻击针对代理调优再迁移到目标监控），不是互相比较。",
+      "fix": "删除 \"GPT-5.6 Luna --compared_with--> GPT-5.4\" 这条边；把「攻击只针对代理监控（Qwen 3.8 27B、GPT-5.6 Luna）优化、可迁移至目标监控」的替身语义写进事件摘要，若词表支持 proxy_for 类关系再用它表达 Luna/Qwen 3.8 27B 与 GPT-5.4 的关系。"
+    },
+    {
+      "article_id": "2026-11-29-5",
+      "severity": "medium",
+      "problem": "事件链在「许可被撤回 + Google 上诉」处就停了，漏掉原文后半段的两个关键动作：绿和等环保组织发布卫星与无人机影像、显示 Google 在许可撤销后仍继续施工并随即提起诉讼，以及 Google 坚称 2024 年原许可仍有效、8 月以来施工仅为保持现场安全。绿和虽然被抽成了实体，却没有任何事件或关系承载它的行动。「许可撤销—继续施工—诉讼—上诉」是这篇文章的故事主线，切到第二个决定就收尾使因果链断裂。",
+      "fix": "补一个事件「绿和发布卫星/无人机影像显示许可撤销后继续施工并提起诉讼」（subject=绿和、object=Google/Farciennes数据中心），或至少给 绿和 建一条 --litigates_against--> Google 的关系；把「施工继续 + 2024 原许可效力之争」写进事件摘要，让事件链覆盖到 2027 年 1 月 7 日听证的结局。"
+    },
+    {
+      "article_id": "2026-11-29-7",
+      "severity": "low",
+      "problem": "关系 \"Meta Muse --developed_by--> Meta\" 的证据只有「Forter 数据显示 Meta Muse 占一周代理订单的 53%」，原文从未说明 Meta Muse 由 Meta 开发；事件 4 摘要中「Meta Muse（Meta 的 AI 购物产品）」也是超出原文的补充表述，属未经证据支持的归属断言。",
+      "fix": "若保留该边，需在 evidence 中引用能支撑归属的原文短语（当前原文没有，就在证据位置标注为推断）并降低权重；否则删边，仅保留 Forter 的数据点事件与 metric。"
+    },
+    {
+      "article_id": "2026-11-29-11",
+      "severity": "low",
+      "problem": "原文明确称 Chandrasekaran 为「斯坦福与 OpenAI 物理学家」且 OpenAI 提供算力（事件 1 中 OpenAI 角色为 partner），但实体表只建了 Chandrasekaran --affiliated_with--> 斯坦福 一条边，Chandrasekaran 与 OpenAI 之间没有关系，事件里的 partner 角色缺乏实体边的支撑，OpenAI 只能通过 GPT-6 Astra --developed_by--> OpenAI 间接相连。",
+      "fix": "补一条 \"Chandrasekaran --affiliated_with--> OpenAI\" 关系（证据引用原文「斯坦福与 OpenAI 物理学家」或致谢中 OpenAI 提供算力的表述），使事件参与方角色与实体关系一一对应。"
+    }
+  ],
+  "lessons": [
+    "修正关系时，删除错边之后必须补回原文支持的合法边，不得把文章修成零关系孤岛：招标/采购类新闻中招标方与具名基地（owns）、与项目对象（requests）都是合法边源，技术清单装备按既有规则留在事件/metrics，每篇文章至少要保留 2-3 条真实边。",
+    "反对方与申请人/获准方之间，不得仅凭「表示反对」的证据建立 competes_with 或 compared_with：竞争与比较必须由业务重叠类的原文支撑，反对、异议语义用事件参与方或专门的反对类关系承载。",
+    "行政决定/许可类新闻的事件链必须覆盖到新闻结局：撤销或批准之后的继续施工、提起诉讼、上诉与听证日期等连锁动作都要抽成事件或关系，不能停在第一个决定上。"
+  ]
+}
