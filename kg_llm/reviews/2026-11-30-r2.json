@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-30",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 74,
+  "summary": "整体事实还原度高、事件切分与指标覆盖良好，但存在一处明确的关系方向反转（AMD 与 Instinct MI355X 的 developed_by 写反，违反既有规则），另有实体类型误标（perplexity 标成 benchmark）、证据不支撑关系（Claude Code→Anthropic）、政策主张无边（article 1、9）以及牵头机构实体遗漏等问题，需要一轮修订。",
+  "findings": [
+    {
+      "article_id": "2026-11-30-12",
+      "severity": "high",
+      "problem": "关系 {\"source\": \"AMD\", \"target\": \"Instinct MI355X\", \"type\": \"developed_by\"} 方向反了：按 developed_by 的既定语义（被开发主体→开发方），这条边读作\"AMD 由 Instinct MI355X 开发\"。原文\"由超 4000 块 AMD Instinct MI355X GPU 驱动\"表明 MI355X 是 AMD 生产的 GPU，AMD 才是开发方。",
+      "fix": "改为 {\"source\": \"Instinct MI355X\", \"target\": \"AMD\", \"type\": \"developed_by\"}，与本图 Gemini 4 Neon→Google DeepMind、Claude→Anthropic 的方向一致；改完按\"source 由 target 开发\"朗读验证。"
+    },
+    {
+      "article_id": "2026-11-30-0",
+      "severity": "medium",
+      "problem": "实体\"困惑度\"（perplexity）type 标成 benchmark。原文定义它是\"最接近模型 IQ 的指标\"，是评估指标而非评测任务套件，与 Terminal-Bench 4.0、Bench the Weights 等 benchmark 混为一类会污染实体类型统计并误导下游。",
+      "fix": "type 改为 topic（或 metric），aliases 保留 perplexity；关系 OpenAI --uses--> 困惑度 语义不变。"
+    },
+    {
+      "article_id": "2026-11-30-1",
+      "severity": "medium",
+      "problem": "信息贫乏：全篇 7 个实体但只有 2 条 affiliated_with 关系，文章核心政策主张——阿莫代伊呼吁立法为 RSI 设 60–90 天速限、建议 CAISSI 监督能力阈值封禁——只出现在事件参与者里，没有任何关系边，CAISSI、递归自我改进、METR 均成无边节点。",
+      "fix": "补上政策主张类边（用词表内类型，如 阿莫代伊 --advocates/calls_for--> 递归自我改进 与 CAISSI、METR --evaluates--> Anthropic），使事件参与者与关系对齐，避免主张者成无边孤岛。"
+    },
+    {
+      "article_id": "2026-11-30-3",
+      "severity": "medium",
+      "problem": "关系 Claude Code --developed_by--> Anthropic 的证据\"默认 Claude Code\"不支撑该断言：原文只说明默认代理是 Claude Code，没有一句说它由 Anthropic 开发，这是外部常识而非源文陈述（违反\"证据必须直接支撑关系\"规则）。",
+      "fix": "该归属关系无原文证据支撑，删除此边（或换用源文中实际存在的归属表述作为证据后再保留）。"
+    },
+    {
+      "article_id": "2026-11-30-5",
+      "severity": "medium",
+      "problem": "事件 2 参与者中 RTX 5090 的 role 标成 \"benchmark\"：RTX 5090 是训练运行的硬件，不是评测基准；同篇关系 PocketRL --uses--> RTX 5090 用 uses 表达运行硬件也不准确。",
+      "fix": "RTX 5090 的 role 改为 hardware/infra（或移出参与者表），关系若词表有 runs_on 改用之，无则删除该边、把单卡训练信息留给事件 summary 与 metrics。"
+    },
+    {
+      "article_id": "2026-11-30-9",
+      "severity": "medium",
+      "problem": "关系 特朗普政府 --restricts--> OpenAI / Anthropic（weight 0.5）是把意向写成既成事实：原文只说美国\"正同时推进'为国产前沿模型立法设限'\"并以 OpenAI、Anthropic 当天的提案作注脚，而这两个提案是公司自己的表态，没有任何\"政府已限制 OpenAI/Anthropic\"的事实支撑。",
+      "fix": "删除这两条 restricts 边；如确需表达，改用与\"推进立法（意向）\"匹配的类型（如 regulates）并在事件中注明尚未成法，不要建成确定性限制关系。"
+    },
+    {
+      "article_id": "2026-11-30-9",
+      "severity": "medium",
+      "problem": "关系 特朗普政府 --oversees--> FBI 的证据\"这是特朗普政府'全国一盘棋'保护关键部门与公用事业的努力的一部分\"支撑的是\"part_of（该 FBI 项目是整体努力的一部分）\"，而不是\"政府监督 FBI\"，证据与关系类型不匹配。",
+      "fix": "若词表有 part_of/participates_in 改用之；没有则删除该边，把从属关系留在事件参与列表里。"
+    },
+    {
+      "article_id": "2026-11-30-12",
+      "severity": "medium",
+      "problem": "遗漏重要主体：Prometheus 由爱达荷国家实验室牵头、GridFM 2.0 出自布鲁克海文国家实验室，这两个牵头机构只出现在事件 summary 文本中，未抽为实体，图中无法体现\"机构牵头项目\"的归属。",
+      "fix": "补抽 爱达荷国家实验室、布鲁克海文国家实验室 两个 organization 实体，并建 Prometheus --led_by--> 爱达荷国家实验室、GridFM 2.0 --led_by--> 布鲁克海文国家实验室 之类的归属边。"
+    },
+    {
+      "article_id": "2026-11-30-7",
+      "severity": "medium",
+      "problem": "关系 Claude --targets--> ML-KEM / Falcon / ML-DSA 主体粒度错误：是 Anthropic 的密码分析研究/论文针对这些格基方案，不是 Claude 模型\"targets\"它们；写成模型对标准的针对关系易被读成\"模型攻击这些标准\"。",
+      "fix": "targets 的 source 改为研究主体（Anthropic 或论文实体），或按词表改用 studies/analyzes 类类型，否则删除这三条边、语义留给事件。"
+    }
+  ],
+  "lessons": [
+    "硬件型号（GPU、超算、芯片代际）与厂商之间用 developed_by 时同样遵守\"被开发主体→开发方\"方向，被制造的硬件在 source、厂商在 target（如 Instinct MI355X --developed_by--> AMD）；写完按\"source 由 target 开发\"朗读自检。",
+    "评估指标（困惑度、恢复率、损失等）与评测基准（任务套件如 Terminal-Bench、Bench the Weights）是两类实体：指标用 topic/metric，不得标成 benchmark，避免基准实体类型被污染。",
+    "人物提出的政策主张（呼吁立法、警告某项风险、建议监管机构）不能只挂在事件参与者里，必须为该人物与主张对象/监管机构建立词表内的关系边（advocates、warns_about 等），否则主张者成为无边孤岛。"
+  ]
+}

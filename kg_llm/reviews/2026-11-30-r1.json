@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-30",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 80,
+  "summary": "实体、事件与数字指标大多忠实原文，跨文章规范名一致（Anthropic/OpenAI/Artex/Cairn/递归自我改进等可连通）。主要问题集中在关系语义：三处把「并列举例」当成 compared_with（Artex/Cairn 两次、Claude Code/Codex 一次）、两处把行政隶属误用为 regulates（特朗普政府—FBI、伯纳姆—DWP）、article-7 把密码分析对象标成 evaluated_on；另有 DWP 事件把 Artex/Cairn 从「普遍威胁」夸大为「被用于本次攻击」、metric 名称「两年」应为「两周」及若干实体类型错配。",
+  "findings": [
+    {
+      "article_id": "2026-11-30-1",
+      "severity": "medium",
+      "problem": "metrics 中「Anthropic 两年实验等待期」的名称与数值自相矛盾：原文是「作为『实验』，Anthropic 仅承诺在训练出新前沿模型后等待两周」（detail 第 3 段），名称里的「两年」是事实错误，会把读者带偏成等待两年。",
+      "fix": "将该 metric 名称改为「Anthropic 实验等待期」（值保留「两周」），或直接写成「Anthropic 两周实验等待期」。"
+    },
+    {
+      "article_id": "2026-11-30-2",
+      "severity": "medium",
+      "problem": "关系 Google DeepMind --subsidiary_of--> Google 的 evidence 只写了「DeepMind 在其编码平台 Antigravity 中集合上线」，这条证据支撑的是 DeepMind 运营 Antigravity，与「DeepMind 是 Google 子公司」无关，且原文全文没有声明任何从属关系——证据存在但支撑的是另一件事。",
+      "fix": "删除该关系；若确需保留从属关系，应在 evidence 中注明这是背景常识而非本篇报道的事实，或换用原文明确出现的表述。"
+    },
+    {
+      "article_id": "2026-11-30-7",
+      "severity": "medium",
+      "problem": "关系 Claude --evaluated_on--> ML-KEM、Claude --evaluated_on--> Falcon、Claude --evaluated_on--> ML-DSA 类型错误：这三个格基方案是 Claude 密码分析的对象（论文「表明它们在量子计算机下存在弱点」），不是 Claude 被评测的基准；读成「Claude 在 ML-KEM 上被评测」与原文事实相反。",
+      "fix": "改为表示「分析/发现弱点」的关系（如 analyzes、finds_weakness_in），或删除；不要用 evaluated_on。"
+    },
+    {
+      "article_id": "2026-11-30-9",
+      "severity": "medium",
+      "problem": "关系 Artex --compared_with--> Cairn、FBI --targets--> Artex、FBI --targets--> Cairn 三条都把「并列举例」当成了关系：原文只是把 Artex、Cairn 作为开源 AI 渗透框架的例子各提一次（「如开源的 Artex、Cairn 等渗透框架」），没有比较二者；FBI 新项目是帮助企业、地方政府与公用事业抵御 AI 驱动攻击，不是「针对」Artex/Cairn 工具本身，且 cited 证据句里根本没有出现 Artex/Cairn。",
+      "fix": "删除这三条关系；如要保留威胁信息，应改为「FBI 项目旨在防御 Artex/Cairn 一类工具发起的攻击」这类有原文支撑的弱关系，或把该事实并入事件 participants。"
+    },
+    {
+      "article_id": "2026-11-30-9",
+      "severity": "medium",
+      "problem": "关系 特朗普政府 --regulates--> FBI 类型错误：FBI 属于行政体系的一部分，不是被「特朗普政府」监管的对象；cited 证据「这是特朗普政府『全国一盘棋』保护关键部门与公用事业的努力的一部分」只说明项目归属，不构成监管关系。",
+      "fix": "改为隶属/统筹类关系（如 part_of / oversees），或删除；regulates 只保留给有明确监管关系的双方。"
+    },
+    {
+      "article_id": "2026-11-30-10",
+      "severity": "medium",
+      "problem": "关系 Artex --compared_with--> Cairn 与 2026-11-30-9 同病：原文仅并列列举「Artex、Cairn 等开源 AI 工具」，无任何比较内容，共同出现不等于关系。",
+      "fix": "删除该关系。"
+    },
+    {
+      "article_id": "2026-11-30-10",
+      "severity": "medium",
+      "problem": "关系 安迪·伯纳姆 --regulates--> 就业与养老金部 类型错误且证据不支撑：首相与部委是行政隶属关系，regulates 不成立；cited 证据「英国首相安迪·伯纳姆向议员证实」与监管语义无关。",
+      "fix": "删除该关系，或改为行政隶属类关系并换用支撑证据。"
+    },
+    {
+      "article_id": "2026-11-30-10",
+      "severity": "medium",
+      "problem": "事件「Artex、Cairn 等开源 AI 工具被用于对福利系统规模化攻击」超出原文：原文只确认 DWP 攻击「由 AI 工具增强」，Artex/Cairn 是英国网络安全部门对整体威胁的警告（detail 第 2 段），并未确认这两款工具被用于本次攻击；cited 证据句也没有把两者挂钩。",
+      "fix": "将事件标签/摘要改为「英国网络安全部门警告 Artex、Cairn 等开源 AI 工具正规模化利用安全欠账，与 DWP 攻击『以速度换取隐蔽』的特征吻合」，不要断言 Artex/Cairn 直接用于本次攻击。"
+    },
+    {
+      "article_id": "2026-11-30-11",
+      "severity": "medium",
+      "problem": "关系 Claude Code --compared_with--> Codex 无比较依据：原文只说「Claude Code、Codex 等 harness 已显著推动 Hub 上的代理流量」，两者被并列举例而非相互比较，属于共同出现被当成关系。",
+      "fix": "删除该关系。"
+    },
+    {
+      "article_id": "2026-11-30-11",
+      "severity": "low",
+      "problem": "关系 Claude Code --uses--> Hugging Face 与 Codex --uses--> Hugging Face 的 cited 证据「Claude Code、Codex 等 harness 已显著推动 Hub 上的代理流量」支撑的是「推动流量」而非「使用 HF」，方向与内容不符；原文中代理是依赖 Hugging Face 的 MCP 服务器与 Skills 等基础设施。",
+      "fix": "更换证据为原文「这类工作流依赖 Hugging Face 的 MCP 服务器与 Skills 等基础设施」一句，或删除这两条关系。"
+    },
+    {
+      "article_id": "2026-11-30-0",
+      "severity": "low",
+      "problem": "实体「困惑度」（perplexity）类型标为 topic 不准确：文中它是 OpenAI 力推的「最接近模型 IQ 的指标」，属于衡量指标/基准，不是话题类实体。",
+      "fix": "若类型词表支持，改为 benchmark 或 metric；至少不要用 topic。"
+    },
+    {
+      "article_id": "2026-11-30-5",
+      "severity": "low",
+      "problem": "事件「PocketRL 在单张 RTX 5090 上约 8 小时约 4.71 美元训出 7B 模型」类型标为 benchmark，但原文没有基准评测，这是训练成本/效率结果，事件类型与内容不匹配。",
+      "fix": "改为 research 类型，或删除该事件并把 8 小时、4.71 美元、<9% 等数字并入第一事件。"
+    },
+    {
+      "article_id": "2026-11-30-8",
+      "severity": "low",
+      "problem": "原文明确写「直接对抗 Intel 与 Arm 的胜算仍需验证」，但 relations 只建了 Nuvacore --competes_with--> Intel，缺 Arm；且 Arm 同时是本轮投资方（战略参投），「投资方兼竞争对手」正是本篇看点。",
+      "fix": "补 Nuvacore --competes_with--> Arm 关系（证据用原文同一句）。"
+    },
+    {
+      "article_id": "2026-11-30-12",
+      "severity": "low",
+      "problem": "实体 Prometheus 与 GridFM 2.0 类型标为 product 不准确：Prometheus 是爱达荷国家实验室牵头的研究项目（超级智能贯穿核电全生命周期）、GridFM 2.0 是布鲁克海文的电网基础模型，都不是面向用户的商品。",
+      "fix": "按词表改用 project / model 类型（GridFM 2.0 是基础模型，与文中 model 类实体一致）。"
+    }
+  ],
+  "lessons": [
+    "仅并列列举（「X、Y 等」句式）的两个工具/模型/产品不构成 compared_with 或合作关系；除非原文有明确的比较或交互描述，不要为其建关系。",
+    "regulates 只用于有明确监管关系的双方；行政隶属（首相—部委、政府—FBI）应使用隶属/统筹类关系，且 cited 证据必须出现被关联主体。",
+    "evaluated_on 只表示「模型在基准上被评测」；论文/研究的分析对象（密码方案、数据集、协议等）不是评测基准，应改用分析/发现类关系或删除。"
+  ]
+}

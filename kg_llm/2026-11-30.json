@@ -1,0 +1,864 @@
+{
+  "date": "2026-11-30",
+  "articles": [
+    {
+      "article_id": "2026-11-30-0",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.92, "evidence": ["OpenAI 在题为《People must remain in control of the future》的文章中提出两条原则"]},
+        {"name": "萨姆·奥尔特曼", "type": "person", "aliases": ["奥尔特曼", "Altman"], "confidence": 0.9, "evidence": ["萨姆·奥尔特曼与格雷格·布罗克曼联名发文"]},
+        {"name": "格雷格·布罗克曼", "type": "person", "aliases": ["布罗克曼", "Brockman"], "confidence": 0.9, "evidence": ["萨姆·奥尔特曼与格雷格·布罗克曼联名发文"]},
+        {"name": "困惑度", "type": "topic", "aliases": ["perplexity"], "confidence": 0.88, "evidence": ["作为衡量标尺，OpenAI 力推困惑度（perplexity）"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["这与此前 Anthropic 的相似立场形成呼应"]},
+        {"name": "阿莫代伊", "type": "person", "aliases": ["Amodei"], "confidence": 0.9, "evidence": ["同一天 Anthropic CEO 阿莫代伊也呼吁为前沿模型设限"]},
+        {"name": "联合国安理会", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["9 月奥尔特曼在联合国安理会主张各国采纳共享前沿 AI 标准"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "OpenAI 提议为超智能设置可随对齐与防护信心演进的动态能力上限",
+          "summary": "奥尔特曼与布罗克曼联名发文，主张为超智能相对人类的聪明程度设置可动态演进的上限，并提出跨实验室能力阈值机制，第一道阈值以人类能否持续监控模型行为为通过标准。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "萨姆·奥尔特曼", "type": "person", "role": "subject"},
+            {"name": "格雷格·布罗克曼", "type": "person", "role": "subject"}
+          ],
+          "evidence": ["萨姆·奥尔特曼与格雷格·布罗克曼联名发文，主张为\"超智能相对人类有多聪明\"设置可随对齐与防护信心提升而放宽的共享上限"]
+        },
+        {
+          "type": "policy",
+          "label": "OpenAI 自曝九月曾暂停最强大模型训练评测并力推困惑度为阈值标尺",
+          "summary": "OpenAI 提出以困惑度（perplexity）作为最接近模型 IQ 的阈值衡量指标，并自曝于今年 9 月暂停最强大模型的训练与评测以进行安全与安保工作。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "困惑度", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["OpenAI 力推困惑度（perplexity）", "曾于今年 9 月暂停最强大模型的训练与评测以进行安全与安保工作"]
+        },
+        {
+          "type": "policy",
+          "label": "OpenAI 与 Anthropic 同日呼吁为前沿模型设限形成呼应",
+          "summary": "OpenAI 的提案与此前 Anthropic 相似立场呼应，同一天 Anthropic CEO 阿莫代伊也呼吁为前沿模型设限并自愿推迟下一代模型预培训。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "object"},
+            {"name": "阿莫代伊", "type": "person", "role": "subject"}
+          ],
+          "evidence": ["同一天 Anthropic CEO 阿莫代伊也呼吁为前沿模型设限并自愿推迟下一代模型预培训"]
+        },
+        {
+          "type": "policy",
+          "label": "奥尔特曼曾在联合国安理会主张各国采纳共享前沿 AI 标准",
+          "summary": "此前 9 月奥尔特曼在联合国安理会主张各国采纳共享前沿 AI 标准，并与 7 月 1134 名员工联名要求华盛顿为超越人类控制时的 AI 减速工具形成背景。",
+          "participants": [
+            {"name": "萨姆·奥尔特曼", "type": "person", "role": "subject"},
+            {"name": "联合国安理会", "type": "organization", "role": "regulator"},
+            {"name": "OpenAI", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["9 月奥尔特曼在联合国安理会主张各国采纳共享前沿 AI 标准"]
+        }
+      ],
+      "relations": [
+        {"source": "萨姆·奥尔特曼", "target": "OpenAI", "type": "affiliated_with", "weight": 0.85, "evidence": ["萨姆·奥尔特曼与格雷格·布罗克曼联名发文"]},
+        {"source": "格雷格·布罗克曼", "target": "OpenAI", "type": "affiliated_with", "weight": 0.85, "evidence": ["萨姆·奥尔特曼与格雷格·布罗克曼联名发文"]},
+        {"source": "OpenAI", "target": "困惑度", "type": "uses", "weight": 0.7, "evidence": ["作为衡量标尺，OpenAI 力推困惑度（perplexity）"]},
+        {"source": "阿莫代伊", "target": "Anthropic", "type": "affiliated_with", "weight": 0.8, "evidence": ["同一天 Anthropic CEO 阿莫代伊也呼吁为前沿模型设限"]}
+      ],
+      "metrics": [
+        {"name": "联名要求减速工具员工数", "value": "1134 名"},
+        {"name": "暂停训练评测时间", "value": "今年 9 月"}
+      ],
+      "why_it_matters": "OpenAI 把第一道能力阈值的通过标准定为'人类能否持续监控'而非对齐本身，等于把安全放行逻辑从'模型可控'转向'可监控'，但提案没有任何政府级执行机制，批评者称更像姿态声明。"
+    },
+    {
+      "article_id": "2026-11-30-1",
+      "entities": [
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["Anthropic 已将下一代模型预训练从 11 月推迟到 1 月"]},
+        {"name": "阿莫代伊", "type": "person", "aliases": ["Amodei"], "confidence": 0.92, "evidence": ["阿莫代伊在一篇新文章中称，Anthropic 已将下一代模型预训练从 11 月推迟到 1 月"]},
+        {"name": "METR", "type": "organization", "aliases": [], "confidence": 0.88, "evidence": ["此前外部评估机构 METR 的结论是，Anthropic 的能力进步在过去一年近乎翻倍"]},
+        {"name": "CAISSI", "type": "organization", "aliases": ["推进创新与超级智能标准中心"], "confidence": 0.85, "evidence": ["建议由 CAISSI（推进创新与超级智能标准中心）等政府机构监督能力阈值封禁"]},
+        {"name": "CivAI", "type": "organization", "aliases": [], "confidence": 0.88, "evidence": ["安全非营利组织 CivAI 研究主管 Andrew Yoon 批评"]},
+        {"name": "Andrew Yoon", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["安全非营利组织 CivAI 研究主管 Andrew Yoon 批评"]},
+        {"name": "递归自我改进", "type": "topic", "aliases": ["RSI"], "confidence": 0.9, "evidence": ["他特别警告\"完整递归自我改进（full RSI）\""]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "Anthropic 将下一代模型预训练从 11 月推迟到 1 月并调岗工程师转安全",
+          "summary": "阿莫代伊称 Anthropic 已将下一代模型预训练推迟至少六周，并把 100 多名原属前沿一线的工程师调往对齐、安全与监控方向，坚守更高安全标准。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "阿莫代伊", "type": "person", "role": "subject"}
+          ],
+          "evidence": ["Anthropic 已将下一代模型预训练从 11 月推迟到 1 月（至少六周）", "把 100 多名原属前沿一线的工程师调往对齐、安全与监控方向"]
+        },
+        {
+          "type": "policy",
+          "label": "阿莫代伊呼吁立法为递归自我改进设置 60–90 天速限",
+          "summary": "阿莫代伊建议由 CAISSI 等政府机构监督能力阈值封禁，主张对能力显著增强的前沿模型施加 60–90 天等待期，不得用于增强下一代前沿模型。",
+          "participants": [
+            {"name": "阿莫代伊", "type": "person", "role": "subject"},
+            {"name": "递归自我改进", "type": "topic", "role": "object"},
+            {"name": "CAISSI", "type": "organization", "role": "regulator"}
+          ],
+          "evidence": ["主张对能力显著增强的前沿模型施加 60–90 天等待期", "建议由 CAISSI（推进创新与超级智能标准中心）等政府机构监督能力阈值封禁"]
+        },
+        {
+          "type": "research",
+          "label": "外部评估机构 METR 结论称 Anthropic 能力进步在过去一年近乎翻倍",
+          "summary": "METR 的结论是 Anthropic 的能力进步在过去一年近乎翻倍，且大部分提速来自用自家 AI 加速自身开发。",
+          "participants": [
+            {"name": "METR", "type": "organization", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "object"}
+          ],
+          "evidence": ["此前外部评估机构 METR 的结论是，Anthropic 的能力进步在过去一年近乎翻倍"]
+        },
+        {
+          "type": "policy",
+          "label": "CivAI 研究主管 Andrew Yoon 批评 14 天与 60–90 天提案都太快",
+          "summary": "安全非营利组织 CivAI 研究主管 Andrew Yoon 批评无论 14 天还是 60–90 天提案都\"太快\"，认为政策仍让行业危险地逼近那条线。",
+          "participants": [
+            {"name": "Andrew Yoon", "type": "person", "role": "subject"},
+            {"name": "CivAI", "type": "organization", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "object"}
+          ],
+          "evidence": ["安全非营利组织 CivAI 研究主管 Andrew Yoon 批评，无论 14 天还是 60–90 天提案都\"太快\""]
+        }
+      ],
+      "relations": [
+        {"source": "阿莫代伊", "target": "Anthropic", "type": "affiliated_with", "weight": 0.85, "evidence": ["阿莫代伊在一篇新文章中称，Anthropic 已将下一代模型预训练从 11 月推迟到 1 月"]},
+        {"source": "Andrew Yoon", "target": "CivAI", "type": "affiliated_with", "weight": 0.8, "evidence": ["安全非营利组织 CivAI 研究主管 Andrew Yoon 批评"]},
+        {"source": "阿莫代伊", "target": "递归自我改进", "type": "advocates", "weight": 0.8, "evidence": ["他特别警告\"完整递归自我改进（full RSI）\""]},
+        {"source": "CAISSI", "target": "Anthropic", "type": "evaluates", "weight": 0.7, "evidence": ["建议由 CAISSI（推进创新与超级智能标准中心）等政府机构监督能力阈值封禁"]},
+        {"source": "METR", "target": "Anthropic", "type": "evaluates", "weight": 0.75, "evidence": ["此前外部评估机构 METR 的结论是，Anthropic 的能力进步在过去一年近乎翻倍"]}
+      ],
+      "metrics": [
+        {"name": "预训练推迟时长", "value": "至少六周（11 月推迟到 1 月）"},
+        {"name": "转岗工程师数量", "value": "100 多名"},
+        {"name": "RSI 等待期提案", "value": "60–90 天"},
+        {"name": "Anthropic 实验等待期", "value": "两周"}
+      ],
+      "why_it_matters": "Anthropic 把'推迟预训练加工程师转安全'当作减速的第一块显性成本，却承认小规模研发未停且依赖自家 AI 提速，正好暴露减速主张与研发效率之间的自相矛盾。"
+    },
+    {
+      "article_id": "2026-11-30-2",
+      "entities": [
+        {"name": "Google DeepMind", "type": "company", "aliases": ["DeepMind"], "confidence": 0.92, "evidence": ["DeepMind 在其编码平台 Antigravity 中集合上线 Gemini 4 的 Neon、Hydrogen、Carbon 三款模型"]},
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.9, "evidence": ["已有超过 10 万名 Google 员工每天用 Antigravity 与 Gemini 4 在大型生产仓库中工作"]},
+        {"name": "Antigravity", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["DeepMind 在其编码平台 Antigravity 中集合上线"]},
+        {"name": "Gemini 4 Neon", "type": "model", "aliases": ["Neon"], "confidence": 0.92, "evidence": ["Neon 负责广谱代码任务"]},
+        {"name": "Gemini 4 Hydrogen", "type": "model", "aliases": ["Hydrogen"], "confidence": 0.92, "evidence": ["Hydrogen 提供四档可调思考强度的快速执行"]},
+        {"name": "Gemini 4 Carbon", "type": "model", "aliases": ["Carbon"], "confidence": 0.92, "evidence": ["Carbon 承担最重的推理与验证"]},
+        {"name": "Orchestrator", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["Orchestrator 是模型选择器里的一个选项"]},
+        {"name": "/swarm", "type": "product", "aliases": ["swarm"], "confidence": 0.88, "evidence": ["/swarm 面向跨越数十个文件的超长任务"]},
+        {"name": "Remote Agents", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["Remote Agents 则将长任务放进云端虚拟机"]},
+        {"name": "Terminal-Bench 4.0", "type": "benchmark", "aliases": ["Terminal-Bench"], "confidence": 0.85, "evidence": ["在 Terminal-Bench 4.0/4.1 上，Orchestrator 达到接近 Carbon 的任务成功率"]},
+        {"name": "Claude Opus 5.5", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["也可选 Carbon/Argon/Claude Opus 5.5"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Google DeepMind 在 Antigravity 集合上线 Gemini 4 三模型与 Orchestrator、/swarm、远程代理",
+          "summary": "DeepMind 在其编码平台 Antigravity 中集合上线 Gemini 4 的 Neon、Hydrogen、Carbon 三款模型，并推出动态切换模型的 Orchestrator、并行多代理命令 /swarm 与云端虚拟机中的 Remote Agents。",
+          "participants": [
+            {"name": "Google DeepMind", "type": "company", "role": "subject"},
+            {"name": "Antigravity", "type": "product", "role": "object"},
+            {"name": "Gemini 4 Neon", "type": "model", "role": "object"},
+            {"name": "Gemini 4 Hydrogen", "type": "model", "role": "object"},
+            {"name": "Gemini 4 Carbon", "type": "model", "role": "object"},
+            {"name": "Orchestrator", "type": "product", "role": "object"},
+            {"name": "/swarm", "type": "product", "role": "object"},
+            {"name": "Remote Agents", "type": "product", "role": "object"}
+          ],
+          "evidence": ["DeepMind 在其编码平台 Antigravity 中集合上线 Gemini 4 的 Neon、Hydrogen、Carbon 三款模型"]
+        },
+        {
+          "type": "benchmark",
+          "label": "Orchestrator 在 Terminal-Bench 4.0/4.1 接近 Carbon 成功率并省约 24% 配额快 19%",
+          "summary": "Google 称在 Terminal-Bench 4.0/4.1 上 Orchestrator 达到接近 Carbon 的任务成功率，同时平均省约 24% 配额并快 19%。",
+          "participants": [
+            {"name": "Orchestrator", "type": "product", "role": "object"},
+            {"name": "Gemini 4 Carbon", "type": "model", "role": "competitor"},
+            {"name": "Terminal-Bench 4.0", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["在 Terminal-Bench 4.0/4.1 上，Orchestrator 达到接近 Carbon 的任务成功率，同时平均省约 24% 配额并快 19%"]
+        },
+        {
+          "type": "trend",
+          "label": "超过 10 万名 Google 员工每天用 Antigravity 与 Gemini 4 在大型生产仓库中工作",
+          "summary": "Google 披露已有超过 10 万名员工每天在生产仓库中使用 Antigravity 与 Gemini 4，/swarm 与 Orchestrator 均由内部护栏与反馈直接塑造。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Google DeepMind", "type": "company", "role": "subject"},
+            {"name": "Antigravity", "type": "product", "role": "object"},
+            {"name": "Gemini 4 Neon", "type": "model", "role": "object"}
+          ],
+          "evidence": ["已有超过 10 万名 Google 员工每天用 Antigravity 与 Gemini 4 在大型生产仓库中工作"]
+        }
+      ],
+      "relations": [
+        {"source": "Antigravity", "target": "Google DeepMind", "type": "developed_by", "weight": 0.85, "evidence": ["DeepMind 在其编码平台 Antigravity 中集合上线 Gemini 4 的 Neon、Hydrogen、Carbon 三款模型"]},
+        {"source": "Gemini 4 Neon", "target": "Google DeepMind", "type": "developed_by", "weight": 0.8, "evidence": ["DeepMind 在其编码平台 Antigravity 中集合上线 Gemini 4 的 Neon、Hydrogen、Carbon 三款模型"]},
+        {"source": "Gemini 4 Carbon", "target": "Google DeepMind", "type": "developed_by", "weight": 0.8, "evidence": ["Carbon 承担最重的推理与验证，在单个任务内部由规划模型（默认 Neon，也可选 Carbon/Argon/Claude Opus 5.5）制定计划"]},
+        {"source": "Orchestrator", "target": "Gemini 4 Carbon", "type": "uses", "weight": 0.7, "evidence": ["也可选 Carbon/Argon/Claude Opus 5.5"]},
+        {"source": "Orchestrator", "target": "Claude Opus 5.5", "type": "uses", "weight": 0.6, "evidence": ["也可选 Carbon/Argon/Claude Opus 5.5"]},
+        {"source": "Orchestrator", "target": "Terminal-Bench 4.0", "type": "evaluated_on", "weight": 0.75, "evidence": ["在 Terminal-Bench 4.0/4.1 上，Orchestrator 达到接近 Carbon 的任务成功率"]}
+      ],
+      "metrics": [
+        {"name": "Orchestrator 配额节省", "value": "平均省约 24%"},
+        {"name": "Orchestrator 提速", "value": "快 19%"},
+        {"name": "日活 Google 员工数", "value": "超过 10 万名"},
+        {"name": "Remote Agents 接入工具数量", "value": "50 多种"}
+      ],
+      "why_it_matters": "Orchestrator 把'规划模型+执行模型'拆开动态调度，让同一任务在不同档位模型间切换，编码平台的竞争点从单模型跑分转向调度编排与配额优化，并用 10 万员工内测背书。"
+    },
+    {
+      "article_id": "2026-11-30-3",
+      "entities": [
+        {"name": "AWS", "type": "company", "aliases": ["Amazon Web Services"], "confidence": 0.9, "evidence": ["AWS 预览了 WorkSpaces 的智能体协同能力"]},
+        {"name": "WorkSpaces", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["AWS 预览了 WorkSpaces 的智能体协同能力"]},
+        {"name": "Amazon Bedrock", "type": "product", "aliases": ["Bedrock"], "confidence": 0.88, "evidence": ["模型调用经 WorkSpaces 网关进入客户自有 AWS 账户的 Amazon Bedrock"]},
+        {"name": "Claude Code", "type": "tool", "aliases": [], "confidence": 0.88, "evidence": ["默认 Claude Code"]},
+        {"name": "Agentic Catalog", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["Agentic Catalog 支持按角色分配 persona"]},
+        {"name": "GitHub", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["接通 GitHub 与 Asana 等 MCP 连接器"]},
+        {"name": "Asana", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["接通 GitHub 与 Asana 等 MCP 连接器"]},
+        {"name": "Model Context Protocol", "type": "topic", "aliases": ["MCP"], "confidence": 0.85, "evidence": ["接通 GitHub 与 Asana 等 MCP 连接器"]},
+        {"name": "WorkSpaces for AI agents", "type": "product", "aliases": [], "confidence": 0.82, "evidence": ["WorkSpaces for AI agents，配 OIDC 与会话回放"]},
+        {"name": "硅谷 Angle", "type": "organization", "aliases": [], "confidence": 0.8, "evidence": ["硅谷 Angle 分析指出，WorkSpaces 恰好补上智能体治理最缺的一环"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "AWS 预览 WorkSpaces 智能体协同能力并在云端桌面内置默认 Claude Code 代理",
+          "summary": "AWS 预览 WorkSpaces 的智能体协同能力：每个用户的云端桌面内置一个按角色配置、受组织策略约束的 AI 代理（默认 Claude Code），模型与工具通过客户自有 Bedrock 账户走受管网关。",
+          "participants": [
+            {"name": "AWS", "type": "company", "role": "subject"},
+            {"name": "WorkSpaces", "type": "product", "role": "object"},
+            {"name": "Claude Code", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["AWS 预览了 WorkSpaces 的智能体协同能力", "默认 Claude Code"]
+        },
+        {
+          "type": "infra",
+          "label": "WorkSpaces 经客户自有 Bedrock 账户走受管网关并按角色分配 Agentic Catalog persona",
+          "summary": "模型调用经 WorkSpaces 网关进入客户自有 AWS 账户的 Amazon Bedrock，Agentic Catalog 支持按角色分配 persona，接通 GitHub 与 Asana 等 MCP 连接器，代理运行在用户 WorkSpace 内的沙箱中并受策略约束。",
+          "participants": [
+            {"name": "AWS", "type": "company", "role": "subject"},
+            {"name": "WorkSpaces", "type": "product", "role": "object"},
+            {"name": "Amazon Bedrock", "type": "product", "role": "object"},
+            {"name": "Agentic Catalog", "type": "product", "role": "object"},
+            {"name": "Model Context Protocol", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["模型调用经 WorkSpaces 网关进入客户自有 AWS 账户的 Amazon Bedrock", "Agentic Catalog 支持按角色分配 persona"]
+        },
+        {
+          "type": "trend",
+          "label": "硅谷 Angle 指出 WorkSpaces 补上智能体治理控制点并与 WorkSpaces for AI agents 互补",
+          "summary": "硅谷 Angle 分析指出 WorkSpaces 恰好补上智能体治理最缺的一环，桌面以身份、策略与日志三层包裹天然成为治理 AI 代理的控制点，与年初 GA 的 WorkSpaces for AI agents 形成互补。",
+          "participants": [
+            {"name": "硅谷 Angle", "type": "organization", "role": "subject"},
+            {"name": "WorkSpaces", "type": "product", "role": "object"},
+            {"name": "WorkSpaces for AI agents", "type": "product", "role": "object"}
+          ],
+          "evidence": ["硅谷 Angle 分析指出，WorkSpaces 恰好补上智能体治理最缺的一环", "WorkSpaces for AI agents，配 OIDC 与会话回放"]
+        }
+      ],
+      "relations": [
+        {"source": "WorkSpaces", "target": "AWS", "type": "developed_by", "weight": 0.85, "evidence": ["AWS 预览了 WorkSpaces 的智能体协同能力"]},
+        {"source": "Amazon Bedrock", "target": "AWS", "type": "developed_by", "weight": 0.8, "evidence": ["模型调用经 WorkSpaces 网关进入客户自有 AWS 账户的 Amazon Bedrock"]},
+        {"source": "WorkSpaces", "target": "Amazon Bedrock", "type": "uses", "weight": 0.75, "evidence": ["模型调用经 WorkSpaces 网关进入客户自有 AWS 账户的 Amazon Bedrock"]},
+        {"source": "Agentic Catalog", "target": "Model Context Protocol", "type": "integrates", "weight": 0.7, "evidence": ["接通 GitHub 与 Asana 等 MCP 连接器"]},
+        {"source": "Agentic Catalog", "target": "GitHub", "type": "integrates", "weight": 0.65, "evidence": ["接通 GitHub 与 Asana 等 MCP 连接器"]},
+        {"source": "Agentic Catalog", "target": "Asana", "type": "integrates", "weight": 0.65, "evidence": ["接通 GitHub 与 Asana 等 MCP 连接器"]}
+      ],
+      "metrics": [
+        {"name": "预览区域限制", "value": "美东（俄亥俄）区域、Power 及以上 bundle、Windows Server 2025"}
+      ],
+      "why_it_matters": "AWS 把智能体治理下沉到桌面层——身份、策略与日志三层包裹的 WorkSpace 成为控制点，模型走客户自有账户调用，让'代理进桌面'从试点转向可治理的生产默认。"
+    },
+    {
+      "article_id": "2026-11-30-4",
+      "entities": [
+        {"name": "Nielsen", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["Nielsen 以每股 13.60 美元现金完成对数字广告验证公司 DoubleVerify 的收购"]},
+        {"name": "DoubleVerify", "type": "company", "aliases": ["DV"], "confidence": 0.92, "evidence": ["Nielsen 以每股 13.60 美元现金完成对数字广告验证公司 DoubleVerify 的收购"]},
+        {"name": "卡西克·拉奥", "type": "person", "aliases": ["Karthik Rao"], "confidence": 0.88, "evidence": ["Nielsen CEO 卡西克·拉奥表示"]}
+      ],
+      "events": [
+        {
+          "type": "acquisition",
+          "label": "Nielsen 完成 21.5 亿美元收购 DoubleVerify 押注 agentic AI 广告",
+          "summary": "Nielsen 以每股 13.60 美元现金完成对数字广告验证公司 DoubleVerify 的收购（企业价值 21.5 亿美元），将其受众测量与媒体质量校验能力合并，交易早于计划完成。",
+          "participants": [
+            {"name": "Nielsen", "type": "company", "role": "subject"},
+            {"name": "DoubleVerify", "type": "company", "role": "object"}
+          ],
+          "evidence": ["Nielsen 以每股 13.60 美元现金完成对数字广告验证公司 DoubleVerify 的收购（企业价值 21.5 亿美元）"]
+        },
+        {
+          "type": "trend",
+          "label": "Nielsen CEO 卡西克·拉奥称并购为下一代 AI 驱动广告建立数据层",
+          "summary": "卡西克·拉奥表示希望建立一个覆盖 AI 驱动的广告表面与智能体化工作流的全市场视野，并购瞄准广告业从人工购买转向代理自动规划与投放的结构性拐点。",
+          "participants": [
+            {"name": "卡西克·拉奥", "type": "person", "role": "subject"},
+            {"name": "Nielsen", "type": "company", "role": "subject"},
+            {"name": "DoubleVerify", "type": "company", "role": "object"}
+          ],
+          "evidence": ["Nielsen CEO 卡西克·拉奥表示", "希望建立一个覆盖 AI 驱动的广告表面与智能体化工作流的全市场视野"]
+        }
+      ],
+      "relations": [
+        {"source": "Nielsen", "target": "DoubleVerify", "type": "acquires", "weight": 0.9, "evidence": ["Nielsen 以每股 13.60 美元现金完成对数字广告验证公司 DoubleVerify 的收购"]},
+        {"source": "卡西克·拉奥", "target": "Nielsen", "type": "affiliated_with", "weight": 0.8, "evidence": ["Nielsen CEO 卡西克·拉奥表示"]},
+        {"source": "Nielsen", "target": "DoubleVerify", "type": "integrates", "weight": 0.7, "evidence": ["将其受众测量与媒体质量校验能力合并"]}
+      ],
+      "metrics": [
+        {"name": "每股收购价", "value": "13.60 美元现金"},
+        {"name": "企业价值", "value": "21.5 亿美元"}
+      ],
+      "why_it_matters": "媒体测量价值被重新锚定到'agentic 广告能否给出可信跨渠道效果数据'，当 AI 系统自主决定预算分配与广告组合时，验证与受众数据成为稀缺资产，并购等于给广告算法装上可信测量内层。"
+    },
+    {
+      "article_id": "2026-11-30-5",
+      "entities": [
+        {"name": "PocketRL", "type": "paper", "aliases": [], "confidence": 0.92, "evidence": ["论文提出 PocketRL——一套低内存 RLVR 代码库"]},
+        {"name": "ActGRA", "type": "topic", "aliases": [], "confidence": 0.88, "evidence": ["其一 ActGRA——把每层梯度和优化器状态投影到一块由该层输入激活经 QR 分解得到的低维基上"]},
+        {"name": "RTX 5090", "type": "hardware", "aliases": ["英伟达 RTX 5090"], "confidence": 0.9, "evidence": ["在单张 RTX 5090 上、不到 8 小时、花费约 4.71 美元训练出有竞争力的 7B 模型"]},
+        {"name": "RLVR", "type": "topic", "aliases": ["基于可验证奖励的强化学习"], "confidence": 0.88, "evidence": ["论文提出 PocketRL——一套低内存 RLVR 代码库"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "论文提出 PocketRL 用梯度投影与小数误差字节把 7B 模型训练内存降 84%",
+          "summary": "PocketRL 通过 ActGRA 梯度投影与 16 位权重加小数误差字节两项技术，把 7B 模型训练的内存占用减少 84%，可在单张 RTX 5090 上不到 8 小时训出有竞争力的模型。",
+          "participants": [
+            {"name": "PocketRL", "type": "paper", "role": "subject"},
+            {"name": "ActGRA", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["论文提出 PocketRL——一套低内存 RLVR 代码库", "可将 7B 模型训练的内存占用减少 84%"]
+        },
+        {
+          "type": "research",
+          "label": "PocketRL 在单张 RTX 5090 上约 8 小时约 4.71 美元训出 7B 模型",
+          "summary": "PocketRL 使 7B 模型训练在单张 RTX 5090 上不到 8 小时花费约 4.71 美元，成本不到同类方案的 9%，对 27B 模型的一步训练成本比同类代码库降低超过 77%。",
+          "participants": [
+            {"name": "PocketRL", "type": "paper", "role": "object"},
+            {"name": "RTX 5090", "type": "hardware", "role": "object"}
+          ],
+          "evidence": ["在单张 RTX 5090 上、不到 8 小时、花费约 4.71 美元训练出有竞争力的 7B 模型"]
+        }
+      ],
+      "relations": [
+        {"source": "PocketRL", "target": "ActGRA", "type": "uses", "weight": 0.75, "evidence": ["其一 ActGRA——把每层梯度和优化器状态投影到一块由该层输入激活经 QR 分解得到的低维基上"]},
+        {"source": "PocketRL", "target": "RTX 5090", "type": "uses", "weight": 0.7, "evidence": ["在单张 RTX 5090 上、不到 8 小时、花费约 4.71 美元训练出有竞争力的 7B 模型"]},
+        {"source": "PocketRL", "target": "RLVR", "type": "built_on", "weight": 0.7, "evidence": ["论文提出 PocketRL——一套低内存 RLVR 代码库"]}
+      ],
+      "metrics": [
+        {"name": "7B 训练内存降幅", "value": "84%"},
+        {"name": "单卡训练时长", "value": "不到 8 小时"},
+        {"name": "单卡训练成本", "value": "约 4.71 美元（不到同类方案的 9%）"},
+        {"name": "27B 一步训练成本降幅", "value": "超过 77%"}
+      ],
+      "why_it_matters": "RLVR 后训练门槛从'少数大实验室的算力特权'降到单卡约 4.71 美元，对齐与后训练研究的可复现性被交给个人研究者，开源社区从此能独立做强化后训练实验。"
+    },
+    {
+      "article_id": "2026-11-30-6",
+      "entities": [
+        {"name": "Bench the Weights", "type": "benchmark", "aliases": ["BTW"], "confidence": 0.9, "evidence": ["新基准向编码代理提出\"阅读并直接编辑网络权重、绕过梯度来修复 bug\"的挑战"]},
+        {"name": "权重空间编程", "type": "topic", "aliases": [], "confidence": 0.85, "evidence": ["权重空间编程——读懂网络的权重并直接编辑、无需梯度——正成为编码代理的一项新能力"]},
+        {"name": "GPT-6.2 Astra", "type": "model", "aliases": ["GPT-6.2 Astra in Codex", "Astra"], "confidence": 0.9, "evidence": ["表现最好的 GPT-6.2 Astra in Codex 平均恢复 80%"]},
+        {"name": "Codex", "type": "tool", "aliases": [], "confidence": 0.88, "evidence": ["表现最好的 GPT-6.2 Astra in Codex"]},
+        {"name": "Gemini 4 Neon", "type": "model", "aliases": ["Neon"], "confidence": 0.9, "evidence": ["Gemini 4 Neon 在 2 小时预算下从 25% 升到 83%"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.88, "evidence": ["这也与当天 OpenAI、Anthropic 关于能力上限与自我改进的讨论形成呼应"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.88, "evidence": ["这也与当天 OpenAI、Anthropic 关于能力上限与自我改进的讨论形成呼应"]}
+      ],
+      "events": [
+        {
+          "type": "benchmark",
+          "label": "新基准 Bench the Weights 向编码代理提出直接编辑网络权重修复 bug 的挑战",
+          "summary": "基准向编码代理提出阅读并直接编辑网络权重、绕过梯度来修复 bug 的挑战，覆盖 7 个领域参数最多达 2.3 亿的预训练网络，注入 bug 只触及至多 3% 权重。",
+          "participants": [
+            {"name": "Bench the Weights", "type": "benchmark", "role": "object"},
+            {"name": "权重空间编程", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["新基准向编码代理提出\"阅读并直接编辑网络权重、绕过梯度来修复 bug\"的挑战"]
+        },
+        {
+          "type": "benchmark",
+          "label": "GPT-6.2 Astra in Codex 在 Bench the Weights 平均恢复 80% 丢失性能",
+          "summary": "在各自厂商 harness 运行 19 个前沿模型中，表现最好的 GPT-6.2 Astra in Codex 平均恢复 80%、42 题解出 30–31 题，大多数模型的恢复区间只有 10%–38%。",
+          "participants": [
+            {"name": "GPT-6.2 Astra", "type": "model", "role": "object"},
+            {"name": "Codex", "type": "tool", "role": "object"},
+            {"name": "Bench the Weights", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["表现最好的 GPT-6.2 Astra in Codex 平均恢复 80%"]
+        },
+        {
+          "type": "benchmark",
+          "label": "Gemini 4 Neon 在 2 小时预算下恢复率从 25% 升至 83%",
+          "summary": "轨迹分析显示性能随时间与预算提升，Gemini 4 Neon 在 2 小时预算下从 25% 升到 83%，各新模型发布后提升很快。",
+          "participants": [
+            {"name": "Gemini 4 Neon", "type": "model", "role": "object"},
+            {"name": "Bench the Weights", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["Gemini 4 Neon 在 2 小时预算下从 25% 升到 83%"]
+        },
+        {
+          "type": "trend",
+          "label": "权重编辑能力触发前沿模型自我改进讨论并呼应 OpenAI 与 Anthropic 能力上限表态",
+          "summary": "作者指出代理直接修补自身权重可能成为模型自我改进的入口，这也与当天 OpenAI、Anthropic 关于能力上限与自我改进的讨论形成呼应。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["这也与当天 OpenAI、Anthropic 关于能力上限与自我改进的讨论形成呼应"]
+        }
+      ],
+      "relations": [
+        {"source": "GPT-6.2 Astra", "target": "Bench the Weights", "type": "evaluated_on", "weight": 0.8, "evidence": ["表现最好的 GPT-6.2 Astra in Codex 平均恢复 80%"]},
+        {"source": "Gemini 4 Neon", "target": "Bench the Weights", "type": "evaluated_on", "weight": 0.75, "evidence": ["Gemini 4 Neon 在 2 小时预算下从 25% 升到 83%"]},
+        {"source": "GPT-6.2 Astra", "target": "Codex", "type": "uses", "weight": 0.7, "evidence": ["表现最好的 GPT-6.2 Astra in Codex"]},
+        {"source": "GPT-6.2 Astra", "target": "Gemini 4 Neon", "type": "compared_with", "weight": 0.6, "evidence": ["在各自厂商 harness 中运行的 19 个前沿模型里，表现最好的 GPT-6.2 Astra in Codex 平均恢复 80%"]}
+      ],
+      "metrics": [
+        {"name": "GPT-6.2 Astra in Codex 平均性能恢复率", "value": "80%"},
+        {"name": "解出题目数", "value": "42 题解出 30–31 题"},
+        {"name": "多数模型恢复区间", "value": "10%–38%"},
+        {"name": "Gemini 4 Neon 2 小时预算恢复率", "value": "从 25% 升到 83%"},
+        {"name": "网络参数上限", "value": "最多 2.3 亿参数"},
+        {"name": "注入 bug 触及权重上限", "value": "至多 3% 权重"}
+      ],
+      "why_it_matters": "编码代理开始把'读懂权重并直接编辑'当作修复手段，GPT-6.2 Astra 能恢复八成性能但多数模型只有两成，暴露前沿模型'看得见问题却改不稳'的韧性缺口，且该能力随迭代快速进步。"
+    },
+    {
+      "article_id": "2026-11-30-7",
+      "entities": [
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["Anthropic 计划本周发布一项据称\"完全由提示 Claude 得出\"的密码分析结果"]},
+        {"name": "Claude", "type": "model", "aliases": [], "confidence": 0.92, "evidence": ["完全由提示 Anthropic 的 Claude 得出"]},
+        {"name": "Nadim Kobeissi", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["密码学家 Nadim Kobeissi 透露"]},
+        {"name": "ML-KEM", "type": "topic", "aliases": [], "confidence": 0.9, "evidence": ["论文针对 ML-KEM、Falcon、ML-DSA 等小秩格基方案"]},
+        {"name": "Falcon", "type": "topic", "aliases": [], "confidence": 0.9, "evidence": ["论文针对 ML-KEM、Falcon、ML-DSA 等小秩格基方案"]},
+        {"name": "ML-DSA", "type": "topic", "aliases": [], "confidence": 0.9, "evidence": ["论文针对 ML-KEM、Falcon、ML-DSA 等小秩格基方案"]},
+        {"name": "Jack Cable", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["安全研究员 Jack Cable 公开了标题，并确认论文涵盖 ML-KEM、Falcon、ML-DSA 三套将成为未来标准的格基方案"]},
+        {"name": "Claude Mythos Preview", "type": "model", "aliases": [], "confidence": 0.88, "evidence": ["其 Claude Mythos Preview 用约 60 小时把 NIST 后量子签名候选 HAWK 的等效密钥强度减半"]},
+        {"name": "HAWK", "type": "topic", "aliases": [], "confidence": 0.85, "evidence": ["NIST 后量子签名候选 HAWK"]},
+        {"name": "Yael Tauman Kalai", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["MIT 的 Yael Tauman Kalai 也指算法与当前所用参数无关"]},
+        {"name": "MIT", "type": "organization", "aliases": ["麻省理工学院"], "confidence": 0.85, "evidence": ["MIT 的 Yael Tauman Kalai"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "Anthropic 用提示 Claude 发现 ML-KEM、Falcon、ML-DSA 小秩格基方案在量子算法下的弱点",
+          "summary": "密码学家 Nadim Kobeissi 透露 Anthropic 计划本周发布据称完全由提示 Claude 得出的密码分析结果，论文针对 ML-KEM、Falcon、ML-DSA 等小秩格基方案表明它们在量子计算机下存在弱点。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "Claude", "type": "model", "role": "object"},
+            {"name": "Nadim Kobeissi", "type": "person", "role": "subject"},
+            {"name": "Jack Cable", "type": "person", "role": "subject"},
+            {"name": "ML-KEM", "type": "topic", "role": "object"},
+            {"name": "Falcon", "type": "topic", "role": "object"},
+            {"name": "ML-DSA", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["论文针对 ML-KEM、Falcon、ML-DSA 等小秩格基方案，表明它们在量子计算机下存在弱点"]
+        },
+        {
+          "type": "research",
+          "label": "Anthropic 此前用 Claude Mythos Preview 将 NIST 后量子签名候选 HAWK 等效密钥强度减半",
+          "summary": "Anthropic 曾在 7 月公布其 Claude Mythos Preview 用约 60 小时把 NIST 后量子签名候选 HAWK 的等效密钥强度减半，并提出对降轮 AES 的改进攻击。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "Claude Mythos Preview", "type": "model", "role": "object"},
+            {"name": "HAWK", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["其 Claude Mythos Preview 用约 60 小时把 NIST 后量子签名候选 HAWK 的等效密钥强度减半"]
+        },
+        {
+          "type": "research",
+          "label": "MIT 的 Yael Tauman Kalai 指新算法与当前所用参数无关但警示模型发现人类错失结构",
+          "summary": "MIT 的 Yael Tauman Kalai 指出算法与当前所用参数无关，但警示当 AI 自主完成文献梳理、数学推理与端到端验证并在短时间内找到人类数十年来错失的密码结构时值得担忧。",
+          "participants": [
+            {"name": "Yael Tauman Kalai", "type": "person", "role": "subject"},
+            {"name": "MIT", "type": "organization", "role": "subject"},
+            {"name": "Claude", "type": "model", "role": "object"}
+          ],
+          "evidence": ["MIT 的 Yael Tauman Kalai 也指算法与当前所用参数无关"]
+        }
+      ],
+      "relations": [
+        {"source": "Claude", "target": "Anthropic", "type": "developed_by", "weight": 0.85, "evidence": ["Anthropic 计划本周发布一项据称\"完全由提示 Claude 得出\"的密码分析结果"]},
+        {"source": "Claude Mythos Preview", "target": "Anthropic", "type": "developed_by", "weight": 0.8, "evidence": ["其 Claude Mythos Preview 用约 60 小时把 NIST 后量子签名候选 HAWK 的等效密钥强度减半"]},
+        {"source": "Yael Tauman Kalai", "target": "MIT", "type": "affiliated_with", "weight": 0.8, "evidence": ["MIT 的 Yael Tauman Kalai"]}
+      ],
+      "metrics": [
+        {"name": "Claude Mythos Preview 用时", "value": "约 60 小时"},
+        {"name": "HAWK 等效密钥强度变化", "value": "减半"},
+        {"name": "人类反复尝试时长", "value": "约 30 年"}
+      ],
+      "why_it_matters": "Anthropic 用 Claude 独立完成文献梳理、数学推理与端到端验证，在人类约 30 年无果的领域找到密码结构，智能体自主研究首次直接威胁后量子标准迁移的审查节奏，即便当前参数不受影响。"
+    },
+    {
+      "article_id": "2026-11-30-8",
+      "entities": [
+        {"name": "Nuvacore", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["Nuvacore 完成超 2 亿美元 A 轮，Coatue 领投、Arm 战略参投，估值逾 22 亿美元"]},
+        {"name": "Coatue", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["本轮由 Coatue 领投"]},
+        {"name": "Arm", "type": "company", "aliases": [], "confidence": 0.88, "evidence": ["Arm 战略参投"]},
+        {"name": "Gerard Williams III", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["创始人是 Gerard Williams III、John Bruno 与 Ram Srinivasan"]},
+        {"name": "John Bruno", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["创始人是 Gerard Williams III、John Bruno 与 Ram Srinivasan"]},
+        {"name": "Ram Srinivasan", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["创始人是 Gerard Williams III、John Bruno 与 Ram Srinivasan"]},
+        {"name": "Nuvia", "type": "company", "aliases": [], "confidence": 0.88, "evidence": ["三人此前创立的 Nuvia 于 2021 年以 14 亿美元卖给高通"]},
+        {"name": "高通", "type": "company", "aliases": ["Qualcomm"], "confidence": 0.85, "evidence": ["以 14 亿美元卖给高通"]},
+        {"name": "WarpCore", "type": "topic", "aliases": [], "confidence": 0.8, "evidence": ["其 WarpCore 技术"]},
+        {"name": "红杉", "type": "organization", "aliases": ["红杉资本", "Sequoia"], "confidence": 0.85, "evidence": ["种子轮由红杉领投"]},
+        {"name": "Thomas Laffont", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["其联合创始人 Thomas Laffont 罕见地加入董事会"]},
+        {"name": "AMD", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["这与 AMD 近几个月的叙事一致"]},
+        {"name": "Intel", "type": "company", "aliases": [], "confidence": 0.82, "evidence": ["直接对抗 Intel 与 Arm 的胜算仍需验证"]}
+      ],
+      "events": [
+        {
+          "type": "funding",
+          "label": "Nuvacore 完成超 2 亿美元 A 轮估值 22 亿美元，Coatue 领投 Arm 参投",
+          "summary": "Nuvacore 完成超 2 亿美元 A 轮，Coatue 领投、Arm 战略参投、红杉领投种子轮，估值逾 22 亿美元，创始人为前 Nuvia 团队 Gerard Williams III、John Bruno 与 Ram Srinivasan。",
+          "participants": [
+            {"name": "Nuvacore", "type": "company", "role": "subject"},
+            {"name": "Coatue", "type": "organization", "role": "funder"},
+            {"name": "Arm", "type": "company", "role": "funder"},
+            {"name": "红杉", "type": "organization", "role": "funder"},
+            {"name": "Gerard Williams III", "type": "person", "role": "subject"},
+            {"name": "John Bruno", "type": "person", "role": "subject"},
+            {"name": "Ram Srinivasan", "type": "person", "role": "subject"}
+          ],
+          "evidence": ["Nuvacore 完成超 2 亿美元 A 轮，Coatue 领投、Arm 战略参投，估值逾 22 亿美元"]
+        },
+        {
+          "type": "trend",
+          "label": "Nuvacore 与 AMD 都认为 agentic 工作负载把推理需求拉回通用 CPU",
+          "summary": "Nuvacore 核心判断是智能体化工作负载正把推理需求拉回通用 CPU，这与 AMD 近几个月认为 agentic 工作流真正瓶颈在 CPU 侧的叙事一致。",
+          "participants": [
+            {"name": "Nuvacore", "type": "company", "role": "subject"},
+            {"name": "AMD", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["这与 AMD 近几个月的叙事一致"]
+        },
+        {
+          "type": "funding",
+          "label": "Coatue 联合创始人 Thomas Laffont 罕见加入 Nuvacore 董事会",
+          "summary": "本轮由 Coatue 领投，其联合创始人 Thomas Laffont 罕见地加入董事会，打破 Coatue 近年不领投早期轮的惯例。",
+          "participants": [
+            {"name": "Coatue", "type": "organization", "role": "subject"},
+            {"name": "Thomas Laffont", "type": "person", "role": "subject"},
+            {"name": "Nuvacore", "type": "company", "role": "object"}
+          ],
+          "evidence": ["本轮由 Coatue 领投（其联合创始人 Thomas Laffont 罕见地加入董事会）"]
+        }
+      ],
+      "relations": [
+        {"source": "Gerard Williams III", "target": "Nuvacore", "type": "affiliated_with", "weight": 0.85, "evidence": ["创始人是 Gerard Williams III、John Bruno 与 Ram Srinivasan"]},
+        {"source": "John Bruno", "target": "Nuvacore", "type": "affiliated_with", "weight": 0.85, "evidence": ["创始人是 Gerard Williams III、John Bruno 与 Ram Srinivasan"]},
+        {"source": "Ram Srinivasan", "target": "Nuvacore", "type": "affiliated_with", "weight": 0.85, "evidence": ["创始人是 Gerard Williams III、John Bruno 与 Ram Srinivasan"]},
+        {"source": "Coatue", "target": "Nuvacore", "type": "invests_in", "weight": 0.8, "evidence": ["本轮由 Coatue 领投"]},
+        {"source": "Arm", "target": "Nuvacore", "type": "invests_in", "weight": 0.75, "evidence": ["Arm 战略参投"]},
+        {"source": "红杉", "target": "Nuvacore", "type": "invests_in", "weight": 0.7, "evidence": ["种子轮由红杉领投"]},
+        {"source": "Gerard Williams III", "target": "Nuvia", "type": "affiliated_with", "weight": 0.7, "evidence": ["三人此前创立的 Nuvia 于 2021 年以 14 亿美元卖给高通"]},
+        {"source": "高通", "target": "Nuvia", "type": "acquires", "weight": 0.7, "evidence": ["三人此前创立的 Nuvia 于 2021 年以 14 亿美元卖给高通"]},
+        {"source": "WarpCore", "target": "Nuvacore", "type": "developed_by", "weight": 0.65, "evidence": ["其 WarpCore 技术"]},
+        {"source": "Nuvacore", "target": "Intel", "type": "competes_with", "weight": 0.6, "evidence": ["直接对抗 Intel 与 Arm 的胜算仍需验证"]},
+        {"source": "Nuvacore", "target": "Arm", "type": "competes_with", "weight": 0.6, "evidence": ["直接对抗 Intel 与 Arm 的胜算仍需验证"]}
+      ],
+      "metrics": [
+        {"name": "A 轮融资额", "value": "超 2 亿美元"},
+        {"name": "估值", "value": "逾 22 亿美元"},
+        {"name": "Nuvia 收购价", "value": "14 亿美元（2021 年卖给高通）"},
+        {"name": "员工规模", "value": "约 140 名"}
+      ],
+      "why_it_matters": "资本把 2.2 亿美元押在'智能体会把推理负载拉回通用 CPU'的判断上，通用 CPU 从配角重新变成数据中心算力的卡位点并与 AMD 叙事共振，但产品几年后才落地、直接对抗 Intel 与 Arm 的胜算尚未验证。"
+    },
+    {
+      "article_id": "2026-11-30-9",
+      "entities": [
+        {"name": "FBI", "type": "organization", "aliases": ["联邦调查局"], "confidence": 0.92, "evidence": ["FBI 启动一项面向企业、地方政府与公用事业的防御项目"]},
+        {"name": "特朗普政府", "type": "organization", "aliases": ["Trump 政府"], "confidence": 0.85, "evidence": ["这是特朗普政府\"全国一盘棋\"保护关键部门与公用事业的努力的一部分"]},
+        {"name": "Artex", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["开源的 Artex、Cairn 等渗透框架"]},
+        {"name": "Cairn", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["开源的 Artex、Cairn 等渗透框架"]},
+        {"name": "NCSC", "type": "organization", "aliases": ["英国国家网络安全中心"], "confidence": 0.85, "evidence": ["英国国家网络安全中心（NCSC）就警告全球将出现\"前所未见的网络事件增长\""]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.85, "evidence": ["当天 OpenAI、Anthropic 的提案可作注脚"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["当天 OpenAI、Anthropic 的提案可作注脚"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "FBI 启动帮助企业、地方政府与公用事业防御 AI 驱动网络攻击的新项目",
+          "summary": "FBI 启动一项面向企业、地方政府与公用事业的防御项目，应对 AI 放大后强度与规模显著上升的网络威胁，是特朗普政府全国一盘棋保护关键部门与公用事业的努力的一部分。",
+          "participants": [
+            {"name": "FBI", "type": "organization", "role": "subject"},
+            {"name": "特朗普政府", "type": "organization", "role": "subject"}
+          ],
+          "evidence": ["FBI 启动一项面向企业、地方政府与公用事业的防御项目", "这是特朗普政府\"全国一盘棋\"保护关键部门与公用事业的努力的一部分"]
+        },
+        {
+          "type": "security",
+          "label": "开源的 Artex、Cairn 等渗透框架让攻击者规模化利用安全欠账",
+          "summary": "AI 化攻击工具如开源的 Artex、Cairn 等渗透框架让攻击者能用简单缺陷以极高速度规模化利用多年积累的安全欠账，此前英国 NCSC 警告全球将出现前所未见的网络事件增长。",
+          "participants": [
+            {"name": "Artex", "type": "tool", "role": "object"},
+            {"name": "Cairn", "type": "tool", "role": "object"},
+            {"name": "NCSC", "type": "organization", "role": "subject"},
+            {"name": "FBI", "type": "organization", "role": "subject"}
+          ],
+          "evidence": ["开源的 Artex、Cairn 等渗透框架", "英国国家网络安全中心（NCSC）就警告全球将出现\"前所未见的网络事件增长\""]
+        },
+        {
+          "type": "policy",
+          "label": "美国同时推进以 AI 防御 AI 与为国产前沿模型立法设限的双轨",
+          "summary": "文章点出结构性张力：美国正同时推进以 AI 防御 AI 与为国产前沿模型立法设限，当天 OpenAI、Anthropic 的提案可作注脚，民调与行业讨论中多数声音把 AI 定性为威胁的主要放大器。",
+          "participants": [
+            {"name": "特朗普政府", "type": "organization", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "object"},
+            {"name": "Anthropic", "type": "company", "role": "object"}
+          ],
+          "evidence": ["美国正同时推进\"以 AI 防御 AI\"与\"为国产前沿模型立法设限\"", "当天 OpenAI、Anthropic 的提案可作注脚"]
+        }
+      ],
+      "relations": [
+        {"source": "FBI", "target": "特朗普政府", "type": "part_of", "weight": 0.7, "evidence": ["这是特朗普政府\"全国一盘棋\"保护关键部门与公用事业的努力的一部分"]},
+        {"source": "特朗普政府", "target": "OpenAI", "type": "regulates", "weight": 0.45, "evidence": ["美国正同时推进\"以 AI 防御 AI\"与\"为国产前沿模型立法设限\""]},
+        {"source": "特朗普政府", "target": "Anthropic", "type": "regulates", "weight": 0.45, "evidence": ["美国正同时推进\"以 AI 防御 AI\"与\"为国产前沿模型立法设限\""]}
+      ],
+      "metrics": [],
+      "why_it_matters": "FBI 启动全政府式关键基础设施防御项目，与当天为前沿模型立法设限的提案形成'既要加速又要设限'的双轨，说明美国把 AI 攻击升格为国家威胁最高优先级，而防御重心落在最缺安全团队的地方政府与公用事业。"
+    },
+    {
+      "article_id": "2026-11-30-10",
+      "entities": [
+        {"name": "安迪·伯纳姆", "type": "person", "aliases": ["伯纳姆", "Andy Burnham"], "confidence": 0.92, "evidence": ["英国首相安迪·伯纳姆向议员证实"]},
+        {"name": "就业与养老金部", "type": "organization", "aliases": ["DWP"], "confidence": 0.9, "evidence": ["针对就业与养老金部（DWP）的入侵\"是一次严重事件\""]},
+        {"name": "NCSC", "type": "organization", "aliases": ["英国国家网络安全中心"], "confidence": 0.88, "evidence": ["政府与 NCSC 仍在联合调查"]},
+        {"name": "Artex", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["Artex、Cairn 等开源 AI 工具正借助弱口令等简单缺陷"]},
+        {"name": "Cairn", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["Artex、Cairn 等开源 AI 工具正借助弱口令等简单缺陷"]},
+        {"name": "递归自我改进", "type": "topic", "aliases": ["RSI"], "confidence": 0.88, "evidence": ["点名警告递归自我改进（RSI）"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.85, "evidence": ["这与 OpenAI、Anthropic 同一天对能力上限与自我改进的公开表态"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["这与 OpenAI、Anthropic 同一天对能力上限与自我改进的公开表态"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "英国首相安迪·伯纳姆证实就业与养老金部遭 AI 增强网络攻击",
+          "summary": "英国首相安迪·伯纳姆向议员证实上周锁死福利与养老金系统的攻击由 AI 工具促成，政府与 NCSC 仍在联合调查，DWP 主动下线多项在线服务但称无客户数据丢失。",
+          "participants": [
+            {"name": "安迪·伯纳姆", "type": "person", "role": "subject"},
+            {"name": "就业与养老金部", "type": "organization", "role": "object"},
+            {"name": "NCSC", "type": "organization", "role": "subject"}
+          ],
+          "evidence": ["英国首相安迪·伯纳姆向议员证实", "针对就业与养老金部（DWP）的入侵\"是一次严重事件\""]
+        },
+        {
+          "type": "security",
+          "label": "英国网络安全部门警告 Artex、Cairn 等开源 AI 工具正规模化利用安全欠账",
+          "summary": "英国网络安全部门警告 Artex、Cairn 等开源 AI 攻击工具正借助弱口令等简单缺陷规模化利用数十年的糟糕安全实践，与 DWP 攻击以速度换取隐蔽的特征吻合，使防御与缓解极为棘手。",
+          "participants": [
+            {"name": "Artex", "type": "tool", "role": "object"},
+            {"name": "Cairn", "type": "tool", "role": "object"},
+            {"name": "就业与养老金部", "type": "organization", "role": "object"},
+            {"name": "NCSC", "type": "organization", "role": "subject"}
+          ],
+          "evidence": ["Artex、Cairn 等开源 AI 工具正借助弱口令等简单缺陷，规模化利用\"数十年的糟糕安全实践\""]
+        },
+        {
+          "type": "policy",
+          "label": "伯纳姆呼吁在沙地上画线、人类必须始终掌控 AI 系统并点名递归自我改进",
+          "summary": "伯纳姆呼吁在沙地上画线、坚持人类必须始终掌控 AI 系统，并点名警告递归自我改进（RSI）为 AI 构建自身而不受人类控制的危险拐点。",
+          "participants": [
+            {"name": "安迪·伯纳姆", "type": "person", "role": "subject"},
+            {"name": "递归自我改进", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["他呼吁\"在沙地上画线\"，坚持\"人类必须始终掌控 AI 系统\"，并点名警告递归自我改进（RSI）"]
+        },
+        {
+          "type": "trend",
+          "label": "伯纳姆的 AI 安全表态与 OpenAI、Anthropic 同日能力上限主张同频",
+          "summary": "伯纳姆的声明与当天行业风向紧密呼应，与 OpenAI、Anthropic 同一天对能力上限与自我改进的公开表态构成政界与产业界罕见的同频。",
+          "participants": [
+            {"name": "安迪·伯纳姆", "type": "person", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "object"},
+            {"name": "Anthropic", "type": "company", "role": "object"}
+          ],
+          "evidence": ["这与 OpenAI、Anthropic 同一天对能力上限与自我改进的公开表态，构成政界与产业界罕见的同频"]
+        }
+      ],
+      "relations": [
+        {"source": "安迪·伯纳姆", "target": "就业与养老金部", "type": "oversees", "weight": 0.55, "evidence": ["英国首相安迪·伯纳姆向议员证实", "针对就业与养老金部（DWP）的入侵\"是一次严重事件\""]},
+        {"source": "NCSC", "target": "就业与养老金部", "type": "partners_with", "weight": 0.6, "evidence": ["政府与 NCSC 仍在联合调查"]}
+      ],
+      "metrics": [
+        {"name": "攻击发现时间", "value": "上周四"}
+      ],
+      "why_it_matters": "英国首相公开证实福利部门被 AI 增强攻击并把递归自我改进点名为主权级威胁，政界第一次与 OpenAI、Anthropic 同一天对齐'人类必须始终掌控 AI'的底线，RSI 从技术议题升格为国家议程中心。"
+    },
+    {
+      "article_id": "2026-11-30-11",
+      "entities": [
+        {"name": "Hugging Face", "type": "organization", "aliases": ["HuggingFace", "HF"], "confidence": 0.92, "evidence": ["Hugging Face 秋季报告显示"]},
+        {"name": "Model Context Protocol", "type": "topic", "aliases": ["MCP"], "confidence": 0.9, "evidence": ["agent、工具与 Model Context Protocol（MCP）相关工程约占 20%"]},
+        {"name": "Claude Code", "type": "tool", "aliases": [], "confidence": 0.88, "evidence": ["Claude Code、Codex 等 harness 已显著推动 Hub 上的代理流量"]},
+        {"name": "Codex", "type": "tool", "aliases": [], "confidence": 0.88, "evidence": ["Claude Code、Codex 等 harness 已显著推动 Hub 上的代理流量"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "Hugging Face 秋季报告称 agent 工具 MCP 占新增 Spaces 约 20%",
+          "summary": "报告显示 2026 年 1–9 月可分类新增公开 Spaces 中 agent、工具与 Model Context Protocol（MCP）相关工程约占 20%，较 2024 年同期仅 3%大幅跃升，编码代理正在成为 Hub 的一等公民。",
+          "participants": [
+            {"name": "Hugging Face", "type": "organization", "role": "subject"},
+            {"name": "Model Context Protocol", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["agent、工具与 Model Context Protocol（MCP）相关工程约占 20%", "2024 年同期仅 3%"]
+        },
+        {
+          "type": "trend",
+          "label": "Claude Code、Codex 等编码代理 harness 推动 Hub 上代理创建的 Spaces 数量翻倍",
+          "summary": "9 月约每 7 个新仓库中就有 1 个来自标记为代理的客户端，代理创建 Spaces 数量从 4 月约 3000 个翻倍到 9 月约 6500 个，Claude Code、Codex 等 harness 已显著推动 Hub 上的代理流量。",
+          "participants": [
+            {"name": "Hugging Face", "type": "organization", "role": "subject"},
+            {"name": "Claude Code", "type": "tool", "role": "subject"},
+            {"name": "Codex", "type": "tool", "role": "subject"}
+          ],
+          "evidence": ["代理创建的 Spaces 数量从 4 月约 3000 个翻倍到 9 月的约 6500 个", "Claude Code、Codex 等 harness 已显著推动 Hub 上的代理流量"]
+        }
+      ],
+      "relations": [
+        {"source": "Claude Code", "target": "Hugging Face", "type": "uses", "weight": 0.7, "evidence": ["这类工作流依赖 Hugging Face 的 MCP 服务器与 Skills 等基础设施"]},
+        {"source": "Codex", "target": "Hugging Face", "type": "uses", "weight": 0.7, "evidence": ["这类工作流依赖 Hugging Face 的 MCP 服务器与 Skills 等基础设施"]},
+        {"source": "Hugging Face", "target": "Model Context Protocol", "type": "integrates", "weight": 0.65, "evidence": ["依赖 Hugging Face 的 MCP 服务器与 Skills 等基础设施"]}
+      ],
+      "metrics": [
+        {"name": "agent/MCP 占新增 Spaces 比例", "value": "约 20%（2024 年同期 3%）"},
+        {"name": "数据文档搜索类占比", "value": "16%"},
+        {"name": "开发者工具训练评测占比", "value": "15%"},
+        {"name": "创意类访问流量占比", "value": "约 45%（仅占约 16% Spaces 数）"},
+        {"name": "代理创建 Spaces 数", "value": "4 月约 3000 个 → 9 月约 6500 个"}
+      ],
+      "why_it_matters": "开源生态的资源重心从'发模型'转向'构造机器可读接口与 MCP 协议'，谁先让 agent 零摩擦接入生态就在开发者管线里占据入口，HF 用数据把代理基建确立为新的竞争焦点。"
+    },
+    {
+      "article_id": "2026-11-30-12",
+      "entities": [
+        {"name": "美国能源部", "type": "organization", "aliases": ["DOE"], "confidence": 0.92, "evidence": ["美国能源部公布\"Genesis 使命\"首年成果"]},
+        {"name": "Genesis 使命", "type": "policy", "aliases": [], "confidence": 0.9, "evidence": ["Genesis 使命由特朗普 2025 年 11 月的行政令发起"]},
+        {"name": "特朗普", "type": "person", "aliases": ["Trump"], "confidence": 0.85, "evidence": ["Genesis 使命由特朗普 2025 年 11 月的行政令发起"]},
+        {"name": "Lux", "type": "hardware", "aliases": ["Genesis SI 超算 Lux"], "confidence": 0.9, "evidence": ["DOE 上线了首台 Genesis SI 超算 Lux（橡树岭国家实验室）"]},
+        {"name": "AMD", "type": "company", "aliases": [], "confidence": 0.88, "evidence": ["由超 4000 块 AMD Instinct MI355X GPU 驱动"]},
+        {"name": "Instinct MI355X", "type": "hardware", "aliases": ["AMD Instinct MI355X"], "confidence": 0.88, "evidence": ["由超 4000 块 AMD Instinct MI355X GPU 驱动"]},
+        {"name": "爱达荷国家实验室", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["爱达荷国家实验室牵头的\"Prometheus\"（超级智能贯穿核电全生命周期）"]},
+        {"name": "布鲁克海文国家实验室", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["布鲁克海文的\"GridFM 2.0\"（24 小时内模拟最多 10 亿个电网场景）"]},
+        {"name": "橡树岭国家实验室", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["首台 Genesis SI 超算 Lux（橡树岭国家实验室）"]},
+        {"name": "Darío Gil", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["DOE 科学与副部长 Darío Gil 强调"]},
+        {"name": "Prometheus", "type": "topic", "aliases": [], "confidence": 0.8, "evidence": ["爱达荷国家实验室牵头的\"Prometheus\"（超级智能贯穿核电全生命周期）"]},
+        {"name": "GridFM 2.0", "type": "model", "aliases": [], "confidence": 0.8, "evidence": ["布鲁克海文的\"GridFM 2.0\"（24 小时内模拟最多 10 亿个电网场景）"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "DOE 公布 Genesis 使命首年落地 297 个 AI 科学项目",
+          "summary": "Genesis 使命由特朗普 2025 年 11 月的行政令发起，首年落地 33 项国家科学与技术挑战、297 个研究项目覆盖 50 州 369 家机构、25 亿美元合作算力。",
+          "participants": [
+            {"name": "美国能源部", "type": "organization", "role": "subject"},
+            {"name": "Genesis 使命", "type": "policy", "role": "object"},
+            {"name": "特朗普", "type": "person", "role": "subject"}
+          ],
+          "evidence": ["Genesis 使命由特朗普 2025 年 11 月的行政令发起", "33 项国家科学与技术挑战、297 个研究项目（覆盖 50 州 369 家机构）、25 亿美元合作算力"]
+        },
+        {
+          "type": "infra",
+          "label": "DOE 上线首台 Genesis SI 超算 Lux 由超 4000 块 AMD Instinct MI355X GPU 驱动",
+          "summary": "DOE 在橡树岭国家实验室上线首台 Genesis SI 超算 Lux，由超 4000 块 AMD Instinct MI355X GPU 驱动，以 220.79 petaflops 位列 TOP500 第 14 名，用于加速 SI 驱动的科学发现。",
+          "participants": [
+            {"name": "美国能源部", "type": "organization", "role": "subject"},
+            {"name": "Lux", "type": "hardware", "role": "object"},
+            {"name": "AMD", "type": "company", "role": "partner"},
+            {"name": "Instinct MI355X", "type": "hardware", "role": "object"},
+            {"name": "橡树岭国家实验室", "type": "organization", "role": "object"}
+          ],
+          "evidence": ["DOE 上线了首台 Genesis SI 超算 Lux（橡树岭国家实验室）：由超 4000 块 AMD Instinct MI355X GPU 驱动"]
+        },
+        {
+          "type": "research",
+          "label": "代表性项目 Prometheus 与 GridFM 2.0 入选 Genesis 二期项目",
+          "summary": "代表性项目包括爱达荷国家实验室牵头的 Prometheus（超级智能贯穿核电全生命周期）、布鲁克海文的 GridFM 2.0（24 小时内模拟最多 10 亿个电网场景），以及 12 项新入选的二期项目。",
+          "participants": [
+            {"name": "美国能源部", "type": "organization", "role": "subject"},
+            {"name": "Prometheus", "type": "topic", "role": "object"},
+            {"name": "GridFM 2.0", "type": "model", "role": "object"},
+            {"name": "爱达荷国家实验室", "type": "organization", "role": "subject"},
+            {"name": "布鲁克海文国家实验室", "type": "organization", "role": "subject"}
+          ],
+          "evidence": ["爱达荷国家实验室牵头的\"Prometheus\"（超级智能贯穿核电全生命周期）", "布鲁克海文的\"GridFM 2.0\"（24 小时内模拟最多 10 亿个电网场景）"]
+        }
+      ],
+      "relations": [
+        {"source": "Lux", "target": "美国能源部", "type": "developed_by", "weight": 0.8, "evidence": ["DOE 上线了首台 Genesis SI 超算 Lux（橡树岭国家实验室）"]},
+        {"source": "Lux", "target": "AMD", "type": "uses", "weight": 0.75, "evidence": ["由超 4000 块 AMD Instinct MI355X GPU 驱动"]},
+        {"source": "Instinct MI355X", "target": "AMD", "type": "developed_by", "weight": 0.7, "evidence": ["由超 4000 块 AMD Instinct MI355X GPU 驱动"]},
+        {"source": "Darío Gil", "target": "美国能源部", "type": "affiliated_with", "weight": 0.75, "evidence": ["DOE 科学与副部长 Darío Gil 强调"]},
+        {"source": "Prometheus", "target": "爱达荷国家实验室", "type": "led_by", "weight": 0.75, "evidence": ["爱达荷国家实验室牵头的\"Prometheus\"（超级智能贯穿核电全生命周期）"]},
+        {"source": "GridFM 2.0", "target": "布鲁克海文国家实验室", "type": "led_by", "weight": 0.75, "evidence": ["布鲁克海文的\"GridFM 2.0\"（24 小时内模拟最多 10 亿个电网场景）"]}
+      ],
+      "metrics": [
+        {"name": "国家科学与技术挑战数", "value": "33 项（初 26 项）"},
+        {"name": "研究项目数", "value": "297 个"},
+        {"name": "覆盖机构数", "value": "50 州 369 家机构"},
+        {"name": "合作算力金额", "value": "25 亿美元"},
+        {"name": "Lux 算力", "value": "220.79 petaflops（TOP500 第 14 名）"},
+        {"name": "GPU 数量", "value": "超 4000 块 AMD Instinct MI355X"},
+        {"name": "优先科学数据集识别数", "value": "190 个（横跨 14 个联邦机构）"},
+        {"name": "自主科学测试台投入", "value": "3000 万美元"}
+      ],
+      "why_it_matters": "DOE 把 297 个项目、首台 SI 超算与 25 亿美元算力打包为联邦级算力共享，目标让国家实验室与大学不依赖产业界也能带头前沿研究，算力稀缺不再抑制科学进步，联邦成为开放权重模型的主导供给方。"
+    },
+    {
+      "article_id": "2026-11-30-13",
+      "entities": [
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.9, "evidence": ["Google 宣布新增一项设置，让用户可在保留搜索、地图、购物等\"Search Services History\"活动的同时"]},
+        {"name": "Search Services History", "type": "product", "aliases": [], "confidence": 0.88, "evidence": ["保留搜索、地图、购物等\"Search Services History\"活动"]},
+        {"name": "Gemini", "type": "product", "aliases": ["Gemini 应用"], "confidence": 0.85, "evidence": ["在日常使用 Gemini 应用或 AI 概览时，模型读取当下输入的查询"]},
+        {"name": "Google 搜索", "type": "product", "aliases": ["Search"], "confidence": 0.85, "evidence": ["覆盖 Google 搜索、地图与购物等服务中未来的活动"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "Google 新增 Search Services History 开关让未来活动退出生成式 AI 训练",
+          "summary": "Google 宣布新增一项设置，让用户可在保留搜索、地图、购物等 Search Services History 活动的同时，对未来活动选择退出用于生成式 AI 训练，该控制未来数月全球上线。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Search Services History", "type": "product", "role": "object"}
+          ],
+          "evidence": ["Google 宣布新增一项设置，让用户可在保留搜索、地图、购物等\"Search Services History\"活动的同时", "对未来活动选择退出用于生成式 AI 训练"]
+        },
+        {
+          "type": "policy",
+          "label": "Google 把保存历史做个性化与用于训练生成式模型两种用途解耦",
+          "summary": "新开关把保存历史做个性化与用于训练生成式模型两种用途解耦，回应 2026 年年中 Google 悄然将搜索服务上传内容默认纳入 AI 训练引发的隐私争议。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Search Services History", "type": "product", "role": "object"}
+          ],
+          "evidence": ["新开关把\"保存历史做个性化\"与\"用于训练生成式模型\"两种用途解耦"]
+        },
+        {
+          "type": "policy",
+          "label": "Google 提示退出训练不阻止 Gemini 应用读取当下输入查询",
+          "summary": "官方提示退出该训练选项并不自动阻止用户在日常使用 Gemini 应用或 AI 概览时，模型读取当下输入的查询，政策与产品团队需评估默认值与解耦粒度是否落到实处。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Gemini", "type": "product", "role": "object"}
+          ],
+          "evidence": ["退出该训练选项，并不自动阻止用户在日常使用 Gemini 应用或 AI 概览时，模型读取当下输入的查询"]
+        }
+      ],
+      "relations": [
+        {"source": "Search Services History", "target": "Google", "type": "developed_by", "weight": 0.8, "evidence": ["Google 宣布新增一项设置，让用户可在保留搜索、地图、购物等\"Search Services History\"活动的同时"]},
+        {"source": "Gemini", "target": "Google", "type": "developed_by", "weight": 0.8, "evidence": ["在日常使用 Gemini 应用或 AI 概览时"]},
+        {"source": "Google 搜索", "target": "Google", "type": "developed_by", "weight": 0.75, "evidence": ["覆盖 Google 搜索、地图与购物等服务中未来的活动"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "Google 把'个性化'与'AI 训练'两种数据用途解耦成独立开关，回应上半年'借隐私外衣扩张默认训练'的争议，给行业划出一道平台端到端分开治理数据用途的分界线。"
+    }
+  ]
+}

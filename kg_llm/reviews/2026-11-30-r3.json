@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-30",
+  "round": 3,
+  "verdict": "revise",
+  "quality_score": 80,
+  "summary": "整体抽取覆盖与证据质量高，但存在若干语义方向/类型错误：最严重的是阿莫代伊被记为「拥护」递归自我改进（实为警告并主张立法限制），以及把政府泛化的前沿模型立法误记为对 OpenAI/Anthropic 的直接监管；另有个别事件切分不当与实体遗漏。确定性审计只测结构，测不出这些语义反转，需要修订后再发。",
+  "findings": [
+    {
+      "article_id": "2026-11-30-1",
+      "severity": "high",
+      "problem": "关系 '阿莫代伊 --advocates--> 递归自我改进' 类型与语义相反。原文阿莫代伊是点名警告 full RSI 极其危险，并���张立法对能力显著增强的前沿模型施加 60–90 天等待期来限制它，绝非拥护 RSI。写成 advocates 会让图谱读出「阿莫代伊主张递归自我改进」这一与事实相反的结论。",
+      "fix": "删除该 advocates 关系，改为用事件承载其立场（如 '阿莫代伊呼吁立法对递归自我改进（RSI）设置 60–90 天速限'，类型 policy）；若保留关系，将类型改为 opposes 或 warns_about，target 仍是 递归自我改进。"
+    },
+    {
+      "article_id": "2026-11-30-9",
+      "severity": "medium",
+      "problem": "两条关系 '特朗普政府 --regulates--> OpenAI' 与 '特朗普政府 --regulates--> Anthropic' 含义走样且证据不足。原文是说美国正同时推进以 AI 防御 AI 与为国产前沿模型立法设限，而当天 OpenAI、Anthropic 的提案是这两家公司自己发布的、面向政府呼吁的自愿能力上限主张，政府并未直接对这两家公司施加监管。regulates 关系把『公司向政府提议』读成了『政府监管公司』。",
+      "fix": "删除这两条 regulates 关系，或将其改为不含这两家公司的表述（例如以事件/趋势承载『美国为国产前沿模型立法设限与业界自愿设限主张并存』），不要在 特朗普政府 与 OpenAI/Anthropic 之间建立直接 regulates 关系。"
+    },
+    {
+      "article_id": "2026-11-30-8",
+      "severity": "medium",
+      "problem": "funding 事件切分不当，把不同轮次融资混入同一事件：事件 label 与 summary 描述的是 A 轮（Coatue 领投、Arm 参投、估值超 22 亿美元），但 participants 却包含 红杉 并标注为 funder——红杉领投的是种子轮而非 A 轮，被并进 A 轮事件会误导图谱。entities 中 红杉 type 也标成 organization（应归类为投资机构/firm）。",
+      "fix": "将种子轮与 A 轮拆成两个��立 funding 事件（或至少在 A 轮事件中移除 红杉），红杉——invests_in-->Nuvacore 关系单独挂在种子轮事件；把 红杉 的 type 从 organization 改为 company/投资机构。"
+    },
+    {
+      "article_id": "2026-11-30-5",
+      "severity": "medium",
+      "problem": "关系 'PocketRL --built_on--> RLVR' 类型用错：RLVR（基于可验证奖励的强化学习）是 PocketRL 所实现/应用于其中的训练范式，不是被「构建于其上的底层组件」。built_on 暗示 RLVR 是 PocketRL 依赖的基座，语义不清。",
+      "fix": "将该关系改为 'PocketRL --implements--> RLVR' 或 'PocketRL --applies_to--> RLVR'，或在 summary 中以『PocketRL 是一套低内存 RLVR 训练代码库』说明，不建立 built_on 这类上下位关系。"
+    },
+    {
+      "article_id": "2026-11-30-2",
+      "severity": "medium",
+      "problem": "实体遗漏：原文 detail 中规划模型的可选项明确列出 Carbon/Argon/Claude Opus 5.5，但抽取只抽了 Carbon 与 Claude Opus 5.5，漏掉 Argon。同时关系 'Orchestrator --uses--> Claude Opus 5.5' 的单条证据『也可选 Carbon/Argon/Claude Opus 5.5』把同句的 Argon 一并忽略了。",
+      "fix": "补抽 'Argon' 为 type model（aliases 可含 Argon 对应全名），并相应补齐 Orchestrator 的可选规划模型关系（Carbon、Argon、Claude Opus 5.5 三者的 uses 关系证据都指向同一句）。"
+    }
+  ],
+  "lessons": [
+    "人物对某议题的表态关系方向要对准立场：当人物是警告、反对并主张立法限制某技术（如递归自我改进）时，不要用 advocates 指向该技术本身，应使用 opposes/warns_about 或以『呼吁立法限制』作为 policy 事件。",
+    "同一主体在不同轮次的同类融资（如种子轮与 A 轮）必须拆成独立事件，并让各轮次投资方只在对应事件中出现，避免把不同轮次的投资人错误并进同一 funding 事件。",
+    "不要把公司主动向政府提出的自愿能力上限主张，记为政府对该公司的 regulates 监管关系；区分『公司向政府提议』与『政府监管公司』两种方向的语义。"
+  ]
+}
