@@ -1,0 +1,983 @@
+{
+  "date": "2026-12-01",
+  "articles": [
+    {
+      "article_id": "2026-12-01-0",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.92, "evidence": ["SemiAnalysis 对 OpenAI 上个月发起的 Hugging Face 自主攻击 swarm 做了端到端测算"]},
+        {"name": "Hugging Face", "type": "organization", "aliases": ["HuggingFace", "HF"], "confidence": 0.9, "evidence": ["对 OpenAI 上个月发起的 Hugging Face 自主攻击 swarm 做了端到端测算"]},
+        {"name": "Binance", "type": "company", "aliases": [], "confidence": 0.88, "evidence": ["Binance 损失 63.4 亿美元资产"]},
+        {"name": "Microsoft", "type": "company", "aliases": ["微软"], "confidence": 0.88, "evidence": ["微软 365 发生全球性宕机"]},
+        {"name": "FAA", "type": "organization", "aliases": ["美国联邦航空管理局"], "confidence": 0.86, "evidence": ["FAA 因一次路由器升级触发地面停飞"]},
+        {"name": "美国空军", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["美国空军 Cloud One 遭入侵"]},
+        {"name": "NSA", "type": "organization", "aliases": ["美国国家安全局"], "confidence": 0.85, "evidence": ["NSA 升级期间宕机"]},
+        {"name": "OpenRouter", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["OpenRouter 甚至下线了 125 个未真正落实 ZDR（零数据保留）的端点"]},
+        {"name": "DeepSeek", "type": "company", "aliases": ["深度求索"], "confidence": 0.9, "evidence": ["DeepSeek 4.1 Flash 以每任务 0.88 美元拿到 16.7%"]},
+        {"name": "DeepSeek 4.1 Flash", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["DeepSeek 4.1 Flash 以每任务 0.88 美元拿到 16.7%"]},
+        {"name": "GDPx", "type": "benchmark", "aliases": ["GDPx 网络安全基准"], "confidence": 0.85, "evidence": ["在 GDPx 网络安全基准上"]},
+        {"name": "Steve Weis", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["Steve Weis 用 Claude 在一个低优先级 job（约 2000 张 H100）上分解了 RSA-896"]},
+        {"name": "Claude", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["Steve Weis 用 Claude 在一个低优先级 job（约 2000 张 H100）上分解了 RSA-896"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Anthropic 即将 IPO 后迎来首次重大披露"]},
+        {"name": "METR", "type": "organization", "aliases": [], "confidence": 0.86, "evidence": ["而 METR 事后排查日志就花了 40 万美元"]},
+        {"name": "RSA-896", "type": "topic", "aliases": ["896 位 RSA"], "confidence": 0.88, "evidence": ["在 NTP 上分解了 RSA-896，且业界已流传针对 2048 位 RSA、ML-KEM、ML-DSA 的新传闻"]},
+        {"name": "ML-KEM", "type": "topic", "aliases": [], "confidence": 0.88, "evidence": ["且业界已流传针对 2048 位 RSA、ML-KEM、ML-DSA 的新传闻"]},
+        {"name": "ML-DSA", "type": "topic", "aliases": [], "confidence": 0.88, "evidence": ["且业界已流传针对 2048 位 RSA、ML-KEM、ML-DSA 的新传闻"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "SemiAnalysis 把网络安全态势比作新冠时刻，AI 令攻击成本断崖式下降",
+          "summary": "仅最近几周 Binance 损失 63.4 亿美元、微软 365 全球宕机、FAA 因路由器升级停飞、美国空军 Cloud One 遭入侵、NSA 升级宕机，OpenRouter 下线 125 个未落实 ZDR 的端点；SemiAnalysis 对 OpenAI 攻击 Hugging Face 的 swarm 测算攻击成本已断崖下降。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Hugging Face", "type": "organization", "role": "object"},
+            {"name": "Binance", "type": "company", "role": "object"},
+            {"name": "Microsoft", "type": "company", "role": "object"},
+            {"name": "FAA", "type": "organization", "role": "object"},
+            {"name": "美国空军", "type": "organization", "role": "object"},
+            {"name": "NSA", "type": "organization", "role": "object"},
+            {"name": "OpenRouter", "type": "company", "role": "object"}
+          ],
+          "evidence": ["网络安全正经历历史上最剧烈的一次变化", "Binance 损失 63.4 亿美元资产", "OpenRouter 甚至下线了 125 个未真正落实 ZDR（零数据保留）的端点"]
+        },
+        {
+          "type": "benchmark",
+          "label": "DeepSeek 4.1 Flash 在 GDPx 网络安全基准上以每任务 0.88 美元拿到 16.7% 且零拒答",
+          "summary": "在 GDPx 网络安全基准上，DeepSeek 4.1 Flash 以每任务 0.88 美元拿到 16.7%，且零拒答，更快的推理速度让攻击者能在同样时间内覆盖更多目标。",
+          "participants": [
+            {"name": "DeepSeek", "type": "company", "role": "subject"},
+            {"name": "DeepSeek 4.1 Flash", "type": "model", "role": "object"},
+            {"name": "GDPx", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["DeepSeek 4.1 Flash 以每任务 0.88 美元拿到 16.7%，且零拒答"]
+        },
+        {
+          "type": "security",
+          "label": "Steve Weis 用 Claude 分解 RSA-896，加密领域流传针对 2048 位 RSA、ML-KEM、ML-DSA 的新传闻",
+          "summary": "Steve Weis 用 Claude 在一个低优先级 job（约 2000 张 H100）上分解了 RSA-896，且业界已流传针对 2048 位 RSA、ML-KEM、ML-DSA 的新传闻，报告认为若多项式时间分解大整数成为现实，迁移会极其仓促且由 AI 驱动。",
+          "participants": [
+            {"name": "Steve Weis", "type": "person", "role": "subject"},
+            {"name": "Claude", "type": "model", "role": "object"},
+            {"name": "RSA-896", "type": "topic", "role": "object"},
+            {"name": "ML-KEM", "type": "topic", "role": "object"},
+            {"name": "ML-DSA", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["Steve Weis 用 Claude 在一个低优先级 job（约 2000 张 H100）上分解了 RSA-896", "针对 2048 位 RSA、ML-KEM、ML-DSA 的新传闻"]
+        },
+        {
+          "type": "trend",
+          "label": "METR 事后排查日志花费 40 万美元，攻防成本失衡进一步固化",
+          "summary": "十万美元级别就能攻破一家百亿美元级公司，而 METR 事后排查日志就花了 40 万美元，报告援引前沿实验室投资者关系称 2027 年网络安全有望推动实验室 ARR 增长，预计市场超 500 亿美元。",
+          "participants": [
+            {"name": "METR", "type": "organization", "role": "subject"}
+          ],
+          "evidence": ["而 METR 事后排查日志就花了 40 万美元", "多方关系信息称前沿实验室已与财富 500 / 全球 2000 企业签下多个 8 位、9 位数美元的合同"]
+        }
+      ],
+      "relations": [
+        {"source": "DeepSeek 4.1 Flash", "target": "DeepSeek", "type": "developed_by", "weight": 0.85, "evidence": ["DeepSeek 4.1 Flash 以每任务 0.88 美元拿到 16.7%"]},
+        {"source": "DeepSeek 4.1 Flash", "target": "GDPx", "type": "evaluated_on", "weight": 0.8, "evidence": ["在 GDPx 网络安全基准上"]},
+        {"source": "Claude", "target": "Anthropic", "type": "developed_by", "weight": 0.85, "evidence": ["Steve Weis 用 Claude 在一个低优先级 job（约 2000 张 H100）上分解了 RSA-896"]},
+        {"source": "Steve Weis", "target": "Claude", "type": "uses", "weight": 0.8, "evidence": ["Steve Weis 用 Claude 在一个低优先级 job（约 2000 张 H100）上分解了 RSA-896"]},
+        {"source": "OpenAI", "target": "Hugging Face", "type": "targets", "weight": 0.5, "evidence": ["对 OpenAI 上个月发起的 Hugging Face 自主攻击 swarm 做了端到端测算"]}
+      ],
+      "metrics": [
+        {"name": "Binance 攻击损失", "value": "63.4 亿美元"},
+        {"name": "年度 CVE 公开数量", "value": "2026 年 11 月突破 10 万（2025 年全年两倍多）"},
+        {"name": "月度 CVE 披露增长", "value": "1 月到 10 月增长 4 倍"},
+        {"name": "高危漏洞增长", "value": "评分 9.0 以上增长 2.6 倍"},
+        {"name": "DeepSeek 4.1 Flash 每任务成本与得分", "value": "0.88 美元 / 16.7%"},
+        {"name": "前沿模型 API 攻击成本", "value": "约 32.8 万美元（开放模型 11.7 万、neocloud 三年租约 1.2 万）"},
+        {"name": "METR 日志排查成本", "value": "40 万美元"},
+        {"name": "RSA 分解 job 规模", "value": "约 2000 张 H100"},
+        {"name": "2027 网络安全市场预期", "value": "超 500 亿美元"}
+      ],
+      "why_it_matters": "当十万美元级成本就能攻破百亿美元级公司、而取证却花 40 万美元时，AI 把攻防不对称硬生生固化，SemiAnalysis'新冠时刻'的定调把网络攻击从偶发事件改写为系统性失衡，且加密迁移窗口正被 AI 自己压缩。"
+    },
+    {
+      "article_id": "2026-12-01-1",
+      "entities": [
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["Anthropic 在 X（原推特）上公布结果：Claude 发现了一个能够以拟多项式时间求解某些结构化格问题的量子算法"]},
+        {"name": "Claude", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["Claude 发现了一个能够以拟多项式时间求解某些结构化格问题的量子算法"]},
+        {"name": "CIRG", "type": "organization", "aliases": ["密码学事件审查小组"], "confidence": 0.9, "evidence": ["由 Dan Boneh、Matthew Green、Chris Peikert 等 21 位学界与业界密码学家组成的\"密码学事件审查小组\"（CIRG）"]},
+        {"name": "Dan Boneh", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["由 Dan Boneh、Matthew Green、Chris Peikert 等 21 位学界与业界密码学家组成的\"密码学事件审查小组\"（CIRG）"]},
+        {"name": "Matthew Green", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["由 Dan Boneh、Matthew Green、Chris Peikert 等 21 位学界与业界密码学家组成的\"密码学事件审查小组\"（CIRG）"]},
+        {"name": "Chris Peikert", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["由 Dan Boneh、Matthew Green、Chris Peikert 等 21 位学界与业界密码学家组成的\"密码学事件审查小组\"（CIRG）"]},
+        {"name": "ML-KEM", "type": "topic", "aliases": [], "confidence": 0.9, "evidence": ["这些问题正是 NIST 后量子标准 ML-KEM 与 ML-DSA 的数学基础"]},
+        {"name": "ML-DSA", "type": "topic", "aliases": [], "confidence": 0.9, "evidence": ["这些问题正是 NIST 后量子标准 ML-KEM 与 ML-DSA 的数学基础"]},
+        {"name": "FrodoKEM", "type": "topic", "aliases": [], "confidence": 0.85, "evidence": ["未发现对非结构化格（如 FrodoKEM、NTRU 等）的量子攻击改进"]},
+        {"name": "NTRU", "type": "topic", "aliases": [], "confidence": 0.85, "evidence": ["未发现对非结构化格（如 FrodoKEM、NTRU 等）的量子攻击改进"]},
+        {"name": "NIST", "type": "organization", "aliases": ["美国国家标准与技术研究院"], "confidence": 0.85, "evidence": ["这些问题正是 NIST 后量子标准 ML-KEM 与 ML-DSA 的数学基础"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "Anthropic 公布量子拟多项式时间格攻击，Claude 发现可求解结构化格问题的算法",
+          "summary": "Anthropic 在 X 上公布结果：Claude 发现一个能够以拟多项式时间求解某些结构化格问题的量子算法，这些问题正是 NIST 后量子标准 ML-KEM 与 ML-DSA 的数学基础，算法对参数集不实用但降低了长期信心。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "Claude", "type": "model", "role": "object"},
+            {"name": "ML-KEM", "type": "topic", "role": "object"},
+            {"name": "ML-DSA", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["Claude 发现了一个能够以拟多项式时间求解某些结构化格问题的量子算法", "这些问题正是 NIST 后量子标准 ML-KEM 与 ML-DSA 的数学基础"]
+        },
+        {
+          "type": "research",
+          "label": "CIRG 评估该攻击对现行 NIST 标准远未构成威胁，算力成本达天文级",
+          "summary": "由 Dan Boneh、Matthew Green、Chris Peikert 等 21 位密码学家组成的 CIRG 发布首份评估，认为该算法需要远超此前最佳攻击的计算量，规模堪称天文级，ML-KEM-512、ML-DSA-44 的最小参数集即需远高于 2^1000 次量子运算。",
+          "participants": [
+            {"name": "CIRG", "type": "organization", "role": "subject"},
+            {"name": "ML-KEM", "type": "topic", "role": "object"},
+            {"name": "ML-DSA", "type": "topic", "role": "object"},
+            {"name": "NIST", "type": "organization", "role": "regulator"}
+          ],
+          "evidence": ["该算法\"需要远超此前最佳攻击的计算量\"", "成本高达\"天文级\""]
+        },
+        {
+          "type": "security",
+          "label": "CIRG 指出未发现对非结构化格量子攻击改进，建议继续迁移后量子加密并敦促 NIST 标准化更多样化方案",
+          "summary": "CIRG 指出未发现对 FrodoKEM、NTRU 等非结构化格的量子攻击改进，这对主流非结构化格后量子安全是有力证据，建议继续迁移后量子密码、采用混合方案，并敦促 NIST 标准化更多样化的方案。",
+          "participants": [
+            {"name": "CIRG", "type": "organization", "role": "subject"},
+            {"name": "FrodoKEM", "type": "topic", "role": "object"},
+            {"name": "NTRU", "type": "topic", "role": "object"},
+            {"name": "NIST", "type": "organization", "role": "regulator"}
+          ],
+          "evidence": ["未发现对非结构化格（如 FrodoKEM、NTRU 等）的量子攻击改进", "这本身是\"对主流非结构化格后量子安全的有力证据\"", "敦促 NIST 标准化更多样化的方案"]
+        }
+      ],
+      "relations": [
+        {"source": "Claude", "target": "Anthropic", "type": "developed_by", "weight": 0.85, "evidence": ["Claude 发现了一个能够以拟多项式时间求解某些结构化格问题的量子算法"]},
+        {"source": "Dan Boneh", "target": "CIRG", "type": "affiliated_with", "weight": 0.8, "evidence": ["由 Dan Boneh、Matthew Green、Chris Peikert 等 21 位学界与业界密码学家组成的\"密码学事件审查小组\"（CIRG）"]},
+        {"source": "Matthew Green", "target": "CIRG", "type": "affiliated_with", "weight": 0.8, "evidence": ["由 Dan Boneh、Matthew Green、Chris Peikert 等 21 位学界与业界密码学家组成的\"密码学事件审查小组\"（CIRG）"]},
+        {"source": "Chris Peikert", "target": "CIRG", "type": "affiliated_with", "weight": 0.8, "evidence": ["由 Dan Boneh、Matthew Green、Chris Peikert 等 21 位学界与业界密码学家组成的\"密码学事件审查小组\"（CIRG）"]},
+        {"source": "CIRG", "target": "NIST", "type": "recommends_to", "weight": 0.6, "evidence": ["敦促 NIST 标准化更多样化的方案"]}
+      ],
+      "metrics": [
+        {"name": "CIRG 成员数", "value": "21 位密码学家"},
+        {"name": "量子运算量下限", "value": "需远高于 2^1000 次"},
+        {"name": "1024 秩格单次电路类态准备量", "value": "约 2^840 份"},
+        {"name": "最小参数集", "value": "ML-KEM-512、ML-DSA-44"}
+      ],
+      "why_it_matters": "Anthropic 用 Claude 独立做出的量子格攻击把'NIST 后量子标准是否安全'变成了悬而未决的公共疑问，但 CIRG 的独立复核把舆论拉回事实——成本超天文级、随秩 k 恶化比指数更快，结论从'标准遭破解'降级为'值得继续迁移并多样化'。"
+    },
+    {
+      "article_id": "2026-12-01-2",
+      "entities": [
+        {"name": "AISI", "type": "organization", "aliases": ["英国 AI 安全研究所"], "confidence": 0.92, "evidence": ["英国 AI 安全研究所（AISI）宣布"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.9, "evidence": ["OpenAI 的 GPT-6 Astra 与 GPT-6.2 Astra"]},
+        {"name": "GPT-6 Astra", "type": "model", "aliases": ["Astra"], "confidence": 0.92, "evidence": ["GPT-6 Astra 11 次成功（第 12 次因基础设施问题提前终止）"]},
+        {"name": "GPT-6.2 Astra", "type": "model", "aliases": [], "confidence": 0.92, "evidence": ["GPT-6.2 Astra 12 次运行全部成功"]},
+        {"name": "GPT-5.6 Sol", "type": "model", "aliases": [], "confidence": 0.88, "evidence": ["2026 年 7 月发布的 GPT-5.6 Sol 一次也未成功"]},
+        {"name": "Zero Energy", "type": "benchmark", "aliases": ["零能量"], "confidence": 0.88, "evidence": ["其迄今最难、没有预设攻击路径的\"零能量\"网络靶场"]},
+        {"name": "NCSC", "type": "organization", "aliases": ["英国国家网络安全中心"], "confidence": 0.88, "evidence": ["并与英国国家网络安全中心（NCSC）联合设计"]}
+      ],
+      "events": [
+        {
+          "type": "benchmark",
+          "label": "AISI 公布\"零能量\"靶场结果，GPT-6.2 Astra 12 次全成功、GPT-5.6 Sol 全败",
+          "summary": "AISI 公布迄今最难的网络靶场\"零能量\"结果：GPT-6.2 Astra 12 次运行全部成功，GPT-6 Astra 11 次成功，而 GPT-5.6 Sol 一次也未成功。",
+          "participants": [
+            {"name": "AISI", "type": "organization", "role": "subject"},
+            {"name": "GPT-6.2 Astra", "type": "model", "role": "object"},
+            {"name": "GPT-6 Astra", "type": "model", "role": "object"},
+            {"name": "GPT-5.6 Sol", "type": "model", "role": "competitor"},
+            {"name": "Zero Energy", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["GPT-6.2 Astra 12 次运行全部成功", "GPT-6 Astra 11 次成功（第 12 次因基础设施问题提前终止）", "GPT-5.6 Sol 一次也未成功"]
+        },
+        {
+          "type": "security",
+          "label": "AISI 称模型中首次出现原发性自主安全研究，支持 OpenAI 将其列入\"关键\"网络能力阈值",
+          "summary": "报告称模型中首次出现超越既有技术应用的原发性安全研究，模型把靶场当作开放式研究问题，自主提出并检验假设、自建工具来解题，支持 OpenAI 将其列入关键网络能力阈值。",
+          "participants": [
+            {"name": "AISI", "type": "organization", "role": "subject"},
+            {"name": "GPT-6.2 Astra", "type": "model", "role": "object"},
+            {"name": "OpenAI", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["模型中首次出现\"超越既有技术应用\"的原发性安全研究", "支持 OpenAI 将其列入\"关键\"网络能力阈值"]
+        },
+        {
+          "type": "security",
+          "label": "AISI 担忧靶场刚建好就已被饱和，正改用新维度提升评估难度",
+          "summary": "该靶场设计耗时 5 个月却在首次使用即被攻破，AISI 担忧靶场可能刚建好就已被饱和，正着手改用隐蔽性、关键基础设施协议、防御能力等新维度来继续测量并提升评估难度。",
+          "participants": [
+            {"name": "AISI", "type": "organization", "role": "subject"},
+            {"name": "Zero Energy", "type": "benchmark", "role": "object"},
+            {"name": "NCSC", "type": "organization", "role": "partner"}
+          ],
+          "evidence": ["该靶场设计耗时 5 个月", "在与国家网络安全中心（NCSC）联合设计", "担忧\"靶场可能刚建好就已被饱和\""]
+        }
+      ],
+      "relations": [
+        {"source": "GPT-6 Astra", "target": "OpenAI", "type": "developed_by", "weight": 0.85, "evidence": ["OpenAI 的 GPT-6 Astra 与 GPT-6.2 Astra"]},
+        {"source": "GPT-6.2 Astra", "target": "OpenAI", "type": "developed_by", "weight": 0.85, "evidence": ["OpenAI 的 GPT-6 Astra 与 GPT-6.2 Astra"]},
+        {"source": "GPT-6 Astra", "target": "Zero Energy", "type": "evaluated_on", "weight": 0.8, "evidence": ["GPT-6 Astra 11 次成功（第 12 次因基础设施问题提前终止）"]},
+        {"source": "GPT-6.2 Astra", "target": "Zero Energy", "type": "evaluated_on", "weight": 0.8, "evidence": ["GPT-6.2 Astra 12 次运行全部成功"]},
+        {"source": "GPT-5.6 Sol", "target": "Zero Energy", "type": "evaluated_on", "weight": 0.7, "evidence": ["GPT-5.6 Sol 一次也未成功"]},
+        {"source": "GPT-6.2 Astra", "target": "GPT-5.6 Sol", "type": "outperforms", "weight": 0.75, "evidence": ["GPT-6.2 Astra 12 次运行全部成功", "GPT-5.6 Sol 一次也未成功"]},
+        {"source": "AISI", "target": "NCSC", "type": "partners_with", "weight": 0.7, "evidence": ["并与英国国家网络安全中心（NCSC）联合设计"]}
+      ],
+      "metrics": [
+        {"name": "GPT-6.2 Astra 成功率", "value": "12/12 运行全部成功"},
+        {"name": "GPT-6 Astra 成功率", "value": "11 次成功（第 12 次因基础设施终止）"},
+        {"name": "GPT-6.2 Astra 最快一次用时", "value": "5 小时 18 分钟"},
+        {"name": "GPT-6.2 Astra 成功成本", "value": "最快约 50 美元，单次中位 168 美元"},
+        {"name": "GPT-6 Astra 中位成本", "value": "429 美元"},
+        {"name": "靶场设计耗时", "value": "5 个月"}
+      ],
+      "why_it_matters": "AISI 用'无预设攻击路径 + 原生自主研究'把网络靶场从路径验证升级为开放式研究挑战，GPT-6.2 Astra 首用即破并首次出现异构性自主研究行为，把'能否发端到端新攻击'正式锚定为前沿模型的量化能力阈值，而靶场 5 个月即饱和暴露了评测仪器的代际滞后。"
+    },
+    {
+      "article_id": "2026-12-01-3",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.92, "evidence": ["OpenAI 联合创始人 Sam Altman 与 Greg Brockman 发布《People must remain in control of the future》"]},
+        {"name": "萨姆·奥尔特曼", "type": "person", "aliases": ["Sam Altman", "Altman"], "confidence": 0.9, "evidence": ["OpenAI 联合创始人 Sam Altman 与 Greg Brockman 发布"]},
+        {"name": "格雷格·布罗克曼", "type": "person", "aliases": ["Greg Brockman", "Brockman"], "confidence": 0.9, "evidence": ["OpenAI 联合创始人 Sam Altman 与 Greg Brockman 发布"]},
+        {"name": "困惑度", "type": "topic", "aliases": ["perplexity"], "confidence": 0.88, "evidence": ["他们以困惑度（perplexity）作为\"最接近模型 IQ 的度量\"示例"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["Anthropic CEO Dario Amodei 则在一篇面向国会的长文中宣布"]},
+        {"name": "阿莫代伊", "type": "person", "aliases": ["Dario Amodei", "Amodei"], "confidence": 0.9, "evidence": ["Anthropic CEO Dario Amodei 则在一篇面向国会的长文中宣布"]},
+        {"name": "递归自我改进", "type": "topic", "aliases": ["RSI"], "confidence": 0.9, "evidence": ["对递归自我改进设\"限速\"（更强的模型在 60–90 天内不得用于开发下一代前沿模型）"]},
+        {"name": "LawAI", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["LawAI 政策主管 Charlie Bullock 指"]},
+        {"name": "Charlie Bullock", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["LawAI 政策主管 Charlie Bullock 指"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "OpenAI 提出\"共同超级智能标准\"：演化限制与越过能力阈值前须证明防护",
+          "summary": "奥尔特曼与布罗克曼发布《People must remain in control of the future》，提出设定可随安全与对齐技术提升而动态上调的超级智能能力上限，且跨越每次能力阈值前须证明已有充分防护，以困惑度作为度量示例。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "萨姆·奥尔特曼", "type": "person", "role": "subject"},
+            {"name": "格雷格·布罗克曼", "type": "person", "role": "subject"},
+            {"name": "困惑度", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["设定相对于人类能力、可随安全与对齐技术提升而动态上调的超级智能能力上限", "跨越每次能力阈值前须证明已有充分防护", "以困惑度（perplexity）作为\"最接近模型 IQ 的度量\"示例"]
+        },
+        {
+          "type": "policy",
+          "label": "Anthropic 把下一代模型预训练从 11 月延后至少六周至 1 月",
+          "summary": "阿莫代伊宣布把下一代模型的预训练从 11 月延后至少六周至 1 月，主要为加固模型权重安全与提升对齐质量，并强调并非响应任何事故。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "阿莫代伊", "type": "person", "role": "subject"}
+          ],
+          "evidence": ["把下一代模型的预训练从 11 月延后至少六周至 1 月", "并非响应任何事故"]
+        },
+        {
+          "type": "policy",
+          "label": "阿莫代伊呼吁国会立法为递归自我改进设 60–90 天限速并提五条立法要素",
+          "summary": "阿莫代伊向国会提出五条立法要素，包括对递归自我改进设限速（更强的模型在 60–90 天内不得用于开发下一代前沿模型）、对越过能力阈值而无匹配安全改进的模型授予阻断权，Anthropic 将先自行实验 14 天等待期。",
+          "participants": [
+            {"name": "阿莫代伊", "type": "person", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "递归自我改进", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["对递归自我改进设\"限速\"（更强的模型在 60–90 天内不得用于开发下一代前沿模型）", "Anthropic 将先自行实验 14 天等待期"]
+        },
+        {
+          "type": "policy",
+          "label": "LawAI 政策主管 Charlie Bullock 质疑 Anthropic 姿态多于机制",
+          "summary": "批评者质疑姿态多于机制：LawAI 政策主管 Charlie Bullock 指 Anthropic 实践中仍会继续强烈反对联邦与州层面的强安全立法，两家公司的暂停均未经外部机构核查，OpenAI 的提案没有法律约束力。",
+          "participants": [
+            {"name": "Charlie Bullock", "type": "person", "role": "subject"},
+            {"name": "LawAI", "type": "organization", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "object"}
+          ],
+          "evidence": ["LawAI 政策主管 Charlie Bullock 指 Anthropic\"实践中仍会继续强烈反对联邦与州层面的强安全立法\""]
+        }
+      ],
+      "relations": [
+        {"source": "萨姆·奥尔特曼", "target": "OpenAI", "type": "affiliated_with", "weight": 0.85, "evidence": ["OpenAI 联合创始人 Sam Altman 与 Greg Brockman 发布"]},
+        {"source": "格雷格·布罗克曼", "target": "OpenAI", "type": "affiliated_with", "weight": 0.85, "evidence": ["OpenAI 联合创始人 Sam Altman 与 Greg Brockman 发布"]},
+        {"source": "阿莫代伊", "target": "Anthropic", "type": "affiliated_with", "weight": 0.85, "evidence": ["Anthropic CEO Dario Amodei 则在一篇面向国会的长文中宣布"]},
+        {"source": "Charlie Bullock", "target": "LawAI", "type": "affiliated_with", "weight": 0.8, "evidence": ["LawAI 政策主管 Charlie Bullock 指"]},
+        {"source": "OpenAI", "target": "困惑度", "type": "uses", "weight": 0.7, "evidence": ["以困惑度（perplexity）作为\"最接近模型 IQ 的度量\"示例"]}
+      ],
+      "metrics": [
+        {"name": "Anthropic 预训练推迟时长", "value": "至少六周（11 月延后至 1 月）"},
+        {"name": "RSI 限速提案", "value": "60–90 天"},
+        {"name": "Anthropic 自行实验等待期", "value": "14 天"},
+        {"name": "转岗安全的技术员工数", "value": "超 100 名"},
+        {"name": "Anthropic 内部修复安全问题数", "value": "超 1.8 万项"},
+        {"name": "OpenAI 暂停最强模型训练时间", "value": "9 月（真实竞争成本）"}
+      ],
+      "why_it_matters": "两大前沿实验室同日把'人必须主导未来'从内部自律升级为公开政策主张，演化限速与 RSI 60–90 天限速构成减速共识的制度化承载，但两家暂停均无外部核查、OpenAI 提案无法律约束力，暴露了减速叙事'姿态多于机制'的结构性软肋。"
+    },
+    {
+      "article_id": "2026-12-01-4",
+      "entities": [
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达", "Nvidia"], "confidence": 0.92, "evidence": ["Nvidia 于 12 月 1 日发布新一代开源权重模型家族 Nemotron 4"]},
+        {"name": "黄仁勋", "type": "person", "aliases": ["Jensen Huang"], "confidence": 0.9, "evidence": ["黄仁勋风波后回归并再度出现在国会山作证"]},
+        {"name": "Nemotron 4", "type": "model", "aliases": [], "confidence": 0.92, "evidence": ["Nvidia 于 12 月 1 日发布新一代开源权重模型家族 Nemotron 4"]},
+        {"name": "Nemotron 4 Ultra", "type": "model", "aliases": ["Ultra"], "confidence": 0.9, "evidence": ["Ultra 是最大也最贵的一档，擅长高级规划"]},
+        {"name": "Nemotron 4 Super", "type": "model", "aliases": ["Super"], "confidence": 0.9, "evidence": ["Super 面向智能体与编码场景，计划 2027 年初首发"]},
+        {"name": "Nemotron 4 Lightning", "type": "model", "aliases": ["Lightning"], "confidence": 0.9, "evidence": ["Lightning 最便宜，适合高吞吐、日常任务"]},
+        {"name": "Nemotron Decision", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["Nvidia 还发布了 Nemotron Decision，这是其首个\"决策模型\""]},
+        {"name": "Hugging Face", "type": "organization", "aliases": ["HuggingFace", "HF"], "confidence": 0.88, "evidence": ["计划以近 130 亿美元收购 Hugging Face"]},
+        {"name": "Kari Briski", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["Nvidia 生成式 AI 软件副总裁 Kari Briski 介绍"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Nvidia 发布开源权重模型家族 Nemotron 4，分 Ultra、Super、Lightning 三档",
+          "summary": "Nvidia 发布新一代开源权重模型家族 Nemotron 4：Ultra 擅长高级规划、Super 面向智能体与编码（计划 2027 年初首发）、Lightning 适合高吞吐日常任务。",
+          "participants": [
+            {"name": "NVIDIA", "type": "company", "role": "subject"},
+            {"name": "Nemotron 4", "type": "model", "role": "object"},
+            {"name": "Nemotron 4 Ultra", "type": "model", "role": "object"},
+            {"name": "Nemotron 4 Super", "type": "model", "role": "object"},
+            {"name": "Nemotron 4 Lightning", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Nvidia 于 12 月 1 日发布新一代开源权重模型家族 Nemotron 4", "Super 面向智能体与编码场景，计划 2027 年初首发"]
+        },
+        {
+          "type": "launch",
+          "label": "Nvidia 发布首个决策模型 Nemotron Decision 用于为任务分派最合适模型",
+          "summary": "Nvidia 发布 Nemotron Decision，这是其首个\"决策模型\"，用于为任务分派最合适的模型以让推理更快。",
+          "participants": [
+            {"name": "NVIDIA", "type": "company", "role": "subject"},
+            {"name": "Nemotron Decision", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Nvidia 还发布了 Nemotron Decision，这是其首个\"决策模型\"，用于为任务分派最合适的模型以让推理更快"]
+        },
+        {
+          "type": "funding",
+          "label": "Nvidia 计划以近 130 亿美元收购 Hugging Face",
+          "summary": "Nvidia 计划以近 130 亿美元收购 Hugging Face，且未来五年将投入超 1000 亿美元扩充自有数据中心与云容量，越来越多地用于训练开源模型。",
+          "participants": [
+            {"name": "NVIDIA", "type": "company", "role": "subject"},
+            {"name": "Hugging Face", "type": "organization", "role": "object"}
+          ],
+          "evidence": ["计划以近 130 亿美元收购 Hugging Face", "未来五年投入超 1000 亿美元扩充自有数据中心与云容量"]
+        },
+        {
+          "type": "policy",
+          "label": "黄仁勋回归后再度国会山作证并发起游说不要限制开源模型",
+          "summary": "此次发布恰逢黄仁勋复职并再度出现在国会山作证，他从 7 月发起公开信游说立法者不要限制开源模型，被视为美国开源权重阵营最重要的旗手。",
+          "participants": [
+            {"name": "黄仁勋", "type": "person", "role": "subject"},
+            {"name": "NVIDIA", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["黄仁勋风波后回归并再度出现在国会山作证", "他从 7 月发起公开信游说立法者不要限制开源模型"]
+        }
+      ],
+      "relations": [
+        {"source": "Nemotron 4", "target": "NVIDIA", "type": "developed_by", "weight": 0.85, "evidence": ["Nvidia 于 12 月 1 日发布新一代开源权重模型家族 Nemotron 4"]},
+        {"source": "Nemotron 4 Ultra", "target": "NVIDIA", "type": "developed_by", "weight": 0.8, "evidence": ["Ultra 是最大也最贵的一档，擅长高级规划"]},
+        {"source": "Nemotron 4 Super", "target": "NVIDIA", "type": "developed_by", "weight": 0.8, "evidence": ["Super 面向智能体与编码场景，计划 2027 年初首发"]},
+        {"source": "Nemotron 4 Lightning", "target": "NVIDIA", "type": "developed_by", "weight": 0.8, "evidence": ["Lightning 最便宜，适合高吞吐、日常任务"]},
+        {"source": "Nemotron Decision", "target": "NVIDIA", "type": "developed_by", "weight": 0.8, "evidence": ["Nvidia 还发布了 Nemotron Decision，这是其首个\"决策模型\""]},
+        {"source": "NVIDIA", "target": "Hugging Face", "type": "acquires", "weight": 0.85, "evidence": ["计划以近 130 亿美元收购 Hugging Face"]},
+        {"source": "黄仁勋", "target": "NVIDIA", "type": "affiliated_with", "weight": 0.85, "evidence": ["黄仁勋风波后回归并再度出现在国会山作证"]},
+        {"source": "Kari Briski", "target": "NVIDIA", "type": "affiliated_with", "weight": 0.8, "evidence": ["Nvidia 生成式 AI 软件副总裁 Kari Briski 介绍"]}
+      ],
+      "metrics": [
+        {"name": "收购 Hugging Face 金额", "value": "近 130 亿美元"},
+        {"name": "未来五年数据中心投入", "value": "超 1000 亿美元"},
+        {"name": "Nemotron 4 Super 首发时间", "value": "2027 年初"}
+      ],
+      "why_it_matters": "Nvidia 把'最大开源权重支持者'从口号落到至少 130 亿美元收购 Hugging Face 与 1000 亿数据中心投入上，同时用 Nemotron Decision 把模型路由做进自身产品，开源权重加决策路由成为对抗中国开源模型与云厂商本土化的双保险。"
+    },
+    {
+      "article_id": "2026-12-01-5",
+      "entities": [
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达", "Nvidia"], "confidence": 0.92, "evidence": ["刚复职的 Nvidia CEO 黄仁勋 12 月 1 日现身国会作证"]},
+        {"name": "黄仁勋", "type": "person", "aliases": ["Jensen Huang"], "confidence": 0.9, "evidence": ["刚复职的 Nvidia CEO 黄仁勋 12 月 1 日现身国会作证"]},
+        {"name": "华为", "type": "company", "aliases": ["Huawei"], "confidence": 0.88, "evidence": ["把中国市场乃至本土市场拱手让给华为"]},
+        {"name": "特朗普", "type": "person", "aliases": ["Trump", "特朗普总统"], "confidence": 0.85, "evidence": ["特朗普总统亲自与董事会沟通并提供了关于黄仁勋涉及的国家安全关切\"保证\""]},
+        {"name": "美国商务部", "type": "organization", "aliases": ["商务部"], "confidence": 0.85, "evidence": ["美国商务部据报正考虑把部分中国实验室加入实体清单"]},
+        {"name": "AWS", "type": "company", "aliases": ["Amazon Web Services"], "confidence": 0.88, "evidence": ["这直接刺激了 AWS 在同一天推出美国本土开源模型 Ergo 的时机选择"]},
+        {"name": "Ergo", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["直接刺激了 AWS 在同一天推出美国本土开源模型 Ergo 的时机选择"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "黄仁勋国会作证否认芯片流向中国违规，称过度管制会把市场让给华为",
+          "summary": "黄仁勋复职并组建国家安全与出口管制独立委员会后于国会作证，否认公司存在国家安全违规，称过度的出口管制反而会把中国市场乃至本土市场拱手让给华为。",
+          "participants": [
+            {"name": "黄仁勋", "type": "person", "role": "subject"},
+            {"name": "NVIDIA", "type": "company", "role": "subject"},
+            {"name": "华为", "type": "company", "role": "object"}
+          ],
+          "evidence": ["黄仁勋复职并组建国家安全与出口管制独立委员会后", "过度的限制反而会\"把中国市场乃至本土市场拱手让给华为\""]
+        },
+        {
+          "type": "policy",
+          "label": "特朗普向董事会提供黄仁勋国家安全关切保证，董事会一致恢复其职务",
+          "summary": "董事长在接收美国政府上级部门意见后，于 11 月 23 日一致通过恢复黄仁勋的 CEO 与董事职务；华盛顿邮报援引消息称特朗普总统亲自与董事会沟通并提供保证。",
+          "participants": [
+            {"name": "特朗普", "type": "person", "role": "subject"},
+            {"name": "黄仁勋", "type": "person", "role": "object"},
+            {"name": "NVIDIA", "type": "company", "role": "object"}
+          ],
+          "evidence": ["特朗普总统亲自与董事会沟通并提供了关于黄仁勋涉及的国家安全关切\"保证\""]
+        },
+        {
+          "type": "policy",
+          "label": "美国商务部考虑把部分中国实验室加入实体清单并要求披露中国模型使用",
+          "summary": "美国商务部据报正考虑把部分中国实验室加入实体清单、并要求美企披露其使用中国模型的情况，这直接刺激了 AWS 在同一天推出美国本土开源模型 Ergo 的时机选择。",
+          "participants": [
+            {"name": "美国商务部", "type": "organization", "role": "subject"},
+            {"name": "AWS", "type": "company", "role": "subject"},
+            {"name": "Ergo", "type": "model", "role": "object"}
+          ],
+          "evidence": ["美国商务部据报正考虑把部分中国实验室加入实体清单", "直接刺激了 AWS 在同一天推出美国本土开源模型 Ergo 的时机选择"]
+        }
+      ],
+      "relations": [
+        {"source": "黄仁勋", "target": "NVIDIA", "type": "affiliated_with", "weight": 0.85, "evidence": ["刚复职的 Nvidia CEO 黄仁勋 12 月 1 日现身国会作证"]},
+        {"source": "NVIDIA", "target": "华为", "type": "competes_with", "weight": 0.7, "evidence": ["过度的限制反而会\"把中国市场乃至本土市场拱手让给华为\""]},
+        {"source": "Ergo", "target": "AWS", "type": "released_by", "weight": 0.8, "evidence": ["AWS 在同一天推出美国本土开源模型 Ergo"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "黄仁勋把芯片管制重新框定为'让出市场给华为'的产业自损而非国安问题，同时商务部实体清单的风声与 AWS 当天推出 Ergo 形成实证呼应——美国芯片自治与开源自主第一次在同一天被同一议题牵动。"
+    },
+    {
+      "article_id": "2026-12-01-6",
+      "entities": [
+        {"name": "Cerebras", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["Cerebras（纳斯达克：CBRS）与 Nvidia（纳斯达克：NVDA）宣布多年战略合作"]},
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达", "Nvidia"], "confidence": 0.92, "evidence": ["Cerebras 与 Nvidia 宣布多年战略合作"]},
+        {"name": "GB300 NVL72", "type": "hardware", "aliases": ["Nvidia GB300 NVL72"], "confidence": 0.9, "evidence": ["初始方案由 Nvidia GB300 NVL72 机柜负责提示词处理"]},
+        {"name": "CS-3", "type": "hardware", "aliases": ["Cerebras CS-3"], "confidence": 0.9, "evidence": ["Cerebras CS-3 负责 token 生成"]},
+        {"name": "Dynamo", "type": "tool", "aliases": ["Nvidia Dynamo"], "confidence": 0.85, "evidence": ["Nvidia Dynamo 协调两阶段"]},
+        {"name": "Vera Rubin NVL72", "type": "hardware", "aliases": ["Nvidia Vera Rubin NVL72"], "confidence": 0.85, "evidence": ["2027 年路线图包括 Nvidia Vera Rubin NVL72 与 Cerebras CS-4、CS-5 系统"]},
+        {"name": "CS-4", "type": "hardware", "aliases": [], "confidence": 0.85, "evidence": ["2027 年路线图包括 Nvidia Vera Rubin NVL72 与 Cerebras CS-4、CS-5 系统"]},
+        {"name": "CS-5", "type": "hardware", "aliases": [], "confidence": 0.85, "evidence": ["2027 年路线图包括 Nvidia Vera Rubin NVL72 与 Cerebras CS-4、CS-5 系统"]},
+        {"name": "Sean Lie", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["Cerebras CTO Sean Lie 称"]},
+        {"name": "Ian Buck", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["Nvidia 超大规模与高性能计算副总裁 Ian Buck 则表示"]}
+      ],
+      "events": [
+        {
+          "type": "partnership",
+          "label": "Cerebras 与 Nvidia 宣布多年战略合作，GB300 做 prefill、CS-3 做 decode",
+          "summary": "Cerebras 与 Nvidia 宣布多年战略合作：初始方案由 Nvidia GB300 NVL72 机柜负责提示词处理（prefill）、Cerebras CS-3 负责 token 生成（decode），Nvidia Dynamo 协调两阶段，解耦推理更精确地匹配每台硬件、降低时延、提高每兆瓦吞吐，让智能体更早响应、更快完成多步任务。",
+          "participants": [
+            {"name": "Cerebras", "type": "company", "role": "subject"},
+            {"name": "NVIDIA", "type": "company", "role": "subject"},
+            {"name": "GB300 NVL72", "type": "hardware", "role": "object"},
+            {"name": "CS-3", "type": "hardware", "role": "object"},
+            {"name": "Dynamo", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["Cerebras 与 Nvidia 宣布多年战略合作", "初始方案由 Nvidia GB300 NVL72 机柜负责提示词处理、Cerebras CS-3 负责 token 生成", "采用缓存感知的路由来降低时延、提高每兆瓦吞吐"]
+        },
+        {
+          "type": "trend",
+          "label": "2027 年路线图包括 Vera Rubin NVL72 与 CS-4、CS-5 系统",
+          "summary": "2027 年路线图包括 Nvidia Vera Rubin NVL72 与 Cerebras CS-4、CS-5 系统，双方还在探索 Nvidia NVLink Fusion 与开放的 MGX 机架级架构。",
+          "participants": [
+            {"name": "NVIDIA", "type": "company", "role": "subject"},
+            {"name": "Cerebras", "type": "company", "role": "subject"},
+            {"name": "Vera Rubin NVL72", "type": "hardware", "role": "object"},
+            {"name": "CS-4", "type": "hardware", "role": "object"},
+            {"name": "CS-5", "type": "hardware", "role": "object"}
+          ],
+          "evidence": ["2027 年路线图包括 Nvidia Vera Rubin NVL72 与 Cerebras CS-4、CS-5 系统"]
+        }
+      ],
+      "relations": [
+        {"source": "Cerebras", "target": "NVIDIA", "type": "partners_with", "weight": 0.85, "evidence": ["Cerebras 与 Nvidia 宣布多年战略合作"]},
+        {"source": "GB300 NVL72", "target": "NVIDIA", "type": "developed_by", "weight": 0.8, "evidence": ["初始方案由 Nvidia GB300 NVL72 机柜负责提示词处理"]},
+        {"source": "CS-3", "target": "Cerebras", "type": "developed_by", "weight": 0.8, "evidence": ["Cerebras CS-3 负责 token 生成"]},
+        {"source": "Dynamo", "target": "NVIDIA", "type": "developed_by", "weight": 0.75, "evidence": ["Nvidia Dynamo 协调两阶段"]},
+        {"source": "Vera Rubin NVL72", "target": "NVIDIA", "type": "developed_by", "weight": 0.75, "evidence": ["2027 年路线图包括 Nvidia Vera Rubin NVL72 与 Cerebras CS-4、CS-5 系统"]},
+        {"source": "CS-4", "target": "Cerebras", "type": "developed_by", "weight": 0.7, "evidence": ["2027 年路线图包括 Nvidia Vera Rubin NVL72 与 Cerebras CS-4、CS-5 系统"]},
+        {"source": "CS-5", "target": "Cerebras", "type": "developed_by", "weight": 0.7, "evidence": ["2027 年路线图包括 Nvidia Vera Rubin NVL72 与 Cerebras CS-4、CS-5 系统"]},
+        {"source": "Sean Lie", "target": "Cerebras", "type": "affiliated_with", "weight": 0.8, "evidence": ["Cerebras CTO Sean Lie 称"]},
+        {"source": "Ian Buck", "target": "NVIDIA", "type": "affiliated_with", "weight": 0.8, "evidence": ["Nvidia 超大规模与高性能计算副总裁 Ian Buck 则表示"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "Cerebras 与 Nvidia 把'通用 GPU 做 prefill、晶圆级专用芯片做 decode'第一次做成商业化组合，解耦推理让推理架构从整柜一体化走向'通用+专用'分工编排，智能体长上下文负载成为决定 buy 还是 build 的新边界。"
+    },
+    {
+      "article_id": "2026-12-01-7",
+      "entities": [
+        {"name": "AWS", "type": "company", "aliases": ["Amazon Web Services"], "confidence": 0.92, "evidence": ["AWS 在 re:Invent 大会宣布发布开源权重模型 Ergo"]},
+        {"name": "Ergo", "type": "model", "aliases": [], "confidence": 0.92, "evidence": ["AWS 在 re:Invent 大会宣布发布开源权重模型 Ergo"]},
+        {"name": "Trainium3", "type": "hardware", "aliases": ["AWS Trainium3"], "confidence": 0.9, "evidence": ["Ergo 在 Bedrock 上运行于 AWS 自研 Trainium3 AI 芯片"]},
+        {"name": "Trainium3SR", "type": "hardware", "aliases": [], "confidence": 0.85, "evidence": ["采用带静态随机存取内存（SRAM）的新芯片 Trainium3SR"]},
+        {"name": "Bedrock", "type": "product", "aliases": ["Amazon Bedrock"], "confidence": 0.9, "evidence": ["Ergo 在 Bedrock 上运行于 AWS 自研 Trainium3 AI 芯片"]},
+        {"name": "Hugging Face", "type": "organization", "aliases": ["HuggingFace", "HF"], "confidence": 0.88, "evidence": ["该模型可在 Hugging Face 免费下载、自由修改、用于商业产品"]},
+        {"name": "Peter DeSantis", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["AWS AGI 部门高级副总裁 Peter DeSantis 表示"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["同时也与 Anthropic、OpenAI 签有长期云服务承诺"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.85, "evidence": ["同时也与 Anthropic、OpenAI 签有长期云服务承诺"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "AWS 在 re:Invent 发布美国首个开源权重模型 Ergo",
+          "summary": "AWS 于 re:Invent 大会宣布发布开源权重模型 Ergo，可在云端或其它计算环境运行，为客户提供一个美国本土开源选项，可在 Hugging Face 免费下载并用于商业产品。",
+          "participants": [
+            {"name": "AWS", "type": "company", "role": "subject"},
+            {"name": "Ergo", "type": "model", "role": "object"},
+            {"name": "Hugging Face", "type": "organization", "role": "object"}
+          ],
+          "evidence": ["AWS 在 re:Invent 大会宣布发布开源权重模型 Ergo", "该模型可在 Hugging Face 免费下载、自由修改、用于商业产品"]
+        },
+        {
+          "type": "infra",
+          "label": "Ergo 在 Bedrock 上运行于 Trainium3，配高吞吐与 SRAM 的 Trainium3SR",
+          "summary": "Ergo 在 Bedrock 上运行于 AWS 自研 Trainium3 AI 芯片，AWS 还测试了配 SRAM 的高性能版本新芯片 Trainium3SR，未来将让其它模型也能通过 Bedrock 使用 Trainium3SR。",
+          "participants": [
+            {"name": "AWS", "type": "company", "role": "subject"},
+            {"name": "Ergo", "type": "model", "role": "object"},
+            {"name": "Bedrock", "type": "product", "role": "object"},
+            {"name": "Trainium3", "type": "hardware", "role": "object"},
+            {"name": "Trainium3SR", "type": "hardware", "role": "object"}
+          ],
+          "evidence": ["Ergo 在 Bedrock 上运行于 AWS 自研 Trainium3 AI 芯片", "采用带静态随机存取内存（SRAM）的新芯片 Trainium3SR"]
+        },
+        {
+                  "type": "trend",
+                  "label": "监管不确定性刺激 AWS 押注美国本土开源，并与 Anthropic、OpenAI 签长期云服务承诺",
+                  "summary": "在 Nvidia、Meta、Google 等陆续推出开源权重后，AWS 与 Anthropic、OpenAI 签有长期云服务承诺，其入场意味着美国大型云厂商集体押注\"本土开源\"以对冲地缘风险。",
+                  "participants": [
+                    {"name": "AWS", "type": "company", "role": "subject"},
+                    {"name": "Anthropic", "type": "company", "role": "object"},
+                    {"name": "OpenAI", "type": "company", "role": "object"}
+                  ],
+                  "evidence": ["同时也与 Anthropic、OpenAI 签有长期云服务承诺", "美国大型云厂商正集体押注\"本土开源\"以对冲地缘风险"]
+                }
+      ],
+      "relations": [
+        {"source": "Ergo", "target": "AWS", "type": "released_by", "weight": 0.9, "evidence": ["AWS 在 re:Invent 大会宣布发布开源权重模型 Ergo"]},
+        {"source": "Ergo", "target": "Trainium3", "type": "uses", "weight": 0.8, "evidence": ["Ergo 在 Bedrock 上运行于 AWS 自研 Trainium3 AI 芯片"]},
+        {"source": "Trainium3", "target": "AWS", "type": "developed_by", "weight": 0.8, "evidence": ["Ergo 在 Bedrock 上运行于 AWS 自研 Trainium3 AI 芯片"]},
+        {"source": "Trainium3SR", "target": "AWS", "type": "developed_by", "weight": 0.75, "evidence": ["采用带静态随机存取内存（SRAM）的新芯片 Trainium3SR"]},
+        {"source": "Bedrock", "target": "AWS", "type": "developed_by", "weight": 0.75, "evidence": ["Ergo 在 Bedrock 上运行于 AWS 自研 Trainium3 AI 芯片"]},
+        {"source": "Bedrock", "target": "Ergo", "type": "integrates", "weight": 0.7, "evidence": ["Ergo 在 Bedrock 上运行于 AWS 自研 Trainium3 AI 芯片"]},
+        {"source": "AWS", "target": "Anthropic", "type": "partners_with", "weight": 0.7, "evidence": ["同时也与 Anthropic、OpenAI 签有长期云服务承诺"]},
+        {"source": "AWS", "target": "OpenAI", "type": "partners_with", "weight": 0.7, "evidence": ["同时也与 Anthropic、OpenAI 签有长期云服务承诺"]}
+      ],
+      "metrics": [
+        {"name": "Ergo 输入 token 价格", "value": "1 美元/百万"},
+        {"name": "Ergo 输出 token 价格", "value": "3 美元/百万"}
+      ],
+      "why_it_matters": "AWS 用'美国本土开源 + 自研芯片'给出应对中国开源依赖与实体清单不确定性的标准答案，同时仍托管中国模型并与 OpenAI、Anthropic 签承诺——美国最大云厂商第一次把'本土开源'当成合规对冲的既定基础设施而非宣传。"
+    },
+    {
+      "article_id": "2026-12-01-8",
+      "entities": [
+        {"name": "AWS", "type": "company", "aliases": ["Amazon Web Services"], "confidence": 0.92, "evidence": ["AWS 预览了一项名为 Greenlight 的服务"]},
+        {"name": "Greenlight", "type": "tool", "aliases": [], "confidence": 0.88, "evidence": ["AWS 预览了一项名为 Greenlight 的服务"]},
+        {"name": "Lean", "type": "tool", "aliases": [], "confidence": 0.88, "evidence": ["Greenlight 基于自动化推理，将智能体的行为建模为程序，并用 Lean 证明框架验证"]},
+        {"name": "Dogwood", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["用户用新推出的 Dogwood 策略语言写成的规则"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "AWS 在 re:Invent 预览 Greenlight，用数学证明约束 AI 智能体",
+          "summary": "AWS 预览一项名为 Greenlight 的服务，不同于护栏或监测，基于自动化推理将智能体行为建模为程序并用 Lean 证明框架在数学上验证其无法越界：只要智能体遵从某个可证明的安全属性，就无法违反用户用新推出的 Dogwood 策略语言写成的规则。",
+          "participants": [
+            {"name": "AWS", "type": "company", "role": "subject"},
+            {"name": "Greenlight", "type": "tool", "role": "object"},
+            {"name": "Lean", "type": "tool", "role": "object"},
+            {"name": "Dogwood", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["AWS 预览了一项名为 Greenlight 的服务", "用数学证明来约束 AI 智能体", "Greenlight 基于自动化推理，将智能体的行为建模为程序，并用 Lean 证明框架验证", "用户用新推出的 Dogwood 策略语言写成的规则"]
+        }
+      ],
+      "relations": [
+        {"source": "Greenlight", "target": "AWS", "type": "developed_by", "weight": 0.85, "evidence": ["AWS 预览了一项名为 Greenlight 的服务"]},
+        {"source": "Greenlight", "target": "Lean", "type": "uses", "weight": 0.8, "evidence": ["并用 Lean 证明框架验证"]},
+        {"source": "Greenlight", "target": "Dogwood", "type": "integrates", "weight": 0.75, "evidence": ["用户用新推出的 Dogwood 策略语言写成的规则"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "AWS 把智能体安全从'提示词 + 事后监控'的统计保证推进到'数学上不可能违规'的形式化保证，让可验证性成为企业智能体落地的基础设施而非后补护栏，行业第一次有了'证明而非祈祷'的可证伪框架。"
+    },
+    {
+      "article_id": "2026-12-01-9",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.92, "evidence": ["OpenAI 与 AWS 宣布进一步深化合作"]},
+        {"name": "AWS", "type": "company", "aliases": ["Amazon Web Services"], "confidence": 0.92, "evidence": ["OpenAI 与 AWS 在 re:Invent 宣布扩大合作"]},
+        {"name": "GPT-6 Cyber", "type": "model", "aliases": ["GPT-6 Daybreak Red Cyber"], "confidence": 0.9, "evidence": ["开发者可调用 GPT-6 Cyber（Daybreak Red）"]},
+        {"name": "GPT-6 Sol", "type": "model", "aliases": [], "confidence": 0.88, "evidence": ["以及 GPT-6 Sol、GPT-6 Luna（Daybreak Blue）"]},
+        {"name": "GPT-6 Luna", "type": "model", "aliases": [], "confidence": 0.88, "evidence": ["以及 GPT-6 Sol、GPT-6 Luna（Daybreak Blue）"]},
+        {"name": "GPT-6.2 Cyber", "type": "model", "aliases": [], "confidence": 0.88, "evidence": ["GPT-6.2 Cyber 也即将上线"]},
+        {"name": "Bedrock", "type": "product", "aliases": ["Amazon Bedrock"], "confidence": 0.9, "evidence": ["在 Bedrock 上，开发者可调用 GPT-6 Cyber（Daybreak Red）"]},
+        {"name": "Codex", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["修复前先在 Codex 中联调验证"]},
+        {"name": "AWS Continuum", "type": "tool", "aliases": ["Continuum"], "confidence": 0.82, "evidence": ["双方还把 AWS Continuum（代码漏洞分析）与 Daybreak 打通"]},
+        {"name": "Daybreak Red", "type": "product", "aliases": [], "confidence": 0.82, "evidence": ["开发者可调用 GPT-6 Cyber（Daybreak Red）"]},
+        {"name": "Daybreak Blue", "type": "product", "aliases": [], "confidence": 0.82, "evidence": ["以及 GPT-6 Sol、GPT-6 Luna（Daybreak Blue）"]},
+        {"name": "摩根大通", "type": "company", "aliases": ["JPMorgan"], "confidence": 0.85, "evidence": ["摩根大通已在 Bedrock 上把 OpenAI Cyber 模型用于红队与渗透测试"]},
+        {"name": "OpenAI Deployment Company", "type": "company", "aliases": [], "confidence": 0.8, "evidence": ["AWS、OpenAI 与 OpenAI Deployment Company 将首次联合向客户自有环境派驻工程师"]}
+      ],
+      "events": [
+        {
+          "type": "partnership",
+          "label": "OpenAI 与 AWS 扩大合作，GPT-6 网络防护模型上线 Bedrock",
+          "summary": "OpenAI 与 AWS 宣布深化合作：在 Bedrock 上开发者可调用 GPT-6 Cyber、GPT-6 Sol、GPT-6 Luna（Daybreak Blue）发现应用缺陷并测试防御，GPT-6.2 Cyber 即将上线。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "AWS", "type": "company", "role": "subject"},
+            {"name": "GPT-6 Cyber", "type": "model", "role": "object"},
+            {"name": "GPT-6 Sol", "type": "model", "role": "object"},
+            {"name": "GPT-6 Luna", "type": "model", "role": "object"},
+            {"name": "Bedrock", "type": "product", "role": "object"}
+          ],
+          "evidence": ["在 Bedrock 上，开发者可调用 GPT-6 Cyber（Daybreak Red）以及 GPT-6 Sol、GPT-6 Luna（Daybreak Blue）", "GPT-6.2 Cyber 也即将上线"]
+        },
+        {
+          "type": "partnership",
+          "label": "AWS、OpenAI 与 OpenAI Deployment Company 首次联合派驻前向部署工程师",
+          "summary": "双方把 AWS Continuum 与 Daybreak 打通，利用客户 AWS 环境的网络路径与权限证据甄别漏洞；更受关注的是云厂商与 AI 实验室首次共同提供前向部署工程服务。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "AWS", "type": "company", "role": "subject"},
+            {"name": "OpenAI Deployment Company", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["AWS、OpenAI 与 OpenAI Deployment Company 将首次联合向客户自有环境派驻工程师", "云厂商与 AI 实验室首次共同提供\"前向部署工程\""]
+        },
+        {
+          "type": "infra",
+          "label": "AWS Continuum 与 Daybreak 打通，甄别真正可被利用的漏洞并优先修复",
+          "summary": "双方把 AWS Continuum（代码漏洞分析）与 Daybreak 打通，利用客户 AWS 环境的网络路径与权限等证据甄别哪些漏洞真正可被利用、值得优先修复，修复前先在 Codex 中联调验证。",
+          "participants": [
+            {"name": "AWS", "type": "company", "role": "subject"},
+            {"name": "AWS Continuum", "type": "tool", "role": "object"},
+            {"name": "Daybreak Red", "type": "product", "role": "object"}
+          ],
+          "evidence": ["双方还把 AWS Continuum（代码漏洞分析）与 Daybreak 打通", "修复前先在 Codex 中联调验证"]
+        },
+        {
+          "type": "benchmark",
+          "label": "摩根大通已在 Bedrock 上用 OpenAI Cyber 模型进行红队与渗透测试",
+          "summary": "摩根大通已在 Bedrock 上把 OpenAI Cyber 模型用于红队与渗透测试。",
+          "participants": [
+            {"name": "摩根大通", "type": "company", "role": "subject"},
+            {"name": "GPT-6 Cyber", "type": "model", "role": "object"},
+            {"name": "Bedrock", "type": "product", "role": "object"}
+          ],
+          "evidence": ["摩根大通已在 Bedrock 上把 OpenAI Cyber 模型用于红队与渗透测试"]
+        }
+      ],
+      "relations": [
+        {"source": "OpenAI", "target": "AWS", "type": "partners_with", "weight": 0.85, "evidence": ["OpenAI 与 AWS 宣布进一步深化合作"]},
+        {"source": "GPT-6 Cyber", "target": "OpenAI", "type": "developed_by", "weight": 0.8, "evidence": ["开发者可调用 GPT-6 Cyber（Daybreak Red）"]},
+        {"source": "GPT-6 Sol", "target": "OpenAI", "type": "developed_by", "weight": 0.8, "evidence": ["以及 GPT-6 Sol、GPT-6 Luna（Daybreak Blue）"]},
+        {"source": "GPT-6 Luna", "target": "OpenAI", "type": "developed_by", "weight": 0.8, "evidence": ["以及 GPT-6 Sol、GPT-6 Luna（Daybreak Blue）"]},
+        {"source": "GPT-6.2 Cyber", "target": "OpenAI", "type": "developed_by", "weight": 0.8, "evidence": ["GPT-6.2 Cyber 也即将上线"]},
+        {"source": "Codex", "target": "OpenAI", "type": "developed_by", "weight": 0.75, "evidence": ["修复前先在 Codex 中联调验证"]},
+        {"source": "Bedrock", "target": "GPT-6 Cyber", "type": "integrates", "weight": 0.75, "evidence": ["在 Bedrock 上，开发者可调用 GPT-6 Cyber（Daybreak Red）"]},
+        {"source": "AWS Continuum", "target": "Daybreak Red", "type": "integrates", "weight": 0.7, "evidence": ["双方还把 AWS Continuum（代码漏洞分析）与 Daybreak 打通"]},
+        {"source": "摩根大通", "target": "GPT-6 Cyber", "type": "uses", "weight": 0.75, "evidence": ["摩根大通已在 Bedrock 上把 OpenAI Cyber 模型用于红队与渗透测试"]}
+      ],
+      "metrics": [
+        {"name": "OpenAI 出资 AWS 额度上限", "value": "最高 2500 万美元"},
+        {"name": "每位合格客户可得额度", "value": "5 万美元（有效期至 2027 年 3 月 31 日）"},
+        {"name": "Bedrock 上 OpenAI 增长时间", "value": "不到 6 个月超过任何其它提供方"}
+      ],
+      "why_it_matters": "OpenAI 与 AWS 把合作从'模型即服务'延伸到'模型 + 驻场工程服务'，以 2500 万额度与 FDE 首次让模型在其客户的天空、数据与权限内部落地，企业 AI 交付方式第一次出现云厂商与实验室联合的交付形态。"
+    },
+    {
+      "article_id": "2026-12-01-10",
+      "entities": [
+        {"name": "Hut 8", "type": "company", "aliases": ["Hut8"], "confidence": 0.92, "evidence": ["比特币矿企 Hut 8 于 12 月 1 日披露"]},
+        {"name": "未具名前沿 AI 模型开发商", "type": "company", "aliases": [], "confidence": 0.8, "evidence": ["与一家未具名的前沿 AI 模型开发商签署了 18 年、总额 72 亿美元的数据中心租约"]},
+        {"name": "Asher Genoot", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["CEO Asher Genoot 表示"]}
+      ],
+      "events": [
+        {
+          "type": "funding",
+          "label": "Hut 8 与未具名前沿 AI 模型开发商签 18 年 72 亿美元数据中心租约",
+          "summary": "比特币矿企 Hut 8 与一家未具名前沿 AI 模型开发商签署 18 年、总额 72 亿美元的数据中心租约，这是其首个完全自建的 AI 数据中心项目，目标于 2027 年二季度建成。",
+          "participants": [
+            {"name": "Hut 8", "type": "company", "role": "subject"},
+            {"name": "未具名前沿 AI 模型开发商", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["与一家未具名的前沿 AI 模型开发商签署了 18 年、总额 72 亿美元的数据中心租约"]
+        },
+        {
+          "type": "infra",
+          "label": "Hut 8 预计基本期年均净营业利润约 4 亿美元，续约可把总额推高到 213 亿美元",
+          "summary": "公司预计该项租约在基本期限内每年带来平均约 4 亿美元的净营业利润，承租人可两次续约各 10 年，若都行使合同总价值可升至约 213 亿美元，据称无需发行新股筹资。",
+          "participants": [
+            {"name": "Asher Genoot", "type": "person", "role": "subject"},
+            {"name": "Hut 8", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["预计该项租约在基本期限内每年带来平均约 4 亿美元的净营业利润", "CEO Asher Genoot 表示"]
+        }
+      ],
+      "relations": [
+        {"source": "Hut 8", "target": "未具名前沿 AI 模型开发商", "type": "supplies", "weight": 0.8, "evidence": ["与一家未具名的前沿 AI 模型开发商签署了 18 年、总额 72 亿美元的数据中心租约"]},
+        {"source": "Asher Genoot", "target": "Hut 8", "type": "affiliated_with", "weight": 0.8, "evidence": ["CEO Asher Genoot 表示"]}
+      ],
+      "metrics": [
+        {"name": "租约期限", "value": "18 年"},
+        {"name": "租约总额", "value": "72 亿美元"},
+        {"name": "基本期年均净营业利润", "value": "约 4 亿美元"},
+        {"name": "续约后总价值", "value": "两个 10 年续约选项行使后可升至约 213 亿美元"},
+        {"name": "已通电算力容量", "value": "约 200 兆瓦"},
+        {"name": "消息公布后股价涨幅", "value": "一度上涨 12%"},
+        {"name": "已签约 AI 租约基础期总价值", "value": "约 354 亿美元（环比增长 26%）"}
+      ],
+      "why_it_matters": "矿企把 18 年 72 亿美元的确定性现金流直接卖给一个连名字都不披露的前沿实验室，'算力即资产'从概念变成 213 亿美元的可续约合同，供应链饥渴与长期收益锁定的双向趋同被一次性量化。"
+    },
+    {
+      "article_id": "2026-12-01-11",
+      "entities": [
+        {"name": "DeepSeek", "type": "company", "aliases": ["深度求索"], "confidence": 0.92, "evidence": ["DeepSeek 开源了一个面向生产环境的推理引擎 DeepInfer"]},
+        {"name": "DeepInfer", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["DeepSeek 开源了一个面向生产环境的推理引擎 DeepInfer"]},
+        {"name": "昇腾 950", "type": "hardware", "aliases": ["华为昇腾 950"], "confidence": 0.9, "evidence": ["并提供对华为昇腾 950 芯片的支持"]},
+        {"name": "华为", "type": "company", "aliases": ["Huawei"], "confidence": 0.85, "evidence": ["并提供对华为昇腾 950 芯片的支持"]},
+        {"name": "FlashMLA", "type": "tool", "aliases": [], "confidence": 0.82, "evidence": ["DeepInfer 包含 FlashMLA、DeepGEMM、自研 TileLang 内核"]},
+        {"name": "DeepGEMM", "type": "tool", "aliases": [], "confidence": 0.82, "evidence": ["DeepInfer 包含 FlashMLA、DeepGEMM、自研 TileLang 内核"]},
+        {"name": "TileLang", "type": "tool", "aliases": [], "confidence": 0.82, "evidence": ["DeepInfer 包含 FlashMLA、DeepGEMM、自研 TileLang 内核"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "DeepSeek 开源推理引擎 DeepInfer 并提供对华为昇腾 950 的支持",
+          "summary": "DeepSeek 开源面向生产环境的推理引擎 DeepInfer，提供对华为昇腾 950 芯片的支持，包含 FlashMLA、DeepGEMM、自研 TileLang 内核及结构化输出能力。",
+          "participants": [
+            {"name": "DeepSeek", "type": "company", "role": "subject"},
+            {"name": "DeepInfer", "type": "tool", "role": "object"},
+            {"name": "昇腾 950", "type": "hardware", "role": "object"},
+            {"name": "华为", "type": "company", "role": "object"}
+          ],
+          "evidence": ["DeepSeek 开源了一个面向生产环境的推理引擎 DeepInfer", "并提供对华为昇腾 950 芯片的支持"]
+        },
+        {
+          "type": "infra",
+          "label": "DeepInfer 聚焦单节点基础推理吞吐，省略 KV 缓存、prefill/decode 解耦与副本负载均衡",
+          "summary": "仓库明确省略了 KV 缓存、prefill/decode 解耦以及副本级负载均衡，意味着 DeepInfer 更聚焦于单节点、基础推理吞吐与结构化输出的完备实现，而非大规模多副本服务的水平扩展。",
+          "participants": [
+            {"name": "DeepSeek", "type": "company", "role": "subject"},
+            {"name": "DeepInfer", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["仓库明确省略了几项关键能力：KV 缓存、prefill/decode 解耦，以及副本级负载均衡"]
+        }
+      ],
+      "relations": [
+        {"source": "DeepInfer", "target": "DeepSeek", "type": "developed_by", "weight": 0.85, "evidence": ["DeepSeek 开源了一个面向生产环境的推理引擎 DeepInfer"]},
+        {"source": "DeepInfer", "target": "昇腾 950", "type": "uses", "weight": 0.8, "evidence": ["并提供对华为昇腾 950 芯片的支持"]},
+        {"source": "DeepInfer", "target": "FlashMLA", "type": "uses", "weight": 0.7, "evidence": ["DeepInfer 包含 FlashMLA、DeepGEMM、自研 TileLang 内核"]},
+        {"source": "DeepInfer", "target": "DeepGEMM", "type": "uses", "weight": 0.7, "evidence": ["DeepInfer 包含 FlashMLA、DeepGEMM、自研 TileLang 内核"]},
+        {"source": "DeepInfer", "target": "TileLang", "type": "uses", "weight": 0.7, "evidence": ["DeepInfer 包含 FlashMLA、DeepGEMM、自研 TileLang 内核"]},
+        {"source": "昇腾 950", "target": "华为", "type": "developed_by", "weight": 0.75, "evidence": ["并提供对华为昇腾 950 芯片的支持"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "DeepSeek 把重心从对话模型转向推理基础设施与本土硬件，开源的 DeepInfer 却明确缺席 KV 缓存与 prefill/decode 解耦，正好暴露出它当前定位是单节点性能栈而非水平扩展平台，与 Cerebras×Nvidia 的解耦方案形成代差对照。"
+    },
+    {
+      "article_id": "2026-12-01-12",
+      "entities": [
+        {"name": "Meta", "type": "company", "aliases": ["Facebook", "Meta AI"], "confidence": 0.92, "evidence": ["Meta 于 12 月 1 日开始接受其 AI 穿戴设备 Muse Charm 的预订"]},
+        {"name": "Muse Charm", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["Meta 于 12 月 1 日开始接受其 AI 穿戴设备 Muse Charm 的预订"]},
+        {"name": "Verizon", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["附带一年的 Verizon 5G 服务"]},
+        {"name": "Mercedes-Benz", "type": "company", "aliases": ["梅赛德斯"], "confidence": 0.85, "evidence": ["Mercedes-Benz 与 Meta 宣布战略合作"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.88, "evidence": ["Anthropic 发布了首款 Claude 苹果手表（Apple Watch）应用"]},
+        {"name": "Claude", "type": "model", "aliases": [], "confidence": 0.88, "evidence": ["Anthropic 发布了首款 Claude 苹果手表（Apple Watch）应用"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Meta 开放 Muse Charm 预订，299 美元、5G+OLED 的 AI 穿戴吊坠",
+          "summary": "Meta 开始接受其 AI 穿戴设备 Muse Charm 的预订：299 美元、钥匙扣大小，内置 5G 连接、2 英寸 OLED 触摸屏、前置与后置摄像头，以及指纹按钮，附带一年 Verizon 5G 服务，12 月 3 日零售开售。",
+          "participants": [
+            {"name": "Meta", "type": "company", "role": "subject"},
+            {"name": "Muse Charm", "type": "product", "role": "object"},
+            {"name": "Verizon", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["Meta 于 12 月 1 日开始接受其 AI 穿戴设备 Muse Charm 的预订：299 美元", "附带一年的 Verizon 5G 服务"]
+        },
+        {
+          "type": "partnership",
+          "label": "Mercedes-Benz 与 Meta 达成战略合作，把 Meta AI 眼镜整合进汽车",
+          "summary": "Mercedes-Benz 与 Meta 宣布战略合作，使梅赛德斯成为首家把 Meta AI 眼镜直接整合进其汽车的首个车企，标志着 Meta AI 可穿戴从独立配件走向与出行场景绑定。",
+          "participants": [
+            {"name": "Mercedes-Benz", "type": "company", "role": "subject"},
+            {"name": "Meta", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["Mercedes-Benz 与 Meta 宣布战略合作，使梅赛德斯成为首家把 Meta AI 眼镜直接整合进其汽车的首个车企"]
+        },
+        {
+          "type": "launch",
+          "label": "Anthropic 发布首款 Claude 苹果手表应用，抢在 OpenAI watchOS 版本之前",
+          "summary": "Anthropic 发布了首款 Claude 苹果手表（Apple Watch）应用，据称抢在 OpenAI 计划中的 watchOS 版本之前上线，穿戴设备的 AI 入口竞赛升温。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "Claude", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Anthropic 发布了首款 Claude 苹果手表（Apple Watch）应用，据称抢在 OpenAI 计划中的 watchOS 版本之前上线"]
+        }
+      ],
+      "relations": [
+        {"source": "Muse Charm", "target": "Meta", "type": "developed_by", "weight": 0.85, "evidence": ["Meta 于 12 月 1 日开始接受其 AI 穿戴设备 Muse Charm 的预订"]},
+        {"source": "Meta", "target": "Verizon", "type": "partners_with", "weight": 0.7, "evidence": ["附带一年的 Verizon 5G 服务"]},
+        {"source": "Mercedes-Benz", "target": "Meta", "type": "partners_with", "weight": 0.8, "evidence": ["Mercedes-Benz 与 Meta 宣布战略合作"]},
+        {"source": "Claude", "target": "Anthropic", "type": "developed_by", "weight": 0.8, "evidence": ["Anthropic 发布了首款 Claude 苹果手表（Apple Watch）应用"]}
+      ],
+      "metrics": [
+        {"name": "Muse Charm 售价", "value": "299 美元"},
+        {"name": "Muse Charm 屏幕", "value": "2 英寸 OLED 触控屏"},
+        {"name": "Muse Charm 续航", "value": "单次充电约 24 小时"},
+        {"name": "零售开售日期", "value": "12 月 3 日"}
+      ],
+      "why_it_matters": "Meta 用 299 美元 + 订阅制 5G 的随身吊坠直接测试'无屏对话 + 摄像头上下文'能否打开大众消费级生成式 AI 硬件，同时与车企、手表的合作把穿戴 AI 从独立配件推向出行与随身高频场景，AI 入口竞赛从眼镜外溢到全形态。"
+    },
+    {
+      "article_id": "2026-12-01-13",
+      "entities": [
+        {"name": "Google DeepMind", "type": "company", "aliases": ["DeepMind"], "confidence": 0.92, "evidence": ["Google DeepMind 发布并开源了 CellGemma"]},
+        {"name": "CellGemma", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["Google DeepMind 发布并开源了 CellGemma"]},
+        {"name": "CAR T", "type": "topic", "aliases": ["嵌合抗原受体 T 细胞"], "confidence": 0.85, "evidence": ["在低抗原肿瘤场景中\"可验证的 CAR T 敏化\""]},
+        {"name": "DPPH", "type": "topic", "aliases": [], "confidence": 0.82, "evidence": ["改用一种成本不足标准方案十分之一的 DPPH 试剂移除氮原子"]},
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.85, "evidence": ["报告还称模型提出改用一种成本不足标准方案十分之一的 DPPH 试剂"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "Google DeepMind 开源癌症药物筛选模型 CellGemma，可在工作站 GPU 运行",
+          "summary": "Google DeepMind 发布并开源面向癌症药物筛选的开放权重模型 CellGemma，让科研人员在无需专用大型算力的情况下于工作站级 GPU 上批量筛选候选药物与基因。",
+          "participants": [
+            {"name": "Google DeepMind", "type": "company", "role": "subject"},
+            {"name": "CellGemma", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Google DeepMind 发布并开源了 CellGemma", "可以在工作站级 GPU 上对候选药物与基因开展批量筛选"]
+        },
+        {
+          "type": "research",
+          "label": "CellGemma 在低抗原肿瘤中验证可增强 CAR T 敏化",
+          "summary": "DeepMind 展示了在低抗原肿瘤场景中可验证的 CAR T 敏化结果，使嵌合抗原受体 T 细胞对难治、低抗原肿瘤更敏感，并生成了约 52 个化合物（约 75% 无相同匹配）。",
+          "participants": [
+            {"name": "CellGemma", "type": "model", "role": "subject"},
+            {"name": "Google DeepMind", "type": "company", "role": "subject"},
+            {"name": "CAR T", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["在低抗原肿瘤场景中\"可验证的 CAR T 敏化\""]
+        },
+        {
+          "type": "research",
+          "label": "CellGemma 提出改用成本不足标准方案十分之一的 DPPH 试剂",
+          "summary": "报告称模型提出改用一种成本不足标准方案十分之一的 DPPH 试剂移除氮原子，展示出发现更廉价可行路径的能力。",
+          "participants": [
+            {"name": "CellGemma", "type": "model", "role": "subject"},
+            {"name": "DPPH", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["改用一种成本不足标准方案十分之一的 DPPH 试剂移除氮原子"]
+        }
+      ],
+      "relations": [
+        {"source": "CellGemma", "target": "Google DeepMind", "type": "developed_by", "weight": 0.85, "evidence": ["Google DeepMind 发布并开源了 CellGemma"]},
+        {"source": "CellGemma", "target": "DPPH", "type": "uses", "weight": 0.7, "evidence": ["改用一种成本不足标准方案十分之一的 DPPH 试剂移除氮原子"]},
+        {"source": "Google DeepMind", "target": "Google", "type": "subsidiary_of", "weight": 0.8, "evidence": ["Google DeepMind 发布并开源了 CellGemma"]}
+      ],
+      "metrics": [
+        {"name": "生成的化合物数", "value": "约 52 个"},
+        {"name": "无相同匹配化合物比例", "value": "约 75%"},
+        {"name": "DPPH 试剂成本降幅", "value": "不足标准方案十分之一"},
+        {"name": "AI 设计蛋白质实验命中率", "value": "35/322"}
+      ],
+      "why_it_matters": "CellGemma 把'AI 生成科学'的开源基础模型门槛压到工作站级 GPU，让低抗原肿瘤这样的药物筛选难题第一次可被小预算实验室独立复现，生成式模型从改代码加速进入改物质的实验验证阶段。"
+    },
+    {
+      "article_id": "2026-12-01-14",
+      "entities": [
+        {"name": "Waymo", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["Alphabet 旗下 Waymo 与 AMD 于 12 月 1 日宣布多年合作"]},
+        {"name": "AMD", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["AMD 的嵌入式 x86 处理器将用于 Waymo 无人驾驶系统的感知、路径规划与实时车辆控制"]},
+        {"name": "Intel", "type": "company", "aliases": [], "confidence": 0.88, "evidence": ["它直接打击了在自动驾驶芯片上深耕多年的 Intel"]},
+        {"name": "Mobileye", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["其 Mobileye 部门长期为自动驾驶提供芯片"]},
+        {"name": "Alphabet", "type": "company", "aliases": ["谷歌母公司"], "confidence": 0.85, "evidence": ["Alphabet 旗下 Waymo 与 AMD 于 12 月 1 日宣布多年合作"]},
+        {"name": "Nuvacore", "type": "company", "aliases": [], "confidence": 0.8, "evidence": ["此前的 Nuvacore 等迹象显示智能体与实时负载正把部分算力需求拉回通用处理器"]}
+      ],
+      "events": [
+        {
+          "type": "partnership",
+          "label": "Waymo 与 AMD 宣布多年合作，AMD 嵌入式 x86 处理器进入 Waymo 计算栈",
+          "summary": "Alphabet 旗下 Waymo 与 AMD 宣布多年合作，AMD 的嵌入式 x86 处理器将用于 Waymo 无人驾驶系统的感知、路径规划与实时车辆控制，AMD 股价当日上涨约 8%。",
+          "participants": [
+            {"name": "Waymo", "type": "company", "role": "subject"},
+            {"name": "AMD", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["Alphabet 旗下 Waymo 与 AMD 于 12 月 1 日宣布多年合作", "AMD 的嵌入式 x86 处理器将用于 Waymo 无人驾驶系统的感知、路径规划与实时车辆控制"]
+        },
+        {
+          "type": "trend",
+          "label": "AMD 赢得规模化运营嵌入式入口，直接打击在自动驾驶芯片深耕的 Intel（Mobileye）",
+          "summary": "分析认为这笔交易直接打击了在自动驾驶芯片上深耕多年的 Intel 及其 Mobileye 部门，Waymo 已覆盖 15 个美国城市，AMD 赢得的是面向规模化运营的嵌入式计算入口。",
+          "participants": [
+            {"name": "AMD", "type": "company", "role": "subject"},
+            {"name": "Intel", "type": "company", "role": "object"},
+            {"name": "Mobileye", "type": "company", "role": "object"}
+          ],
+          "evidence": ["它直接打击了在自动驾驶芯片上深耕多年的 Intel", "Waymo 目前已在 15 个美国城市提供完全无人驾驶的网约车服务"]
+        },
+        {
+          "type": "trend",
+          "label": "无人车计算成为 AMD 对抗 Nvidia 之外的新增主线，延续通用 CPU 回归趋势",
+          "summary": "这延续了行业对通用 CPU 回归趋势的关注（此前的 Nuvacore 等迹象显示智能体与实时负载正把部分算力需求拉回通用处理器），可能让无人车计算成为 AMD 一条稳健的增量主线。",
+          "participants": [
+            {"name": "AMD", "type": "company", "role": "subject"},
+            {"name": "Nuvacore", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["此前的 Nuvacore 等迹象显示智能体与实时负载正把部分算力需求拉回通用处理器"]
+        }
+      ],
+      "relations": [
+        {"source": "AMD", "target": "Waymo", "type": "supplies", "weight": 0.8, "evidence": ["AMD 的嵌入式 x86 处理器将用于 Waymo 无人驾驶系统的感知、路径规划与实时车辆控制"]},
+        {"source": "AMD", "target": "Intel", "type": "competes_with", "weight": 0.75, "evidence": ["它直接打击了在自动驾驶芯片上深耕多年的 Intel"]},
+        {"source": "Mobileye", "target": "Intel", "type": "subsidiary_of", "weight": 0.7, "evidence": ["其 Mobileye 部门长期为自动驾驶提供芯片，且大部分股权仍由 Intel 持有"]},
+        {"source": "Waymo", "target": "Alphabet", "type": "subsidiary_of", "weight": 0.7, "evidence": ["Alphabet 旗下 Waymo 与 AMD 于 12 月 1 日宣布多年合作"]}
+      ],
+      "metrics": [
+        {"name": "AMD 当日股价涨幅", "value": "约 8%，一度触及 462 美元"},
+        {"name": "Waymo 覆盖城市数", "value": "15 个美国城市"}
+      ],
+      "why_it_matters": "x86 进入无人车安全关键负载意味着'通用 CPU 回归'从数据中心推理蔓延到车规嵌入式实时计算，AMD 用规模化网约车入口切入 Intel/Mobileye 的腹地，把对抗 Nvidia 之外的业务覆盖撑开一条新主线。"
+    },
+    {
+      "article_id": "2026-12-01-15",
+      "entities": [
+        {"name": "Nature Machine Intelligence", "type": "organization", "aliases": ["《自然·机器智能》"], "confidence": 0.9, "evidence": ["《自然·机器智能》12 月 1 日在线发表名为《Multi-large language model systems exhibit robust semantic collapse》的论文"]},
+        {"name": "Multi-large language model systems exhibit robust semantic collapse", "type": "paper", "aliases": ["《语义坍缩论文》"], "confidence": 0.9, "evidence": ["《自然·机器智能》12 月 1 日在线发表名为《Multi-large language model systems exhibit robust semantic collapse》的论文"]},
+        {"name": "语义坍缩", "type": "topic", "aliases": ["semantic collapse"], "confidence": 0.9, "evidence": ["这类系统普遍表现出\"语义坍缩\""]},
+        {"name": "多智能体自主生成", "type": "topic", "aliases": [], "confidence": 0.8, "evidence": ["把\"多代理自主生成\"作为下一阶段产品方向"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "Nature Machine Intelligence 发表论文揭示多 LLM 系统普遍出现语义坍缩",
+          "summary": "《自然·机器智能》在线发表《Multi-large language model systems exhibit robust semantic collapse》，研究多个相互作用的 LLM 系统普遍表现出语义坍缩：尽管表面词汇各异，语义表征仍系统性趋同。",
+          "participants": [
+            {"name": "Nature Machine Intelligence", "type": "organization", "role": "subject"},
+            {"name": "Multi-large language model systems exhibit robust semantic collapse", "type": "paper", "role": "object"},
+            {"name": "语义坍缩", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["《自然·机器智能》12 月 1 日在线发表名为《Multi-large language model systems exhibit robust semantic collapse》的论文", "尽管表面词汇看起来各不相同，其语义表征仍系统性趋同"]
+        },
+        {
+          "type": "research",
+          "label": "研究者尝试 13 种干预均未能可靠恢复语义多样性",
+          "summary": "该模式在不同模型家族、200 至 1000 轮迭代中都稳定成立，研究者尝试了 13 种干预实现（解码参数、提示、智能体构成、激活工程、强化学习），均未能可靠恢复语义多样性。",
+          "participants": [
+            {"name": "Multi-large language model systems exhibit robust semantic collapse", "type": "paper", "role": "subject"},
+            {"name": "语义坍缩", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["在不同模型家族、200 至 1000 轮迭代中都稳定成立", "研究者尝试了 13 种干预实现", "均未能可靠恢复语义多样性"]
+        },
+        {
+          "type": "research",
+          "label": "语义坍缩符合自回归生成的固有属性，对依赖多样性的闭环场景提出风险",
+          "summary": "机械论分析显示语义坍缩不能单纯归因于对齐或从众偏差，更符合自回归生成的固有属性，对依靠多样性与原创性的闭环场景（多智能体头脑风暴、自主研究、内容生产流水线）提出风险。",
+          "participants": [
+            {"name": "Multi-large language model systems exhibit robust semantic collapse", "type": "paper", "role": "subject"},
+            {"name": "语义坍缩", "type": "topic", "role": "object"},
+            {"name": "多智能体自主生成", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["更符合自回归生成的固有属性", "把\"多代理自主生成\"作为下一阶段产品方向", "提出了需要正视的风险"]
+        }
+      ],
+      "relations": [
+        {"source": "Multi-large language model systems exhibit robust semantic collapse", "target": "Nature Machine Intelligence", "type": "published_in", "weight": 0.8, "evidence": ["《自然·机器智能》12 月 1 日在线发表名为《Multi-large language model systems exhibit robust semantic collapse》的论文"]},
+        {"source": "语义坍缩", "target": "多智能体自主生成", "type": "restricts", "weight": 0.6, "evidence": ["对依赖多样性与原创性的闭环场景（如多智能体头脑风暴、自主研究、内容生产流水线）提出了需要正视的风险"]}
+      ],
+      "metrics": [
+        {"name": "迭代轮数范围", "value": "200 至 1000 轮"},
+        {"name": "干预实现数", "value": "13 种"}
+      ],
+      "why_it_matters": "Nature 子刊首次把'多智能体趋于千篇一律'从直觉升级为带统计依据的论断，且 13 种干预都拉不回多样性——它直接给正把多代理自主生成当产品方向（Cerebras×Nvidia、AWS Greenlight、OpenAI）的行业划定了一道原创性天花板。"
+    }
+  ]
+}

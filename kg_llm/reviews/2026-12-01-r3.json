@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-01",
+  "round": 3,
+  "verdict": "revise",
+  "quality_score": 78,
+  "summary": "事实扎实、无幻觉、方向无反转，但存在多处可执行的语义问题：人物规范名中英混用（阿莫代伊 vs 英文名）破坏跨文章连通性，若干关系类型偏差（组件用 uses、捆绑服务当 partners_with），一实体 evidence 张冠李戴。无 high 级硬伤，medium 级问题超过 2 条，判 revise。",
+  "findings": [
+    {
+      "article_id": "2026-12-01-3",
+      "severity": "medium",
+      "problem": "人物实体规范名与全库不一致：本作抽成中文音译\"萨姆·奥尔特曼\"、\"格雷格·布罗克曼\"、\"阿莫代伊\"（alias 才是 Sam Altman/Greg Brockman/Dario Amodei），而第 0、1 篇的人物（Steve Weis、Dan Boneh、Matthew Green、Chris Peikert）及原文新闻均用英文名。同一人若在后续文章以英文名 Sam Altman / Dario Amodei 抽取，将无法与\"阿莫代伊\"跨文章连通；图中另有\"特朗普\"（唯一中文）与\"黄仁勋\"（唯一中文，但汉语广为人知可保留）混排。",
+      "fix": "人物规范名统一为国际通用英文名：Sam Altman、Greg Brockman、Dario Amodei、Donald Trump，中文音译移入 aliases；参照第 1 篇密码学家的英文规范做法。黄仁勋因中文名广为人知可维持。"
+    },
+    {
+      "article_id": "2026-12-01-11",
+      "severity": "medium",
+      "problem": "关系类型用错：DeepInfer --uses--> FlashMLA / DeepGEMM / TileLang 与原文不符。原文是\"DeepInfer 包含 FlashMLA、DeepGEMM、自研 TileLang 内核\"，这是组成/包含关系，不是对外部资源的使用。",
+      "fix": "将这三条改用 composed_of（或 contains/includes）类型：DeepInfer --composed_of--> FlashMLA / DeepGEMM / TileLang。uses 仅用于\"外部使用某资源/服务\"的场合。"
+    },
+    {
+      "article_id": "2026-12-01-12",
+      "severity": "medium",
+      "problem": "关系类型用错：Meta --partners_with--> Verizon 的证据仅是\"附带一年的 Verizon 5G 服务\"。原文从未表述 Meta 与 Verizon 达成合作协议，捆绑附带的运营商服务不构成合作关系，\"共同出现/附带\"不等于关系。",
+      "fix": "删除该 partners_with 关系；除非原文明确写出双方达成合作协议，否则不要把一条 5G 捆绑服务抽成合作关系。Verizon 可保留为 Muse Charm 的间接背景实体，但不要挂合作边。"
+    },
+    {
+      "article_id": "2026-12-01-13",
+      "severity": "medium",
+      "problem": "实体 evidence 张冠李戴 + 一处 metric 误归属：实体\"Google\"的 evidence 挂的是 DPPH 试剂的句子（\"报告还称模型提出改用成本不足标准方案十分之一的 DPPH 试剂\"），与 Google 实体无关；metric \"AI 设计蛋白质实验命中率 35/322\" 是原文转述的此前背景研究数字，并非 CellGemma 自身成果。",
+      "fix": "Google 实体的 evidence 应改为能支撑其作为 Google DeepMind 母公司身份的表述（如\"Google DeepMind 发布并开源了 CellGemma\"）；35/322 若保留应标注为背景数据或移出 CellGemma 的自身 metrics，避免误导为本次成果。"
+    },
+    {
+      "article_id": "2026-12-01-15",
+      "severity": "medium",
+      "problem": "关系类型偏推断 + 主体错配：关系\"语义坍缩 --restricts--> 多智能体自主生成\"是把论文结论做成了分析性推论，原文只说他\"对依赖多样性与原创性的闭环场景提出了需要正视的风险\"，并未断言语义坍缩直接\"限制\"该产品方向；事件 participants 又把期刊 Nature Machine Intelligence 当作 subject（期刊不实施研究，subject 应为研究作者）。",
+      "fix": "删掉或改为更贴近原文的\"posed_risk_to\"语义，避免把\"提到/构成风险\"当成机械 restrict 关系；事件 subject 由论文研究作者承担，期刊仅可作为出版方关联（published_in 已正确表达）。"
+    }
+  ],
+  "lessons": [
+    "人物实体规范名优先采用国际通用英文名（如 Sam Altman、Dario Amodei）而非中文音译，中文译名放入 aliases，确保同一人物跨文章可连通。",
+    "当原文用\"包含/由...组成\"描述功能内核或组件时，抽取 composed_of/includes 类关系，不要用表示外部资源使用的 uses。",
+    "捆绑或附带提供的产品或服务（如\"附带一年某运营商 5G\"）不构成 partners_with 关系，仅当原文明确写出双方达成合作协议时才抽取合作关系。"
+  ]
+}

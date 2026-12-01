@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-01",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 80,
+  "summary": "抽取整体扎实：实体齐全、metrics 覆盖好、事件大多切分得当，未见事实幻觉。主要问题集中在语义层：2026-12-01-0 的 Claude--developed_by-->Anthropic 关系证据错配；2026-12-01-5 的商务部 restrict 关系过度归因到未点名的 DeepSeek/Kimi；2026-12-01-6 与 -8 把同一公告的机制说明拆成与主事件重复的第二事件；2026-12-01-9 把 Daybreak Red/Blue 两条不同产品线合并为同一实体；2026-12-01-15 用攻击类关系类型 targets 连接研究发现与受影响场景。审计器提示的 GPT-6/GPT-6.2、CS-3/CS-4 等'重复实体'实为不同版本/代际，不应合并。",
+  "findings": [
+    {
+      "article_id": "2026-12-01-0",
+      "severity": "medium",
+      "problem": "关系 \"Claude --developed_by--> Anthropic\" 的证据写的是 \"Anthropic 即将 IPO 后迎来首次重大披露\"，该证据句讲的是 IPO 披露义务（纳斯达克 5250(b)(1)、加州透明度法案），与\"Claude 由 Anthropic 开发\"这一断言无关——属于证据存在但支撑的是另一回事。",
+      "fix": "将该关系的 evidence 改为原文中真正涉及 Claude 的句子：\"Steve Weis 用 Claude 在一个低优先级 job（约 2000 张 H100）上分解了 RSA-896\"。"
+    },
+    {
+      "article_id": "2026-12-01-5",
+      "severity": "medium",
+      "problem": "关系 \"美国商务部 --restricts--> DeepSeek\" 与 \"美国商务部 --restricts--> Kimi\" 过度归因：原文只说商务部\"据报正考虑把部分中国实验室加入实体清单\"，并未点名 DeepSeek 或 Kimi；DeepSeek、Kimi 在原文中只是立法者担忧安全隐患的中国开源模型举例，与商务部的实体清单动作没有直接关联。证据句未出现关系目标实体。",
+      "fix": "删除这两条 restrict 关系，或在证据明确点名目标实验室时再建立；不要把\"部分中国实验室\"具体化为 DeepSeek/Kimi。"
+    },
+    {
+      "article_id": "2026-12-01-6",
+      "severity": "medium",
+      "problem": "事件 1（\"Cerebras 与 Nvidia 宣布多年战略合作，GB300 做 prefill、CS-3 做 decode\"）与事件 2（\"解耦推理分离 prefill 与 decode 两阶段，降低时延提高每兆瓦吞吐\"）是同一公告的重复切分：事件 2 只是事件 1 合作方案的机制说明，prefill/decode 分工在两处重复表述，属于把同一动作拆成互相重复的两个事件。",
+      "fix": "合并为单一合作事件：保留事件 1 的 participants，把\"缓存感知的路由降低时延、提高每兆瓦吞吐、让智能体更早响应\"等机制细节并入事件 1 的 summary，删除事件 2。"
+    },
+    {
+      "article_id": "2026-12-01-8",
+      "severity": "medium",
+      "problem": "事件 1（\"AWS 在 re:Invent 预览 Greenlight，用数学证明约束 AI 智能体\"）与事件 2（\"Greenlight 用 Lean 证明框架验证智能体无法违反 Dogwood 策略语言写成的规则\"）是同一公告被拆成两个事件：事件 2 是事件 1 的机制展开，非独立动作。",
+      "fix": "合并为一事件：把 Lean 证明框架、Dogwood 策略语言、\"行为建模为程序\"等细节并入事件 1 的 summary 与 participants，删除事件 2。"
+    },
+    {
+      "article_id": "2026-12-01-9",
+      "severity": "medium",
+      "problem": "实体 \"Daybreak\"（type: product）把 \"Daybreak Red\" 与 \"Daybreak Blue\" 放进 aliases，属于把两个不同主体错误合并：Red 与 Blue 是同一品牌下的两条不同产品线——Red 对应 GPT-6 Cyber 系列，Blue 对应 GPT-6 Sol/Luna 系列，aliases 意味着可互换的同一实体，合并后图谱丢失产品线区分。",
+      "fix": "拆分为 Daybreak Red 与 Daybreak Blue 两个独立实体（或删除 Daybreak 实体、关系直接挂在具体模型上），不要把两条产品线当作同一实体的别名。"
+    },
+    {
+      "article_id": "2026-12-01-15",
+      "severity": "medium",
+      "problem": "关系 \"语义坍缩 --targets--> 多智能体自主生成\" 关系类型用错：targets 是攻击/针对类关系，而原文表述的是语义坍缩现象对依赖多样性的闭环场景\"提出需要正视的风险\"——这是研究发现与受影响场景的关系，不是某一方针对另一方的动作。",
+      "fix": "删除该关系，或改用表示\"构成风险/影响\"的关系类型（若 schema 无此类，则删除）；不要用 targets 连接研究结论与其影响对象。"
+    },
+    {
+      "article_id": "2026-12-01-7",
+      "severity": "low",
+      "problem": "关系 \"AWS --partners_with--> Anthropic\" 与 \"AWS --partners_with--> OpenAI\" 的证据是\"签有长期云服务承诺\"：云服务商务合同与\"合作/伙伴\"在语义上有差距，partners_with 偏泛化；事件 3 又把\"托管中国开源模型\"与\"与前沿实验室签承诺\"两类不同主体关系混在一个事件里。",
+      "fix": "若 schema 有更贴切的类型（如 provides_service_to/contracts_with）则更换，否则保留 partners_with 但把事件 3 的 participants 限定在原文同一句的主体上，避免把托管关系与合作关系混述。"
+    }
+  ],
+  "lessons": [
+    "版本号或代际不同的模型与硬件（GPT-6 vs GPT-6.2、CS-3 vs CS-4、CS-5）是不同实体，不得合并为同一规范名；审计器报\"疑似重复\"时先核实版本差异再决定。",
+    "关系证据必须点名该关系的两端主体：证据句未出现目标实体（如只写\"部分中国实验室\"）时，不得据此建立指向具体实体的 restrict 类关系。",
+    "同一公告/合作的机制说明不要拆成独立事件：发布与合作事件应与其工作原理合并为一个事件，机制细节写进 summary。"
+  ]
+}

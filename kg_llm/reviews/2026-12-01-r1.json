@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-01",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 78,
+  "summary": "整体抽取扎实、证据充分，实体与主要关系基本贴合原文，但存在一处关系类型用错（论文被标成由期刊‘作者’）、事件 participant 夹带不相干实体（Hugging Face 混入 METR 成本事件）、以及模型/产品名被错标为公司的实体类型问题。确定性审计报的‘疑似重复实体’（GPT-6 Astrua vs 6.2、CS-3/4/5）经核是真正不同的模型版本，不应合并。",
+  "findings": [
+    {
+      "article_id": "2026-12-01-15",
+      "severity": "high",
+      "problem": "关系 \"Multi-large language model systems exhibit robust semantic collapse --authored_by--> Nature Machine Intelligence\" 类型与方向都错：期刊是发布方不是作者，把论文标成‘由 Nature Machine Intelligence 撰写’读出来是一句假话；evidence 里也只有‘发表’字样，没有‘撰写’支撑。",
+      "fix": "把该关系类型改为 published_in（source=论文、target=Nature Machine Intelligence），或删除 authored_by 并新建 published_in；作者关系应指向真正的论文作者（本研究作者并未抽成实体）。"
+    },
+    {
+      "article_id": "2026-12-01-0",
+      "severity": "medium",
+      "problem": "事件 ‘METR 事后排查日志花费 40 万美元，攻防成本失衡进一步固化’ 的 participants 里放了 Hugging Face（organization, role=object），但该事件的证据（METR 40 万美元、前沿实验室 ARR 合同）与 Hugging Face 完全无关；Hugging Face 只属于另一事件里被 OpenAI 攻击的对象，被夹带进了一个不相关的事件。",
+      "fix": "从该事件的 participants 中删除 Hugging Face；该事件 participants 只保留 METR（及相关实验室/市场主体）。"
+    },
+    {
+      "article_id": "2026-12-01-5",
+      "severity": "medium",
+      "problem": "实体 \"Kimi\" 被标为 type=company 且 aliases 含 [\"Moonshot AI\",\"月之暗面\"]。原文里 Kimi 是与 DeepSeek 并列的‘中国开源模型’，指的是模型而非公司；把模型名和公司名揉成一个 company 实体，会造成类型错配并导致图谱把模型当公司。",
+      "fix": "把 Kimi 改为 type=model（aliases 去掉 Moonshot AI/月之暗面），并单独建一个公司实体“Moonshot AI”(type=company, aliases 含 月之暗面)；或直接用公司实体做主体、Kimi 作为其模型。"
+    },
+    {
+      "article_id": "2026-12-01-1",
+      "severity": "medium",
+      "problem": "关系 \"CIRG --targets--> NIST\" 类型用错：CIRG 是在敦促/建议 NIST 标准化更多样化方案，不是‘针对/进攻’NIST，‘targets’（通常是攻击目标语义）读成‘CIRG 针对 NIST’有误导。",
+      "fix": "改用表达建议/请求的关系类型（如 recommends_to 或 similar），evidence ��留“敦促 NIST 标准化更多样化的方案”。"
+    }
+  ],
+  "lessons": [
+    "期刊与论文的关系用 published_in（论文→期刊），作者关系只对真正的作者/机构（作者→论文）；不要把发布期刊当成作者。",
+    "事件的 participants 只列该事件 evidence 真正涉及的实体，不要夹带同一篇文章其它事件的实体，避免制造不存在的连接。",
+    "以产品/型号���出现的对象要按内容标 type=model 或 product，并与其所属公司分开建实体（如模型 Kimi 与公司 Moonshot AI），不要把两者揉成一个 company。"
+  ]
+}
