@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "verdict": "revise",
+  "quality_score": 78,
+  "summary": "抽取整体扎实、证据扎实、跨文章共享实体（Mercor Safety Index、OpenAI、AWS、Nvidia、Anthropic）连通良好，未见高严重度的事实反转。主要问题是若干并列实体/关键角色被漏抽（如 Fin、Listen Labs、Daybreak、Ergo），及部分关系类型用得过松（partners_with 泛化、Salesforce 对 ChatGPT Enterprise 的 integrates、DeepMind 的 subsidiary_of 证据不支撑）。确定性审计提示的四处『重复实体』实为前代/后代或基础/旗舰的不同实体，不应合并。",
+  "findings": [
+    {
+      "article_id": "2026-12-02-1",
+      "severity": "medium",
+      "problem": "证据『其产品 Agentforce、Fin、Listen Labs、Qualified 本来已由 OpenAI 模型驱动』中 Fin 与 Listen Labs 是两个独立产品，抽取只录入了 Qualifyid 与 Agentforce，漏掉了 Fin、Listen Labs；且原文提到的 Salesforce 加入 OpenAI Daybreak 计划、用 OpenAI 网络防御模型 Cyber 加固安全这一战略动作未抽出任何实体/关系。同一句枚举的并列主体只挑取部分，属于信息贫乏。",
+      "fix": "补录实体 Fin（product）、Listen Labs（product），各加 relation uses OpenAI；并补录 Daybreak（program）与 Cyber（model），加 relation Salesforce/OpenAI 参与计划的关系。"
+    },
+    {
+      "article_id": "2026-12-02-2",
+      "severity": "medium",
+      "problem": "原文明确『AWS 同时押注开源（发布 Ergo）与闭源（深化 OpenAI、Anthropic 合作）的多模型策略』，Ergo 是论证 why_it_matters 的关键角色，但抽取遗漏了 Ergo 实体及其与 AWS 的关系。",
+      "fix": "补录实体 Ergo（model，aliases 可含开源模型），加 relation Ergo --developed_by--> AWS，并可将该关系并入体现 AWS 多模型策略的边。"
+    },
+    {
+      "article_id": "2026-12-02-4",
+      "severity": "medium",
+      "problem": "关系 Google DeepMind --subsidiary_of--> Google 的 evidence 只有『DeepMind 负责人 Koray Kavukcuoglu』，原文并未陈述任何公司隶属结构——证据存在但并不支撑这条断言，属于外部常识代入而非原文事实。",
+      "fix": "若保留该关系需给出原文依据；原文无此表述时建议删除 subsidiary_of，改为从『DeepMind 负责人』这一证据能直接推出的 affiliated 口径，或在 evidence 改用确定支撑的句子。"
+    },
+    {
+      "article_id": "2026-12-02-6",
+      "severity": "medium",
+      "problem": "关系 Model Risk Bench --partners_with--> ALICE / Gray Swan / Hugging Face 的关系类型被泛化。原文称这些是『生态贡献者』，提供评估数据集/基准（ALICE 发布数据集、Gray Swan 提供基准、Hugging Face 提供 INTIMA），是向框架投稿，并非对等合作；partners_with 夸大了关系。同时原文其余贡献者（Applied Compute、Fleet AI、Hirundo、Reflection、Open Secure AI Alliance）全部未抽。",
+      "fix": "把 ALICE、Gray Swan、Hugging Face 与 Model Risk Bench 的关系改为 contributes_to（或发布方给出数据集的关系），不要用 partners_with 兜底；按需补录 Fleet AI、Hirundo、Reflection 等贡献者实体。"
+    },
+    {
+      "article_id": "2026-12-02-1",
+      "severity": "low",
+      "problem": "关系 Salesforce --integrates--> ChatGPT Enterprise 的关系类型不准。原文是 Salesforce 向所有开发者与知识工作者『开放』ChatGPT Enterprise 与 Codex（把产品铺给自己的用户群），不是系统集成；integrates 读起来像技术对接。",
+      "fix": "改用 offers/adopts（或 dropped in）一类表述铺开型关系，或去掉该边，另用 Codex 的 uses 关系承载。"
+    },
+    {
+      "article_id": "2026-12-02-3",
+      "severity": "low",
+      "problem": "确定性审计把 2026-12-02-3 的 Trainium3/Trainium4、2026-12-02-4 的 Gemini 4 Live/Gemini 3.8 Live 与 Gemini 4 Live Translate/Gemini 3.5 Live Translate、2026-12-02-5 的 GLM-5.4/GLM-5 标记为重复实体并建议合并。经比对原文，这些是前代与后代/基础与旗舰的不同实体（Trainium3 与 Trainium4 是两代芯片、GLM-5.4 由 GLM-5 派生），合并会破坏跨文章标识与 built_on/outperforms 关系，属误报。当前抽取保持分开是正确行为。",
+      "fix": "保持这些实体各自独立，仅把真正的同主体改名/简称（如 Gemini 4 Live 与 gemini-4-live）放进 aliases；不要执行审计对上述四组的合并建议。"
+    }
+  ],
+  "lessons": [
+    "同一证据句枚举的多个并列实体必须全部抽取（如 Agentforce、Fin、Listen Labs、Qualified 同属一句），不能只挑有把握的。",
+    "来源只说某组织『贡献/参与评估生态』时用 contributes_to，不要用 partners_with 兜底——被提及不等于合作。",
+    "同一产品的前代/后代、基础/旗舰是不同的实体（如 Trainium3 vs Trainium4、GLM-5 vs GLM-5.4），严禁合并；只有真正同主体的改名/简称才进 aliases。"
+  ]
+}

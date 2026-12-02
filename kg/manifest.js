@@ -1,6 +1,7 @@
 window.KG_MANIFEST = {
-  version: '20261201232054',
+  version: '20261202232016',
   files: [
+    '2026-12-02.json',
     '2026-12-01.json',
     '2026-11-30.json',
     '2026-11-29.json',

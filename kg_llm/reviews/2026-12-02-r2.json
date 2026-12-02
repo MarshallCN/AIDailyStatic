@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-02",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 90,
+  "summary": "整体抽取质量高，事实、数字与事件大多准确且证据充分，metrics 填充良好。主要问题是 Nvidia 在文章 2026-12-02-3（规范名 Nvidia）与 2026-12-02-6（规范名 NVIDIA）之间规范名不一致，破坏跨文章连通；另有一处把回溯性背景当作了当日事件。审计器提示的 3 组「疑似重复实体」（Gemini 4 Live/3.8、GLM-5.4/5、Trainium3/4）实为不同的模型版本与世代，抽取正确保留为独立实体，无需合并。",
+  "findings": [
+    {
+      "article_id": "2026-12-02-3",
+      "severity": "high",
+      "problem": "同一主体 Nvidia 在不同文章采用了不同的规范名：2026-12-02-3 用 \"Nvidia\"（aliases 含 NVIDIA），2026-12-02-6 用 \"NVIDIA\"（aliases 含 Nvidia）。这导致图谱把同一家公司拆成两个孤立节点，跨文章连通失败（审计虽然测出跨文章共享实体 9，但 Nvidia 恰好是我们 2026-12-02-6 安全文章的评估主体 2026-12-02-3 硬件竞争主体，本应连通却断了）。",
+      "fix": "统一规范名为 \"Nvidia\"（或 \"NVIDIA\"），把另一拼写放进 aliases：将 2026-12-02-3 与 2026-12-02-6 的 Nvidia 实体都写成同一规范名（建议 Google 与 AWS 均用小写风格统一，这里 Nvidia 统一为 \"Nvidia\"，\"NVIDIA\" 移入 aliases）。确保 2026-12-02-6 的 Model Risk Bench 生态与 2026-12-02-3 的芯片竞争讲的是同一个 Nvidia 节点。"
+    },
+    {
+      "article_id": "2026-12-02-8",
+      "severity": "medium",
+      "problem": "事件 2 \"Sanders 与 Greg Casar 提出《禁止超级人工智能法案》\" 被标记为当天的独立事件，但原文明确说明这是背景回溯：\"Sanders 今年早些时候与民主党人 Greg Casar 共同提出《禁止超级人工智能法案》\"。12 月 2 日发生的是 Sanders 的参议院演讲与国家紧急状态呼吁（事件 1），法案提案并非当日动作，把它记成独立当日事件会误导时间线。",
+      "fix": "将事件 2 从当日 events 中移除，或降为事件 1 的上下文细节并入其 summary/participants（法案与 Greg Casar 作为背景归入事件 1），不要保留为独立的 12-02 policy 事件。"
+    },
+    {
+      "article_id": "2026-12-02-6",
+      "severity": "low",
+      "problem": "抽取文中 2026-12-02-6 的实体列表只给了 \"Mercor Safety Index\"（product），而同日的 2026-12-02-7 又单独抽了 \"Mercor Safety Index\"——两处规范化一致，没问题；但 2026-12-02-6 的相关实体现状基本完整。此处低严重度问题在于没有事实错误，仅提示审阅时注意跨文章的 entity-key 一致性已覆盖。",
+      "fix": "无需修改（本条为确认项）。若确要提升，可确认 2026-12-02-6 与 2026-12-02-7 的 Mercor Safety Index 使用同一规范名与 id，两者已在跨文章连通中正确合并。"
+    }
+  ],
+  "lessons": [
+    "同一公司或组织在多篇文章中必须统一规范名（如 Nvidia/NVIDIA、OpenAI/Open AI），其余拼写一律移入 aliases，避免造成跨文章孤岛节点。",
+    "来源中回溯性的背景信息（如\"今年早些时候提出的法案/达成的交易\"）不应记为当天的独立事件，只应作为当日事件的上下文并入 summary 或 participants。",
+    "来自确定性审计器的\"疑似重复实体\"提示要先判断是否为不同版本/世代（如 Gemini 3.8 vs 4、Trainium3 vs 4、GLM-5 vs 5.4），确属不同模型时保留为独立实体并给出 outperforms/built_on 关系，不要盲目合并。"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-02",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 76,
+  "summary": "整体抽取扎实、证据多可验证，但存在多处关系类型与证据不匹配的问题：'生态贡献者'被写成 integrates、托管合作关系被写成 licenses_to、法案把一个泛化管制目标硬套到 Anthropic 身上。另外确定性审计标记的几组'疑似重复'(Trainium3/Trainium4、Gemini 4 Live/Gemini 3.8 Live、GLM-5.4/GLM-5)实际是不同代际的独立实体，不应合并。",
+  "findings": [
+    {
+      "article_id": "2026-12-02-6",
+      "severity": "medium",
+      "problem": "关系 Model Risk Bench --integrates--> Gray Swan 与 Model Risk Bench --integrates--> Hugging Face 类型错配。原文里 Gray Swan、Hugging Face 是该评估生态的'贡献者'，各自提供自己的独立基准(12 个带公开切分的基准/评估 AI 伴侣的 INTIMA)，并非被'合入'Model Risk Bench 套件。现有 evidence 'Gray Swan 提供 12 个带公开切分的基准'并不支撑 integrates 语义。",
+      "fix": "把这两条改为 Model Risk Bench --partners_with--> Gray Swan / Hugging Face（或 contributes_to，若 schema 有），权重可保留；仅当某组件真正被嵌进同一套件才用 integrates。对 Applied Compute、Fleet AI、Hirundo、Reflection 等其它贡献者同理，不要逐一加 integrates。"
+    },
+    {
+      "article_id": "2026-12-02-5",
+      "severity": "medium",
+      "problem": "关系 Z.ai --licenses_to--> Mistral / Crusoe / Nebius 类型与方向不贴合原文。Mistral、Crusoe、Nebius 是按 GLM-5.3 定价在各自云端 host GLM-5.4 的 Day-0 托管伙伴，不是 Z.ai'授予其许可'；其中 Nebius 的 evidence 仅为 'Nebius、Multiverse 等也参与 Day-0 发布'，证据明显不足。",
+      "fix": "改为 Z.ai --partners_with--> Mistral / Crusoe / Nebius（或 --hosts_on-->，若 schema 支持）更贴切；Nebius 仅在参与 Day-0 的事实上可保留关系但应写明证据，若拿不到更强依据可降权或删除。"
+    },
+    {
+      "article_id": "2026-12-02-8",
+      "severity": "medium",
+      "problem": "关系 禁止超级人工智能法案 --targets--> Anthropic 证据不成立。该法案针对'先进模型/超越人类理解的超级智能'的开发整体(冻结至建立联邦监管机构)，原文并未把 Anthropic 列为特定管制对象；Anthropic 在文中出现只是因为其 CEO Dario Amodei 的 25% 灾难性出错判断被援引。事件 1、事件 2 的 participants 里把 Anthropic 列为 object 同样无依据。",
+      "fix": "删除 禁止超级人工智能法案 --targets--> Anthropic 关系；从两个事件的 participants 中移除 Anthropic，把 Dario Amodei 的 25% 判断保留为 metrics 即可，不要据此建立法案对 Anthropic 的管制关系。"
+    },
+    {
+      "article_id": "2026-12-02-1",
+      "severity": "medium",
+      "problem": "关系 Qualified --uses--> GPT-Live 的 evidence 不支撑该断言。原文中 GPT-Live 明确用于 Slack Voice 与 Fin Voice；Qualified 的 Piper 那句只说其在开发能接入实时销售通话的版本，并未声明用 GPT-Live。",
+      "fix": "若拿不到 Qualified 使用 GPT-Live 的直接依据，删除该关系；原文明确'Qualified 本来已由 OpenAI 模型驱动'，可改为 Qualified --uses--> OpenAI（模型层）以保持有证据的关系。"
+    },
+    {
+      "article_id": "2026-12-02-4",
+      "severity": "low",
+      "problem": "事件 3(trend)'Google 密集发布四代 Gemini 4 模型'把 Koray Kavukcuoglu 列为 role=subject 参与方，但该事件讲的是四代模型发布与发布节奏，Kavukcuoglu 仅在文中就'递归自我改进(RSI)'被援引表态，二者不直接对应，参与方标注失真。",
+      "fix": "从事件 3 的 participants 中移除 Koray Kavukcuoglu；如要保留其表态，单独建一条 research 事件'Kavukcuoglu 称 Gemini 发布时间缩短部分来自模型辅助构建下一代'，并把 RSI 关联到该事件。另：事件 3 提及 Neon 刷新 Antigravity 与 Gemini App 日活纪录，这一事实未抽为指标，建议补入。"
+    },
+    {
+      "article_id": "2026-12-02-3",
+      "severity": "low",
+      "problem": "实体 EC2 P7-VeraRubin 的 aliases 含 'P7-Rubin'，但原文 'EC2 P7-VeraRubin UltraServers 与 P7-Rubin 实例' 是两种不同的实例产品，把它们做成同一实体的别名有过度合并风险。",
+      "fix": "把 P7-VeraRubin(UltraServers) 与 P7-Rubin 拆成两个独立 product 实体，不要用一个的别名吞掉另一个。"
+    },
+    {
+      "article_id": "2026-12-02-10",
+      "severity": "low",
+      "problem": "metrics 里 '上下文窗口长度 1M' 缺单位、'prefill 加速 接近 X²' 用变量 X 当数值。论文口径是'1M 上下文下 prefill 加速接近压缩因子 X 的平方'，作为指标值表述不完整。",
+      "fix": "把指标值改为 '1M token'，并把 prefill 加速写成 '接近 X²（X 为压缩因子）'，或改为可落地的文字描述，避免读者把 X 当成数字。"
+    }
+  ],
+  "lessons": [
+    "同为数字但代系不同的实体(如 Trainium3/Trainium4、GLM-5.4/GLM-5、Gemini 4 Live/Gemini 3.8 Live)是不同代际的独立产品/模型，不要因相似命名当成重复实体合并，保留各自规范名。",
+    "新闻里被征集/评估/贡献的第三方拿了各自独立工具或基准时，用 partners_with 或 contributes_to 表达生态参与；只有某组件真正被嵌进同一套件才用 integrates。",
+    "被援引表态或被动受影响的主体(如被引用的 CEO、法案泛化管制的行业)不要自动填进事件的 participants 或建成 target 关系，除非原文给出对该主体的直接支撑。"
+  ]
+}
