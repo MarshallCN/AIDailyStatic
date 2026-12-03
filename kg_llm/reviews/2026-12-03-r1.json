@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-03",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 78,
+  "summary": "事实层整体扎实：数字、关系方向、指标与事件摘要基本忠实原文，未见高严重度幻觉或关系反转。主要问题集中在关系类型系统性用松——联合声明被抽成 8 条 complies_with、平台 Day-0 首发被拔高为 partners_with、大学衍生公司写成 subsidiary_of、NICE 推荐指引写成 regulates；另有两处事件切分不当（Cognition、Pangram 把背景细节拆成第二个 funding 事件）和一处 NSA 披露归属错误，修订后即可发布。",
+  "findings": [
+    {
+      "article_id": "2026-12-03-0",
+      "severity": "medium",
+      "problem": "8 条关系（OpenAI/Anthropic/Google/Apple/Microsoft/Amazon/Cloudflare/Oracle --complies_with--> NIST 后量子加密标准）类型用错。原文只说八家联合发表声明『强烈支持…呼吁机构尽快迁移』，是表态支持迁移，并未声称任何一家已经采用/合规；complies_with 断言的是『已遵守标准』的状态，证据句支撑的是呼吁迁移，属于证据存在但支撑的是另一回事。",
+      "fix": "词表无 endorses/supports 类型时，删除这 8 条 complies_with 边，把『八家联合支持美国政府呼吁』的立场留在 policy 事件的 summary 与参与者里；或保留边但改为事件级表述，不得暗示已合规。"
+    },
+    {
+      "article_id": "2026-12-03-0",
+      "severity": "medium",
+      "problem": "事件 0 摘要『NSA 披露影响某些加密系统安全的新发现』归属错误。原文是『领先 AI 公司披露了一些“影响某些加密系统安全的新发现”』，NSA 只是周三『表示』此事并叠加量子威胁警告，披露方是 AI 公司而非 NSA。",
+      "fix": "摘要改为『NSA 表示领先 AI 公司披露的新发现与量子计算威胁叠加，对密码系统构成显著风险，并警告对手已在收集加密数据』，把披露动作还给 AI 公司。"
+    },
+    {
+      "article_id": "2026-12-03-2",
+      "severity": "medium",
+      "problem": "关系 Anthropic --complies_with--> Pace the Frontier 类型用错。Pace the Frontier 是 Amodei 自己提出的理念/文章系列（topic），不是外部标准或法规；『这一政策是 Pace the Frontier 思路的制度化落地』是公司自我主张的落实，不构成 complies_with（遵从外部规范）。",
+      "fix": "删除该边，把『14 天冷却期是 Pace the Frontier 思路的制度化落地』保留在事件语义中；Pace the Frontier 与 Amodei 的 authored_by 边已存在，无需再挂治理类关系。"
+    },
+    {
+      "article_id": "2026-12-03-4",
+      "severity": "medium",
+      "problem": "4 条关系 Z.ai --partners_with--> 百度/Mistral/Crusoe/Nebius 类型过松。原文只说 GLM-5.4 『已在 Mistral、Crusoe、Nebius 等海外平台 Day-0 首发』『落地百度的开放的智能体 API』，是模型在平台上线/分发，未明确写出双方达成合作协议，partners_with 把单边平台托管拔高为对等合作（违反既有经验：捆绑/附带提供不构成 partners_with）。",
+      "fix": "改用平台侧 integrates 表达托管关系：Mistral --integrates--> GLM-5.4、Crusoe --integrates--> GLM-5.4、Nebius --integrates--> GLM-5.4（百度智能体 API 已有 integrates 边可保留）；或直接删除这 4 条边，把渠道分发留在事件里。"
+    },
+    {
+      "article_id": "2026-12-03-5",
+      "severity": "medium",
+      "problem": "事件切分不当：事件 2『Bloomberg 报道 Avenir 已累计投入约 10 亿美元于 Cognition』与事件 1 是同一轮融资的附加背景（Avenir 累计投入、营收运行率 9 亿美元→14 亿美元都是该轮报道的细节），被拆成第二个 funding 事件，造成同日两起融资事件的错觉。",
+      "fix": "删除事件 2，把 Avenir 累计投入 10 亿美元与营收运行率变化并入事件 1 的 summary/metrics（metrics 中已有这些数字），只保留一个 funding 事件。"
+    },
+    {
+      "article_id": "2026-12-03-7",
+      "severity": "medium",
+      "problem": "事件 2 标签『a16z 领投此前拒绝过的 Checkfor.ai』语义错误且切分不当：a16z 当年拒绝的是 Checkfor.ai，如今领投的是其续作/更名后的 Pangram，标签读起来像 a16z 领投了 Checkfor.ai；且『曾拒绝』是背景轶事，不是独立的当日新闻动作，不应单列 funding 事件。",
+      "fix": "删除事件 2，把『该公司曾以 Checkfor.ai 之名被 a16z 拒绝、Moore 称要纠正这一错误』作为背景并入事件 1 的 summary；事件 1 标签保持『a16z 领投 Pangram 5000 万美元 A 轮』。"
+    },
+    {
+      "article_id": "2026-12-03-11",
+      "severity": "medium",
+      "problem": "关系 Caristo Diagnostics --subsidiary_of--> Oxford 类型用错。原文称 Caristo 是『Oxford 大学衍生公司』（spinout），衍生公司≠子公司，subsidiary_of 断言牛津大学对其实施控股/隶属控制，语义被改写走样。",
+      "fix": "词表无 spinout_of 时改用 affiliated_with（Caristo Diagnostics --affiliated_with--> Oxford）或删除该边，把『大学衍生公司』身份留在事件与 why_it_matters 中。"
+    },
+    {
+      "article_id": "2026-12-03-11",
+      "severity": "medium",
+      "problem": "关系 NICE --regulates--> CaRi-Heart 类型过重。原文是 NICE 发布『新指引推荐』（guidance/recommendation），是卫生技术评估机构的推荐，不是监管裁决；regulates 读起来像 NICE 对产品实施强制性监管，与『推荐使用+继续收集三年证据』的事实不符。",
+      "fix": "删除 regulates 边，把 NICE 推荐指引作为 policy 事件承载（事件 1 已正确表达）；如保留边，需把类型改为词表内不暗示强制力的表达并注明是推荐指引。"
+    },
+    {
+      "article_id": "2026-12-03-10",
+      "severity": "low",
+      "problem": "论文实体以 arXiv ID 命名（arXiv:2612.03203），与同日 2026-12-03-8（UnCommit）、2026-12-03-9（ProgramGen）用方法名命名不一致，实体表里无法与同类论文统一口径，降低图谱可读性与跨文章连通性。",
+      "fix": "用论文标题或方法名作实体名（如『工具使用与选择中的歧义边界』），把 arXiv:2612.03203 放进 aliases，保持同日论文命名口径一致。"
+    },
+    {
+      "article_id": "2026-12-03-0",
+      "severity": "low",
+      "problem": "why_it_matters 中『NSA 首次以“对手已在囤积加密数据”为由』的『首次』无原文依据（原文未说这是 NSA 首次表态）；且事件 0 participants 只列了 OpenAI/Anthropic/Google 三家，漏掉联合声明其余五家（Amazon、Apple、Cloudflare、Microsoft、Oracle），与关系层的 8 家不一致。",
+      "fix": "删除『首次』限定词；事件 0 participants 补全 8 家签署方，或在 summary 中注明为八家集体声明。"
+    }
+  ],
+  "lessons": [
+    "『多家公司联合声明支持/呼吁迁移到某标准』类新闻，不得抽成各家 --complies_with--> 标准的边：complies_with 只用于原文明确已采用/已合规的状态，表态支持用事件承载，词表无 endorses 时删边。",
+    "论文实体命名统一用标题或方法名（如 UnCommit、ProgramGen），arXiv ID 一律放进 aliases，不得直接以 arXiv:xxxx 作为实体名。",
+    "同一轮融资的补充细节（累计投入、营收运行率、投资方曾拒绝等背景）并入主 funding 事件，不拆成第二个 funding 事件；只有原文存在独立的新闻动作（如新一轮官宣、独立公告）才允许拆分。"
+  ]
+}

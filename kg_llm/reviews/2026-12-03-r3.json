@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-03",
+  "round": 3,
+  "verdict": "revise",
+  "quality_score": 85,
+  "summary": "r2 指出的 3 项 medium 问题（文章 1 收购当日事件+partners_with 兜底、文章 2 事件 2 标签混入上周背景、文章 5 why_it_matters「九个月」）本轮已全部修复，事实、数字、关系方向与度量整体忠实原文，未见幻觉或反转。剩余 3 项 medium：文章 0 在 r1 已判错的 complies_with 类型上复发（仅剩 Cloudflare 一条，证据只支撑迁移时间表而非合规状态）；文章 8 的 AAAI 双重问题（r2 已指出的 regulator 角色未改，且 AAAI 作为事件参与者却未进 entities）；文章 6 给同日融资的对照对象 Cognition 标 competitor 角色，会渲染出原文不存在的竞争关系。修订后可发布。",
+  "findings": [
+    {
+      "article_id": "2026-12-03-0",
+      "severity": "medium",
+      "problem": "关系 Cloudflare --complies_with--> NIST 后量子加密标准 是在 r1 已判错的类型上复发：r1 明确 8 条 complies_with 均不成立（complies_with 断言『已遵守/已合规』的状态），r2 对该边的修复指示是『改用 adopts/migrates_to 类关系，否则删除』，但本轮抽取仍用了 complies_with。其 evidence『Cloudflare CEO Matthew Prince 表示将把迁移目标从 2029 年提前到 2027 年』只支撑迁移时间表承诺（计划在 2027 年前完成迁移），不支撑『当前已合规』的断言，属于证据存在但支撑的是另一回事。",
+      "fix": "将类型改为词表内的 adopts 或 migrates_to（若存在）；否则删除该边——2027/2029 年时间线已由 metrics 承载，Cloudflare 提前迁移的表态已由事件 2 表达，不要再升级为合规断言。"
+    },
+    {
+      "article_id": "2026-12-03-8",
+      "severity": "medium",
+      "problem": "事件 1 参与者 AAAI 的 role 仍标为 regulator——r2 已作为 low 明确指出（AAAI 是学术会议，不是政府/监管机构），本轮未改；同时 AAAI 出现在事件 participants 里却不在该文 entities 列表中（entities 只有 UnCommit、过度承诺、LLM 幻觉），违反『事件参与者必须与 entities 一致』的抽取约束，图谱无法为它建边。",
+      "fix": "把 AAAI 补进 entities（type: organization），并将事件 1 中的 role 改为 reviewer 或 publisher（论文接收方语义），不要用 regulator。"
+    },
+    {
+      "article_id": "2026-12-03-6",
+      "severity": "medium",
+      "problem": "事件 2（trend）participants 中 Cognition 的 role 标为 competitor：原文只说『此轮巨额融资与 Cognition 同日落地，显示资本正集中涌向 AI 应用（编程 Agent）与其下方的推理基础设施两层』——Baseten 与 Cognition 被明确表述为同一波资本流向的两个互补层（基建 vs 应用），全文不存在任何竞争关系表述；competitor 角色会在图上渲染出『Cognition 与 Baseten 竞争』的假关系。",
+      "fix": "将 Cognition 的 role 改为中性的对照/背景类角色（如 context/comparison）或直接移出 participants，并在事件 summary 中注明它是『同日融资的对照对象』；不要使用 competitor。"
+    },
+    {
+      "article_id": "2026-12-03-1",
+      "severity": "low",
+      "problem": "实体 Grok Build 类型标为 company，但原文通篇称其为『AI 编程工具 Grok Build』（工具/产品），而被收购并更名的是公司 Cursor（现挂在 Grok Build 的 aliases 下）：类型与事件、关系里『工具』『旗下工具』的定位不一致，可能与其他文章把 Cursor 视为产品实体的口径冲突。",
+      "fix": "若词表有 tool/product 类型，将 Grok Build 标为 product（SpaceX --acquires--> 与 --subsidiary_of--> 边的语义主体保留为 Cursor alias 即可）；若保留 company 类型，需确保全文按『被收购并更名的公司』口径一致表述，不要在事件里又写成工具。"
+    }
+  ],
+  "lessons": [
+    "事件 participants 中出现的每个主体（含会议、机构、个人）必须同时存在于该文章的 entities 列表中，缺实体时先补实体再列参与者。",
+    "competitor 角色只用于原文明确存在竞争关系的主体；同日融资、同日发布等对比语境中提到的其他主体用中性的对照/背景角色或不列入 participants，把对照关系写进事件 summary。"
+  ]
+}

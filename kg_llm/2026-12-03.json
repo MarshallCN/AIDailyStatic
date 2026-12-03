@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-03",
+  "articles": [
+    {
+      "article_id": "2026-12-03-0",
+      "entities": [
+        {"name":"NSA","type":"organization","aliases":["美国国安局"],"confidence":0.95,"evidence":["美国国安局（NSA）周三表示"]},
+        {"name":"OpenAI","type":"company","aliases":["Open AI"],"confidence":0.95,"evidence":["Amazon、Apple、Cloudflare、Microsoft、Oracle、OpenAI、Anthropic、Google 联合发表声明"]},
+        {"name":"Anthropic","type":"company","aliases":[],"confidence":0.95,"evidence":["Amazon、Apple、Cloudflare、Microsoft、Oracle、OpenAI、Anthropic、Google 联合发表声明"]},
+        {"name":"Google","type":"company","aliases":["谷歌","Google Inc."],"confidence":0.95,"evidence":["Amazon、Apple、Cloudflare、Microsoft、Oracle、OpenAI、Anthropic、Google 联合发表声明"]},
+        {"name":"Apple","type":"company","aliases":[],"confidence":0.9,"evidence":["Amazon、Apple、Cloudflare、Microsoft、Oracle、OpenAI、Anthropic、Google 联合发表声明"]},
+        {"name":"Microsoft","type":"company","aliases":["微软"],"confidence":0.9,"evidence":["Amazon、Apple、Cloudflare、Microsoft、Oracle、OpenAI、Anthropic、Google 联合发表声明"]},
+        {"name":"Amazon","type":"company","aliases":[],"confidence":0.9,"evidence":["Amazon、Apple、Cloudflare、Microsoft、Oracle、OpenAI、Anthropic、Google 联合发表声明"]},
+        {"name":"Cloudflare","type":"company","aliases":[],"confidence":0.95,"evidence":["Cloudflare CEO Matthew Prince 表示将把迁移目标"]},
+        {"name":"Oracle","type":"company","aliases":[],"confidence":0.9,"evidence":["Amazon、Apple、Cloudflare、Microsoft、Oracle、OpenAI、Anthropic、Google 联合发表声明"]},
+        {"name":"NIST 后量子加密标准","type":"policy","aliases":["PQC 标准"],"confidence":0.9,"evidence":["呼吁机构尽快迁移到 NIST 颁布的后量子加密（PQC）标准"]},
+        {"name":"NCSC","type":"organization","aliases":["英国国家网络安全中心"],"confidence":0.9,"evidence":["英国国家网络安全中心（NCSC）表示"]},
+        {"name":"Matthew Prince","type":"person","aliases":[],"confidence":0.9,"evidence":["Cloudflare CEO Matthew Prince 表示将把迁移目标"]}
+      ],
+      "events": [
+        {"type":"policy","label":"NSA 警告量子与 AI 双威胁密码系统，八家科技巨头联合支持加速 PQC 迁移",
+         "summary":"NSA 表示领先 AI 公司披露的“影响某些加密系统安全的新发现”与既有量子威胁叠加，对保护敏感信息的密码系统构成显著风险，并警告对手已在收集加密数据；Amazon、Apple、Cloudflare、Microsoft、Oracle、OpenAI、Anthropic、Google 联合发表声明，强烈支持美国政府呼吁尽快迁移到 NIST 后量子加密（PQC）标准。",
+         "participants":[{"name":"NSA","type":"organization","role":"regulator"},{"name":"OpenAI","type":"company","role":"subject"},{"name":"Anthropic","type":"company","role":"subject"},{"name":"Google","type":"company","role":"subject"},{"name":"Apple","type":"company","role":"subject"},{"name":"Microsoft","type":"company","role":"subject"},{"name":"Amazon","type":"company","role":"subject"},{"name":"Cloudflare","type":"company","role":"subject"},{"name":"Oracle","type":"company","role":"subject"}],
+         "evidence":["美国国安局（NSA）周三表示","Amazon、Apple、Cloudflare、Microsoft、Oracle、OpenAI、Anthropic、Google 联合发表声明"]},
+        {"type":"trend","label":"Cloudflare 将后量子迁移目标提前到 2027 年，官方称当前无迫在眉睫风险",
+         "summary":"Cloudflare CEO Matthew Prince 表示把迁移目标从 2029 年提前到 2027 年并称这不是演习；NCSC 表示相关发现与 Anthropic 的理论攻击不同但敦促加快行动，官方强调当前没有迫在眉睫的风险。",
+         "participants":[{"name":"Cloudflare","type":"company","role":"subject"},{"name":"Matthew Prince","type":"person","role":"subject"},{"name":"NCSC","type":"organization","role":"regulator"}],
+         "evidence":["Cloudflare CEO Matthew Prince 表示将把迁移目标从 2029 年提前到 2027 年","英国国家网络安全中心（NCSC）表示"]}
+      ],
+      "relations": [
+        {"source":"Cloudflare","target":"NIST 后量子加密标准","type":"complies_with","weight":0.6,"evidence":["Cloudflare CEO Matthew Prince 表示将把迁移目标从 2029 年提前到 2027 年"]},
+        {"source":"Matthew Prince","target":"Cloudflare","type":"affiliated_with","weight":0.9,"evidence":["Cloudflare CEO Matthew Prince 表示将把迁移目标"]}
+      ],
+      "metrics": [
+        {"name":"Cloudflare 后量子迁移目标年份","value":"2027 年"},
+        {"name":"Cloudflare 原迁移目标年份","value":"2029 年"},
+        {"name":"美国与英国量子抗性加密升级目标年份","value":"2031 年前"}
+      ],
+      "why_it_matters":"NSA 以'对手已在囤积加密数据'为由把后量子迁移从技术路线变成地缘安全时钟，八家巨头罕见联合站队美国指引，PQC 从'标准发布'跨入'强制排期'阶段。"
+    },
+    {
+      "article_id": "2026-12-03-1",
+      "entities": [
+        {"name":"OpenAI","type":"company","aliases":["Open AI"],"confidence":0.95,"evidence":["OpenAI 撤回此前终止对 Cursor 供应的计划"]},
+        {"name":"SpaceX","type":"company","aliases":[],"confidence":0.95,"evidence":["SpaceX 今年 8 月以 600 亿美元收购了 AI 编程公司 Cursor"]},
+        {"name":"Grok Build","type":"company","aliases":["Cursor"],"confidence":0.95,"evidence":["为 SpaceX 旗下 AI 编程工具 Grok Build 提供"]},
+        {"name":"Astra","type":"model","aliases":[],"confidence":0.9,"evidence":["新合同包括最高档 Astra 模型及 GPT-6 系列"]},
+        {"name":"GPT-6","type":"model","aliases":[],"confidence":0.9,"evidence":["新合同包括最高档 Astra 模型及 GPT-6 系列"]}
+      ],
+      "events": [
+        {"type":"partnership","label":"OpenAI 与 SpaceX 达成新协议，恢复向 Grok Build 供应模型",
+         "summary":"OpenAI 撤回此前终止对 Cursor 供应的计划，签订新协议继续为 SpaceX 旗下 AI 编程工具 Grok Build 提供包括最高档 Astra 模型及 GPT-6 系列在内的模型，并加强使用保护条款。背景：SpaceX 今年 8 月（更早完成的旧交易）以 600 亿美元收购 Cursor 并更名为 Grok Build，被视为马斯克阵营在 AI 编程领域的扩张。",
+         "participants":[{"name":"OpenAI","type":"company","role":"subject"},{"name":"SpaceX","type":"company","role":"partner"},{"name":"Grok Build","type":"company","role":"object"}],
+         "evidence":["签订新协议继续为 SpaceX 旗下 AI 编程工具 Grok Build 提供包括 Astra 在内的模型"]}
+      ],
+      "relations": [
+        {"source":"OpenAI","target":"Grok Build","type":"supplies","weight":0.9,"evidence":["OpenAI 撤回此前终止对 Cursor 供应的计划"]},
+        {"source":"Grok Build","target":"Astra","type":"uses","weight":0.8,"evidence":["新合同包括最高档 Astra 模型及 GPT-6 系列"]},
+        {"source":"Grok Build","target":"GPT-6","type":"uses","weight":0.8,"evidence":["新合同包括最高档 Astra 模型及 GPT-6 系列"]},
+        {"source":"Astra","target":"OpenAI","type":"developed_by","weight":0.85,"evidence":["新合同包括最高档 Astra 模型及 GPT-6 系列"]},
+        {"source":"GPT-6","target":"OpenAI","type":"developed_by","weight":0.85,"evidence":["新合同包括最高档 Astra 模型及 GPT-6 系列"]},
+        {"source":"SpaceX","target":"Grok Build","type":"acquires","weight":0.9,"evidence":["SpaceX 今年 8 月以 600 亿美元收购了 AI 编程公司 Cursor"]},
+        {"source":"Grok Build","target":"SpaceX","type":"subsidiary_of","weight":0.85,"evidence":["为 SpaceX 旗下 AI 编程工具 Grok Build 提供"]}
+      ],
+      "metrics": [
+        {"name":"SpaceX 收购 Cursor 金额","value":"600 亿美元"}
+      ],
+      "why_it_matters":"马斯克阵营在 AI 编程上的扩张本与 OpenAI 对立，却在巨额估值与生态诉求面前回归务实商业合作——模型供应变成可谈判的筹码而非阵营边界线。"
+    },
+    {
+      "article_id": "2026-12-03-2",
+      "entities": [
+        {"name":"Anthropic","type":"company","aliases":[],"confidence":0.95,"evidence":["Anthropic 在先进模型完成训练后，将设置 14 天的冷却期"]},
+        {"name":"Dario Amodei","type":"person","aliases":[],"confidence":0.95,"evidence":["Anthropic CEO Dario Amodei"]},
+        {"name":"递归自我改进","type":"topic","aliases":["recursive self-improvement"],"confidence":0.9,"evidence":["直接切断递归式的自我改进（recursive self-improvement）路径"]},
+        {"name":"Pace the Frontier","type":"topic","aliases":["We Must Pace the Frontier"],"confidence":0.9,"evidence":["这一政策是“Pace the Frontier”思路的制度化落地"]},
+        {"name":"美国国会","type":"organization","aliases":["国会"],"confidence":0.9,"evidence":["呼吁国会立法设置 60–90 天模型发布“速度上限”"]}
+      ],
+      "events": [
+        {"type":"policy","label":"Anthropic 为先进模型设置 14 天训练冷却期，切断递归自我改进",
+         "summary":"Dario Amodei 宣布 Anthropic 在先进模型完成训练后设置 14 天冷却期，期间该模型不能被用于开发继任者，直接切断递归式的自我改进（recursive self-improvement）路径，为安全评估留出时间窗口。",
+         "participants":[{"name":"Anthropic","type":"company","role":"subject"},{"name":"Dario Amodei","type":"person","role":"subject"},{"name":"递归自我改进","type":"topic","role":"object"}],
+         "evidence":["Anthropic 在先进模型完成训练后，将设置 14 天的冷却期","直接切断递归式的自我改进（recursive self-improvement）路径"]},
+        {"type":"policy","label":"Anthropic 下一代模型预训练延至 1 月，受 14 天冷却期影响而推迟",
+         "summary":"受冷却期影响，Anthropic 下一代模型预训练由 11 月推迟到 12 月、至少再延后六周至 1 月，这是 Amodei 在政策落地上的当日进展。背景：此举延续上周 Amodei 在“We Must Pace the Frontier”系列中呼吁国会立法设置 60–90 天模型发布“速度上限”的主张。",
+         "participants":[{"name":"Anthropic","type":"company","role":"subject"},{"name":"美国国会","type":"organization","role":"regulator"},{"name":"Pace the Frontier","type":"topic","role":"object"}],
+         "evidence":["Anthropic 下一代模型的预训练由 11 月推迟到 12 月","呼吁国会立法设置 60–90 天模型发布“速度上限”"]}
+      ],
+      "relations": [
+        {"source":"Dario Amodei","target":"Anthropic","type":"affiliated_with","weight":0.9,"evidence":["Anthropic CEO Dario Amodei"]},
+        {"source":"Anthropic","target":"递归自我改进","type":"restricts","weight":0.9,"evidence":["直接切断递归式的自我改进（recursive self-improvement）路径"]},
+        {"source":"Pace the Frontier","target":"Dario Amodei","type":"authored_by","weight":0.75,"evidence":["上周 Amodei 在“We Must Pace the Frontier”系列中呼吁"]}
+      ],
+      "metrics": [
+        {"name":"先进模型训练后冷却期","value":"14 天"},
+        {"name":"模型发布“速度上限”立法主张区间","value":"60–90 天"},
+        {"name":"下一代预训练至少延后时间","value":"6 周（至 1 月）"}
+      ],
+      "why_it_matters":"把'减速'从倡议变成可执行的内部流程，Anthropic 第一次以 14 天冷却期自缚手脚地切断递归自我改进，并借'已成先行者'的姿态催促国会立法，用自律换取立法窗口期的主导权。"
+    },
+    {
+      "article_id": "2026-12-03-3",
+      "entities": [
+        {"name":"Google","type":"company","aliases":["谷歌","Google Inc."],"confidence":0.95,"evidence":["Google 宣布 Gemini Tasks"]},
+        {"name":"Gemini Tasks","type":"product","aliases":[],"confidence":0.95,"evidence":["Google 宣布 Gemini Tasks——其“常驻”式 AI 智能体功能"]},
+        {"name":"OpenAI","type":"company","aliases":["Open AI"],"confidence":0.95,"evidence":["与 OpenAI 的 Dots、Anthropic 的常驻助手路线形成直接竞争"]},
+        {"name":"Anthropic","type":"company","aliases":[],"confidence":0.95,"evidence":["与 OpenAI 的 Dots、Anthropic 的常驻助手路线形成直接竞争"]},
+        {"name":"Dots","type":"product","aliases":[],"confidence":0.9,"evidence":["与 OpenAI 的 Dots、Anthropic 的常驻助手路线形成直接竞争"]}
+      ],
+      "events": [
+        {"type":"launch","label":"Google 将常驻 AI 智能体 Gemini Tasks 面向 190 国免费开放",
+         "summary":"Google 宣布其常驻式 AI 智能体功能 Gemini Tasks 现已在 190 个国家和地区向用户免费提供，让模型在后台持续处理安排好的任务，自动化能力正从旗舰订阅向免费大众市场扩散。",
+         "participants":[{"name":"Google","type":"company","role":"subject"},{"name":"Gemini Tasks","type":"product","role":"object"}],
+         "evidence":["现已在 190 个国家和地区向用户免费提供"]},
+        {"type":"trend","label":"Gemini Tasks 免费化与 OpenAI Dots、Anthropic 常驻助手路线正面竞争",
+         "summary":"Gemini Tasks 此举与 OpenAI 的 Dots、Anthropic 的常驻助手路线形成直接竞争，标志'前台式智能体成为 AI 应用的默认形态'正在成为三家的共识并逐步压到免费层抢占用户习惯。",
+         "participants":[{"name":"Google","type":"company","role":"subject"},{"name":"OpenAI","type":"company","role":"competitor"},{"name":"Anthropic","type":"company","role":"competitor"},{"name":"Dots","type":"product","role":"object"}],
+         "evidence":["与 OpenAI 的 Dots、Anthropic 的常驻助手路线形成直接竞争"]}
+      ],
+      "relations": [
+        {"source":"Gemini Tasks","target":"Google","type":"developed_by","weight":0.9,"evidence":["Google 宣布 Gemini Tasks"]},
+        {"source":"Google","target":"OpenAI","type":"competes_with","weight":0.8,"evidence":["与 OpenAI 的 Dots、Anthropic 的常驻助手路线形成直接竞争"]},
+        {"source":"Google","target":"Anthropic","type":"competes_with","weight":0.8,"evidence":["与 OpenAI 的 Dots、Anthropic 的常驻助手路线形成直接竞争"]},
+        {"source":"Gemini Tasks","target":"Dots","type":"competes_with","weight":0.75,"evidence":["与 OpenAI 的 Dots、Anthropic 的常驻助手路线形成直接竞争"]},
+        {"source":"Dots","target":"OpenAI","type":"developed_by","weight":0.8,"evidence":["与 OpenAI 的 Dots、Anthropic 的常驻助手路线形成直接竞争"]}
+      ],
+      "metrics": [
+        {"name":"Gemini Tasks 免费开放国家/地区数","value":"190 个"}
+      ],
+      "why_it_matters":"'常驻智能体免费化'让自动化能力从旗舰订阅沉到大众免费层，三家都把可长时间驻留、跨应用执行的助手压到免费层抢用户习惯，竞争点从'对话更强'转向'谁先住进用户日常'。"
+    },
+    {
+      "article_id": "2026-12-03-4",
+      "entities": [
+        {"name":"Z.ai","type":"company","aliases":["智谱"],"confidence":0.95,"evidence":["智谱的旗舰模型 GLM-5.4 正式上线百度智能体 API"]},
+        {"name":"GLM-5.4","type":"model","aliases":["GLM 5.4"],"confidence":0.95,"evidence":["智谱的旗舰模型 GLM-5.4 正式上线百度智能体 API"]},
+        {"name":"Loop Transformer","type":"topic","aliases":[],"confidence":0.9,"evidence":["该模型采用 Loop Transformer 架构"]},
+        {"name":"百度","type":"company","aliases":["Baidu"],"confidence":0.9,"evidence":["如今落地百度的开放的智能体 API"]},
+        {"name":"百度智能体 API","type":"product","aliases":[],"confidence":0.9,"evidence":["智谱的旗舰模型 GLM-5.4 正式上线百度智能体 API"]},
+        {"name":"Mistral","type":"company","aliases":[],"confidence":0.9,"evidence":["此前 GLM-5.4 已在 Mistral、Crusoe、Nebius 等海外平台 Day-0 首发"]},
+        {"name":"Crusoe","type":"company","aliases":[],"confidence":0.9,"evidence":["此前 GLM-5.4 已在 Mistral、Crusoe、Nebius 等海外平台 Day-0 首发"]},
+        {"name":"Nebius","type":"company","aliases":[],"confidence":0.85,"evidence":["此前 GLM-5.4 已在 Mistral、Crusoe、Nebius 等海外平台 Day-0 首发"]}
+      ],
+      "events": [
+        {"type":"launch","label":"智谱 GLM-5.4 上线百度智能体 API：Loop Transformer 旗舰走向开放平台",
+         "summary":"智谱的旗舰模型 GLM-5.4 正式上线百度智能体 API，采用 Loop Transformer 架构、新增视觉理解能力，并支持 100 万 token（1M）的长上下文窗口。",
+         "participants":[{"name":"Z.ai","type":"company","role":"subject"},{"name":"GLM-5.4","type":"model","role":"object"},{"name":"百度智能体 API","type":"product","role":"object"}],
+         "evidence":["智谱的旗舰模型 GLM-5.4 正式上线百度智能体 API","支持 100 万 token（1M）的长上下文窗口"]},
+        {"type":"trend","label":"GLM-5.4 海外 Day-0 首发后落地百度，开放平台多点分发成 Z.ai 差异化策略",
+         "summary":"此前 GLM-5.4 已在 Mistral、Crusoe、Nebius 等海外平台 Day-0 首发配合欧洲主权浪潮，如今落地百度开放智能体 API 进一步拓宽国内分发，Z.ai 把开放权重模型的渠道广度当作核心竞争力。",
+         "participants":[{"name":"Z.ai","type":"company","role":"subject"},{"name":"Mistral","type":"company","role":"partner"},{"name":"Crusoe","type":"company","role":"partner"},{"name":"Nebius","type":"company","role":"partner"},{"name":"百度","type":"company","role":"partner"}],
+         "evidence":["此前 GLM-5.4 已在 Mistral、Crusoe、Nebius 等海外平台 Day-0 首发","如今落地百度的开放的智能体 API"]}
+      ],
+      "relations": [
+        {"source":"GLM-5.4","target":"Z.ai","type":"developed_by","weight":0.9,"evidence":["智谱的旗舰模型 GLM-5.4 正式上线百度智能体 API"]},
+        {"source":"GLM-5.4","target":"Loop Transformer","type":"built_on","weight":0.85,"evidence":["该模型采用 Loop Transformer 架构"]},
+        {"source":"百度智能体 API","target":"GLM-5.4","type":"integrates","weight":0.85,"evidence":["智谱的旗舰模型 GLM-5.4 正式上线百度智能体 API"]},
+        {"source":"Mistral","target":"GLM-5.4","type":"integrates","weight":0.8,"evidence":["此前 GLM-5.4 已在 Mistral、Crusoe、Nebius 等海外平台 Day-0 首发"]},
+        {"source":"Crusoe","target":"GLM-5.4","type":"integrates","weight":0.8,"evidence":["此前 GLM-5.4 已在 Mistral、Crusoe、Nebius 等海外平台 Day-0 首发"]},
+        {"source":"Nebius","target":"GLM-5.4","type":"integrates","weight":0.7,"evidence":["此前 GLM-5.4 已在 Mistral、Crusoe、Nebius 等海外平台 Day-0 首发"]}
+      ],
+      "metrics": [
+        {"name":"GLM-5.4 长上下文窗口","value":"100 万 token（1M）"}
+      ],
+      "why_it_matters":"开源旗舰的竞争从'模型本身'转向'渠道广度'，Z.ai 用 Day-0 多点首发加落地百度做差异化，把长上下文+多模态变成新一代开源旗舰的标配参数，对抗闭源厂商单一 API 打法。"
+    },
+    {
+      "article_id": "2026-12-03-5",
+      "entities": [
+        {"name":"Cognition","type":"company","aliases":[],"confidence":0.95,"evidence":["Cognition 在周四宣布已筹集超过 30 亿美元，估值达 780 亿美元"]},
+        {"name":"Founders Fund","type":"company","aliases":[],"confidence":0.9,"evidence":["本轮由 Founders Fund、General Catalyst、Khosla Ventures、Lightspeed Venture Partners 与 Avenir 领投"]},
+        {"name":"General Catalyst","type":"company","aliases":[],"confidence":0.9,"evidence":["本轮由 Founders Fund、General Catalyst、Khosla Ventures、Lightspeed Venture Partners 与 Avenir 领投"]},
+        {"name":"Khosla Ventures","type":"company","aliases":[],"confidence":0.9,"evidence":["本轮由 Founders Fund、General Catalyst、Khosla Ventures、Lightspeed Venture Partners 与 Avenir 领投"]},
+        {"name":"Lightspeed Venture Partners","type":"company","aliases":[],"confidence":0.9,"evidence":["本轮由 Founders Fund、General Catalyst、Khosla Ventures、Lightspeed Venture Partners 与 Avenir 领投"]},
+        {"name":"Avenir","type":"company","aliases":[],"confidence":0.9,"evidence":["Bloomberg 报道称 Avenir 已累计投入约 10 亿美元于 Cognition"]}
+      ],
+      "events": [
+        {"type":"funding","label":"代码智能体公司 Cognition 完成超 30 亿美元融资，估值升至 780 亿美元",
+         "summary":"Cognition 在周四宣布已筹集超过 30 亿美元，估值达 780 亿美元，较 9 月的 480 亿高出六成、相比 5 月的 260 亿翻了约 3 倍，本轮由 Founders Fund、General Catalyst、Khosla Ventures、Lightspeed Venture Partners 与 Avenir 领投。Bloomberg 报道称作为领投方之一的 Avenir 已累计投入约 10 亿美元于 Cognition，公司营收运行率从 9 月的 9 亿美元升至 12 月的超过 14 亿美元，估值由营收增速背书。",
+         "participants":[{"name":"Cognition","type":"company","role":"subject"},{"name":"Founders Fund","type":"company","role":"funder"},{"name":"General Catalyst","type":"company","role":"funder"},{"name":"Khosla Ventures","type":"company","role":"funder"},{"name":"Lightspeed Venture Partners","type":"company","role":"funder"},{"name":"Avenir","type":"company","role":"funder"}],
+         "evidence":["Cognition 在周四宣布已筹集超过 30 亿美元，估值达 780 亿美元","本轮由 Founders Fund、General Catalyst、Khosla Ventures、Lightspeed Venture Partners 与 Avenir 领投"]}
+      ],
+      "relations": [
+        {"source":"Founders Fund","target":"Cognition","type":"invests_in","weight":0.85,"evidence":["本轮由 Founders Fund、General Catalyst、Khosla Ventures、Lightspeed Venture Partners 与 Avenir 领投"]},
+        {"source":"General Catalyst","target":"Cognition","type":"invests_in","weight":0.85,"evidence":["本轮由 Founders Fund、General Catalyst、Khosla Ventures、Lightspeed Venture Partners 与 Avenir 领投"]},
+        {"source":"Khosla Ventures","target":"Cognition","type":"invests_in","weight":0.85,"evidence":["本轮由 Founders Fund、General Catalyst、Khosla Ventures、Lightspeed Venture Partners 与 Avenir 领投"]},
+        {"source":"Lightspeed Venture Partners","target":"Cognition","type":"invests_in","weight":0.85,"evidence":["本轮由 Founders Fund、General Catalyst、Khosla Ventures、Lightspeed Venture Partners 与 Avenir 领投"]},
+        {"source":"Avenir","target":"Cognition","type":"invests_in","weight":0.85,"evidence":["Bloomberg 报道称 Avenir 已累计投入约 10 亿美元于 Cognition"]}
+      ],
+      "metrics": [
+        {"name":"本轮融资额","value":"超过 30 亿美元"},
+        {"name":"Cognition 估值","value":"780 亿美元"},
+        {"name":"9 月估值","value":"480 亿美元"},
+        {"name":"5 月估值","value":"260 亿美元"},
+        {"name":"较 9 月估值增幅","value":"高出六成"},
+        {"name":"较 5 月估值倍数","value":"翻了约 3 倍"},
+        {"name":"营收运行率（9 月）","value":"9 亿美元"},
+        {"name":"营收运行率（12 月）","value":"超过 14 亿美元"},
+        {"name":"Avenir 累计投入","value":"约 10 亿美元"}
+      ],
+      "why_it_matters":"AI 编程在不到一年里估值从 260 亿膨胀到 780 亿，同步于营收运行率三个月（9 月→12 月）从 9 亿升到 14 亿——'能编排长程开发的 Agent'成为资本最重的 AI 应用押注，估值由可验证的收入曲线而非纯叙事背书。"
+    },
+    {
+      "article_id": "2026-12-03-6",
+      "entities": [
+        {"name":"Baseten","type":"company","aliases":[],"confidence":0.95,"evidence":["Baseten 宣布完成 30 亿美元 Series G 融资，估值升至 300 亿美元"]},
+        {"name":"Sands Capital","type":"company","aliases":[],"confidence":0.9,"evidence":["本轮由 Sands Capital 和 Altimeter Capital 领投"]},
+        {"name":"Altimeter Capital","type":"company","aliases":[],"confidence":0.9,"evidence":["本轮由 Sands Capital 和 Altimeter Capital 领投"]},
+        {"name":"Battery Ventures","type":"company","aliases":[],"confidence":0.85,"evidence":["Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等众多机构参与"]},
+        {"name":"CapitalG","type":"company","aliases":[],"confidence":0.85,"evidence":["Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等众多机构参与"]},
+        {"name":"D. E. Shaw Ventures","type":"company","aliases":[],"confidence":0.85,"evidence":["Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等众多机构参与"]},
+        {"name":"Greylock","type":"company","aliases":[],"confidence":0.85,"evidence":["Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等众多机构参与"]},
+        {"name":"IVP","type":"company","aliases":[],"confidence":0.85,"evidence":["Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等众多机构参与"]},
+        {"name":"NVIDIA","type":"company","aliases":["英伟达","Nvidia"],"confidence":0.9,"evidence":["Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等众多机构参与"]},
+        {"name":"Wellington","type":"company","aliases":[],"confidence":0.85,"evidence":["Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等众多机构参与"]},
+        {"name":"Cognition","type":"company","aliases":[],"confidence":0.9,"evidence":["此轮巨额融资与 Cognition 同日落地"]}
+      ],
+      "events": [
+        {"type":"funding","label":"推理基建公司 Baseten 完成 30 亿美元 Series G，估值 300 亿美元",
+         "summary":"Baseten 宣布完成 30 亿美元 Series G 融资、估值升至 300 亿美元，由 Sands Capital 和 Altimeter Capital 领投，Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等参与，资金分 260 亿与 300 亿两批完成。",
+         "participants":[{"name":"Baseten","type":"company","role":"subject"},{"name":"Sands Capital","type":"company","role":"funder"},{"name":"Altimeter Capital","type":"company","role":"funder"},{"name":"NVIDIA","type":"company","role":"funder"}],
+         "evidence":["Baseten 宣布完成 30 亿美元 Series G 融资，估值升至 300 亿美元","本轮由 Sands Capital 和 Altimeter Capital 领投"]},
+        {"type":"trend","label":"Baseten 与 Cognition 同日融资，资本同时涌向推理基建与 AI 应用两层",
+         "summary":"此轮巨额融资与 Cognition 同日落地，显示资本正集中涌向 AI 应用（编程 Agent）与其下方的推理基础设施两层；Baseten 自上一轮以来 ARR 已翻三倍，更多企业从闭源迁往开源模型并跑在其平台上。",
+         "participants":[{"name":"Baseten","type":"company","role":"subject"},{"name":"NVIDIA","type":"company","role":"funder"},{"name":"Cognition","type":"company","role":"competitor"}],
+         "evidence":["此轮巨额融资与 Cognition 同日落地","自上一轮融资以来 ARR 已翻了三倍"]}
+      ],
+      "relations": [
+        {"source":"Sands Capital","target":"Baseten","type":"invests_in","weight":0.85,"evidence":["本轮由 Sands Capital 和 Altimeter Capital 领投"]},
+        {"source":"Altimeter Capital","target":"Baseten","type":"invests_in","weight":0.85,"evidence":["本轮由 Sands Capital 和 Altimeter Capital 领投"]},
+        {"source":"Battery Ventures","target":"Baseten","type":"invests_in","weight":0.7,"evidence":["Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等众多机构参与"]},
+        {"source":"CapitalG","target":"Baseten","type":"invests_in","weight":0.7,"evidence":["Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等众多机构参与"]},
+        {"source":"D. E. Shaw Ventures","target":"Baseten","type":"invests_in","weight":0.7,"evidence":["Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等众多机构参与"]},
+        {"source":"Greylock","target":"Baseten","type":"invests_in","weight":0.7,"evidence":["Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等众多机构参与"]},
+        {"source":"IVP","target":"Baseten","type":"invests_in","weight":0.7,"evidence":["Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等众多机构参与"]},
+        {"source":"NVIDIA","target":"Baseten","type":"invests_in","weight":0.8,"evidence":["Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等众多机构参与"]},
+        {"source":"Wellington","target":"Baseten","type":"invests_in","weight":0.7,"evidence":["Battery Ventures、CapitalG、D. E. Shaw Ventures、Greylock、IVP、NVIDIA、Wellington 等众多机构参与"]}
+      ],
+      "metrics": [
+        {"name":"Series G 融资额","value":"30 亿美元"},
+        {"name":"Baseten 估值","value":"300 亿美元"},
+        {"name":"资金分批估值","value":"260 亿与 300 亿美元"},
+        {"name":"自上一轮以来 ARR 增长","value":"翻了三倍"}
+      ],
+      "why_it_matters":"Baseten 与 Cognition 同一天各融 30 亿，资本同时灌向'编程 Agent'与其底层的推理基建两层——更多企业迁往开源模型的新需求红利落在承载它们的平台，'开放前沿操作系统'成为与模型并列的估值叙事。"
+    },
+    {
+      "article_id": "2026-12-03-7",
+      "entities": [
+        {"name":"Pangram","type":"company","aliases":["Checkfor.ai"],"confidence":0.95,"evidence":["AI 研究实验室 Pangram 宣布完成 5000 万美元 A 轮融资，由 a16z 领投"]},
+        {"name":"a16z","type":"company","aliases":["Andreessen Horowitz"],"confidence":0.95,"evidence":["AI 研究实验室 Pangram 宣布完成 5000 万美元 A 轮融资，由 a16z 领投"]},
+        {"name":"FirstMark","type":"company","aliases":[],"confidence":0.9,"evidence":["FirstMark、Menlo Ventures、Haystack 和 ScOp Venture Capital 参与"]},
+        {"name":"Menlo Ventures","type":"company","aliases":[],"confidence":0.9,"evidence":["FirstMark、Menlo Ventures、Haystack 和 ScOp Venture Capital 参与"]},
+        {"name":"Haystack","type":"company","aliases":[],"confidence":0.85,"evidence":["FirstMark、Menlo Ventures、Haystack 和 ScOp Venture Capital 参与"]},
+        {"name":"ScOp Venture Capital","type":"company","aliases":[],"confidence":0.85,"evidence":["FirstMark、Menlo Ventures、Haystack 和 ScOp Venture Capital 参与"]},
+        {"name":"Olivia Moore","type":"person","aliases":[],"confidence":0.9,"evidence":["a16z 合伙人 Olivia Moore 表示"]}
+      ],
+      "events": [
+        {"type":"funding","label":"AI 内容检测公司 Pangram 完成 5000 万美元 A 轮，由 a16z 领投",
+         "summary":"AI 研究实验室 Pangram 宣布完成 5000 万美元 A 轮融资，由 a16z 领投，FirstMark、Menlo Ventures、Haystack 和 ScOp Venture Capital 参与，将支持更快的研究节奏与训练更先进的 AI 检测模型。该公司曾以 Checkfor.ai 之名被 a16z 拒绝投资，a16z 合伙人 Olivia Moore 称'这是我今年要纠正的错误'。",
+         "participants":[{"name":"Pangram","type":"company","role":"subject"},{"name":"a16z","type":"company","role":"funder"},{"name":"FirstMark","type":"company","role":"funder"},{"name":"Menlo Ventures","type":"company","role":"funder"},{"name":"Haystack","type":"company","role":"funder"},{"name":"ScOp Venture Capital","type":"company","role":"funder"}],
+         "evidence":["AI 研究实验室 Pangram 宣布完成 5000 万美元 A 轮融资，由 a16z 领投","FirstMark、Menlo Ventures、Haystack 和 ScOp Venture Capital 参与"]}
+      ],
+      "relations": [
+        {"source":"a16z","target":"Pangram","type":"invests_in","weight":0.9,"evidence":["AI 研究实验室 Pangram 宣布完成 5000 万美元 A 轮融资，由 a16z 领投"]},
+        {"source":"FirstMark","target":"Pangram","type":"invests_in","weight":0.85,"evidence":["FirstMark、Menlo Ventures、Haystack 和 ScOp Venture Capital 参与"]},
+        {"source":"Menlo Ventures","target":"Pangram","type":"invests_in","weight":0.85,"evidence":["FirstMark、Menlo Ventures、Haystack 和 ScOp Venture Capital 参与"]},
+        {"source":"Haystack","target":"Pangram","type":"invests_in","weight":0.8,"evidence":["FirstMark、Menlo Ventures、Haystack 和 ScOp Venture Capital 参与"]},
+        {"source":"ScOp Venture Capital","target":"Pangram","type":"invests_in","weight":0.8,"evidence":["FirstMark、Menlo Ventures、Haystack 和 ScOp Venture Capital 参与"]},
+        {"source":"Olivia Moore","target":"a16z","type":"affiliated_with","weight":0.9,"evidence":["a16z 合伙人 Olivia Moore 表示"]}
+      ],
+      "metrics": [
+        {"name":"Pangram A 轮融资额","value":"5000 万美元"}
+      ],
+      "why_it_matters":"a16z 公开纠正当年拒绝 Checkfor.ai 的选择，再度投资更名后的同一家公司 Pangram，说明当内容能被无限生成时'验证人类输入'成为新稀缺资源——内容溯源/检测从监管议题转成有正现金流的投资赌注。"
+    },
+    {
+      "article_id": "2026-12-03-8",
+      "entities": [
+        {"name":"UnCommit","type":"paper","aliases":[],"confidence":0.95,"evidence":["新研究提出 UnCommit，通过让模型“卸载对其答案的过度承诺”来减少幻觉"]},
+        {"name":"过度承诺","type":"topic","aliases":["overcommitment"],"confidence":0.9,"evidence":["通过“反学习过度承诺”（unlearning overcommitment）来降低幻觉"]},
+        {"name":"LLM 幻觉","type":"topic","aliases":["幻觉"],"confidence":0.9,"evidence":["通过让模型“卸载对其答案的过度承诺”来减少幻觉"]}
+      ],
+      "events": [
+        {"type":"research","label":"UnCommit 通过反学习过度承诺降低 LLM 幻觉，被 AAAI 2027 主会议接收",
+         "summary":"UnCommit 的思路是通过反学习过度承诺（unlearning overcommitment）降低幻觉，让模型在缺乏足够证据时不再强行给出自信答案转而表达不确定或拒绝作答，论文已被 AAAI 2027 主会议接收。",
+         "participants":[{"name":"UnCommit","type":"paper","role":"subject"},{"name":"过度承诺","type":"topic","role":"object"},{"name":"AAAI","type":"organization","role":"regulator"}],
+         "evidence":["通过“反学习过度承诺”（unlearning overcommitment）来降低幻觉","论文已被 AAAI 2027 主会议接收"]},
+        {"type":"trend","label":"诚实度训练成为模型竞争力核心指标，减幻觉不再依赖检索或外部验证",
+         "summary":"在负责任 AI 与事实可靠性成为模型竞争力核心指标的环境下，这种直接针对诚实度的训练方法比单纯架构调整更具工程可落地性，为降低幻觉提供了不依赖检索或外部验证的路径。",
+         "participants":[{"name":"UnCommit","type":"paper","role":"subject"},{"name":"LLM 幻觉","type":"topic","role":"object"}],
+         "evidence":["为降低幻觉提供了不依赖检索或外部验证的路径"]}
+      ],
+      "relations": [
+        {"source":"UnCommit","target":"过度承诺","type":"targets","weight":0.9,"evidence":["通过“反学习过度承诺”（unlearning overcommitment）来降低幻觉"]},
+        {"source":"UnCommit","target":"LLM 幻觉","type":"targets","weight":0.85,"evidence":["通过让模型“卸载对其答案的过度承诺”来减少幻觉"]}
+      ],
+      "metrics": [],
+      "why_it_matters":"'诚实度'首次被当作可直接训练的目标而非架构约束，'不依赖检索或外部验证即可减幻觉'让可靠性成为模型竞争力可量化的内生维度，而非外挂校验层。"
+    },
+    {
+      "article_id": "2026-12-03-9",
+      "entities": [
+        {"name":"ProgramGen","type":"paper","aliases":[],"confidence":0.95,"evidence":["新工作提出 ProgramGen，一种可大规模构建真实项目级训练环境的方法"]},
+        {"name":"SWE-bench Pro V2 Hard","type":"benchmark","aliases":[],"confidence":0.9,"evidence":["SWE-bench Pro V2 Hard 从 76.5% 提升到 84.3%"]},
+        {"name":"DeepSWE","type":"benchmark","aliases":[],"confidence":0.9,"evidence":["DeepSWE 从 41.6% 到 60.2%"]},
+        {"name":"Terminal-Bench 2.1","type":"benchmark","aliases":[],"confidence":0.9,"evidence":["Terminal-Bench 2.1 从 60.7% 到 70.8%"]}
+      ],
+      "events": [
+        {"type":"research","label":"ProgramGen 提出可规模化构建真实项目级训练环境的方法训练长程编程智能体",
+         "summary":"ProgramGen 提出可规模化的环境构建方法，自动生成有真实复杂度、可运行且带可靠评测的工作区，从而为长程编码智能体提供训练数据。",
+         "participants":[{"name":"ProgramGen","type":"paper","role":"subject"},{"name":"SWE-bench Pro V2 Hard","type":"benchmark","role":"benchmark"}],
+         "evidence":["新工作提出 ProgramGen，一种可大规模构建真实项目级训练环境的方法"]},
+        {"type":"benchmark","label":"ProgramGen 训练的模型在三个 SWE 相关基准上显著泛化提升",
+         "summary":"结果显示模型在 SWE 相关基准上有明显泛化提升：DeepSWE 从 41.6% 到 60.2%，Terminal-Bench 2.1 从 60.7% 到 70.8%，SWE-bench Pro V2 Hard 从 76.5% 到 84.3%。",
+         "participants":[{"name":"ProgramGen","type":"paper","role":"subject"},{"name":"DeepSWE","type":"benchmark","role":"benchmark"},{"name":"Terminal-Bench 2.1","type":"benchmark","role":"benchmark"},{"name":"SWE-bench Pro V2 Hard","type":"benchmark","role":"benchmark"}],
+         "evidence":["SWE-bench Pro V2 Hard 从 76.5% 提升到 84.3%"]},
+        {"type":"open_source","label":"ProgramGen 作者开源任务、轨迹、模型与代码",
+         "summary":"作者开源了任务、轨迹、模型与代码，为社区在'让智能体真正完成一整块开发任务'方向上提供可复现的训练基建。",
+         "participants":[{"name":"ProgramGen","type":"paper","role":"subject"}],
+         "evidence":["作者开源了任务、轨迹、模型与代码"]}
+      ],
+      "relations": [
+        {"source":"ProgramGen","target":"SWE-bench Pro V2 Hard","type":"evaluated_on","weight":0.9,"evidence":["SWE-bench Pro V2 Hard 从 76.5% 提升到 84.3%"]},
+        {"source":"ProgramGen","target":"DeepSWE","type":"evaluated_on","weight":0.85,"evidence":["DeepSWE 从 41.6% 到 60.2%"]},
+        {"source":"ProgramGen","target":"Terminal-Bench 2.1","type":"evaluated_on","weight":0.85,"evidence":["Terminal-Bench 2.1 从 60.7% 到 70.8%"]}
+      ],
+      "metrics": [
+        {"name":"DeepSWE 结果","value":"41.6% → 60.2%"},
+        {"name":"Terminal-Bench 2.1 结果","value":"60.7% → 70.8%"},
+        {"name":"SWE-bench Pro V2 Hard 结果","value":"76.5% → 84.3%"}
+      ],
+      "why_it_matters":"把'真实项目级训练环境'的构建从手工变成可规模化生成器，长程编码训练首次有可复现基建——SWE-bench Pro V2 Hard 从 76.5% 到 84.3% 的提升说明来自真实复杂度场景的泛化而非过拟合少量 repo。"
+    },
+    {
+      "article_id": "2026-12-03-10",
+      "entities": [
+        {"name":"工具使用与选择中的歧义边界","type":"paper","aliases":["arXiv:2612.03203"],"confidence":0.9,"evidence":["性能差距恰好对应缺失的信息"]},
+        {"name":"工具调用任务","type":"benchmark","aliases":[],"confidence":0.9,"evidence":["作者构建了从工具文档中移除关键信息的工具调用任务"]},
+        {"name":"工具文档缺失","type":"topic","aliases":["文档缺失"],"confidence":0.9,"evidence":["当工具文档稀疏、注释缺失（隐性知识）时，性能明显下滑"]}
+      ],
+      "events": [
+        {"type":"research","label":"研究用移除关键文档的工具调用任务量化前沿 LLM 的性能下滑与恢复代价",
+         "summary":"作者构建了从工具文档中移除关键信息的工具调用任务，用简单数据检索设定形成性能'期望上限'，进而量化自动化文档探索是否真的能恢复缺失信息。",
+         "participants":[{"name":"工具使用与选择中的歧义边界","type":"paper","role":"subject"},{"name":"工具调用任务","type":"benchmark","role":"benchmark"}],
+         "evidence":["作者构建了从工具文档中移除关键信息的工具调用任务"]},
+        {"type":"research","label":"研究发现性能差距恰好对应缺失信息，恢复代价高昂且文档质量成 Agent 瓶颈",
+         "summary":"结论支持性能差距恰好对应缺失的信息、但恢复并不廉价——前沿模型可以恢复缺失文档，但往往需要高推理成本；这对依赖 Agent 即调即用的工程实践是重要警示，文档质量依旧是 Agent 可靠性的瓶颈。",
+         "participants":[{"name":"工具使用与选择中的歧义边界","type":"paper","role":"subject"},{"name":"工具文档缺失","type":"topic","role":"object"}],
+         "evidence":["性能差距恰好对应缺失的信息","文档质量依旧是 Agent 可靠性的瓶颈"]}
+      ],
+      "relations": [
+        {"source":"工具使用与选择中的歧义边界","target":"工具调用任务","type":"evaluated_on","weight":0.85,"evidence":["作者构建了从工具文档中移除关键信息的工具调用任务"]},
+        {"source":"工具使用与选择中的歧义边界","target":"工具文档缺失","type":"targets","weight":0.85,"evidence":["性能差距恰好对应缺失的信息"]}
+      ],
+      "metrics": [],
+      "why_it_matters":"工具基准接近饱和的背景下，性能塌方来自'文档缺失'这一工程现实而非模型能力——LLM 能补缺文档但成本高昂，把 Agent 化工程的可靠性重心从模型参数拉回接口文档。"
+    },
+    {
+      "article_id": "2026-12-03-11",
+      "entities": [
+        {"name":"Caristo Diagnostics","type":"company","aliases":[],"confidence":0.95,"evidence":["Caristo Diagnostics 的 AI 工具 CaRi-Heart 获得英国 NICE 新指引推荐"]},
+        {"name":"CaRi-Heart","type":"tool","aliases":[],"confidence":0.95,"evidence":["Caristo Diagnostics 的 AI 工具 CaRi-Heart 获得英国 NICE 新指引推荐"]},
+        {"name":"Oxford","type":"organization","aliases":["牛津大学"],"confidence":0.9,"evidence":["Oxford 大学衍生公司 Caristo Diagnostics"]},
+        {"name":"NICE","type":"organization","aliases":["英国 NICE"],"confidence":0.9,"evidence":["获得英国 NICE 新指引推荐"]},
+        {"name":"冠状动脉炎症","type":"topic","aliases":["冠状动脉周围脂肪组织的炎症信号"],"confidence":0.9,"evidence":["通过分析冠状动脉周围脂肪组织的炎症信号"]}
+      ],
+      "events": [
+        {"type":"policy","label":"英国 NICE 发布指引推荐 CaRi-Heart 评估冠状动脉炎症预测心脏风险",
+         "summary":"Oxford 大学衍生公司 Caristo Diagnostics 的 AI 工具 CaRi-Heart 获得英国 NICE 新指引推荐，通过分析冠状动脉周围脂肪组织的炎症信号预测未来心脏病风险，评估窗口可达十年之久。",
+         "participants":[{"name":"NICE","type":"organization","role":"regulator"},{"name":"Caristo Diagnostics","type":"company","role":"subject"},{"name":"CaRi-Heart","type":"tool","role":"object"}],
+         "evidence":["Caristo Diagnostics 的 AI 工具 CaRi-Heart 获得英国 NICE 新指引推荐"]},
+        {"type":"trend","label":"医疗影像 AI 在既有 CT 数据之上叠加炎症风险信号，走向标准诊疗流程",
+         "summary":"此举不是替代影像判读，而是在现有 CT 数据之上提供'人类医生可能错过'的炎症与风险信号，把 AI 转化为标准诊疗流程的一部分，NICE 指出将继续收集三年的证据。",
+         "participants":[{"name":"NICE","type":"organization","role":"regulator"},{"name":"CaRi-Heart","type":"tool","role":"object"}],
+         "evidence":["通过分析冠状动脉周围脂肪组织的炎症信号","把 AI 转化为标准诊疗流程的一部分"]}
+      ],
+      "relations": [
+        {"source":"CaRi-Heart","target":"Caristo Diagnostics","type":"developed_by","weight":0.9,"evidence":["Caristo Diagnostics 的 AI 工具 CaRi-Heart"]},
+        {"source":"CaRi-Heart","target":"冠状动脉炎症","type":"targets","weight":0.85,"evidence":["通过分析冠状动脉周围脂肪组织的炎症信号"]},
+        {"source":"Caristo Diagnostics","target":"Oxford","type":"affiliated_with","weight":0.6,"evidence":["Oxford 大学衍生公司 Caristo Diagnostics"]}
+      ],
+      "metrics": [
+        {"name":"CaRi-Heart 心脏病风险评估窗口","value":"可达十年"},
+        {"name":"NICE 继续收集梗阻性心脏病证据年限","value":"三年"}
+      ],
+      "why_it_matters":"医疗影像 AI 首次以'在既有 CT 数据之上叠加人类医生可能错过的炎症与风险信号'嵌入标准流程而非替代判读，AI 从辅助工具升级为临床路径一环，NICE 同时启动三年证据收集让准入走向真实世界证据驱动。"
+    }
+  ]
+}
