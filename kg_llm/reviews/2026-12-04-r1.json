@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-04",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 74,
+  "summary": "结构完整、指标与事件切分总体准确、跨文章连通好（OpenAI/Anthropic/Nvidia/Cerebras 均正确贯通），无 high 级事实幻觉，但存在多处 medium 语义边问题：Ergo 的 developed_by 证据不支撑、泛化政策\"美国出口管制\"被错误地以 targets 指向具体公司、研究机构因共同署名论文被连成 partners_with、查尔斯国王被标为 Ditchley 基金会 affiliated。medium 超过 2 条，判 revise。",
+  "findings": [
+    {
+      "article_id": "2026-12-04-0",
+      "severity": "medium",
+      "problem": "关系 Ergo --developed_by--> Amazon 的 evidence 是\"文章还剖析了开源旗舰 Ergo：1.1T 总参数/55B 激活的 MoE\"，这句只说明原文\"剖析/提到\"了该模型，并不直接写出 Ergo 由 Amazon 开发。按\"证据存在但支撑的是另一回事同样算错\"的标准，developed_by 的证据强度不足。",
+      "fix": "回到原文确认是否有直接写明开发主体的句子（如\"Amazon 的开源旗舰 Ergo\"之类）。若有，把该句补进 evidence；若原文只演示/剖析而未点名开发者，则删除该 developed_by 边，不要仅凭\"剖析了\"就推断开发关系。"
+    },
+    {
+      "article_id": "2026-12-04-3",
+      "severity": "medium",
+      "problem": "关系 美国出口管制 --targets--> MiniMax 把泛化的政策实体当成关系的 source，用 targets 指向具体公司。原文只有\"这是美国新一轮出口管制以来中国实验室首次重大模型升级\"，是时间/背景状语，并未表述出口管制针对 MiniMax 这家公司，构不成 targets 关系。",
+      "fix": "删除该 targets 边。出口管制应只作为事件总结或 why_it_matters 中的背景提及，不要在没有明确\"该政策针对该公司\"的原文证据时，把抽象政策与公司连成 targets 关系。"
+    },
+    {
+      "article_id": "2026-12-04-5",
+      "severity": "medium",
+      "problem": "关系 Charles III --affiliated_with--> Ditchley 基金会。原文是查尔斯国王\"在 Ditchley 基金会主持下\"发布原则，即基金会是非约束性发布场合的主持方/主办方，查尔斯并未隶属或加入该基金会，affiliated_with 语义错误。",
+      "fix": "删除该 affiliated_with 边。若图谱需要表达国王与主办方的关系，改用更贴切的\"participated_in / hosted_by\"（参与/由...主持），不要用 affiliated_with（隶属）。"
+    },
+    {
+      "article_id": "2026-12-04-10",
+      "severity": "medium",
+      "problem": "METR、Cedar Research、ETH Zurich 之间被连了三条 partners_with。地依据只是\"来自 METR、Cedar Research 与苏黎世联邦理工的研究者\"共同署名一篇论文。共同署名/共事不构成机构层面的正式合作伙伴关系，属于\"共同出现不等于有关系\"。",
+      "fix": "删除这三条 partners_with 边。把三机构处理为社会/研究共同作者关系（若有对应关系类型），或干脆只保留在事件 participants 里，不要因同列于作者列表就推断为机构合作。"
+    },
+    {
+      "article_id": "2026-12-04-10",
+      "severity": "low",
+      "problem": "事件\"研究者呼吁立法监管大规模数据收集与政府监控\"的 type 被标为 policy。这是研究者在一篇论文里的呼吁/建议，不是已发生的政策制定或法规动作，事件类型与语义不符。",
+      "fix": "将事件 type 从 policy 改为 research 或 opinion/position（呼吁类），因为该事件是论文中提出的主张而非现实政策行为；仅\"呼吁\"不等于\"制定与实施政策\"。"
+    },
+    {
+      "article_id": "2026-12-04-6",
+      "severity": "low",
+      "problem": "实体 FHIR 被标为 type \"tool\"（工具）。FHIR 是医疗数据交换标准/规范（FHIR 标准），不是工具；MedGemma 2 用它查询电子病历，但 FHIR 本身是标准。",
+      "fix": "若实体类型体系支持 standard/protocol，把 FHIR 改为该类型；否则至少保持 MedGemma 2 --uses--> FHIR 关系，并把实体类型改得贴合\"数据标准/协议\"语义，避免标成通用 tool。"
+    }
+  ],
+  "lessons": [
+    "多个机构的研究者共同署名一篇论文，只在作者列表出现，不要给机构之间连 partners_with 边，共同出现不等于机构层面合作。",
+    "developed_by 边必须有原文直接写明开发主体（发布/开发/出自）的句子作证据，仅因原文\"剖析/演示/提到\"某个模型不能推断开发关系。",
+    "不要把泛化的抽象政策（如\"美国出口管制\"）当作关系的 source 用 targets 指向具体公司，除非原文明确指出该政策针对该公司，否则只作背景提及。"
+  ]
+}

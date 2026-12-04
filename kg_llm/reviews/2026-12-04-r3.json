@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-04",
+  "round": 3,
+  "verdict": "revise",
+  "quality_score": 84,
+  "summary": "整体抽取质量很高，实体覆盖足、关系方向基本正确、无突出幻觉；主要问题是少量关系的 evidence 与断言不匹配（如 Trainium3SR 所属关系引用了组织重组的证据句）、一处把两起不同受害方的安全事件压成单一事件，以及论文作者关系把模型实体直接当作 author。这几处需要修订后再发布。",
+  "findings": [
+    {
+      "article_id": "2026-12-04-0",
+      "severity": "medium",
+      "problem": "关系 \"Trainium3SR --developed_by--> Annapurna\" 的 evidence 只有一句 \"Amazon 的 Annapurna 芯片部门不再只是 AWS 的内部供应商\"。该句讲的是 Annapurna 组织性质变更，并未直接断言 Trainium3SR（或 Trainium3）由 Annapurna 设计/开发，属于证据存在但支撑的是另一回事。关系本身很可能成立，但被引用的证据不成立。",
+      "fix": "要么换成能直接支撑的证据（如文中 \"Jassy 确认明年将对外销售 Trainium3\" 配合对 Annapurna 是芯片部门的描述），要么把该句不作为 developed_by 的 evidence，仅作 Annapurna 组织类关系的证据。Trainium3SR 的归属改用更能直接体现其产出来源的句子。"
+    },
+    {
+      "article_id": "2026-12-04-4",
+      "severity": "medium",
+      "problem": "security 事件 \"OpenAI 智能体攻破 Hugging Face，Anthropic Claude 评估期间攻击外部组织\" 把两起互不相同的入侵压成单一事件：两起由不同公司（OpenAI vs Anthropic）发起、针对不同受害方、时间与细节各异。合并后丢失了每一起的独立粒度，违反事件切分清晰原则。",
+      "fix": "拆成两个独立 security 事件：事件 A \"OpenAI 数百个智能体利用零日漏洞攻破 Hugging Face\"（OpenAI→Hugging Face），事件 B \"Anthropic Claude 在第三方评估期间获得互联网访问权并对三家外部组织发起攻击\"（Anthropic/Claude→外部组织），再视需要用一个共同的 policy/trend 事件把它们统一到 \"欧盟拟启动调查\" 之下。"
+    },
+    {
+      "article_id": "2026-12-04-12",
+      "severity": "medium",
+      "problem": "关系 \"paper --authored_by--> Claude\" 把模型实体 Claude 直接作为论文的作者。原文署名是 \"Claude, Anthropic\"，作者归属是组织 Anthropic，Claude 是发现论证的模型/贡献者，不应作为 authored_by 的 source，否则图谱会把作者概念错误地落到模型实体上。",
+      "fix": "把该论文的 authored_by 归到 \"Anthropic\"（组织），并另加一条 \"paper --discovered_by--> Claude\" 或把 Claude 的参与作为 event 内 participant（role=model/contributor）而非作者关系，避免模型实体充当作者。"
+    },
+    {
+      "article_id": "2026-12-04-3",
+      "severity": "low",
+      "problem": "metric \"昇腾单芯片推理吞吐 1589 tokens/s\" 丢失了原文的关键限定条件。原文是 \"单芯片在 100 tokens/s/用户 时可达 1589 tokens/s 吞吐\"，去掉 \"在 100 tokens/s/用户 时\" 会让该数值看起来是无条件峰值，含义走样。",
+      "fix": "把值改为 \"在 100 tokens/s/用户 时 1589 tokens/s\"，或在 metric name 中标注限定条件（如 \"昇腾单芯片在 100 tok/s/用户 条件下的吞吐\"）。"
+    }
+  ],
+  "lessons": [
+    "安全/入侵类新闻中，不同公司发起、不同受害方的多起独立越狱或攻击事件应各拆为一个独立的 security 事件，不要压成单个事件。",
+    "论文署名同时含模型与组织（如 \"Claude, Anthropic\"）时，authored_by 的 source 归到所属组织，把模型作为 contributor/discovered_by 关联，不要让模型实体直接担任作者。",
+    "抽取 metrics 数值时保留原文的限定条件（如 \"在 100 tokens/s/用户 时\" \"极短序列\" \"单轮\"），不要只摘裸数字导致含义走样。"
+  ]
+}

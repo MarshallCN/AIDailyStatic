@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-04",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 80,
+  "summary": "第 1 轮 6 条 finding 已全部修复（Ergo developed_by、出口管制 targets、Charles III affiliated、三机构 partners_with、事件类型、FHIR 类型）。本轮剩余问题集中在\"共同出现/同列阵营被当成了比较关系\"的语义边：Trainium3SR 被连向 Groq LP30 与 Cerebras 公司本体、M4 被连向 Qwen4，证据都只是把它们并列在同一个阵营/趋势句而非真实对比；另有美国国会/参议院实体混并。medium 超过 2 条，判 revise。",
+  "findings": [
+    {
+      "article_id": "2026-12-04-0",
+      "severity": "medium",
+      "problem": "关系 Trainium3SR --compared_with--> Groq LP30 与 Trainium3SR --compared_with--> Cerebras 的 evidence 都只是\"加入 Cerebras、Groq LP30 所在的'快速推理'阵营\"。这只能说明三者在同一分类阵营里并列，原文没有给出 Trainium3SR 与 Groq LP30、或与 Cerebras 公司本体之间的任何基准/数据/结论对比，属\"共同出现不等于比较\"。且与真正有数据支撑的 Trainium3SR --compared_with--> Cerebras CS-3（981 tokens/s 吞吐对比）语义重复。",
+      "fix": "只保留有切实吞吐数据支撑的 Trainium3SR --compared_with--> Cerebras CS-3 边；删除对 Groq LP30 和 Cerebras 公司本体这两条 compared_with 边（\u200b后者与 CS-3 边重复）。若确要表达\"同属快速推理阵营\"，用阵营/类别关系而非 compared_with。"
+    },
+    {
+      "article_id": "2026-12-04-3",
+      "severity": "medium",
+      "problem": "关系 M4 --compared_with--> Qwen4 的 evidence 仅为\"M4 与 Qwen4、GLM-5.4 一起，标志中国开源模型进入'参数更大、成本更低、芯片自主'的新阶段\"。这是把三者并列在一个趋势句里，原文没有 M4 与 Qwen4 的任何基准对比数据，compared_with 证据不足；同一趋势句中并列的 GLM-5.4 反而没有对应关系边，连接不对称。",
+      "fix": "删除这条 compared_with 边，或改为表达\"同属一个趋势/并列关系\"的较弱关系类型；若保留，应对 GLM-5.4 也补上一条同类型的对称关系边，否则三者并列却只连其一，语义不一致。"
+    },
+    {
+      "article_id": "2026-12-04-2",
+      "severity": "medium",
+      "problem": "实体\"美国国会\"（type organization）把别名\"参议院\"并入自身，且事件 2 的 regulator 角色指向\"美国国会\"。但原文明确是\"周四的参议院听证会\"，是参议院一个机构在质询黄仁勋，不是整个国会。把\"美国国会\"与\"参议院\"合并为同一实体，指代范围被扩大，图谱会误导为整个国会参与调查。",
+      "fix": "将实体命名为\"美国参议院\"（aliases 含\"参议院\"），事件 2 的 regulator 角色改指\"美国参议院\"；\"美国国会\"若另需存在，应与参议院分开建模，不要用别名混并两级不同机构。"
+    },
+    {
+      "article_id": "2026-12-04-1",
+      "severity": "low",
+      "problem": "关系 Cerebras --supplies--> OpenAI 的 evidence 是\"OpenAI 依赖 OpenAI 约三分之一收入的 Cerebras 当日重挫近 18%\"，句子本身笔误/歧义（\"OpenAI 依赖 OpenAI\"），不能清晰证明\"Cerebras 向 OpenAI 供算力、OpenAI 约占其收入三分之一\"这一方向。",
+      "fix": "把该 evidence 换成同源更清晰的表述，例如参照 2026-12-04-13 的\"OpenAI 约占其收入三分之一\"，使 supplies 方向（Cerebras→OpenAI）证据明确无误。"
+    }
+  ],
+  "lessons": [
+    "compared_with 关系必须有原文的具体基准/数据或明确对比结论作证据，仅因两主体同列于一个阵营、一组名单或一个趋势句，不能连 compared_with 边。",
+    "实体指代要精确到实际发生行为的那一级机构，不要把上级机关与具体部门混并成同一实体（如\"参议院\"就是\"美国参议院\"，不要并入\"美国国会\"并用别名掩盖）。"
+  ]
+}

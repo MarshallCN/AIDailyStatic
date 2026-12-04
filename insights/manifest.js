@@ -1,6 +1,7 @@
 window.INSIGHT_MANIFEST = {
-  version: '20261203232128',
+  version: '20261204231954',
   files: [
+    '2026-12-04.json',
     '2026-12-03.json',
     '2026-12-02.json',
     '2026-12-01.json',
@@ -269,5 +270,5 @@ window.INSIGHT_MANIFEST = {
     '2026-03-12.json',
     '2026-03-02.json',
   ],
-  latest: '2026-12-03'
+  latest: '2026-12-04'
 };
