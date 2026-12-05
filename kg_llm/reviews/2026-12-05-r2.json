@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-05",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 80,
+  "summary": "整体抽取质量高：12 篇文章覆盖完整、metrics 数字与原文逐项吻合、跨文章共享实体命名一致。主要问题集中在关系层的语义精确性——若干条 restrict/complies_with/developed_by 关系的 target 或证据指向了错误的对象，把「受影响」「迁移」「间接传导」直接当成了实体间的强关系，属于确定性审计测不出的关系用型与证据错配。ARC-AGI-2/3 并非重复实体，审计器建议的合并是误判，应保持分离。",
+  "findings": [
+    {
+      "article_id": "2026-12-05-1",
+      "severity": "medium",
+      "problem": "关系 \"Armadillo --developed_by--> Mistral\"（weight 0.85）的证据只有 \"模型基于新的多尺度 Transformer 架构 Armadillo\"，该证据只说明 Crashtral 构建在 Armadillo 架构之上，并不支撑「Armadillo 由 Mistral 开发」。同时 Armadillo 的实体类型被标为 model，而原文中它是作为「架构」出现的。",
+      "fix": "删除 \"Armadillo --developed_by--> Mistral\" 这条无证据支撑的边；仅保留已存在的 \"Crashtral --built_on--> Armadillo\"。若保留 Armadillo 实体，其类型改为架构/technology 而非 model。"
+    },
+    {
+      "article_id": "2026-12-05-2",
+      "severity": "medium",
+      "problem": "关系 \"OpenAI --complies_with--> NIST 后量子标准\" 与 \"Anthropic --complies_with--> NIST 后量子标准\" 用型不准确：原文称两家公司将自家系统「向后量子标准的迁移提前」，并未声称对 NIST 后量子标准的合规，且声明明确说该发现「不受 NIST 后量子新标准影响」。complies_with 强绑定 NIST 具体标准，超出原文声称的事实。",
+      "fix": "将 complies_with 改为 \"OpenAI --migrates_to--> 后量子标准\"（或按原文措辞），target 用泛指的「后量子标准」而非「NIST 后量子标准」；除非原文明确声称合规，不要写成 complies_with 具体标准。"
+    },
+    {
+      "article_id": "2026-12-05-3",
+      "severity": "medium",
+      "problem": "关系 \"临时最终规则(IFR) --restricts--> Nvidia\" 的对象错位：IFR 限制的是「向中国销售约 200 颗 GB300 级芯片的全球远程访问」这一行为/商品，Nvidia 是受影响的美国厂商而非被限制的对象。证据引用的正是受限行为，与 Nvidia 作为 target 不匹配。",
+      "fix": "把 restrict 的 target 改为被限制的对象（如 \"临时最终规则(IFR) --restricts--> 对华 GB300 全球远程访问\" 之类表述），或删除该边；保留 \"GB300 --developed_by--> Nvidia\"。另将实体 \"AI Cloud & TCO Model\" 的类型由 model 改为 tool（它是一款 TCO/成本测算模型，不是 AI 大模型），避免图谱读者误读。"
+    },
+    {
+      "article_id": "2026-12-05-10",
+      "severity": "medium",
+      "problem": "关系 \"BIS --restricts--> Zankore\" 没有原文支撑：该报道讲的是银行收紧放贷、许可审查延后银团贷款，BIS 并未直接对印尼的 Zankore 施加出口限制；边所附证据 \"部分亚洲 AI 基建公司可能拿不到所需许可\" 描述的是市场传导后果而非 BIS→Zankore 的直接管制。此外 \"Zankore --developed_by--> Indosat Ooredoo Hutchison\" 只列了三位联合开发方之一，原文为「Indosat Ooredoo Hutchison、诺基亚与英伟达共同开发」。",
+      "fix": "删除 \"BIS --restricts--> Zankore\" 这条把「间接受影响」当成「直接受管制」的边，或改写为体现许可门槛的间接表述；将 Zankore 的 developed_by 补充三个共同开发方（Indosat Ooredoo Hutchison、诺基亚、Nvidia），并在 evidence 中引用共同开发原文。"
+    },
+    {
+      "article_id": "2026-12-05-9",
+      "severity": "medium",
+      "problem": "确定性审计报告将 2026-12-05-9 的 ARC-AGI-2 与 ARC-AGI-3 标记为「疑似重复实体」，但这是误判：原文中 ARC-AGI-2 是私测数据集（四队破 85%、91.25% 夺冠），ARC-AGI-3 是面向智能体的人类关卡通关效率评测（Tufa 72.56%、GPT-6.2 Astra 56%→100%、头奖 70 万无人领取），二者是两套不同基准，数字也完全不同。切勿照审计建议合并。",
+      "fix": "保持 ARC-AGI-2 与 ARC-AGI-3 为两个独立 benchmark 实体，各自维护正确的 evidence 与 metrics；不要合并，也无需加 aliases。审计器此条建议可忽略。"
+    }
+  ],
+  "lessons": [
+    "当规则/监管限制的对象是「对某目的地的销售或某类访问」时，restrict 关系的 target 应指向受限的商品或行为本身，而不是「受影响/受监管的厂商实体」。",
+    "「迁移到某标准」不等于 complies_with 某一具体标准；除非原文明确声称合规，用 migrates_to 或按原文措辞，不要把与该发现无关的具体标准（如 NIST 后量子）写成合规对象。",
+    "监管引发的间接市场传导（如贷款收紧、许可审查延后）不能直接提炼成两个实体之间的 restrict 等直接关系，要区分「规则本身」与「规则引发的市场反应」。"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-05",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 78,
+  "summary": "抽取整体扎实：12/12 篇全覆盖、关键数字与证据大多可溯源、未发现关系方向反转与明显幻觉。问题集中在关系层：一处证据错配（Nvidia--台积电）、第 5/6 篇把并列提及抽成 compared_with、第 2 篇把一次联合声明抽成 partners_with、第 3 篇有两个内容重叠的事件，另有 released_by 主体错置与个别实体类型不一致。修订后可达发布标准。",
+  "findings": [
+    {
+      "article_id": "2026-12-05-3",
+      "severity": "high",
+      "problem": "关系 \"Nvidia --uses--> 台积电\"（weight 0.75）的证据是\"借新加坡/马来西亚在台积电、三星流片的路径\"。原文该句的主语是中国设计方（\"封堵设计方借新加坡/马来西亚在台积电、三星流片的路径\"），台积电只是被绕行的代工厂；英伟达在同一段只出现在\"BIS 批准名单（含英伟达、AMD、苹果、亚马逊、Meta、微软等 33 家）\"中。证据存在但支撑的是另一回事，全文没有任何\"英伟达使用台积电\"的陈述，此关系在本文语境下属于无据推导。",
+      "fix": "删除 \"Nvidia --uses--> 台积电\" 关系。如需保留台积电实体，改连 \"临时最终规则(IFR) --restricts--> 台积电\"（证据：封堵设计方借新加坡/马来西亚在台积电、三星流片的路径），或把台积电仅留在事件/背景里。"
+    },
+    {
+      "article_id": "2026-12-05-1",
+      "severity": "medium",
+      "problem": "关系 \"Crashtral --released_by--> Hugging Face\" 把发布方写成 Hugging Face。原文是\"开放权重计划于 2027 年 1 月上线 Hugging Face\"——Hugging Face 只是托管渠道，发布/开源主体是 Mistral；该关系会被读成\"Crashtral 由 Hugging Face 发布\"。",
+      "fix": "删除该关系（开放权重发布已由 open_source 事件承载，Hugging Face 保留为事件 participant）；如确需发布关系边，改为 \"Crashtral --released_by--> Mistral\"，与 developed_by 语义重复时二选一。"
+    },
+    {
+      "article_id": "2026-12-05-3",
+      "severity": "medium",
+      "problem": "事件 2 \"SemiAnalysis 以贸易数据论证 GPU 走私盘流散量约 110 亿美元\"与事件 3 \"Nvidia 要求制造伙伴暂停向四国发运 AI 服务器\"内容重叠：事件 2 的 summary 已完整包含\"英伟达已要求制造伙伴暂停向四国发运 AI 服务器，戴尔与超微对在途订单停止发货\"，事件 3 又以同一事实为主体重复成一个事件，属于把一个动作拆成互相重复的多个事件。",
+      "fix": "合并为一个事件（如\"SemiAnalysis 以贸易数据坐实 GPU 走私并披露供应链停运反应\"，participants 保留 SemiAnalysis、Nvidia、Dell、超微）；或事件 2 的 summary 删去英伟达/戴尔/超微句子只留贸易数据分析，供应链反应全部归事件 3。"
+    },
+    {
+      "article_id": "2026-12-05-5",
+      "severity": "medium",
+      "problem": "两条关系 \"Qwen4-35B-A3B --compared_with--> MiniMax M4\" 与 \"Qwen4-35B-A3B --compared_with--> GLM-5.4\" 的证据只是\"连同 MiniMax M4、GLM-5.4 与腾讯 Hy4…标志中国开源模型进入新阶段\"。原文是同一句内的并列列举，没有任何对比分数、排名或规格对照，共同出现不等于比较。",
+      "fix": "删除这两条 compared_with 关系；并列提及若要表达，写入事件 summary 或作为事件 participants，不建关系边。"
+    },
+    {
+      "article_id": "2026-12-05-6",
+      "severity": "medium",
+      "problem": "关系 \"Hy4 --compared_with--> Qwen4\" 的证据是\"与阿里 Qwen4、MiniMax M4、Meta 等一并充实开源权重生态\"，同样是生态并列提及，原文没有 Hy4 与 Qwen4 的任何对比内容。",
+      "fix": "删除该 compared_with 关系，理由同 2026-12-05-5。"
+    },
+    {
+      "article_id": "2026-12-05-2",
+      "severity": "medium",
+      "problem": "三条关系都缺乏事实基础：(1) \"OpenAI --partners_with--> Anthropic\" 仅依据\"两家实验室发布同一文本的联合声明\"——协调披露不等于商业合作关系，两家是竞争关系，一次联合声明不构成 partners_with；(2)(3) \"NSA --targets--> OpenAI\" 与 \"NSA --targets--> Anthropic\"——NSA 12 月 2 日警告面向整个行业而非针对这两家，且词表规定 targets 仅用于政策/产品→对象，机构发警告不属于 targets 语义。",
+      "fix": "删除 \"OpenAI --partners_with--> Anthropic\"；删除两条 \"NSA --targets-->\" 关系。NSA 警告与两家的协调披露改由 policy/security 事件承载（NSA 可保留为事件 participant）。"
+    },
+    {
+      "article_id": "2026-12-05-1",
+      "severity": "medium",
+      "problem": "事件 3 类型标为 partnership，却把收购（\"Mistral 5 月收购奥地利仿真公司 Emmi AI\"）与合作（\"与宝马等车企就大型行业模型合作\"）两件语义不同的事压在一个事件里；收购是资本动作，不是合作关系。",
+      "fix": "拆成两个事件：acquisition 事件\"Mistral 收购 Emmi AI\"（Mistral→Emmi AI）与 partnership 事件\"Mistral 与宝马等车企合作大型行业模型\"（Mistral↔BMW）；收购发生在 5 月属背景，可在事件 summary 注明时间。"
+    },
+    {
+      "article_id": "2026-12-05-8",
+      "severity": "low",
+      "problem": "实体类型不一致：同一句\"能力支持 Claude、ChatGPT、Copilot 与 Gemini 等第三方助手\"中 ChatGPT、Gemini 标 product，Copilot 却标 model、Claude 标 model。Copilot 是微软的助手产品而非模型（项目 hint 表把 copilot 归在 product），Claude 在此语境同样指第三方助手产品而非抽象模型。",
+      "fix": "把 Copilot 改为 product；Claude 在本语境（第三方助手）也改为 product，保持同句四个实体类型口径一致。"
+    },
+    {
+      "article_id": "2026-12-05-9",
+      "severity": "low",
+      "problem": "确定性审计把 \"ARC-AGI-2 / ARC-AGI-3\" 报为疑似重复实体并建议合并为同一规范名。两者是不同基准：不同测试集、不同赛道（ARC-AGI-3 测智能体相对人类玩家的关卡通关效率）、不同头奖（27.5 万 vs 70 万美元、后者无人领取），抽取保持两个独立实体是正确的。",
+      "fix": "维持 ARC-AGI-2 与 ARC-AGI-3 两个独立实体，不要按审计建议合并；该提示是误报，后续轮次如再出现可忽略。"
+    }
+  ],
+  "lessons": [
+    "把多个模型/公司并列列举（『连同 X、Y 一并…』『充实生态』）不构成比较：compared_with 必须有原文明确的对比（分数、排名、规格对照）支撑，仅被并列提及的关系应删除。",
+    "关系的 evidence 必须直接支撑该关系本身：证据句的主语/谓语指向另一主体（如『设计方借台积电流片』不能支撑『Nvidia 使用台积电』）时，删除该关系或换用直接证据，不要保留证据错配的边。",
+    "开放权重『上线某平台』只是托管渠道，发布方仍是模型厂商：不要建『模型 --released_by--> 平台』的关系，渠道信息留给 open_source 事件及其 participants。"
+  ]
+}

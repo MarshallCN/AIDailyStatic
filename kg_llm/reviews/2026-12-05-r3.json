@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-05",
+  "round": 3,
+  "verdict": "revise",
+  "quality_score": 86,
+  "summary": "整体事实准确、无幻觉或关系方向颠倒，核心事件与主体均完整；但多条关系的 evidence 不支撑其所附断言（GB300/昇腾/台积电的归属与约束对象、连通和论文与庞加莱的关联、Tufa 与 ARC-AGI-3），事件1参与者与其证据错配，medium 级问题超过 2 条，判 revise。另注意：确定性审计建议合并 ARC-AGI-2/ARC-AGI-3 是错误的，二者是不同基准。",
+  "findings": [
+    {
+      "article_id": "2026-12-05-3",
+      "severity": "medium",
+      "problem": "关系 \"临时最终规则(IFR) --restricts--> 台积电\" 的 target 错配。IFR 封堵的是\"设计方借新加坡/马来西亚在台积电、三星流片的路径\"，被约束的行为主体是设计方（设计公司），台积电只是被绕过的中间环节，规则并不限制台积电本身。",
+      "fix": "把 target 改为被约束的行为主体\"设计方/流片绕行路径\"（如 IFR --restricts--> 设计方），或删除此关系，避免让图中的约束对象指向台积电。"
+    },
+    {
+      "article_id": "2026-12-05-3",
+      "severity": "medium",
+      "problem": "关系 \"GB300 --developed_by--> Nvidia\" 的 evidence \"向中国销售约 200 颗 GB300 级芯片的全球远程访问\" 只提及 GB300 型号，未体现\"英伟达开发 GB300\"这一断言；evidence 存在但不支撑它所附的关系。",
+      "fix": "补充确立 GB300 为英伟达芯片的原文引用；若无明确原文，删除该关系或将置信度下调。"
+    },
+    {
+      "article_id": "2026-12-05-3",
+      "severity": "medium",
+      "problem": "关系 \"昇腾 --developed_by--> Huawei\" 的 evidence \"用昇腾等国产加速器推理\" 只说明使用昇腾，未体现华为制造昇腾；evidence 存在但不支撑该归属断言。",
+      "fix": "补充确立 \"昇腾为华为产品\"的原文引用，否则删除该关系或下调置信度。"
+    },
+    {
+      "article_id": "2026-12-05-0",
+      "severity": "medium",
+      "problem": "关系 \"The connected-sum monoid of smooth homotopy four-spheres --targets--> 光滑四维庞加莱猜想\" 的 evidence \"刻画连通和幺半群而非有限生成\" 只描述论文内容，未体现该论文单独指向/反驳庞加莱猜想；evidence 支撑的是论文主题，不是这条 targets 断言。",
+      "fix": "换成能体现该论文与庞加莱猜想整体关联的原文（如\"第六篇将两条路线合流\"），或移除该关系，避免把单篇论文的 content 当成它对猜想的直接 targets。"
+    },
+    {
+      "article_id": "2026-12-05-9",
+      "severity": "medium",
+      "problem": "关系 \"Tufa Labs --evaluated_on--> ARC-AGI-3\" 的 evidence \"ARC-AGI-3 则测试智能体相对人类玩家的关卡通关效率\" 只是基准的定义，未给出 Tufa 在该基准的成绩；而 Tufa 的主成绩 90.00% 属于 ARC-AGI-2，却未建立 Tufa --evaluated_on--> ARC-AGI-2 关系。",
+      "fix": "补建 Tufa Labs --evaluated_on--> ARC-AGI-2（evidence 用\"Tufa Labs（90.00%）\"），并把 Tufa --evaluated_on--> ARC-AGI-3 的 evidence 改为其在该基准的成绩（72.56% 居首）。"
+    },
+    {
+      "article_id": "2026-12-05-10",
+      "severity": "medium",
+      "problem": "事件1\"美国新芯片管制传导至融资端\"的 participants 包含 Zankore 与 Citigroup，但其 evidence\"美国新的芯片出口管制正推升亚洲 AI 数据中心放贷审查门槛\"并未涉及这两个主体（它们属于事件2的 Zankore 贷款案例）；participants 与 evidence 不对应。",
+      "fix": "事件1的 participants 去掉 Zankore 与 Citigroup（只留 regulator/loan 层面主体），或把该案例并入事件2，使 participants 与其 evidence 保持一致。"
+    },
+    {
+      "article_id": "2026-12-05-9",
+      "severity": "medium",
+      "problem": "确定性审计提示\"ARC-AGI-2 / ARC-AGI-3 疑似重复实体，合并为一个规范名\"。这两个基准是不同的（ARC-AGI-2 私测破 85%、ARC-AGI-3 测试智能体关卡通关效率），抽取保持分开是正确的，按审计建议合并会引入事实错误。",
+      "fix": "保持 ARC-AGI-2 与 ARC-AGI-3 为两个独立实体，不要按审计去重建议合并；确认二者无别名重叠即可。"
+    }
+  ],
+  "lessons": [
+    "关系证据必须直接支撑关系本身：evidence 只提及实体而未体现其行为或归属（如芯片型号、公司名）时，不要抽该关系，需引用确立关系的原文或降低置信度。",
+    "管制/政策类关系的 target 应指向被约束的行为主体（设计方、借款人），而非被绕过的中间环节（台积电、流片路径）。",
+    "评测/榜单类新闻中，队伍与其成绩所在的基准必须逐条对应：成绩挂在错误基准，或队伍的主成绩未建边，都会让 evaluated_on 关系连错边。"
+  ]
+}

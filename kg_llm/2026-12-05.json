@@ -1,0 +1,650 @@
+{
+  "date": "2026-12-05",
+  "articles": [
+    {
+      "article_id": "2026-12-05-0",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.95, "evidence": ["OpenAI 于其公开数学仓库发布六篇手稿"]},
+        {"name": "Exotic four-spheres detected by Khovanov homology", "type": "paper", "aliases": ["主论文"], "confidence": 0.95, "evidence": ["主论文《Exotic four-spheres detected by Khovanov homology》构造一族光滑同伦四维球面"]},
+        {"name": "The connected-sum monoid of smooth homotopy four-spheres", "type": "paper", "aliases": ["第六篇论文"], "confidence": 0.9, "evidence": ["第六篇《The connected-sum monoid of smooth homotopy four-spheres》将两条路线合流"]},
+        {"name": "光滑四维庞加莱猜想", "type": "topic", "aliases": ["光滑四维 Poincaré 猜想"], "confidence": 0.9, "evidence": ["证伪悬置半个多世纪的光滑四维庞加莱猜想"]},
+        {"name": "Lean 4", "type": "tool", "aliases": ["Lean 4.34.1"], "confidence": 0.9, "evidence": ["以 Lean 4 形式化的证明代码库"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "OpenAI 发布六篇论文宣称证伪光滑四维庞加莱猜想",
+          "summary": "OpenAI 在其数学仓库 openai/math 一次性提交 2669 个文件、约 45 万行，编为 Family 381 的六篇论文，用 Khovanov 同调与非阿贝尔磁单极子两条独立路线构造怪异四维球面，宣称证伪光滑四维庞加莱猜想。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Exotic four-spheres detected by Khovanov homology", "type": "paper", "role": "object"},
+            {"name": "The connected-sum monoid of smooth homotopy four-spheres", "type": "paper", "role": "object"},
+            {"name": "光滑四维庞加莱猜想", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["OpenAI 在其数学仓库 openai/math 一次性提交了 2669 个文件", "编为 Family 381 的六篇论文", "证伪悬置半个多世纪的光滑四维庞加莱猜想"]
+        },
+        {
+          "type": "research",
+          "label": "两篇路线论文配建以 Lean 4 形式化的证明代码库",
+          "summary": "仓库配建约 45 万行、以 Lean 4 形式化的证明代码库，至少一种构造已通过 Lean 形式化得到初步验证；结果尚未独立验证。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Exotic four-spheres detected by Khovanov homology", "type": "paper", "role": "subject"},
+            {"name": "Lean 4", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["仓库还配了一套约 45 万行、以 Lean 4 形式化的证明代码库", "至少一种构造已通过 Lean 形式化得到初步验证"]
+        }
+      ],
+      "relations": [
+        {"source": "Exotic four-spheres detected by Khovanov homology", "target": "OpenAI", "type": "authored_by", "weight": 0.9, "evidence": ["OpenAI 在其数学仓库 openai/math 一次性提交了 2669 个文件"]},
+        {"source": "The connected-sum monoid of smooth homotopy four-spheres", "target": "OpenAI", "type": "authored_by", "weight": 0.85, "evidence": ["编为 Family 381 的六篇论文"]},
+        {"source": "Exotic four-spheres detected by Khovanov homology", "target": "光滑四维庞加莱猜想", "type": "targets", "weight": 0.95, "evidence": ["证伪悬置半个多世纪的光滑四维庞加莱猜想"]},
+        {"source": "The connected-sum monoid of smooth homotopy four-spheres", "target": "光滑四维庞加莱猜想", "type": "targets", "weight": 0.7, "evidence": ["刻画连通和幺半群"]},
+        {"source": "Exotic four-spheres detected by Khovanov homology", "target": "Lean 4", "type": "uses", "weight": 0.8, "evidence": ["以 Lean 4 形式化的证明代码库"]}
+      ],
+      "metrics": [
+        {"name": "openai/math 仓库提交文件数", "value": "2669 个文件"},
+        {"name": "新增代码与文档行数", "value": "约 45 万行"},
+        {"name": "六篇论文的 Family 编号", "value": "Family 381"}
+      ],
+      "why_it_matters": "光滑四维庞加莱猜想作为几何拓扑最后一道防线若被证伪，意味着 AI+形式化证明从“辅助打下手”晋升为可产出顶级数学定理的主动方，Mathlib 与 Lean 4 的验证闭环会把数学成果的判定权从同行评审部分转移给机器内核。"
+    },
+    {
+      "article_id": "2026-12-05-1",
+      "entities": [
+        {"name": "Mistral", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Mistral 发布 Forged 家族首个物理基础模型 Crashtral"]},
+        {"name": "Crashtral", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["Mistral 发布 Forged 家族首个物理基础模型 Crashtral（1.5B 参数）"]},
+        {"name": "Armadillo", "type": "topic", "aliases": ["多尺度 Transformer 架构 Armadillo"], "confidence": 0.9, "evidence": ["模型基于新的多尺度 Transformer 架构 Armadillo"]},
+        {"name": "Emmi AI", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Mistral 5 月收购奥地利仿真公司 Emmi AI"]},
+        {"name": "BMW", "type": "company", "aliases": ["宝马"], "confidence": 0.9, "evidence": ["并与宝马等车企就大型行业模型"]},
+        {"name": "Hugging Face", "type": "company", "aliases": ["HF"], "confidence": 0.9, "evidence": ["开放权重计划于 2027 年 1 月上线 Hugging Face"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "Mistral 发布首个物理基础模型 Crashtral",
+          "summary": "Mistral 发布 Forged 家族首个物理基础模型 Crashtral（1.5B 参数），在约 4 万次整车仿真数据上训练，可在数秒内预测正面碰撞轨迹，宣称毫米级精度。",
+          "participants": [
+            {"name": "Mistral", "type": "company", "role": "subject"},
+            {"name": "Crashtral", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Mistral 发布 Forged 家族首个物理基础模型 Crashtral", "可在数秒内预测正面碰撞轨迹"]
+        },
+        {
+          "type": "open_source",
+          "label": "Crashtral 开放权重计划于 2027 年 1 月上线 Hugging Face",
+          "summary": "Crashtral 的开放权重计划于 2027 年 1 月上线 Hugging Face，目前官方论文已在 arXiv 公开。",
+          "participants": [
+            {"name": "Mistral", "type": "company", "role": "subject"},
+            {"name": "Crashtral", "type": "model", "role": "object"},
+            {"name": "Hugging Face", "type": "company", "role": "object"}
+          ],
+          "evidence": ["开放权重计划于 2027 年 1 月上线 Hugging Face"]
+        },
+        {
+          "type": "acquisition",
+          "label": "Mistral 收购奥地利仿真公司 Emmi AI",
+          "summary": "Mistral 于今年 5 月收购奥地利仿真公司 Emmi AI，为物理 AI 方向补充仿真能力（背景信息）。",
+          "participants": [
+            {"name": "Mistral", "type": "company", "role": "subject"},
+            {"name": "Emmi AI", "type": "company", "role": "object"}
+          ],
+          "evidence": ["Mistral 5 月收购奥地利仿真公司 Emmi AI"]
+        },
+        {
+          "type": "partnership",
+          "label": "Mistral 与宝马等车企合作大型行业模型",
+          "summary": "Mistral 与宝马等车企就覆盖碰撞仿真等工程任务的大型行业模型合作。",
+          "participants": [
+            {"name": "Mistral", "type": "company", "role": "subject"},
+            {"name": "BMW", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["并与宝马等车企就大型行业模型"]
+        }
+      ],
+      "relations": [
+        {"source": "Crashtral", "target": "Mistral", "type": "developed_by", "weight": 0.95, "evidence": ["Mistral 发布 Forged 家族首个物理基础模型 Crashtral"]},
+        {"source": "Crashtral", "target": "Armadillo", "type": "built_on", "weight": 0.9, "evidence": ["模型基于新的多尺度 Transformer 架构 Armadillo"]},
+        {"source": "Mistral", "target": "Emmi AI", "type": "acquires", "weight": 0.9, "evidence": ["Mistral 5 月收购奥地利仿真公司 Emmi AI"]},
+        {"source": "Mistral", "target": "BMW", "type": "partners_with", "weight": 0.85, "evidence": ["并与宝马等车企就大型行业模型"]}
+      ],
+      "metrics": [
+        {"name": "Crashtral 参数量", "value": "1.5B"},
+        {"name": "训练整车仿真次数", "value": "约 4 万次"},
+        {"name": "可处理网格节点上限", "value": "超过 2000 万节点"},
+        {"name": "乘员载荷准则（OLC）误差", "value": "0.56g"},
+        {"name": "OLC 拟合 R²", "value": "0.96"},
+        {"name": "零样本泛化到未见皮卡的误差", "value": "106.2mm"},
+        {"name": "微调 100 次仿真后的误差", "value": "16.9mm"},
+        {"name": "相对从零训练节省的仿真次数", "value": "6.8 至 27 倍"}
+      ],
+      "why_it_matters": "Crashtral 把物理世界从“有限元仿真”重构成“可学习的 next-token 预测”，1.5B 通用模型胜过 8 个单车型专家，说明物理仿真的 Scaling Laws 成立——仿真与实车的边界第一次被模型层拉开。"
+    },
+    {
+      "article_id": "2026-12-05-2",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.95, "evidence": ["OpenAI 与 Anthropic 在联合声明中披露"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["OpenAI 与 Anthropic 在联合声明中披露"]},
+        {"name": "NSA", "type": "organization", "aliases": ["美国国家安全局"], "confidence": 0.9, "evidence": ["美国国家安全局（NSA）12 月 2 日的警告重申"]},
+        {"name": "后量子标准", "type": "policy", "aliases": ["NIST 后量子标准"], "confidence": 0.85, "evidence": ["不受 NIST 后量子新标准影响"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "OpenAI 与 Anthropic 披露未发布模型发现互联网现有密码学弱点",
+          "summary": "两家实验室 12 月 5 日发布同一文本联合声明，各自研究者在测试未发布模型时独立发现互联网当前部分加密机制的弱点，强调 AI 是发现的工具而非制造者。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["两家实验室 12 月 5 日发布同一文本的联合声明：各自研究员在测试未发布 AI 模型时"]
+        },
+        {
+          "type": "policy",
+          "label": "两家公司将后量子标准迁移提前至 2027 年上半年",
+          "summary": "两家公司称将自家系统向后量子标准的迁移从数年外提前到 2027 年上半年，关键系统更早完成。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["两家公司称将自家系统向后量子标准的迁移从数年外提前到 2027 年上半年"]
+        },
+        {
+          "type": "policy",
+          "label": "两家公司向美国政府报告发现并协调披露",
+          "summary": "OpenAI 与 Anthropic 表示已向美国政府报告了发现，并与其协调披露什么、何时披露；NSA 12 月 2 日警告重申前沿公司已与政府合作。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "NSA", "type": "organization", "role": "regulator"}
+          ],
+          "evidence": ["OpenAI 与 Anthropic 表示已向美国政府报告了发现", "美国国家安全局（NSA）12 月 2 日的警告重申"]
+        }
+      ],
+      "relations": [
+        {"source": "OpenAI", "target": "后量子标准", "type": "migrates_to", "weight": 0.85, "evidence": ["将自家系统向后量子标准的迁移"]},
+        {"source": "Anthropic", "target": "后量子标准", "type": "migrates_to", "weight": 0.85, "evidence": ["将自家系统向后量子标准的迁移"]}
+      ],
+      "metrics": [
+        {"name": "后量子标准迁移时间", "value": "2027 年上半年"},
+        {"name": "联合声明发布日期", "value": "12 月 5 日"}
+      ],
+      "why_it_matters": "两家头部实验室罕见联合公开“未发布模型发现现有加密弱点”，把 12 月 2 日 NSA 警告从无源警示变成可回溯事件，AI 首次被官方明确从“攻击工具”改写为“密码学缺陷的发现工具”，后量子迁移的决策时钟被提前。"
+    },
+    {
+      "article_id": "2026-12-05-3",
+      "entities": [
+        {"name": "SemiAnalysis", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["SemiAnalysis 认为，硅谷与华盛顿从此将更紧密"]},
+        {"name": "BIS", "type": "organization", "aliases": ["美国商务部"], "confidence": 0.95, "evidence": ["BIS 于 11 月 19 日发布的临时最终规则（IFR）"]},
+        {"name": "临时最终规则(IFR)", "type": "policy", "aliases": ["IFR"], "confidence": 0.95, "evidence": ["BIS 于 11 月 19 日发布的临时最终规则（IFR）"]},
+        {"name": "Nvidia", "type": "company", "aliases": ["英伟达"], "confidence": 0.95, "evidence": ["英伟达已要求制造伙伴暂停向四国发运 AI 服务器"]},
+        {"name": "Dell", "type": "company", "aliases": ["戴尔"], "confidence": 0.9, "evidence": ["戴尔与超微对在途订单停止发货"]},
+        {"name": "超微", "type": "company", "aliases": ["Supermicro"], "confidence": 0.9, "evidence": ["戴尔与超微对在途订单停止发货"]},
+        {"name": "台积电", "type": "company", "aliases": ["TSMC"], "confidence": 0.9, "evidence": ["借新加坡/马来西亚在台积电、三星流片的路径"]},
+        {"name": "DeepSeek", "type": "company", "aliases": ["深度求索"], "confidence": 0.9, "evidence": ["DeepSeek、Zai/GLM、Moonshot/Kimi、MiniMax、字节、腾讯等的常态是"]},
+        {"name": "Moonshot AI", "type": "company", "aliases": ["月之暗面", "Kimi"], "confidence": 0.9, "evidence": ["DeepSeek、Zai/GLM、Moonshot/Kimi、MiniMax、字节、腾讯等的常态是"]},
+        {"name": "昇腾", "type": "hardware", "aliases": ["Ascend"], "confidence": 0.9, "evidence": ["用昇腾等国产加速器推理"]},
+        {"name": "Huawei", "type": "company", "aliases": ["华为"], "confidence": 0.85, "evidence": ["用昇腾等国产加速器推理"]},
+        {"name": "Jensen Huang", "type": "person", "aliases": ["黄仁勋"], "confidence": 0.95, "evidence": ["黄仁勋在国会称新规"]},
+        {"name": "GB300", "type": "hardware", "aliases": [], "confidence": 0.85, "evidence": ["向中国销售约 200 颗 GB300 级芯片的全球远程访问"]},
+        {"name": "对华 GB300 级芯片全球远程访问", "type": "policy", "aliases": ["远程访问"], "confidence": 0.8, "evidence": ["把出口重新界定为包含向中国销售约 200 颗 GB300 级芯片的全球远程访问"]},
+        {"name": "AI Cloud & TCO Model", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["SemiAnalysis 引其 AI Cloud & TCO Model 指出"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "BIS 发布临时最终规则封堵远程访问漏洞并新增五国限制",
+          "summary": "BIS 于 11 月 19 日发布临时最终规则（IFR）：把出口重新界定为包含全球远程访问，企业有 90 天（至 2027 年 2 月 17 日）取证或切断访问；并将印尼、马来西亚、新加坡、泰国、巴西加入受限清单。",
+          "participants": [
+            {"name": "BIS", "type": "organization", "role": "regulator"},
+            {"name": "临时最终规则(IFR)", "type": "policy", "role": "object"}
+          ],
+          "evidence": ["BIS 于 11 月 19 日发布的临时最终规则（IFR）", "把出口重新界定为包含向中国销售约 200 颗 GB300 级芯片的全球远程访问"]
+        },
+        {
+          "type": "infra",
+          "label": "SemiAnalysis 以贸易数据坐实 GPU 走私规模并披露供应链停运反应",
+          "summary": "SemiAnalysis 指出仅公开贸易统计可查的流散量就约 110 亿美元；英伟达已要求制造伙伴暂停向四国发运 AI 服务器，戴尔与超微对在途订单停止发货，数据中心运营商急于抛售芯片、银行暂缓相关贷款。",
+          "participants": [
+            {"name": "SemiAnalysis", "type": "company", "role": "subject"},
+            {"name": "Nvidia", "type": "company", "role": "object"},
+            {"name": "Dell", "type": "company", "role": "object"},
+            {"name": "超微", "type": "company", "role": "object"}
+          ],
+          "evidence": ["仅公开贸易统计可查的流散量就约 110 亿美元", "英伟达已要求制造伙伴暂停向四国发运 AI 服务器，戴尔与超微对在途订单停止发货"]
+        },
+        {
+          "type": "trend",
+          "label": "中国实验室转向纯境内训练、境外推理应对新规",
+          "summary": "SemiAnalysis 认为最直接的对策是转向纯境内训练、境外推理：DeepSeek、Moonshot/Kimi 等的常态是境内/境外租用英伟达 GPU 训练、用昇腾等国产加速器推理。",
+          "participants": [
+            {"name": "DeepSeek", "type": "company", "role": "subject"},
+            {"name": "Moonshot AI", "type": "company", "role": "subject"},
+            {"name": "昇腾", "type": "hardware", "role": "object"}
+          ],
+          "evidence": ["DeepSeek、Zai/GLM、Moonshot/Kimi、MiniMax、字节、腾讯等的常态是", "用昇腾等国产加速器推理"]
+        }
+      ],
+      "relations": [
+        {"source": "临时最终规则(IFR)", "target": "BIS", "type": "released_by", "weight": 0.9, "evidence": ["BIS 于 11 月 19 日发布的临时最终规则（IFR）"]},
+        {"source": "临时最终规则(IFR)", "target": "对华 GB300 级芯片全球远程访问", "type": "restricts", "weight": 0.85, "evidence": ["把出口重新界定为包含向中国销售约 200 颗 GB300 级芯片的全球远程访问"]},
+        {"source": "GB300", "target": "Nvidia", "type": "developed_by", "weight": 0.85, "evidence": ["向中国销售约 200 颗 GB300 级芯片的全球远程访问"]},
+        {"source": "Jensen Huang", "target": "Nvidia", "type": "affiliated_with", "weight": 0.95, "evidence": ["黄仁勋在国会称新规"]},
+        {"source": "AI Cloud & TCO Model", "target": "SemiAnalysis", "type": "developed_by", "weight": 0.85, "evidence": ["SemiAnalysis 引其 AI Cloud & TCO Model 指出"]},
+        {"source": "DeepSeek", "target": "昇腾", "type": "uses", "weight": 0.85, "evidence": ["用昇腾等国产加速器推理"]},
+        {"source": "昇腾", "target": "Huawei", "type": "developed_by", "weight": 0.85, "evidence": ["用昇腾等国产加速器推理"]},
+        {"source": "临时最终规则(IFR)", "target": "台积电", "type": "restricts", "weight": 0.75, "evidence": ["封堵设计方借新加坡/马来西亚在台积电、三星流片的路径"]}
+      ],
+      "metrics": [
+        {"name": "公开贸易统计可查的 GPU 流散量", "value": "约 110 亿美元"},
+        {"name": "视为出口的远程访问芯片数量", "value": "约 200 颗 GB300 级芯片"},
+        {"name": "合规取证或切断访问的宽限期", "value": "90 天（至 2027 年 2 月 17 日）"},
+        {"name": "新增受限国家/地区数", "value": "5 个（印尼、马来西亚、新加坡、泰国、巴西）"},
+        {"name": "BIS 批准设计方名单企业数", "value": "33 家"},
+        {"name": "被延迟或取消的 AI 云业务金额", "value": "超 125.8 亿美元"},
+        {"name": "黄仁勋称新规让给中国的份额", "value": "40%–60%"},
+        {"name": "流向中国的算力（FLOPs）占比", "value": "不足 10%"},
+        {"name": "中国超大规模厂商在美容量提升", "value": "2026–2029 年翻倍、逼近约 4GW"}
+      ],
+      "why_it_matters": "BIS 把远程访问与流片路径一并纳入出口管制，第一次用贸易数据坐实 GPU 走私规模——中国训练→美国推理的隐性依赖成为下一个被击中的软肋，中美算力竞争从芯片供给端下沉到算力服务流向本身。"
+    },
+    {
+      "article_id": "2026-12-05-4",
+      "entities": [
+        {"name": "Goldman Sachs", "type": "company", "aliases": ["高盛"], "confidence": 0.95, "evidence": ["高盛在 12 月 4 日发布的最新报告中预测"]},
+        {"name": "James Schneider", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["其股票团队高级分析师 James Schneider 写道"]},
+        {"name": "高盛 AI 基建资本开支预测报告", "type": "paper", "aliases": [], "confidence": 0.9, "evidence": ["高盛在 12 月 4 日发布的最新报告中预测"]},
+        {"name": "AMD", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["他看好 AMD 与博通作为主要受益者"]},
+        {"name": "Broadcom", "type": "company", "aliases": ["博通"], "confidence": 0.9, "evidence": ["他看好 AMD 与博通作为主要受益者"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "高盛上调 AI 基建资本开支预测至 2028 年 2.01 万亿美元",
+          "summary": "高盛将全球 AI 基础设施资本开支由 2026 年的 8610 亿美元上调至 2027 年的 1.34 万亿美元、2028 年的 2.01 万亿美元；全球 AI 数据中心部署从约 20GW 升至约 57GW，并看好 AMD 与博通。",
+          "participants": [
+            {"name": "Goldman Sachs", "type": "company", "role": "subject"},
+            {"name": "高盛 AI 基建资本开支预测报告", "type": "paper", "role": "object"},
+            {"name": "AMD", "type": "company", "role": "object"},
+            {"name": "Broadcom", "type": "company", "role": "object"}
+          ],
+          "evidence": ["高盛在 12 月 4 日发布的最新报告中预测", "他看好 AMD 与博通作为主要受益者"]
+        },
+        {
+          "type": "trend",
+          "label": "高盛反驳市场对 2027 年数据中心建设见顶的判断",
+          "summary": "高盛认为市场过早定价了 2027 年的数据中心建设见顶，测算 2028 年仍有约 35GW 相对低风险的新增产能可建，与另一份质疑生成式 AI 投资回报的研究并存。",
+          "participants": [
+            {"name": "Goldman Sachs", "type": "company", "role": "subject"},
+            {"name": "James Schneider", "type": "person", "role": "subject"}
+          ],
+          "evidence": ["高盛认为市场“过早”定价了 2027 年的数据中心建设见顶"]
+        }
+      ],
+      "relations": [
+        {"source": "高盛 AI 基建资本开支预测报告", "target": "Goldman Sachs", "type": "authored_by", "weight": 0.9, "evidence": ["高盛在 12 月 4 日发布的最新报告中预测"]},
+        {"source": "James Schneider", "target": "Goldman Sachs", "type": "affiliated_with", "weight": 0.9, "evidence": ["其股票团队高级分析师 James Schneider 写道"]}
+      ],
+      "metrics": [
+        {"name": "2026 年全球 AI 基建资本开支", "value": "8610 亿美元"},
+        {"name": "2027 年全球 AI 基建资本开支", "value": "1.34 万亿美元"},
+        {"name": "2028 年全球 AI 基建资本开支", "value": "2.01 万亿美元"},
+        {"name": "2028 年全球 AI 数据中心年度部署", "value": "约 57GW"},
+        {"name": "2026 年部署量", "value": "约 20GW"},
+        {"name": "2028 年相对低风险新增产能", "value": "约 35GW"},
+        {"name": "年建设量上限", "value": "55–60GW"}
+      ],
+      "why_it_matters": "投行内部同时存在“资本开支翻番”与“回报无从兑现”两种叙事，说明 AI 基建的估值已从需求假设转向融资成本与建设节奏的对赌——2027 年是否见顶成为股债投资者自我实现的关键变量，市场分歧本身在影响借贷成本。"
+    },
+    {
+      "article_id": "2026-12-05-5",
+      "entities": [
+        {"name": "Alibaba", "type": "company", "aliases": ["阿里巴巴", "阿里", "阿里通义"], "confidence": 0.95, "evidence": ["阿里通义团队在 Hugging Face 与 ModelScope 以 Apache 2.0 发布"]},
+        {"name": "Qwen4-35B-A3B", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["正式放出 Qwen4-35B-A3B 权重"]},
+        {"name": "Hugging Face", "type": "company", "aliases": ["HF"], "confidence": 0.9, "evidence": ["阿里通义团队在 Hugging Face 与 ModelScope 以 Apache 2.0 发布"]},
+        {"name": "ModelScope", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["阿里通义团队在 Hugging Face 与 ModelScope 以 Apache 2.0 发布"]},
+        {"name": "Qwen4", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["与以往 Qwen4 仅提供托管服务不同"]},
+        {"name": "MiniMax M4", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["连同 MiniMax M4、GLM-5.4 与腾讯 Hy4"]},
+        {"name": "GLM-5.4", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["连同 MiniMax M4、GLM-5.4 与腾讯 Hy4"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "阿里开源 Qwen4-35B-A3B，发布可下载权重",
+          "summary": "阿里通义团队在 Hugging Face 与 ModelScope 以 Apache 2.0 发布首批小参数开源 Qwen4 权重 Qwen4-35B-A3B，原生支持 100 万 token 上下文与图文视频输入。",
+          "participants": [
+            {"name": "Alibaba", "type": "company", "role": "subject"},
+            {"name": "Qwen4-35B-A3B", "type": "model", "role": "object"},
+            {"name": "Hugging Face", "type": "company", "role": "object"},
+            {"name": "ModelScope", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["阿里通义团队在 Hugging Face 与 ModelScope 以 Apache 2.0 发布", "正式放出 Qwen4-35B-A3B 权重"]
+        },
+        {
+          "type": "open_source",
+          "label": "Qwen4-35B-A3B 与 MiniMax M4、GLM-5.4 标志中国开源模型新阶段",
+          "summary": "连同 MiniMax M4、GLM-5.4 与腾讯 Hy4，Qwen4-35B-A3B 标志中国开源模型进入参数更大、成本更低、芯片可本地部署的新阶段。",
+          "participants": [
+            {"name": "Qwen4-35B-A3B", "type": "model", "role": "subject"},
+            {"name": "MiniMax M4", "type": "model", "role": "object"},
+            {"name": "GLM-5.4", "type": "model", "role": "object"}
+          ],
+          "evidence": ["连同 MiniMax M4、GLM-5.4 与腾讯 Hy4，Qwen4-35B-A3B 标志中国开源模型进入参数更大、成本更低、芯片可本地部署的新阶段"]
+        }
+      ],
+      "relations": [
+        {"source": "Qwen4-35B-A3B", "target": "Alibaba", "type": "developed_by", "weight": 0.95, "evidence": ["阿里通义团队在 Hugging Face 与 ModelScope 以 Apache 2.0 发布"]},
+        {"source": "Qwen4-35B-A3B", "target": "Qwen4", "type": "built_on", "weight": 0.9, "evidence": ["首批小参数开源 Qwen4 权重"]}
+      ],
+      "metrics": [
+        {"name": "Qwen4-35B-A3B 总参数/激活参数", "value": "35B / 约 3B"},
+        {"name": "n-gram embedding 与多 token 预测模块参数", "value": "20B / 2B"},
+        {"name": "原生上下文长度", "value": "1,048,576 token"},
+        {"name": "许可证", "value": "Apache 2.0"},
+        {"name": "智能指数（150B 参数以下最智能）", "value": "25"},
+        {"name": "输入/输出/缓存命中价格", "value": "$0.06 / $0.36 / $0.003 每百万 token"},
+        {"name": "当日量化/微调数量", "value": "256+ 量化与 63 个微调"}
+      ],
+      "why_it_matters": "阿里首次把 Qwen4 从托管服务转成可下载权重，叠加 1M 上下文单卡可跑，说明中国开源模型竞争切换为小参数量+超长上下文的本地部署路线，成本与可部署性取代跑分成为开源爬分的新维度。"
+    },
+    {
+      "article_id": "2026-12-05-6",
+      "entities": [
+        {"name": "Tencent", "type": "company", "aliases": ["腾讯"], "confidence": 0.95, "evidence": ["腾讯发布了一款新的开源 AI 模型 Hy4 预览版"]},
+        {"name": "Hy4", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["腾讯发布了一款新的开源 AI 模型 Hy4 预览版"]},
+        {"name": "CodeBuddy", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["将技术整合进 CodeBuddy（编程助手）"]},
+        {"name": "WorkBuddy", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["WorkBuddy（工作助手）等产品线"]},
+        {"name": "Alibaba", "type": "company", "aliases": ["阿里"], "confidence": 0.9, "evidence": ["与阿里 Qwen4、MiniMax M4、Meta 等一并充实开源权重生态"]},
+        {"name": "Qwen4", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["与阿里 Qwen4、MiniMax M4、Meta 等一并充实开源权重生态"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "腾讯开源 Hy4 预览版（770B 参数 MoE）",
+          "summary": "腾讯发布开源 AI 模型 Hy4 预览版，采用混合专家（MoE）架构，总参数 770B，单个文本请求激活约 49B，面向软件工程、研究协助与金融分析。",
+          "participants": [
+            {"name": "Tencent", "type": "company", "role": "subject"},
+            {"name": "Hy4", "type": "model", "role": "object"}
+          ],
+          "evidence": ["腾讯发布了一款新的开源 AI 模型 Hy4 预览版", "总参数 770B，单个文本请求激活约 49B"]
+        },
+        {
+          "type": "launch",
+          "label": "腾讯计划将 Hy4 整合进 CodeBuddy 与 WorkBuddy 产品",
+          "summary": "腾讯计划把 Hy4 技术整合进 CodeBuddy（编程助手）与 WorkBuddy（工作助手）等产品线。",
+          "participants": [
+            {"name": "Tencent", "type": "company", "role": "subject"},
+            {"name": "Hy4", "type": "model", "role": "object"},
+            {"name": "CodeBuddy", "type": "product", "role": "object"},
+            {"name": "WorkBuddy", "type": "product", "role": "object"}
+          ],
+          "evidence": ["公司计划将技术整合进 CodeBuddy（编程助手）与 WorkBuddy（工作助手）等产品线"]
+        }
+      ],
+      "relations": [
+        {"source": "Hy4", "target": "Tencent", "type": "developed_by", "weight": 0.95, "evidence": ["腾讯发布了一款新的开源 AI 模型 Hy4 预览版"]},
+        {"source": "CodeBuddy", "target": "Hy4", "type": "integrates", "weight": 0.85, "evidence": ["将技术整合进 CodeBuddy（编程助手）"]},
+        {"source": "WorkBuddy", "target": "Hy4", "type": "integrates", "weight": 0.85, "evidence": ["WorkBuddy（工作助手）等产品线"]}
+      ],
+      "metrics": [
+        {"name": "Hy4 总参数", "value": "770B"},
+        {"name": "Hy4 单个文本请求激活参数", "value": "约 49B"},
+        {"name": "架构", "value": "混合专家（MoE）"}
+      ],
+      "why_it_matters": "腾讯以 PUBG 母公司身份补齐编码与科研型开源模型拼图，标志中国巨头从 C 端应用集成分头杀回自研开源权重，770B/49B 激活的 MoE 说明“更大参数+更低激活成本”成为腾讯参与开源生态的切入方式。"
+    },
+    {
+      "article_id": "2026-12-05-7",
+      "entities": [
+        {"name": "Mistral", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Mistral 将旗下的 Le Chat 更名为 Vibe"]},
+        {"name": "Vibe", "type": "product", "aliases": [], "confidence": 0.95, "evidence": ["Mistral 将旗下的 Le Chat 更名为 Vibe"]},
+        {"name": "Le Chat", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["Mistral 将旗下的 Le Chat 更名为 Vibe"]},
+        {"name": "Mistral Large 4", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["产品界面呈现 Mistral Large 4"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Mistral 将 Le Chat 重塑为编码智能体 Vibe",
+          "summary": "Mistral 将 Le Chat 更名为 Vibe 并定位为面向大型复杂代码库长程任务的 AI 聊天与编码智能体，覆盖终端、Web、iOS、Android、VS Code 与 Slack 等多端。",
+          "participants": [
+            {"name": "Mistral", "type": "company", "role": "subject"},
+            {"name": "Vibe", "type": "product", "role": "object"},
+            {"name": "Le Chat", "type": "product", "role": "object"}
+          ],
+          "evidence": ["Mistral 将旗下的 Le Chat 更名为 Vibe", "面向大型复杂代码库长程任务的 AI 聊天与编码智能体"]
+        }
+      ],
+      "relations": [
+        {"source": "Vibe", "target": "Mistral", "type": "developed_by", "weight": 0.95, "evidence": ["Mistral 将旗下的 Le Chat 更名为 Vibe"]},
+        {"source": "Vibe", "target": "Le Chat", "type": "replaces", "weight": 0.9, "evidence": ["Mistral 将旗下的 Le Chat 更名为 Vibe"]},
+        {"source": "Vibe", "target": "Mistral Large 4", "type": "integrates", "weight": 0.8, "evidence": ["产品界面呈现 Mistral Large 4"]},
+        {"source": "Le Chat", "target": "Mistral", "type": "developed_by", "weight": 0.85, "evidence": ["Mistral 将旗下的 Le Chat 更名为 Vibe"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "Mistral 把聊天产品整体重构为“长程任务编码智能体”，核心竞争力从单次回答转向跨搜索、改码、跑测、开 PR 的完整证据链可复现——编码 agent 的标准化动作序列第一次被正式产品化。"
+    },
+    {
+      "article_id": "2026-12-05-8",
+      "entities": [
+        {"name": "Salesforce", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Salesforce 于 12 月 3 日发布两项新的智能体基础设施能力"]},
+        {"name": "Agent Identity", "type": "product", "aliases": [], "confidence": 0.95, "evidence": ["Agent Identity 给每个 AI 智能体独立的身份"]},
+        {"name": "Agent Memory", "type": "product", "aliases": [], "confidence": 0.95, "evidence": ["Agent Memory 则解决每个智能体自建记忆、知识彼此隔离的问题"]},
+        {"name": "Scoped Access", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["配合 Scoped Access 界定其代表员工可访问的数据"]},
+        {"name": "Data 360", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["它构建在 Data 360 之上"]},
+        {"name": "Claude", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["能力支持 Claude、ChatGPT、Copilot 与 Gemini 等第三方助手"]},
+        {"name": "ChatGPT", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["能力支持 Claude、ChatGPT、Copilot 与 Gemini 等第三方助手"]},
+        {"name": "Copilot", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["能力支持 Claude、ChatGPT、Copilot 与 Gemini 等第三方助手"]},
+        {"name": "Gemini", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["能力支持 Claude、ChatGPT、Copilot 与 Gemini 等第三方助手"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Salesforce 发布智能体基础设施能力 Agent Identity 与 Agent Memory",
+          "summary": "Salesforce 发布两项智能体基础设施能力：Agent Identity 给智能体独立身份与受限范围访问，Agent Memory 构建在 Data 360 之上提供共享、受治理的记忆。",
+          "participants": [
+            {"name": "Salesforce", "type": "company", "role": "subject"},
+            {"name": "Agent Identity", "type": "product", "role": "object"},
+            {"name": "Agent Memory", "type": "product", "role": "object"}
+          ],
+          "evidence": ["Salesforce 于 12 月 3 日发布两项新的智能体基础设施能力"]
+        },
+        {
+          "type": "launch",
+          "label": "Agent Memory 依托 Data 360 支持 Claude、ChatGPT 等第三方助手接入",
+          "summary": "Agent Memory 构建在 Data 360 之上增加知识图谱，能力支持 Claude、ChatGPT、Copilot 与 Gemini 等第三方助手通过 API、SDK 或 MCP 接入。",
+          "participants": [
+            {"name": "Agent Memory", "type": "product", "role": "subject"},
+            {"name": "Data 360", "type": "product", "role": "object"},
+            {"name": "Claude", "type": "product", "role": "object"},
+            {"name": "ChatGPT", "type": "product", "role": "object"},
+            {"name": "Copilot", "type": "product", "role": "object"},
+            {"name": "Gemini", "type": "product", "role": "object"}
+          ],
+          "evidence": ["能力支持 Claude、ChatGPT、Copilot 与 Gemini 等第三方助手通过 API"]
+        }
+      ],
+      "relations": [
+        {"source": "Agent Identity", "target": "Salesforce", "type": "developed_by", "weight": 0.95, "evidence": ["Salesforce 于 12 月 3 日发布两项新的智能体基础设施能力"]},
+        {"source": "Agent Memory", "target": "Salesforce", "type": "developed_by", "weight": 0.95, "evidence": ["Agent Memory 则解决每个智能体自建记忆、知识彼此隔离的问题"]},
+        {"source": "Agent Memory", "target": "Data 360", "type": "built_on", "weight": 0.9, "evidence": ["它构建在 Data 360 之上"]},
+        {"source": "Agent Identity", "target": "Scoped Access", "type": "integrates", "weight": 0.8, "evidence": ["配合 Scoped Access 界定其代表员工可访问的数据"]},
+        {"source": "Agent Memory", "target": "Claude", "type": "integrates", "weight": 0.7, "evidence": ["能力支持 Claude、ChatGPT、Copilot 与 Gemini 等第三方助手"]}
+      ],
+      "metrics": [
+        {"name": "Agent Memory 任务成功率提升", "value": "32%"},
+        {"name": "Agent Memory 成本节省", "value": "约 22%"},
+        {"name": "Agent Identity 早采用者数量", "value": "超 100 家"},
+        {"name": "Scoped Access 普遍可用日期", "value": "12 月 8 日"}
+      ],
+      "why_it_matters": "Salesforce 把智能体从“单点工具”推进到“身份与记忆治理”层：Agent Identity 制造无人登录的账号、Agent Memory 让跨智能体共享记忆成为受管资产，企业智能体化的瓶颈第一次从能力转向权限边界与记忆合规。"
+    },
+    {
+      "article_id": "2026-12-05-9",
+      "entities": [
+        {"name": "ARC Prize", "type": "organization", "aliases": [], "confidence": 0.95, "evidence": ["ARC Prize 于 12 月 4 日公布 2026 年结果"]},
+        {"name": "ARC-AGI-2", "type": "benchmark", "aliases": [], "confidence": 0.95, "evidence": ["四支队伍在受 Kaggle 算力限制、无互联网访问的 ARC-AGI-2 私测中越过 85%"]},
+        {"name": "ARC-AGI-3", "type": "benchmark", "aliases": [], "confidence": 0.9, "evidence": ["ARC-AGI-3 则测试智能体相对人类玩家的关卡通关效率"]},
+        {"name": "Yi-Chia Chen", "type": "person", "aliases": [], "confidence": 0.95, "evidence": ["Yi-Chia Chen @ Fields Model 以 91.25% 夺冠"]},
+        {"name": "Fields Model", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["Yi-Chia Chen @ Fields Model 以 91.25% 夺冠"]},
+        {"name": "Tufa Labs", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["Tufa Labs（90.00%）"]},
+        {"name": "Kaggle", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["受 Kaggle 算力限制"]},
+        {"name": "GPT-6.2 Astra", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["GPT-6.2 Astra 在 ARC-AGI-3 作为基座模型得分 56%"]}
+      ],
+      "events": [
+        {
+          "type": "benchmark",
+          "label": "ARC Prize 2026 四支队伍私测突破 85%，Yi-Chia Chen 以 91.25% 夺冠",
+          "summary": "四支队伍在受 Kaggle 算力限制、无互联网访问的 ARC-AGI-2 私测中越过 85%，Yi-Chia Chen 以 91.25% 夺冠并赢得 27.5 万美元头奖，所有过线方案均已开源。",
+          "participants": [
+            {"name": "ARC Prize", "type": "organization", "role": "subject"},
+            {"name": "Yi-Chia Chen", "type": "person", "role": "subject"},
+            {"name": "Tufa Labs", "type": "organization", "role": "subject"},
+            {"name": "ARC-AGI-2", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["四支队伍在受 Kaggle 算力限制、无互联网访问的 ARC-AGI-2 私测中越过 85%", "Yi-Chia Chen @ Fields Model 以 91.25% 夺冠并赢得 27.5 万美元头奖"]
+        },
+        {
+          "type": "benchmark",
+          "label": "GPT-6.2 Astra 在 ARC-AGI-3 接上 provider 适配器后从 56% 升至 100%",
+          "summary": "GPT-6.2 Astra 在 ARC-AGI-3 作为基座模型得分 56%，接上可在状态间携带推理上下文的 provider 适配器后升至 100%，凸显规划/记忆/外部工具对泛化的重要性。",
+          "participants": [
+            {"name": "GPT-6.2 Astra", "type": "model", "role": "subject"},
+            {"name": "ARC-AGI-3", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["GPT-6.2 Astra 在 ARC-AGI-3 作为基座模型得分 56%", "接上可在状态间携带推理上下文的 provider 适配器后升至 100%"]
+        },
+        {
+          "type": "trend",
+          "label": "ARC Prize 计划 2027 年 Q1 推出 ARC-AGI-4",
+          "summary": "ARC Prize 组织方表示计划于 2027 年第一季度推出面向开放式发明的 ARC-AGI-4，称那里仍是人类与 AI 的显著差距所在。",
+          "participants": [
+            {"name": "ARC Prize", "type": "organization", "role": "subject"}
+          ],
+          "evidence": ["将于 2027 年第一季度推出面向“开放式发明”的 ARC-AGI-4"]
+        }
+      ],
+      "relations": [
+        {"source": "ARC-AGI-2", "target": "ARC Prize", "type": "developed_by", "weight": 0.9, "evidence": ["ARC Prize 于 12 月 4 日公布 2026 年结果"]},
+        {"source": "ARC-AGI-3", "target": "ARC Prize", "type": "developed_by", "weight": 0.9, "evidence": ["ARC-AGI-3 则测试智能体相对人类玩家的关卡通关效率"]},
+        {"source": "Yi-Chia Chen", "target": "Fields Model", "type": "affiliated_with", "weight": 0.9, "evidence": ["Yi-Chia Chen @ Fields Model 以 91.25% 夺冠"]},
+        {"source": "GPT-6.2 Astra", "target": "ARC-AGI-3", "type": "evaluated_on", "weight": 0.9, "evidence": ["GPT-6.2 Astra 在 ARC-AGI-3 作为基座模型得分 56%"]},
+        {"source": "Tufa Labs", "target": "ARC-AGI-3", "type": "evaluated_on", "weight": 0.85, "evidence": ["ARC-AGI-3 则测试智能体相对人类玩家的关卡通关效率"]},
+        {"source": "Fields Model", "target": "ARC-AGI-2", "type": "evaluated_on", "weight": 0.8, "evidence": ["Yi-Chia Chen @ Fields Model 以 91.25% 夺冠"]}
+      ],
+      "metrics": [
+        {"name": "冠军 Yi-Chia Chen 私测得分", "value": "91.25%"},
+        {"name": "过线门槛", "value": "85%"},
+        {"name": "头奖金额", "value": "27.5 万美元"},
+        {"name": "两赛道合计奖金", "value": "约 45 万美元"},
+        {"name": "相比去年夺冠分提升", "value": "67 个百分点（去年 24.03%）"},
+        {"name": "Tufa Labs 得分", "value": "90.00%"},
+        {"name": "I have an overfitting problem 得分", "value": "87.22%"},
+        {"name": "okiek 得分", "value": "85.56%"},
+        {"name": "ARC-AGI-3 参赛人数", "value": "3543 队"},
+        {"name": "ARC-AGI-3 头奖", "value": "70 万美元（无人领取）"},
+        {"name": "GPT-6.2 Astra 接适配器后得分", "value": "100%"}
+      ],
+      "why_it_matters": "ARC-AGI-2 私测破 85% 兑现悬而未决的头奖承诺，把“符号建模”这类权重外学习路线抬到台前——而 GPT-6.2 Astra 仅靠 provider 适配器就把 56% 拉到 100%，量化了规划/记忆/外部工具对泛化的贡献远超单一权重。"
+    },
+    {
+      "article_id": "2026-12-05-10",
+      "entities": [
+        {"name": "BIS", "type": "organization", "aliases": ["美国商务部"], "confidence": 0.9, "evidence": ["美国新的芯片出口管制正推升亚洲 AI 数据中心放贷审查门槛"]},
+        {"name": "Nvidia", "type": "company", "aliases": ["英伟达"], "confidence": 0.95, "evidence": ["向 Nvidia 买芯、对外出租算力的 neocloud 厂商"]},
+        {"name": "Zankore", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["印尼 neocloud 平台 Zankore（Indosat Ooredoo Hutchison、诺基亚与英伟达共同开发）"]},
+        {"name": "Indosat Ooredoo Hutchison", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Zankore（Indosat Ooredoo Hutchison、诺基亚与英伟达共同开发）"]},
+        {"name": "诺基亚", "type": "company", "aliases": ["Nokia"], "confidence": 0.9, "evidence": ["Zankore（Indosat Ooredoo Hutchison、诺基亚与英伟达共同开发）"]},
+        {"name": "Citigroup", "type": "company", "aliases": ["花旗"], "confidence": 0.9, "evidence": ["Citigroup、ING、Natixis 与大华银行等开始质询"]},
+        {"name": "Reed Smith", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["美国律师事务所 Reed Smith 新加坡管理合伙人指出"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "美国新芯片管制传导至亚洲 AI 数据中心融资端，贷款审查收紧",
+          "summary": "Reuters 引述银行业消息人士：美国新的芯片出口管制推升亚洲 AI 数据中心放贷审查门槛、延后银团贷款进程，有银行要求借款人先取得美方许可方可提款购芯。",
+          "participants": [
+            {"name": "BIS", "type": "organization", "role": "regulator"},
+            {"name": "Zankore", "type": "company", "role": "object"},
+            {"name": "Citigroup", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["美国新的芯片出口管制正推升亚洲 AI 数据中心放贷审查门槛"]
+        },
+        {
+          "type": "funding",
+          "label": "Zankore 31 亿美元银团贷款因许可问题进程停滞",
+          "summary": "印尼 neocloud 平台 Zankore 9 月签下最高 31 亿美元高级定期贷款用于 Nvidia 驱动的基础设施，如今 Citigroup、ING、Natixis 与大华银行等开始质询其芯片可否合法运抵，贷款银团进程停滞。",
+          "participants": [
+            {"name": "Zankore", "type": "company", "role": "subject"},
+            {"name": "Citigroup", "type": "company", "role": "object"}
+          ],
+          "evidence": ["印尼 neocloud 平台 Zankore", "9 月签下最高 31 亿美元高级定期贷款用于 Nvidia 驱动的基础设施"]
+        }
+      ],
+      "relations": [
+        {"source": "Zankore", "target": "Indosat Ooredoo Hutchison", "type": "developed_by", "weight": 0.85, "evidence": ["Zankore（Indosat Ooredoo Hutchison、诺基亚与英伟达共同开发）"]},
+        {"source": "Zankore", "target": "诺基亚", "type": "developed_by", "weight": 0.85, "evidence": ["Zankore（Indosat Ooredoo Hutchison、诺基亚与英伟达共同开发）"]},
+        {"source": "Zankore", "target": "Nvidia", "type": "developed_by", "weight": 0.8, "evidence": ["Zankore（Indosat Ooredoo Hutchison、诺基亚与英伟达共同开发）"]},
+        {"source": "Nvidia", "target": "Zankore", "type": "supplies", "weight": 0.8, "evidence": ["向 Nvidia 买芯、对外出租算力的 neocloud 厂商"]}
+      ],
+      "metrics": [
+        {"name": "Zankore 最高高级定期贷款", "value": "31 亿美元"},
+        {"name": "亚太借款方今年 AI 数据中心融资", "value": "369 亿美元"},
+        {"name": "同比增长", "value": "45%"},
+        {"name": "东南亚数据中心银团贷款累计", "value": "480 亿美元"}
+      ],
+      "why_it_matters": "芯片出口管制第一次传导到贷款合同条款这样的财务引擎——银行把“先拿美国许可再提款”写进借款协议，监管约束从厂商供给端渗入资本供给端，这会系统性抬高亚洲 AI 基建的融资摩擦。"
+    },
+    {
+      "article_id": "2026-12-05-11",
+      "entities": [
+        {"name": "Salesforce", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Salesforce 与 OpenAI 于 12 月 2 日宣布扩大合作并推出 ChatGPTforce"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.95, "evidence": ["Salesforce 与 OpenAI 于 12 月 2 日宣布扩大合作并推出 ChatGPTforce"]},
+        {"name": "ChatGPTforce", "type": "product", "aliases": [], "confidence": 0.95, "evidence": ["Salesforce 与 OpenAI 于 12 月 2 日宣布扩大合作并推出 ChatGPTforce"]},
+        {"name": "ChatGPT", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["把排名第一的 AI CRM 与周活超 12 亿人的 ChatGPT 打通"]},
+        {"name": "GPT-Live", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["Salesforce 把 OpenAI 的 GPT-Live 语音技术推广到更多产品"]},
+        {"name": "Slack Voice", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["Slack Voice 让用户用语音向 Slackbot 提问"]},
+        {"name": "Fin Voice", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["Fin Voice 已用 GPT-Live 处理客服电话"]}
+      ],
+      "events": [
+        {
+          "type": "partnership",
+          "label": "Salesforce 联合 OpenAI 推出 ChatGPTforce，把 CRM 搬进 ChatGPT",
+          "summary": "Salesforce 与 OpenAI 于 12 月 2 日宣布扩大合作并推出 ChatGPTforce，通过增强版 Salesforce in ChatGPT 插件把 CRM 数据、语音与销售/营销/营收技能带入 ChatGPT。",
+          "participants": [
+            {"name": "Salesforce", "type": "company", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "partner"},
+            {"name": "ChatGPTforce", "type": "product", "role": "object"},
+            {"name": "ChatGPT", "type": "product", "role": "object"}
+          ],
+          "evidence": ["Salesforce 与 OpenAI 于 12 月 2 日宣布扩大合作并推出 ChatGPTforce"]
+        },
+        {
+          "type": "launch",
+          "label": "Salesforce 把 OpenAI 的 GPT-Live 语音技术推广到 Slack Voice 与 Fin Voice",
+          "summary": "Salesforce 把 OpenAI 的 GPT-Live 语音技术推广到更多产品：Slack Voice 让用户用语音向 Slackbot 提问，Fin Voice 已用 GPT-Live 处理客服电话。",
+          "participants": [
+            {"name": "Salesforce", "type": "company", "role": "subject"},
+            {"name": "GPT-Live", "type": "model", "role": "object"},
+            {"name": "Slack Voice", "type": "product", "role": "object"},
+            {"name": "Fin Voice", "type": "product", "role": "object"}
+          ],
+          "evidence": ["Salesforce 把 OpenAI 的 GPT-Live 语音技术推广到更多产品", "Fin Voice 已用 GPT-Live 处理客服电话"]
+        }
+      ],
+      "relations": [
+        {"source": "Salesforce", "target": "OpenAI", "type": "partners_with", "weight": 0.95, "evidence": ["Salesforce 与 OpenAI 于 12 月 2 日宣布扩大合作并推出 ChatGPTforce"]},
+        {"source": "ChatGPTforce", "target": "Salesforce", "type": "developed_by", "weight": 0.9, "evidence": ["Salesforce 与 OpenAI 于 12 月 2 日宣布扩大合作并推出 ChatGPTforce"]},
+        {"source": "ChatGPTforce", "target": "OpenAI", "type": "developed_by", "weight": 0.85, "evidence": ["Salesforce 与 OpenAI 于 12 月 2 日宣布扩大合作并推出 ChatGPTforce"]},
+        {"source": "ChatGPTforce", "target": "ChatGPT", "type": "integrates", "weight": 0.85, "evidence": ["把排名第一的 AI CRM 与周活超 12 亿人的 ChatGPT 打通"]},
+        {"source": "Slack Voice", "target": "GPT-Live", "type": "uses", "weight": 0.85, "evidence": ["Slack Voice 让用户用语音向 Slackbot 提问"]},
+        {"source": "Fin Voice", "target": "GPT-Live", "type": "uses", "weight": 0.85, "evidence": ["Fin Voice 已用 GPT-Live 处理客服电话"]},
+        {"source": "GPT-Live", "target": "OpenAI", "type": "developed_by", "weight": 0.85, "evidence": ["Salesforce 把 OpenAI 的 GPT-Live 语音技术推广到更多产品"]}
+      ],
+      "metrics": [
+        {"name": "ChatGPT 周活跃用户", "value": "超 12 亿人"},
+        {"name": "合作扩大化公告日期", "value": "12 月 2 日"}
+      ],
+      "why_it_matters": "OpenAI 的 dots 智能体与 GPT-Live 深入 Sales/Finance Voice，把 CRM 的工作流也接进 ChatGPT 的注意力中心——模型厂商与 CRM 的距离被插件级互嵌压缩，企业工作负载正在从“用 ChatGPT 问答”变成“由 ChatGPT 接管存量流程”。"
+    }
+  ]
+}
