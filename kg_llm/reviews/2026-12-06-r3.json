@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-06",
+  "round": 3,
+  "verdict": "revise",
+  "quality_score": 82,
+  "summary": "整体抽取与原始新闻高度吻合、证据可验证、跨文章连通良好，但存在几处推断类关系证据不足或范围被泛化的问题：2026-12-06-3 的 NVIDIA--supplies-->Meta 与 Anthropic--competes_with-->Meta 两条边均非原文直接陈述，2026-12-06-7 的经典 GPU--outperforms-->Grover 关系丢掉了 59.5 比特的范围限定，2026-12-06-9 的核心卖点（Pareto 支配）只落到 evaluated_on 而没有显式关系承载。另有审计器报出的 GPT-6.1 Sol/GPT-5.6 Sol 与 Chronos-3/Chronos-2 重复实体判定是误报，抽取分别保留是正确的，不应合并。",
+  "findings": [
+    {
+      "article_id": "2026-12-06-3",
+      "severity": "medium",
+      "problem": "关系 \"NVIDIA --supplies--> Meta\"（weight 0.6）的证据是 \"市场对 Meta 数千亿美元资本开支、英伟达芯片订单所暗示的'算力军备竞赛'叙事\"。原文只是在军备竞赛叙事的并列语境里提到英伟达芯片订单，并未陈述 NVIDIA 向 Meta 供货这一直接供应关系，属于审稿代理脑补出来的行业推断。",
+      "fix": "删除该 supplies 关系，或改为由原文直接支撑的程度更弱的表述；仅凭叙事性并列提到的\"芯片订单\"不能确立 N--supplies-->Meta，不要让图谱替原文编造供需关系。"
+    },
+    {
+      "article_id": "2026-12-06-3",
+      "severity": "medium",
+      "problem": "关系 \"Anthropic --competes_with--> Meta\"（weight 0.7）的证据是 \"问题在于 Meta 是否掌握了匹配 Claude 的'配方'\"。原文讨论的是 Meta 能否追上 Claude 的能力（此处 Claude 代表 Anthropic 产品），是 Meta 单方面对标 Claude，并未建立两家公司之间明确的竞合关系陈述。",
+      "fix": "删除或弱化该 competes_with 边；若保留，应把断言限定为\"Meta 试图追赶 Anthropic/Claude 的前沿能力\"并改用能直接支撑的措辞，避免把单方面对标读成双方竞争关系。"
+    },
+    {
+      "article_id": "2026-12-06-7",
+      "severity": "medium",
+      "problem": "关系 \"经典 GPU --outperforms--> Grover 算法\"（weight 0.7）被写成无条件成立，证据却是 \"对 2²⁰ 规模的搜索空间，经典 GPU 的暴力破解时间比全深度 Grover 运行快 8.7×10⁵ 至 5.6×10⁷ 倍\"。论文的真正结论是经典优势仅在搜索空间小于约 59.5 比特时成立，超过该门槛 Grover 反而胜出。去掉范围限定后，这条边会误导读者以为经典暴力破解普遍强于量子攻击，与论文结论相反。",
+      "fix": "为这条 outperform 关系补充范围限定（在 2²⁰ 及人类常用口令规模/低于 59.5 比特的搜索空间下成立），或在证据文本中显式带上\"仅当搜索空间低于约 59.5 比特\"的限定语，避免被读成无条件��遍结论。"
+    },
+    {
+      "article_id": "2026-12-06-9",
+      "severity": "medium",
+      "problem": "本文核心卖点是 FireAnt 在成功率对效率曲线上同时 Pareto 支配 GUI 基线与前沿通用模型（MobileWorld、MobileGym++），但 relations 里只有 FireAnt --evaluated_on--> MobileWorld / MobileGym++ 两条，没有一条关系承载\"支配/胜过\"这一核心结论，图谱读不出本文最有价值的信息。",
+      "fix": "补充显式的 outperform 或 dominates 关系，如 FireAnt --outperforms--> MobileWorld、FireAnt --outperforms--> MobileGym++（证据指向 Pareto 支配那句话），使核心结论成为可检索的图边而非仅存在于 why_it_matters。"
+    },
+    {
+      "article_id": "2026-12-06-0",
+      "severity": "low",
+      "problem": "why_it_matters 中\"三家头部实验室已实际停摆\"对事实有所夸大：原文只说 Google 自 11 月起\"基本停摆\"，Anthropic 自 10 月起\"处于待命状态\"，OpenAI 是\"应要求暂停\"，将三者一概而���为\"实际停摆\"在语义上高于原文强度。",
+      "fix": "改为与原文一致的强度表述，例如\"Google 基本停摆、Anthropic 处于待命、OpenAI 暂停\"，或改用更笼统的\"三家头部实验室均已暂停相关研究\"，不要用\"实际停摆\"统一概括三种程度不同的状态。"
+    }
+  ],
+  "lessons": [
+    "对比类关系（outperforms/compared_with）若结论只在特定条件下成立（如特定搜索空间、算力规模或阈值之上/之下），必须把范围限定写进关系证据，避免关系被读成无条件普遍结论。",
+    "供需与竞争等推断类关系（supplies、competes_with）必须由原文直接陈述支撑；仅从并列叙事（如泛指的\"芯片订单\"）或单方面对标推断的关系应删除或限定，不要替原文编造主体之间的关系。",
+    "新闻的核心结论（如评测中的 Pareto 支配/超越）应抽成显式关系（outperforms/dominates），不能只靠 evaluated_on 承载，否则图谱丢失最有价值的边。"
+  ]
+}

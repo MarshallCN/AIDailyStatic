@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-06",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 83,
+  "summary": "抽取整体扎实：13 篇实体齐全、事件切分清晰、指标几乎全部命中原文数字，未发现事实性错误或关系方向反转。主要问题是 2026-12-06-2 把指数纳入误用为 complies_with 合规关系（两条边）、把股票指数实体标成 product，另有 2026-12-06-1 事件摘要中的 'NSAI' 笔误、2026-12-06-5 的别名污染与 2026-12-06-12 的 partners_with 泛化。另需注意：确定性审计标记的两组'疑似重复实体'（GPT-6.1 Sol/GPT-5.6 Sol、Chronos-3/Chronos-2）经核对是不同版本/不同成绩的独立模型，不应合并，当前抽取保持分开是正确的。",
+  "findings": [
+    {
+      "article_id": "2026-12-06-2",
+      "severity": "medium",
+      "problem": "关系 \"Anthropic --complies_with--> Nasdaq\" 与 \"Anthropic --complies_with--> Russell 1000\" 类型用错。complies_with 是监管合规关系（本日 2026-12-06-0 中实验室遵守 NSA 要求才适用），被纳入指数是被动发生的指数再平衡事件，不是 Anthropic 的合规行为，读成 'Anthropic 遵守纳斯达克' 语义不成立。",
+      "fix": "删除这两条 complies_with 关系——纳入事实已由事件 'Anthropic 将于 12 月 21 日纳入纳斯达克 100 指数' 完整承载；若关系词汇表支持 listing 类关系再另行添加。"
+    },
+    {
+      "article_id": "2026-12-06-2",
+      "severity": "medium",
+      "problem": "实体 \"Nasdaq 100\" 与 \"Russell 1000\" 的类型标为 product，但它们是股票指数（度量/基准类对象），不是产品，属于'把基准标成 product'的实体类型错配；同样地，'Nasdaq' 标为 organization 尚可，但两个指数实体类型错误会让跨文章归并时与产品实体混淆。",
+      "fix": "将 Nasdaq 100 与 Russell 1000 的类型改为 benchmark（若类型词汇表允许）；至少不能是 product。"
+    },
+    {
+      "article_id": "2026-12-06-1",
+      "severity": "low",
+      "problem": "事件 1 的 summary 中出现 'NSAI 对未发布模型的审查偶尔会拖延甚至拦下模型'，原文（Axios 报道）说的是 'NSA 对未发布模型的审查'，'NSAI' 在原文中不存在，是笔误，且与同为组织实体的 CAISI 缩写风格不同。",
+      "fix": "将 summary 中的 'NSAI' 改为 'NSA'。"
+    },
+    {
+      "article_id": "2026-12-06-5",
+      "severity": "low",
+      "problem": "实体 \"Gemini 应用\" 的 aliases 中放入了 'Gemini 应用使用量'，这是证据句子里的短语（'Gemini 应用使用量达到历史新高'）而非该实体的别名，会污染别名匹配与跨文章归并。",
+      "fix": "删除别名 'Gemini 应用使用量'，只保留真正的别名（如 'Gemini App'），把'使用量创历史新高'留给 why_it_matters 或指标。"
+    },
+    {
+      "article_id": "2026-12-06-12",
+      "severity": "low",
+      "problem": "关系 \"Apollo Research --partners_with--> OpenAI\" 的证据是 'Apollo 上月被 OpenAI 选中，派驻 6 名成员、为期 4 个月'——Apollo 是被聘请的独立评估方而非对等合作方，原文始终将其表述为独立安全评估机构；且同一对实体已存在 'OpenAI --restricts--> Apollo Research'，partners_with 与 restricts 并存且与'独立评估'身份相抵牾。",
+      "fix": "删除该 partners_with 边，保留 'OpenAI --restricts--> Apollo Research'；若关系词汇表支持 engages/hires 类关系可另行使用。"
+    }
+  ],
+  "lessons": [
+    "公司被纳入股票指数/基准是事件事实，不要生成 complies_with 之类的监管合规关系；关系词汇表没有贴切类型时删除该边，让事件承载事实。",
+    "股票指数（如 Nasdaq 100、Russell 1000）属于 benchmark 类实体，不要标成 product。",
+    "确定性审计器标记的'疑似重复实体'要按证据核实：版本号或成绩不同的模型（如 GPT-6.1 与 GPT-5.6、Chronos-3 与 Chronos-2）是独立实体，不得因审计提示而合并。"
+  ]
+}

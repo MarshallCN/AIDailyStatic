@@ -1,0 +1,802 @@
+{
+  "date": "2026-12-06",
+  "articles": [
+    {
+      "article_id": "2026-12-06-0",
+      "entities": [
+        {"name": "NSA", "type": "organization", "aliases": ["美国国家安全局"], "confidence": 0.97, "evidence": ["NSA 拟议框架的核心有三条"]},
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.97, "evidence": ["Google、OpenAI 与 Anthropic 已应 NSA 要求暂停了 AI 密码学破解研究"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.97, "evidence": ["Google、OpenAI 与 Anthropic 已应 NSA 要求暂停了 AI 密码学破解研究"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.97, "evidence": ["Google、OpenAI 与 Anthropic 已应 NSA 要求暂停了 AI 密码学破解研究"]},
+        {"name": "Apple", "type": "company", "aliases": ["苹果"], "confidence": 0.97, "evidence": ["NSA 与八家科技巨头（OpenAI、Anthropic、Google、Apple、Amazon、Microsoft、Oracle、Cloudflare）的联合警告"]},
+        {"name": "Amazon", "type": "company", "aliases": [], "confidence": 0.97, "evidence": ["NSA 与八家科技巨头（OpenAI、Anthropic、Google、Apple、Amazon、Microsoft、Oracle、Cloudflare）的联合警告"]},
+        {"name": "Microsoft", "type": "company", "aliases": ["微软"], "confidence": 0.97, "evidence": ["NSA 与八家科技巨头（OpenAI、Anthropic、Google、Apple、Amazon、Microsoft、Oracle、Cloudflare）的联合警告"]},
+        {"name": "Oracle", "type": "company", "aliases": [], "confidence": 0.97, "evidence": ["NSA 与八家科技巨头（OpenAI、Anthropic、Google、Apple、Amazon、Microsoft、Oracle、Cloudflare）的联合警告"]},
+        {"name": "Cloudflare", "type": "company", "aliases": [], "confidence": 0.97, "evidence": ["NSA 与八家科技巨头（OpenAI、Anthropic、Google、Apple、Amazon、Microsoft、Oracle、Cloudflare）的联合警告"]},
+        {"name": "抗量子密码", "type": "topic", "aliases": ["PQC", "后量子密码"], "confidence": 0.95, "evidence": ["促使业界“尽快”向抗量子密码（PQC）迁移"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "NSA 拟对 AI 密码学破解研究实施全面限制",
+          "summary": "NSA 拟议框架要求参与敏感密码学工作的 AI 行业人员持有政府安全许可、防止商业 AI 用户识别加密算法漏洞，并赋予自身对重大破解发现的“首发审查权”；Google、OpenAI 与 Anthropic 已应要求暂停相关研究。",
+          "participants": [
+            {"name": "NSA", "type": "organization", "role": "subject"},
+            {"name": "Google", "type": "company", "role": "object"},
+            {"name": "OpenAI", "type": "company", "role": "object"},
+            {"name": "Anthropic", "type": "company", "role": "object"}
+          ],
+          "evidence": ["NSA 拟议框架的核心有三条", "Google、OpenAI 与 Anthropic 已应 NSA 要求暂停了 AI 密码学破解研究"]
+        },
+        {
+          "type": "policy",
+          "label": "NSA 与八家科技巨头联合警告推动向抗量子密码迁移",
+          "summary": "NSA 与 OpenAI、Anthropic、Google、Apple、Amazon、Microsoft、Oracle、Cloudflare 联合警告未发布 AI 模型发现加密方法数学弱点，促使业界尽快向抗量子密码迁移。",
+          "participants": [
+            {"name": "NSA", "type": "organization", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "partner"},
+            {"name": "Anthropic", "type": "company", "role": "partner"},
+            {"name": "Google", "type": "company", "role": "partner"},
+            {"name": "Apple", "type": "company", "role": "partner"},
+            {"name": "Amazon", "type": "company", "role": "partner"},
+            {"name": "Microsoft", "type": "company", "role": "partner"},
+            {"name": "Oracle", "type": "company", "role": "partner"},
+            {"name": "Cloudflare", "type": "company", "role": "partner"},
+            {"name": "抗量子密码", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["NSA 与八家科技巨头（OpenAI、Anthropic、Google、Apple、Amazon、Microsoft、Oracle、Cloudflare）的联合警告", "促使业界“尽快”向抗量子密码（PQC）迁移"]
+        },
+        {
+          "type": "policy",
+          "label": "OpenAI 与 Anthropic 将后量子加密迁移提前至 2027 年上半年",
+          "summary": "两家公司宣布将自家系统向后量子加密迁移提前至 2027 年上半年，远早于此前后量子迁移的 2031 年目标。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "抗量子密码", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["OpenAI 与 Anthropic 也宣布将自家系统向后量子加密迁移提前至 2027 年上半年"]
+        }
+      ],
+      "relations": [
+        {"source": "NSA", "target": "OpenAI", "type": "restricts", "weight": 0.75, "evidence": ["要求参与敏感密码学工作的 AI 行业人员持有美国政府签发的安全许可", "授权 NSA 先于任何人审阅 AI 辅助破译中的重大发现"]},
+        {"source": "NSA", "target": "Anthropic", "type": "restricts", "weight": 0.75, "evidence": ["要求参与敏感密码学工作的 AI 行业人员持有美国政府签发的安全许可", "授权 NSA 先于任何人审阅 AI 辅助破译中的重大发现"]},
+        {"source": "NSA", "target": "Google", "type": "restricts", "weight": 0.75, "evidence": ["要求参与敏感密码学工作的 AI 行业人员持有美国政府签发的安全许可", "授权 NSA 先于任何人审阅 AI 辅助破译中的重大发现"]},
+        {"source": "OpenAI", "target": "NSA", "type": "complies_with", "weight": 0.7, "evidence": ["Google、OpenAI 与 Anthropic 已应 NSA 要求暂停了 AI 密码学破解研究"]},
+        {"source": "Anthropic", "target": "NSA", "type": "complies_with", "weight": 0.7, "evidence": ["Google、OpenAI 与 Anthropic 已应 NSA 要求暂停了 AI 密码学破解研究"]},
+        {"source": "Google", "target": "NSA", "type": "complies_with", "weight": 0.7, "evidence": ["Google、OpenAI 与 Anthropic 已应 NSA 要求暂停了 AI 密码学破解研究"]}
+      ],
+      "metrics": [
+        {"name": "Google 暂停 AI 密码学破解研究起始时间", "value": "自 11 月起"},
+        {"name": "Anthropic 进入待命状态时间", "value": "自 10 月起"},
+        {"name": "OpenAI 与 Anthropic 后量子迁移目标时间", "value": "2027 年上半年"},
+        {"name": "原定后量子迁移目标年", "value": "2031 年"}
+      ],
+      "why_it_matters": "NSA 把密码学破解研究的闸门拉到了模型发布之前——“首发审查权”意味着前沿模型的能力验证从实验室自评变成政府前置把关，三家头部实验室已实际停摆，密码安全研究的主导权正在从学界与产业向情报机构转移。"
+    },
+    {
+      "article_id": "2026-12-06-1",
+      "entities": [
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.97, "evidence": ["至少三家 AI 实验室——Anthropic、OpenAI，以及程度较轻的 Google——向 NSA 与人工智能标准与创新中心（CAISI）透露"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.97, "evidence": ["至少三家 AI 实验室——Anthropic、OpenAI，以及程度较轻的 Google——向 NSA 与人工智能标准与创新中心（CAISI）透露"]},
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.97, "evidence": ["至少三家 AI 实验室——Anthropic、OpenAI，以及程度较轻的 Google——向 NSA 与人工智能标准与创新中心（CAISI）透露"]},
+        {"name": "NSA", "type": "organization", "aliases": ["美国国家安全局"], "confidence": 0.97, "evidence": ["向 NSA 与人工智能标准与创新中心（CAISI）透露"]},
+        {"name": "CAISI", "type": "organization", "aliases": ["人工智能标准与创新中心"], "confidence": 0.9, "evidence": ["向 NSA 与人工智能标准与创新中心（CAISI）透露"]},
+        {"name": "Axios", "type": "organization", "aliases": [], "confidence": 0.95, "evidence": ["Axios 记者 Jim VandeHei 报道称"]},
+        {"name": "Jim VandeHei", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["Axios 记者 Jim VandeHei 报道称"]},
+        {"name": "特朗普政府", "type": "organization", "aliases": ["Trump 政府"], "confidence": 0.9, "evidence": ["特朗普政府因此要求他们暂停这项工作"]},
+        {"name": "Jay Clayton", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["国家情报总监 Jay Clayton（兼任超级智能特别工作组主席）的声明"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "特朗普政府要求 Anthropic、OpenAI 与 Google 暂停加密数学研究",
+          "summary": "至少三家 AI 实验室向 NSA 与 CAISI 报告加密数学进展快于预期后，特朗普政府要求其暂停相关工作，NSA 对未发布模型的审查偶尔会拖延甚至拦下模型，政府已拒绝或撤回数款模型。",
+          "participants": [
+            {"name": "特朗普政府", "type": "organization", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "object"},
+            {"name": "OpenAI", "type": "company", "role": "object"},
+            {"name": "Google", "type": "company", "role": "object"},
+            {"name": "NSA", "type": "organization", "role": "partner"},
+            {"name": "CAISI", "type": "organization", "role": "partner"}
+          ],
+          "evidence": ["至少三家 AI 实验室——Anthropic、OpenAI，以及程度较轻的 Google——向 NSA 与人工智能标准与创新中心（CAISI）透露", "特朗普政府因此要求他们暂停这项工作", "政府已拒绝或撤回数款模型"]
+        },
+        {
+          "type": "policy",
+          "label": "Jay Clayton 声明政府牵头协调 AI 实验室加密研究",
+          "summary": "白宫快速响应账号发布国家情报总监 Jay Clayton 的声明，称政府已牵头与各公司协调此事。",
+          "participants": [
+            {"name": "Jay Clayton", "type": "person", "role": "subject"},
+            {"name": "特朗普政府", "type": "organization", "role": "object"}
+          ],
+          "evidence": ["白宫“快速响应”账号 12 月 5 日发布了国家情报总监 Jay Clayton（兼任超级智能特别工作组主席）的声明", "称政府已牵头与各公司协调此事"]
+        },
+        {
+          "type": "security",
+          "label": "Anthropic 与 OpenAI 联合声明放缓研究无法阻止对手得出相同发现",
+          "summary": "两家公司此前的联合声明强调，放缓合法研究并不能阻止对手得出相同发现。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["Anthropic 与 OpenAI 此前的联合声明则强调放缓合法研究并不能阻止对手得出相同发现"]
+        }
+      ],
+      "relations": [
+        {"source": "特朗普政府", "target": "Anthropic", "type": "regulates", "weight": 0.85, "evidence": ["特朗普政府因此要求他们暂停这项工作"]},
+        {"source": "特朗普政府", "target": "OpenAI", "type": "regulates", "weight": 0.85, "evidence": ["特朗普政府因此要求他们暂停这项工作"]},
+        {"source": "特朗普政府", "target": "Google", "type": "regulates", "weight": 0.85, "evidence": ["特朗普政府因此要求他们暂停这项工作"]},
+        {"source": "Jim VandeHei", "target": "Axios", "type": "affiliated_with", "weight": 0.9, "evidence": ["Axios 记者 Jim VandeHei 报道称"]},
+        {"source": "Jay Clayton", "target": "特朗普政府", "type": "affiliated_with", "weight": 0.6, "evidence": ["国家情报总监 Jay Clayton（兼任超级智能特别工作组主席）的声明"]}
+      ],
+      "metrics": [
+        {"name": "向 NSA 与 CAISI 报告的 AI 实验室数量", "value": "至少三家"},
+        {"name": "白宫快速响应账号声明发布日期", "value": "12 月 5 日"}
+      ],
+      "why_it_matters": "政府与实验室的私下沟通自夏季开始、且 NSA 已实际拖延或拦下模型发布，说明所谓业界协调的真正边界早已被行政力量划死，安全研究的透明性叙事正在向保密审查倒退，而白宫选择用“快速响应”账号而非正式机制来公开立场。"
+    },
+    {
+      "article_id": "2026-12-06-2",
+      "entities": [
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.97, "evidence": ["纳斯达克已确认 Anthropic（代码 ANT）将于 12 月 21 日开盘前纳入纳斯达克 100 指数"]},
+        {"name": "Nasdaq", "type": "organization", "aliases": ["纳斯达克"], "confidence": 0.95, "evidence": ["纳斯达克已确认 Anthropic（代码 ANT）将于 12 月 21 日开盘前纳入纳斯达克 100 指数"]},
+        {"name": "Nasdaq 100", "type": "benchmark", "aliases": ["纳斯达克 100 指数"], "confidence": 0.9, "evidence": ["纳斯达克已确认 Anthropic（代码 ANT）将于 12 月 21 日开盘前纳入纳斯达克 100 指数"]},
+        {"name": "Russell 1000", "type": "benchmark", "aliases": [], "confidence": 0.9, "evidence": ["Russell 1000 的纳入则定于 12 月 14 日"]},
+        {"name": "JPMorgan", "type": "company", "aliases": ["摩根大通"], "confidence": 0.9, "evidence": ["JPMorgan 估算指数纳入将带来约 127 亿美元被动买盘"]},
+        {"name": "Baird", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Baird 上周开始覆盖该股，给予跑赢评级与 125 美元目标价"]},
+        {"name": "Claude", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["投资者正在为需要 Claude 持续保持领先才能兑现的利润买单"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "Anthropic 将于 12 月 21 日纳入纳斯达克 100 指数",
+          "summary": "纳斯达克按允许新上市公司 15 个交易日后即获纳入的“快速纳入”规则确认 Anthropic 于 12 月 21 日开盘前加入纳斯达克 100，Russell 1000 纳入定于 12 月 14 日，JPMorgan 估算带来约 127 亿美元被动买盘。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "Nasdaq 100", "type": "benchmark", "role": "object"},
+            {"name": "Nasdaq", "type": "organization", "role": "partner"},
+            {"name": "JPMorgan", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["纳斯达克已确认 Anthropic（代码 ANT）将于 12 月 21 日开盘前纳入纳斯达克 100 指数", "JPMorgan 估算指数纳入将带来约 127 亿美元被动买盘"]
+        },
+        {
+          "type": "trend",
+          "label": "Anthropic 股价创历史新高并获 Baird 跑赢评级",
+          "summary": "周五 Anthropic 股价上涨约 4% 收于 126 美元创上市以来新高，较 83 美元 IPO 发行价高出 52%；Baird 开始覆盖该股并给予跑赢评级与 125 美元目标价。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "Baird", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["周五 Anthropic 股价上涨约 4% 收于 126 美元，创上市以来新高", "Baird 上周开始覆盖该股，给予跑赢评级与 125 美元目标价"]
+        }
+      ],
+      "relations": [
+        {"source": "Claude", "target": "Anthropic", "type": "developed_by", "weight": 0.6, "evidence": ["投资者正在为需要 Claude 持续保持领先才能兑现的利润买单"]},
+        {"source": "Anthropic", "target": "Nasdaq 100", "type": "listed_in", "weight": 0.9, "evidence": ["纳斯达克已确认 Anthropic（代码 ANT）将于 12 月 21 日开盘前纳入纳斯达克 100 指数"]},
+        {"source": "JPMorgan", "target": "Anthropic", "type": "assesses", "weight": 0.8, "evidence": ["JPMorgan 估算指数纳入将带来约 127 亿美元被动买盘"]},
+        {"source": "Baird", "target": "Anthropic", "type": "evaluates", "weight": 0.8, "evidence": ["Baird 上周开始覆盖该股，给予跑赢评级与 125 美元目标价"]}
+      ],
+      "metrics": [
+        {"name": "Anthropic 周五收盘价（历史新高）", "value": "126 美元"},
+        {"name": "Anthropic IPO 发行价", "value": "83 美元"},
+        {"name": "股价较 IPO 发行价涨幅", "value": "52%"},
+        {"name": "指数纳入带来的被动买盘（JPMorgan 估算）", "value": "约 127 亿美元"},
+        {"name": "Anthropic 前瞻市盈率", "value": "478 倍"},
+        {"name": "Anthropic 今年收入预期", "value": "547 亿美元"},
+        {"name": "Anthropic 2028 年收入预期", "value": "2310 亿美元"},
+        {"name": "上一周股价累计涨幅", "value": "约 37%"},
+        {"name": "Baird 目标价", "value": "125 美元"}
+      ],
+      "why_it_matters": "指数纳入把 Anthropic 从题材股变成被动资金的强制仓位，股价锚定从追涨情绪切换为指数再平衡的确定性买盘，而 478 倍前瞻市盈率意味着市场已把 Claude 持续领先按 2028 年收入提前写进了今天的定价。"
+    },
+    {
+      "article_id": "2026-12-06-3",
+      "entities": [
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.97, "evidence": ["Anthropic 联合创始人 Sam McCandlish 披露"]},
+        {"name": "Sam McCandlish", "type": "person", "aliases": [], "confidence": 0.95, "evidence": ["Anthropic 联合创始人 Sam McCandlish 披露"]},
+        {"name": "Claude", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["我们今年发布的大部分 Claude 模型——包括推动前沿能力的那些——训练算力都低于 1e26 FLOPs"]},
+        {"name": "Chamath Palihapitiya", "type": "person", "aliases": [], "confidence": 0.95, "evidence": ["Social Capital CEO Chamath Palihapitiya 随即评论称"]},
+        {"name": "Social Capital", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Social Capital CEO Chamath Palihapitiya 随即评论称"]},
+        {"name": "David Sacks", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["前白宫 AI 与加密沙皇 David Sacks 12 月 2 日在 Bloomberg Tech 上给出"]},
+        {"name": "Meta", "type": "company", "aliases": ["Facebook"], "confidence": 0.97, "evidence": ["对 Meta 而言这是关键信号"]},
+        {"name": "Mark Zuckerberg", "type": "person", "aliases": ["扎克伯格"], "confidence": 0.95, "evidence": ["Zuckerberg 称三季度刚推出“第一款前沿模型”"]},
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达"], "confidence": 0.97, "evidence": ["英伟达芯片订单"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "Anthropic 披露前沿模型训练算力低于 1e26 FLOPs",
+          "summary": "Sam McCandlish 称今年发布的大部分 Claude 模型训练算力都低于 1e26 FLOPs，近期能力提升的很大一部分来自更好的算法，与算力军备竞赛叙事形成对照。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "Sam McCandlish", "type": "person", "role": "subject"},
+            {"name": "Claude", "type": "model", "role": "object"}
+          ],
+          "evidence": ["我们今年发布的大部分 Claude 模型——包括推动前沿能力的那些——训练算力都低于 1e26 FLOPs", "近期能力提升的很大一部分来自更好的算法"]
+        },
+        {
+          "type": "trend",
+          "label": "Chamath 评论前沿对几十家公司都够得着",
+          "summary": "Social Capital CEO Chamath Palihapitiya 评论称竞争对手追赶比想象得容易得多，前沿对几十家公司来说都够得着。",
+          "participants": [
+            {"name": "Chamath Palihapitiya", "type": "person", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "object"}
+          ],
+          "evidence": ["前沿“对几十家公司来说都够得着”"]
+        },
+        {
+          "type": "trend",
+          "label": "David Sacks 给出当前前沿约 1e27 FLOPs 的门槛",
+          "summary": "David Sacks 在 Bloomberg Tech 上表示当前前沿大约在 10 的 27 次方 FLOPs，照此标准 Anthropic 用不到其十分之一的算力就触及前沿。",
+          "participants": [
+            {"name": "David Sacks", "type": "person", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "object"}
+          ],
+          "evidence": ["当前前沿大约在 10 的 27 次方 FLOPs"]
+        },
+        {
+          "type": "trend",
+          "label": "Zuckerberg 称 Meta 三季度推出第一款前沿模型",
+          "summary": "Meta 今年资本开支指引为 1350–1450 亿美元，Zuckerberg 称三季度刚推出第一款前沿模型，问题在于 Meta 是否掌握匹配 Claude 的配方。",
+          "participants": [
+            {"name": "Mark Zuckerberg", "type": "person", "role": "subject"},
+            {"name": "Meta", "type": "company", "role": "object"}
+          ],
+          "evidence": ["Zuckerberg 称三季度刚推出“第一款前沿模型”", "其今年资本开支指引为 1350–1450 亿美元"]
+        }
+      ],
+      "relations": [
+        {"source": "Sam McCandlish", "target": "Anthropic", "type": "affiliated_with", "weight": 0.95, "evidence": ["Anthropic 联合创始人 Sam McCandlish 披露"]},
+        {"source": "Claude", "target": "Anthropic", "type": "developed_by", "weight": 0.9, "evidence": ["我们今年发布的大部分 Claude 模型——包括推动前沿能力的那些——训练算力都低于 1e26 FLOPs"]},
+        {"source": "Chamath Palihapitiya", "target": "Social Capital", "type": "affiliated_with", "weight": 0.9, "evidence": ["Social Capital CEO Chamath Palihapitiya 随即评论称"]},
+        {"source": "Mark Zuckerberg", "target": "Meta", "type": "affiliated_with", "weight": 0.8, "evidence": ["Zuckerberg 称三季度刚推出“第一款前沿模型”"]},
+        {"source": "NVIDIA", "target": "Meta", "type": "supplies", "weight": 0.6, "evidence": ["市场对 Meta 数千亿美元资本开支、英伟达芯片订单所暗示的“算力军备竞赛”叙事"]},
+        {"source": "Anthropic", "target": "Meta", "type": "competes_with", "weight": 0.7, "evidence": ["问题在于 Meta 是否掌握了匹配 Claude 的“配方”"]}
+      ],
+      "metrics": [
+        {"name": "Anthropic 前沿模型训练算力上限", "value": "1e26 FLOPs"},
+        {"name": "David Sacks 估计的当前前沿算力门槛", "value": "10 的 27 次方 FLOPs"},
+        {"name": "Meta 今年资本开支指引", "value": "1350–1450 亿美元"},
+        {"name": "Anthropic 发布冷却期天数", "value": "14 天"}
+      ],
+      "why_it_matters": "1e26 的门槛动摇了“算力军备竞赛”的根基：若算法改进贡献了能力增长的大头，Anthropic 用不到 Meta 预算十分之一的算力就触及前沿，资本开支与前沿地位的因果链被重新定价，英伟达的需求叙事也随之从“越买越强”转向“买家变多但单次训练变小”。"
+    },
+    {
+      "article_id": "2026-12-06-4",
+      "entities": [
+        {"name": "TSMC", "type": "company", "aliases": ["台积电"], "confidence": 0.97, "evidence": ["TSMC 董事长兼 CEO 魏哲家宣布“今天我要再宣布 1000 亿美元”"]},
+        {"name": "C.C. Wei", "type": "person", "aliases": ["魏哲家"], "confidence": 0.95, "evidence": ["TSMC 董事长兼 CEO 魏哲家宣布“今天我要再宣布 1000 亿美元”"]},
+        {"name": "Donald Trump", "type": "person", "aliases": ["特朗普"], "confidence": 0.95, "evidence": ["特朗普随即称这使得 TSMC 在美总投资达到 3650 亿美元"]},
+        {"name": "Apple", "type": "company", "aliases": ["苹果"], "confidence": 0.97, "evidence": ["苹果董事长 Tim Cook、AMD 董事长苏姿丰、博通 CEO Hock Tan、高通 CEO Cristiano Amon 到场并发言"]},
+        {"name": "Tim Cook", "type": "person", "aliases": ["库克"], "confidence": 0.95, "evidence": ["苹果董事长 Tim Cook"]},
+        {"name": "AMD", "type": "company", "aliases": [], "confidence": 0.97, "evidence": ["AMD 董事长苏姿丰"]},
+        {"name": "Lisa Su", "type": "person", "aliases": ["苏姿丰"], "confidence": 0.95, "evidence": ["AMD 董事长苏姿丰"]},
+        {"name": "Broadcom", "type": "company", "aliases": ["博通"], "confidence": 0.97, "evidence": ["博通 CEO Hock Tan"]},
+        {"name": "Hock Tan", "type": "person", "aliases": ["陈福阳"], "confidence": 0.95, "evidence": ["博通 CEO Hock Tan"]},
+        {"name": "Qualcomm", "type": "company", "aliases": ["高通"], "confidence": 0.97, "evidence": ["高通 CEO Cristiano Amon"]},
+        {"name": "Cristiano Amon", "type": "person", "aliases": ["安蒙"], "confidence": 0.95, "evidence": ["高通 CEO Cristiano Amon"]},
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达"], "confidence": 0.97, "evidence": ["英伟达仅派高管出席"]},
+        {"name": "Jensen Huang", "type": "person", "aliases": ["黄仁勋"], "confidence": 0.95, "evidence": ["英伟达仅派高管出席，黄仁勋留在圣克拉拉"]}
+      ],
+      "events": [
+        {
+          "type": "infra",
+          "label": "TSMC 宣布追加 1000 亿美元并动工第五座亚利桑那晶圆厂",
+          "summary": "魏哲家在凤凰城 Fab 5 动工仪式上宣布追加 1000 亿美元投资，特朗普称在美总投资达 3650 亿美元并启动 900 英亩“南校区”；TSMC 随后澄清官方承诺仍为 2650 亿美元。",
+          "participants": [
+            {"name": "TSMC", "type": "company", "role": "subject"},
+            {"name": "C.C. Wei", "type": "person", "role": "subject"},
+            {"name": "Donald Trump", "type": "person", "role": "partner"}
+          ],
+          "evidence": ["TSMC 董事长兼 CEO 魏哲家宣布“今天我要再宣布 1000 亿美元”", "TSMC 随后向路透社澄清，其官方宣布的在美投资仍为 2650 亿美元"]
+        },
+        {
+          "type": "infra",
+          "label": "苹果、AMD、博通、高通 CEO 出席动工仪式争取晶圆产能",
+          "summary": "Tim Cook、苏姿丰、Hock Tan、Cristiano Amon 到场发言，苏姿丰与 Tan 均借机争取更多晶圆产能；英伟达仅派高管出席，黄仁勋留在圣克拉拉。",
+          "participants": [
+            {"name": "Apple", "type": "company", "role": "partner"},
+            {"name": "Tim Cook", "type": "person", "role": "subject"},
+            {"name": "AMD", "type": "company", "role": "partner"},
+            {"name": "Lisa Su", "type": "person", "role": "subject"},
+            {"name": "Broadcom", "type": "company", "role": "partner"},
+            {"name": "Hock Tan", "type": "person", "role": "subject"},
+            {"name": "Qualcomm", "type": "company", "role": "partner"},
+            {"name": "Cristiano Amon", "type": "person", "role": "subject"},
+            {"name": "NVIDIA", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["苹果董事长 Tim Cook、AMD 董事长苏姿丰、博通 CEO Hock Tan、高通 CEO Cristiano Amon 到场并发言", "苏姿丰与 Tan 均借机争取更多晶圆产能", "英伟达仅派高管出席"]
+        },
+        {
+          "type": "infra",
+          "label": "特朗普称第五厂将生产全球首批 1.4 纳米芯片",
+          "summary": "特朗普称项目将创造约 11.1 万岗位，第五厂将生产全球首批 1.4 纳米芯片；第二座厂目标 2027 年下半年量产。",
+          "participants": [
+            {"name": "Donald Trump", "type": "person", "role": "subject"},
+            {"name": "TSMC", "type": "company", "role": "object"}
+          ],
+          "evidence": ["特朗普称该项目将创造约 11.1 万岗位", "并称第五厂将生产全球首批 1.4 纳米芯片"]
+        }
+      ],
+      "relations": [
+        {"source": "C.C. Wei", "target": "TSMC", "type": "affiliated_with", "weight": 0.95, "evidence": ["TSMC 董事长兼 CEO 魏哲家宣布“今天我要再宣布 1000 亿美元”"]},
+        {"source": "TSMC", "target": "AMD", "type": "supplies", "weight": 0.7, "evidence": ["苏姿丰与 Tan 均借机争取更多晶圆产能"]},
+        {"source": "TSMC", "target": "Broadcom", "type": "supplies", "weight": 0.7, "evidence": ["苏姿丰与 Tan 均借机争取更多晶圆产能"]},
+        {"source": "Lisa Su", "target": "AMD", "type": "affiliated_with", "weight": 0.9, "evidence": ["AMD 董事长苏姿丰"]},
+        {"source": "Hock Tan", "target": "Broadcom", "type": "affiliated_with", "weight": 0.9, "evidence": ["博通 CEO Hock Tan"]},
+        {"source": "Cristiano Amon", "target": "Qualcomm", "type": "affiliated_with", "weight": 0.9, "evidence": ["高通 CEO Cristiano Amon"]},
+        {"source": "Tim Cook", "target": "Apple", "type": "affiliated_with", "weight": 0.9, "evidence": ["苹果董事长 Tim Cook"]},
+        {"source": "Jensen Huang", "target": "NVIDIA", "type": "affiliated_with", "weight": 0.8, "evidence": ["英伟达仅派高管出席，黄仁勋留在圣克拉拉"]}
+      ],
+      "metrics": [
+        {"name": "TSMC 追加的亚利桑那投资额", "value": "1000 亿美元"},
+        {"name": "特朗普口径在美总投资", "value": "3650 亿美元"},
+        {"name": "TSMC 官方口径在美投资承诺", "value": "2650 亿美元"},
+        {"name": "南校区占地", "value": "900 英亩"},
+        {"name": "项目创造岗位数", "value": "约 11.1 万"},
+        {"name": "第五厂制程", "value": "1.4 纳米"},
+        {"name": "亚利桑那第二座厂量产目标", "value": "2027 年下半年"},
+        {"name": "得州 Brazos 县晶圆厂评估投资额", "value": "226 亿美元"}
+      ],
+      "why_it_matters": "1000 亿的“重复宣布”暴露了美国芯片回流叙事里口径与实付的落差——TSMC 官方承诺原地踏步、白宫却把同一笔钱折算进政绩数字；真正向前推进的是 1.4 纳米量产时间表与客户 CEO 集体到场抢产能，先进制程的稀缺性仍在加剧。"
+    },
+    {
+      "article_id": "2026-12-06-5",
+      "entities": [
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.97, "evidence": ["谷歌 CEO 皮查伊称 Gemini 4 Neon 带动 Gemini 应用使用量达到“历史新高”"]},
+        {"name": "Sundar Pichai", "type": "person", "aliases": ["皮查伊"], "confidence": 0.95, "evidence": ["谷歌 CEO 皮查伊称 Gemini 4 Neon"]},
+        {"name": "Gemini 4 Neon", "type": "model", "aliases": ["Neon"], "confidence": 0.95, "evidence": ["Gemini 4 Neon 带动 Gemini 应用使用量达到“历史新高”"]},
+        {"name": "Gemini 应用", "type": "product", "aliases": [], "confidence": 0.95, "evidence": ["Gemini 4 Neon 带动 Gemini 应用使用量达到“历史新高”"]},
+        {"name": "Antigravity", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["Antigravity 日活跃用户增长逾 60%"]},
+        {"name": "Google AI Ultra", "type": "product", "aliases": ["AI Ultra"], "confidence": 0.9, "evidence": ["付费档 Google AI Ultra 订阅人数翻倍以上"]},
+        {"name": "Google Search", "type": "product", "aliases": ["谷歌搜索"], "confidence": 0.9, "evidence": ["现已进入 Google Search 的 AI Mode"]},
+        {"name": "Gemini Tasks", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["谷歌将 Gemini Tasks 的免费访问扩展到全球"]},
+        {"name": "Gemini 4 Live", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["Gemini 4 Live 与 Live Translate 刚于 12 月 2 日上线"]},
+        {"name": "Live Translate", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["Gemini 4 Live 与 Live Translate 刚于 12 月 2 日上线"]},
+        {"name": "ChatGPT", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["Gemini 应用在与 ChatGPT 的订阅与日活竞争中的最新攻势"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "Gemini 4 Neon 带动 Gemini 应用使用量创历史新高",
+          "summary": "皮查伊公布 Neon 累计处理 token 数突破 100 万亿、运行速度快 50%，Antigravity 日活增长逾 60%，Google AI Ultra 订阅人数翻倍以上。",
+          "participants": [
+            {"name": "Sundar Pichai", "type": "person", "role": "subject"},
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Gemini 4 Neon", "type": "model", "role": "subject"},
+            {"name": "Gemini 应用", "type": "product", "role": "object"},
+            {"name": "Antigravity", "type": "product", "role": "object"},
+            {"name": "Google AI Ultra", "type": "product", "role": "object"}
+          ],
+          "evidence": ["皮查伊在 X 上公布多项数据", "Neon 累计处理 token 数已突破 100 万亿"]
+        },
+        {
+          "type": "launch",
+          "label": "Gemini 4 Live 与 Live Translate 上线",
+          "summary": "12 月 2 日上线的 Gemini 4 Live 与 Live Translate 覆盖 70 余种语言的语音互译，是 Gemini 应用在与 ChatGPT 竞争中的最新攻势。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Gemini 4 Live", "type": "model", "role": "object"},
+            {"name": "Live Translate", "type": "product", "role": "object"},
+            {"name": "ChatGPT", "type": "product", "role": "competitor"}
+          ],
+          "evidence": ["Gemini 4 Live 与 Live Translate 刚于 12 月 2 日上线"]
+        },
+        {
+          "type": "trend",
+          "label": "Google 将 Gemini Tasks 免费访问扩展到全球",
+          "summary": "谷歌将 Gemini Tasks 的免费访问扩展到全球，向未付费用户开放更多工具，与 Neon 的付费订阅扩张并行。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Gemini Tasks", "type": "product", "role": "object"}
+          ],
+          "evidence": ["谷歌将 Gemini Tasks 的免费访问扩展到全球"]
+        }
+      ],
+      "relations": [
+        {"source": "Gemini 4 Neon", "target": "Google", "type": "developed_by", "weight": 0.8, "evidence": ["被谷歌定位为拉动全线产品增长的引擎"]},
+        {"source": "Gemini 应用", "target": "Gemini 4 Neon", "type": "integrates", "weight": 0.85, "evidence": ["Gemini 4 Neon 带动 Gemini 应用使用量达到“历史新高”"]},
+        {"source": "Gemini 应用", "target": "ChatGPT", "type": "competes_with", "weight": 0.85, "evidence": ["Gemini 应用在与 ChatGPT 的订阅与日活竞争中的最新攻势"]},
+        {"source": "Sundar Pichai", "target": "Google", "type": "affiliated_with", "weight": 0.9, "evidence": ["谷歌 CEO 皮查伊称 Gemini 4 Neon 带动 Gemini 应用使用量达到“历史新高”"]},
+        {"source": "Google Search", "target": "Gemini 4 Neon", "type": "integrates", "weight": 0.7, "evidence": ["现已进入 Google Search 的 AI Mode"]},
+        {"source": "Gemini 4 Live", "target": "Google", "type": "released_by", "weight": 0.7, "evidence": ["Gemini 4 Live 与 Live Translate 刚于 12 月 2 日上线"]},
+        {"source": "Live Translate", "target": "Google", "type": "released_by", "weight": 0.6, "evidence": ["Gemini 4 Live 与 Live Translate 刚于 12 月 2 日上线"]}
+      ],
+      "metrics": [
+        {"name": "Gemini 4 Neon 累计处理 token 数", "value": "超 100 万亿"},
+        {"name": "Neon 相对前代模型的运行速度提升", "value": "50%"},
+        {"name": "Antigravity 日活跃用户增长", "value": "逾 60%"},
+        {"name": "Google AI Ultra 订阅人数增长", "value": "翻倍以上"},
+        {"name": "Live Translate 覆盖语言数", "value": "70 余种"}
+      ],
+      "why_it_matters": "Neon 把 Gemini 的总使用量推过 100 万亿 token，且先通过 Search 与 Tasks 这类高频入口变现，说明谷歌在 ChatGPT 的订阅战里选择“模型能力驱动全产品矩阵”的路线，付费墙与免费入口同时扩张，竞争重心正从聊天窗口转向 web 入口的默认 AI。"
+    },
+    {
+      "article_id": "2026-12-06-6",
+      "entities": [
+        {"name": "Tencent", "type": "company", "aliases": ["腾讯", "混元团队"], "confidence": 0.97, "evidence": ["腾讯称 Hy4 产出 52 道被接受解答"]},
+        {"name": "Hy4", "type": "model", "aliases": ["混元 Hy4"], "confidence": 0.95, "evidence": ["腾讯称 Hy4 产出 52 道被接受解答"]},
+        {"name": "HYM140", "type": "benchmark", "aliases": [], "confidence": 0.95, "evidence": ["HYM140 从研究文献中收集 140 道尚未解决的数学开放问题"]},
+        {"name": "HyProver", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["其多智能体流程 HyProver 再解 13 道"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.97, "evidence": ["解答由 OpenAI GPT-6 Astra 评分、人类专家复核"]},
+        {"name": "GPT-6 Astra", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["解答由 OpenAI GPT-6 Astra 评分"]},
+        {"name": "GPT-6.1 Sol", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["OpenAI 闭源 GPT-6.1 Sol 以 59.3% 的通过率居首"]},
+        {"name": "GPT-5.6 Sol", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["GPT-5.6 Sol（43.9%）与 Kimi K3.1 Pro（31.4%）也高于 Hy4"]},
+        {"name": "Kimi K3.1 Pro", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["GPT-5.6 Sol（43.9%）与 Kimi K3.1 Pro（31.4%）也高于 Hy4"]},
+        {"name": "Qwen4-Max", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["Qwen4-Max、DeepSeek V4.1 Flash 与 GLM-5.4 则低于 Hy4"]},
+        {"name": "DeepSeek V4.1 Flash", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["Qwen4-Max、DeepSeek V4.1 Flash 与 GLM-5.4 则低于 Hy4"]},
+        {"name": "GLM-5.4", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["Qwen4-Max、DeepSeek V4.1 Flash 与 GLM-5.4 则低于 Hy4"]}
+      ],
+      "events": [
+        {
+          "type": "benchmark",
+          "label": "腾讯发布 HYM140 评测集并公布 Hy4 解答成绩",
+          "summary": "HYM140 汇集 140 道未解数学开放问题，Hy4 独立给出 52 道被接受解答，多智能体流程 HyProver 再解 13 道，合计 65 道。",
+          "participants": [
+            {"name": "Tencent", "type": "company", "role": "subject"},
+            {"name": "HYM140", "type": "benchmark", "role": "benchmark"},
+            {"name": "Hy4", "type": "model", "role": "object"},
+            {"name": "HyProver", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["HYM140 从研究文献中收集 140 道尚未解决的数学开放问题", "腾讯称 Hy4 产出 52 道被接受解答", "其多智能体流程 HyProver 再解 13 道"]
+        },
+        {
+          "type": "benchmark",
+          "label": "GPT-6 Astra 为 HYM140 解答评分",
+          "summary": "HYM140 的解答由 OpenAI GPT-6 Astra 评分、人类专家复核，而非 Lean 等证明助手形式化验证。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "GPT-6 Astra", "type": "model", "role": "subject"},
+            {"name": "HYM140", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["解答由 OpenAI GPT-6 Astra 评分、人类专家复核"]
+        },
+        {
+          "type": "open_source",
+          "label": "腾讯公开 HYM140 全部 416 次运行记录",
+          "summary": "所有结果与每道题 8 次、共 416 次运行记录（含失败尝试）以 Apache 2.0 许可发布在 Hyra-results 仓库。",
+          "participants": [
+            {"name": "Tencent", "type": "company", "role": "subject"},
+            {"name": "Hy4", "type": "model", "role": "object"}
+          ],
+          "evidence": ["所有结果与每道题 8 次、共 416 次运行记录（含失败尝试）以 Apache 2.0 许可发布在 Hyra-results 仓库"]
+        }
+      ],
+      "relations": [
+        {"source": "Hy4", "target": "Tencent", "type": "developed_by", "weight": 0.9, "evidence": ["腾讯称 Hy4 产出 52 道被接受解答"]},
+        {"source": "Hy4", "target": "HYM140", "type": "evaluated_on", "weight": 0.9, "evidence": ["腾讯称 Hy4 产出 52 道被接受解答"]},
+        {"source": "HyProver", "target": "Tencent", "type": "developed_by", "weight": 0.75, "evidence": ["其多智能体流程 HyProver 再解 13 道"]},
+        {"source": "HyProver", "target": "HYM140", "type": "evaluated_on", "weight": 0.75, "evidence": ["其多智能体流程 HyProver 再解 13 道"]},
+        {"source": "GPT-6.1 Sol", "target": "Hy4", "type": "outperforms", "weight": 0.85, "evidence": ["OpenAI 闭源 GPT-6.1 Sol 以 59.3% 的通过率居首"]},
+        {"source": "GPT-5.6 Sol", "target": "Hy4", "type": "outperforms", "weight": 0.7, "evidence": ["GPT-5.6 Sol（43.9%）与 Kimi K3.1 Pro（31.4%）也高于 Hy4"]},
+        {"source": "Kimi K3.1 Pro", "target": "Hy4", "type": "outperforms", "weight": 0.7, "evidence": ["GPT-5.6 Sol（43.9%）与 Kimi K3.1 Pro（31.4%）也高于 Hy4"]},
+        {"source": "Hy4", "target": "Qwen4-Max", "type": "outperforms", "weight": 0.6, "evidence": ["Qwen4-Max、DeepSeek V4.1 Flash 与 GLM-5.4 则低于 Hy4"]},
+        {"source": "Hy4", "target": "DeepSeek V4.1 Flash", "type": "outperforms", "weight": 0.6, "evidence": ["Qwen4-Max、DeepSeek V4.1 Flash 与 GLM-5.4 则低于 Hy4"]},
+        {"source": "Hy4", "target": "GLM-5.4", "type": "outperforms", "weight": 0.6, "evidence": ["Qwen4-Max、DeepSeek V4.1 Flash 与 GLM-5.4 则低于 Hy4"]}
+      ],
+      "metrics": [
+        {"name": "HYM140 收录数学开放问题数", "value": "140 道"},
+        {"name": "Hy4 独立解答数", "value": "52 道"},
+        {"name": "HyProver 额外解答数", "value": "13 道"},
+        {"name": "GPT-6.1 Sol 按次通过率（居首）", "value": "59.3%"},
+        {"name": "GPT-6.1 Sol 单次成本", "value": "约 1.55 美元"},
+        {"name": "Hy4 按次通过率", "value": "26.4%"},
+        {"name": "Hy4 单次成本", "value": "4.81 美元"},
+        {"name": "GPT-5.6 Sol 通过率", "value": "43.9%"},
+        {"name": "Kimi K3.1 Pro 通过率", "value": "31.4%"},
+        {"name": "每题尝试次数与总运行数", "value": "每题 8 次、共 416 次"}
+      ],
+      "why_it_matters": "腾讯把 416 次含失败的完整运行记录公开，等于把“按次通过率对单次成本”的公平比价权交还市场——闭源 59.3% 对开源 26.4% 的差距第一次有了可复现的原始数据支撑，数学推理的性价比竞争从营销口径转向可审计的基准。"
+    },
+    {
+      "article_id": "2026-12-06-7",
+      "entities": [
+        {"name": "Fewer Guesses, Expensive Guesses: The Practical Impact of Grover's Algorithm on Password Cracking", "type": "paper", "aliases": ["Grover 算法破解密码的实际代价", "arXiv:2612.06234", "Grover 突破论文"], "confidence": 0.9, "evidence": ["新论文为 Grover 算法构建容错量子资源模型"]},
+        {"name": "Grover 算法", "type": "topic", "aliases": ["Grover"], "confidence": 0.95, "evidence": ["Grover 算法将无序搜索复杂度从 O(N) 降到 O(√N)"]},
+        {"name": "都柏林圣三一学院", "type": "organization", "aliases": ["圣三一学院"], "confidence": 0.9, "evidence": ["这篇来自都柏林圣三一学院与爱尔兰芒斯特理工的论文"]},
+        {"name": "爱尔兰芒斯特理工", "type": "organization", "aliases": ["芒斯特理工"], "confidence": 0.9, "evidence": ["这篇来自都柏林圣三一学院与爱尔兰芒斯特理工的论文"]},
+        {"name": "经典 GPU", "type": "hardware", "aliases": ["单张经典 GPU"], "confidence": 0.9, "evidence": ["经典 GPU 的暴力破解时间比全深度 Grover 运行快 8.7×10⁵ 至 5.6×10⁷ 倍"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "论文为 Grover 算法构建容错量子资源模型并量化破解代价",
+          "summary": "论文将每次 Grover 迭代折算为物理量子比特数与攻击耗时，结论是 Grover 攻击最早在搜索空间达到 59.5 比特时才优于单张经典 GPU。",
+          "participants": [
+            {"name": "Fewer Guesses, Expensive Guesses: The Practical Impact of Grover's Algorithm on Password Cracking", "type": "paper", "role": "subject"},
+            {"name": "Grover 算法", "type": "topic", "role": "object"},
+            {"name": "经典 GPU", "type": "hardware", "role": "benchmark"}
+          ],
+          "evidence": ["Grover 攻击最早在均匀搜索空间达到 59.5 比特时才优于单张经典 GPU"]
+        },
+        {
+          "type": "research",
+          "label": "论文指出经典暴力破解在人类口令规模仍快量子攻击数个数量级",
+          "summary": "对 2²⁰ 规模搜索空间，经典 GPU 暴力破解比全深度 Grover 运行快 8.7×10⁵ 至 5.6×10⁷ 倍，非均匀口令分布也不改变经典优势。",
+          "participants": [
+            {"name": "Fewer Guesses, Expensive Guesses: The Practical Impact of Grover's Algorithm on Password Cracking", "type": "paper", "role": "subject"},
+            {"name": "Grover 算法", "type": "topic", "role": "object"},
+            {"name": "经典 GPU", "type": "hardware", "role": "benchmark"}
+          ],
+          "evidence": ["对 2²⁰ 规模的搜索空间，经典 GPU 的暴力破解时间比全深度 Grover 运行快 8.7×10⁵ 至 5.6×10⁷ 倍"]
+        }
+      ],
+      "relations": [
+        {"source": "Fewer Guesses, Expensive Guesses: The Practical Impact of Grover's Algorithm on Password Cracking", "target": "都柏林圣三一学院", "type": "authored_by", "weight": 0.95, "evidence": ["这篇来自都柏林圣三一学院与爱尔兰芒斯特理工的论文"]},
+        {"source": "Fewer Guesses, Expensive Guesses: The Practical Impact of Grover's Algorithm on Password Cracking", "target": "爱尔兰芒斯特理工", "type": "authored_by", "weight": 0.95, "evidence": ["这篇来自都柏林圣三一学院与爱尔兰芒斯特理工的论文"]},
+        {"source": "Grover 算法", "target": "经典 GPU", "type": "compared_with", "weight": 0.75, "evidence": ["Grover 攻击最早在均匀搜索空间达到 59.5 比特时才优于单张经典 GPU"]},
+        {"source": "经典 GPU", "target": "Grover 算法", "type": "outperforms", "weight": 0.7, "evidence": ["对 2²⁰ 规模的搜索空间，经典 GPU 的暴力破解时间比全深度 Grover 运行快 8.7×10⁵ 至 5.6×10⁷ 倍"]}
+      ],
+      "metrics": [
+        {"name": "Grover 攻击超越单张经典 GPU 的搜索空间阈值", "value": "59.5 比特"},
+        {"name": "经典 GPU 暴力破解相对全深度 Grover 运行的加速倍数", "value": "8.7×10⁵ 至 5.6×10⁷ 倍"},
+        {"name": "论文考察的搜索空间规模", "value": "2²⁰"}
+      ],
+      "why_it_matters": "在 NSA 联合警告放大“AI 破解加密”焦虑的同一天，这篇论文把量子威胁钉回物理资源账本：人类口令规模下经典暴力破解仍快近六个数量级，说明监管推动 PQC 迁移的真正动因是“对手囤积密文”而非近期可操作的破解能力。"
+    },
+    {
+      "article_id": "2026-12-06-8",
+      "entities": [
+        {"name": "SiblingAttention", "type": "paper", "aliases": [], "confidence": 0.95, "evidence": ["新论文提出 SiblingAttention 注意力内核"]},
+        {"name": "POD-Attention", "type": "topic", "aliases": [], "confidence": 0.9, "evidence": ["SiblingAttention 相对 POD-Attention 在 prefill-decode 注意力上取得最高 2.07 倍平均加速"]},
+        {"name": "vLLM", "type": "tool", "aliases": [], "confidence": 0.95, "evidence": ["集成进 vLLM 后，端到端服务吞吐最高提升 15.4%"]},
+        {"name": "Hopper GPU", "type": "hardware", "aliases": ["Hopper"], "confidence": 0.9, "evidence": ["在 Hopper GPU 的多种混合批配置下"]},
+        {"name": "Tensor Core", "type": "hardware", "aliases": ["张量核"], "confidence": 0.9, "evidence": ["缓解二者对 Tensor Core 的争用"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "论文提出 SiblingAttention 实现 prefill-decode 注意力并行",
+          "summary": "SiblingAttention 在每个常驻 CTA 内让不同 warp 组专职执行 prefill 或 decode 注意力，把各自主要计算映射到张量与向量单元，消除 Tensor Core 争用。",
+          "participants": [
+            {"name": "SiblingAttention", "type": "paper", "role": "subject"},
+            {"name": "Tensor Core", "type": "hardware", "role": "object"},
+            {"name": "Hopper GPU", "type": "hardware", "role": "object"}
+          ],
+          "evidence": ["SiblingAttention 的思路是在每个常驻 CTA 内让不同 warp 组专职执行 prefill 或 decode 注意力", "缓解二者对 Tensor Core 的争用"]
+        },
+        {
+          "type": "research",
+          "label": "SiblingAttention 集成 vLLM 后吞吐最高提升 15.4%",
+          "summary": "在 Hopper GPU 混合批配置下相对 POD-Attention 取得最高 2.07 倍平均加速，集成 vLLM 后端到端吞吐最高提升 15.4%、TTFT 最高降低 27.7%。",
+          "participants": [
+            {"name": "SiblingAttention", "type": "paper", "role": "subject"},
+            {"name": "vLLM", "type": "tool", "role": "object"},
+            {"name": "POD-Attention", "type": "topic", "role": "competitor"}
+          ],
+          "evidence": ["集成进 vLLM 后，端到端服务吞吐最高提升 15.4%", "SiblingAttention 相对 POD-Attention 在 prefill-decode 注意力上取得最高 2.07 倍平均加速"]
+        }
+      ],
+      "relations": [
+        {"source": "SiblingAttention", "target": "Hopper GPU", "type": "uses", "weight": 0.8, "evidence": ["在 Hopper GPU 的多种混合批配置下"]},
+        {"source": "SiblingAttention", "target": "POD-Attention", "type": "outperforms", "weight": 0.9, "evidence": ["SiblingAttention 相对 POD-Attention 在 prefill-decode 注意力上取得最高 2.07 倍平均加速"]},
+        {"source": "vLLM", "target": "SiblingAttention", "type": "integrates", "weight": 0.9, "evidence": ["集成进 vLLM 后，端到端服务吞吐最高提升 15.4%"]}
+      ],
+      "metrics": [
+        {"name": "相对 POD-Attention 的平均加速", "value": "最高 2.07 倍"},
+        {"name": "集成 vLLM 后的端到端吞吐提升", "value": "最高 15.4%"},
+        {"name": "P95 首 token 时延（TTFT）降低", "value": "最高 27.7%"}
+      ],
+      "why_it_matters": "prefill 与 decode 在同一张卡上共驻是混合推理的常态瓶颈，SiblingAttention 用 SM 内部的 warp 分工把“换卡升级”变成“同卡压榨”，对按 token 计价的推理厂商意味着同样的硬件资本开支能直接换成更低的 TTFT 与更高吞吐。"
+    },
+    {
+      "article_id": "2026-12-06-9",
+      "entities": [
+        {"name": "FireAnt", "type": "paper", "aliases": [], "confidence": 0.95, "evidence": ["新论文提出 FireAnt"]},
+        {"name": "FastAPI", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["目标应用被模拟为轻量 FastAPI 服务器"]},
+        {"name": "Portable Action Layer", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["Portable Action Layer 负责抹平模拟环境与真实端侧环境的接口差异"]},
+        {"name": "MobileWorld", "type": "benchmark", "aliases": [], "confidence": 0.9, "evidence": ["在成功率对效率的曲线上同时 Pareto 支配 GUI 基线与前沿通用模型（MobileWorld、MobileGym++ 两个基准）"]},
+        {"name": "MobileGym++", "type": "benchmark", "aliases": [], "confidence": 0.9, "evidence": ["在成功率对效率的曲线上同时 Pareto 支配 GUI 基线与前沿通用模型（MobileWorld、MobileGym++ 两个基准）"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "论文提出 API-first 手机操控智能体框架 FireAnt",
+          "summary": "FireAnt 把目标应用模拟为轻量 FastAPI 服务器，智能体基于结构化 API 规划与行动，Portable Action Layer 抹平模拟环境与真实端侧环境的接口差异。",
+          "participants": [
+            {"name": "FireAnt", "type": "paper", "role": "subject"},
+            {"name": "FastAPI", "type": "tool", "role": "object"},
+            {"name": "Portable Action Layer", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["目标应用被模拟为轻量 FastAPI 服务器", "Portable Action Layer 负责抹平模拟环境与真实端侧环境的接口差异"]
+        },
+        {
+          "type": "benchmark",
+          "label": "FireAnt 在 MobileWorld 与 MobileGym++ 上超越 GUI 基线",
+          "summary": "训练后策略在成功率对效率的曲线上同时 Pareto 支配 GUI 基线与前沿通用模型，并能在端侧内存与延迟约束下真实操控手机应用。",
+          "participants": [
+            {"name": "FireAnt", "type": "paper", "role": "subject"},
+            {"name": "MobileWorld", "type": "benchmark", "role": "benchmark"},
+            {"name": "MobileGym++", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["在成功率对效率的曲线上同时 Pareto 支配 GUI 基线与前沿通用模型（MobileWorld、MobileGym++ 两个基准）"]
+        }
+      ],
+      "relations": [
+        {"source": "FireAnt", "target": "MobileWorld", "type": "evaluated_on", "weight": 0.85, "evidence": ["在成功率对效率的曲线上同时 Pareto 支配 GUI 基线与前沿通用模型（MobileWorld、MobileGym++ 两个基准）"]},
+        {"source": "FireAnt", "target": "MobileGym++", "type": "evaluated_on", "weight": 0.85, "evidence": ["在成功率对效率的曲线上同时 Pareto 支配 GUI 基线与前沿通用模型（MobileWorld、MobileGym++ 两个基准）"]},
+        {"source": "FireAnt", "target": "FastAPI", "type": "uses", "weight": 0.8, "evidence": ["目标应用被模拟为轻量 FastAPI 服务器"]},
+        {"source": "FireAnt", "target": "Portable Action Layer", "type": "uses", "weight": 0.75, "evidence": ["Portable Action Layer 负责抹平模拟环境与真实端侧环境的接口差异"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "FireAnt 把端侧智能体的效率从“模型参数问题”改写为“环境抽象问题”——一旦 API-first 范式成立，决定端侧智能体上限的不再是端侧能跑多大的模型，而是有多少应用愿意暴露结构化接口，这会反过来重塑手机厂商与智能体平台之间的开放协议谈判。"
+    },
+    {
+      "article_id": "2026-12-06-10",
+      "entities": [
+        {"name": "Amazon", "type": "company", "aliases": [], "confidence": 0.97, "evidence": ["Chronos-3 是 Amazon 时间序列基础模型（TSFM）的下一代版本"]},
+        {"name": "Chronos-3", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["Chronos-3 是 Amazon 时间序列基础模型（TSFM）的下一代版本"]},
+        {"name": "Chronos-2", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["最小的 Chronos-3 (Tiny) 在评测中即优于上一代旗舰 Chronos-2"]},
+        {"name": "Hugging Face", "type": "company", "aliases": ["HuggingFace", "HF"], "confidence": 0.95, "evidence": ["权重与推理代码以开源方式发布在 Hugging Face"]},
+        {"name": "fev-bench", "type": "benchmark", "aliases": [], "confidence": 0.9, "evidence": ["Chronos-3 (Large) 在 fev-bench、GIFT-Eval 与 TIME 三个基准上排名第一"]},
+        {"name": "GIFT-Eval", "type": "benchmark", "aliases": [], "confidence": 0.9, "evidence": ["Chronos-3 (Large) 在 fev-bench、GIFT-Eval 与 TIME 三个基准上排名第一"]},
+        {"name": "TIME", "type": "benchmark", "aliases": [], "confidence": 0.9, "evidence": ["Chronos-3 (Large) 在 fev-bench、GIFT-Eval 与 TIME 三个基准上排名第一"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Amazon 发布时间序列基础模型 Chronos-3",
+          "summary": "Chronos-3 首次支持用自然语言“预测引导”补充数值协变量，按规模分 Tiny、Mini、Small、Base、Large 五档，最小 Tiny 版即优于上一代旗舰 Chronos-2。",
+          "participants": [
+            {"name": "Amazon", "type": "company", "role": "subject"},
+            {"name": "Chronos-3", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Chronos-3 是 Amazon 时间序列基础模型（TSFM）的下一代版本"]
+        },
+        {
+          "type": "open_source",
+          "label": "Chronos-3 权重与推理代码在 Hugging Face 开源发布",
+          "summary": "Chronos-3 的权重与推理代码以开源方式发布在 Hugging Face，延续可下载、可自托管的路线。",
+          "participants": [
+            {"name": "Amazon", "type": "company", "role": "subject"},
+            {"name": "Chronos-3", "type": "model", "role": "object"},
+            {"name": "Hugging Face", "type": "company", "role": "object"}
+          ],
+          "evidence": ["权重与推理代码以开源方式发布在 Hugging Face"]
+        }
+      ],
+      "relations": [
+        {"source": "Chronos-3", "target": "Amazon", "type": "developed_by", "weight": 0.95, "evidence": ["Chronos-3 是 Amazon 时间序列基础模型（TSFM）的下一代版本"]},
+        {"source": "Chronos-3", "target": "Chronos-2", "type": "outperforms", "weight": 0.85, "evidence": ["最小的 Chronos-3 (Tiny) 在评测中即优于上一代旗舰 Chronos-2"]},
+        {"source": "Chronos-3", "target": "fev-bench", "type": "evaluated_on", "weight": 0.8, "evidence": ["Chronos-3 (Large) 在 fev-bench、GIFT-Eval 与 TIME 三个基准上排名第一"]},
+        {"source": "Chronos-3", "target": "GIFT-Eval", "type": "evaluated_on", "weight": 0.8, "evidence": ["Chronos-3 (Large) 在 fev-bench、GIFT-Eval 与 TIME 三个基准上排名第一"]},
+        {"source": "Chronos-3", "target": "TIME", "type": "evaluated_on", "weight": 0.8, "evidence": ["Chronos-3 (Large) 在 fev-bench、GIFT-Eval 与 TIME 三个基准上排名第一"]}
+      ],
+      "metrics": [
+        {"name": "Chronos-3 尺寸档位数", "value": "五档（Tiny、Mini、Small、Base、Large）"},
+        {"name": "Chronos-3 Base 版比 Chronos-2 更准的任务占比", "value": "90%"}
+      ],
+      "why_it_matters": "把自然语言上下文（节假日、促销、政策）接进时序预测，是把“领域先验”从特征工程搬进基础模型层——预测工作流的门槛从“会做特征”降到“会说话”，这会直接挤压专有预测建模公司的护城河。"
+    },
+    {
+      "article_id": "2026-12-06-11",
+      "entities": [
+        {"name": "Alibaba", "type": "company", "aliases": ["阿里巴巴", "阿里"], "confidence": 0.97, "evidence": ["阿里 Qwen4-35B-A3B 以 80.2% 总分与 Claude Sonnet 5.5 并列"]},
+        {"name": "Qwen4-35B-A3B", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["阿里 Qwen4-35B-A3B 以 80.2% 总分与 Claude Sonnet 5.5 并列"]},
+        {"name": "DualEntry", "type": "benchmark", "aliases": [], "confidence": 0.95, "evidence": ["DualEntry 是面向会计记账场景的 AI 基准（31 款模型）"]},
+        {"name": "Claude Sonnet 5.5", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["以 80.2% 总分追平 Anthropic 的 Claude Sonnet 5.5 与 Mistral Large 4"]},
+        {"name": "Mistral Large 4", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["以 80.2% 总分追平 Anthropic 的 Claude Sonnet 5.5 与 Mistral Large 4"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.97, "evidence": ["以 80.2% 总分追平 Anthropic 的 Claude Sonnet 5.5 与 Mistral Large 4"]}
+      ],
+      "events": [
+        {
+          "type": "benchmark",
+          "label": "Qwen4-35B-A3B 登顶 DualEntry 性价比榜并与闭源前沿同分",
+          "summary": "Qwen4-35B-A3B 以 80.2% 总分追平 Claude Sonnet 5.5 与 Mistral Large 4，单任务成本 0.0013 美元为 31 款被测模型中最低，约相当于 Sonnet 5.5 的 1/167。",
+          "participants": [
+            {"name": "Alibaba", "type": "company", "role": "subject"},
+            {"name": "Qwen4-35B-A3B", "type": "model", "role": "subject"},
+            {"name": "DualEntry", "type": "benchmark", "role": "benchmark"},
+            {"name": "Claude Sonnet 5.5", "type": "model", "role": "competitor"},
+            {"name": "Mistral Large 4", "type": "model", "role": "competitor"}
+          ],
+          "evidence": ["DualEntry 会计 AI 基准最新结果：阿里 Qwen4-35B-A3B 以 80.2% 总分与 Claude Sonnet 5.5 并列"]
+        },
+        {
+          "type": "open_source",
+          "label": "Qwen4-35B-A3B 以 Apache 2.0 许可开源",
+          "summary": "12 月 4 日以 Apache 2.0 开源的 Qwen4-35B-A3B 总参数 35B、每 token 仅激活约 30 亿参数，是成本优势的来源。",
+          "participants": [
+            {"name": "Alibaba", "type": "company", "role": "subject"},
+            {"name": "Qwen4-35B-A3B", "type": "model", "role": "object"}
+          ],
+          "evidence": ["12 月 4 日以 Apache 2.0 开源的 Qwen4-35B-A3B"]
+        }
+      ],
+      "relations": [
+        {"source": "Qwen4-35B-A3B", "target": "Alibaba", "type": "developed_by", "weight": 0.9, "evidence": ["阿里 Qwen4-35B-A3B 以 80.2% 总分与 Claude Sonnet 5.5 并列"]},
+        {"source": "Qwen4-35B-A3B", "target": "DualEntry", "type": "evaluated_on", "weight": 0.95, "evidence": ["阿里 Qwen4-35B-A3B 以 80.2% 总分与 Claude Sonnet 5.5 并列"]},
+        {"source": "Qwen4-35B-A3B", "target": "Claude Sonnet 5.5", "type": "compared_with", "weight": 0.8, "evidence": ["以 80.2% 总分追平 Anthropic 的 Claude Sonnet 5.5 与 Mistral Large 4"]},
+        {"source": "Qwen4-35B-A3B", "target": "Mistral Large 4", "type": "compared_with", "weight": 0.8, "evidence": ["以 80.2% 总分追平 Anthropic 的 Claude Sonnet 5.5 与 Mistral Large 4"]},
+        {"source": "Claude Sonnet 5.5", "target": "Anthropic", "type": "developed_by", "weight": 0.8, "evidence": ["Anthropic 的 Claude Sonnet 5.5"]}
+      ],
+      "metrics": [
+        {"name": "DualEntry 总分（并列）", "value": "80.2%"},
+        {"name": "Qwen4-35B-A3B 单任务成本（31 款中最低）", "value": "0.0013 美元"},
+        {"name": "Qwen4-35B-A3B 完整跑一轮成本", "value": "0.39 美元"},
+        {"name": "Claude Sonnet 5.5 单任务成本", "value": "0.217 美元"},
+        {"name": "Sonnet 5.5 相对 Qwen 的成本倍数", "value": "约贵 167 倍"},
+        {"name": "Mistral Large 4 相对成本倍数", "value": "约贵 32 倍"},
+        {"name": "Mistral Large 4 单任务耗时", "value": "116.7 秒"},
+        {"name": "Qwen4-35B-A3B 单任务耗时", "value": "13.0 秒"},
+        {"name": "DualEntry 被测模型数", "value": "31 款"},
+        {"name": "Qwen4-35B-A3B 总参数量", "value": "35B"},
+        {"name": "Qwen4-35B-A3B 每 token 激活参数量", "value": "约 30 亿"}
+      ],
+      "why_it_matters": "激活 3B 的开源模型在垂直任务上追平闭源前沿、成本打到 1/167，说明会计这类结构化的窄任务对“推理深度”并不敏感——闭源厂商按精度定价的商业模式正在被“够好够便宜”的开源小模型从成本和延迟两侧同时抽走地基。"
+    },
+    {
+      "article_id": "2026-12-06-12",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.97, "evidence": ["OpenAI 将其嵌入式评估的“全部范围”解释为“一个模型训练的一部分”"]},
+        {"name": "Apollo Research", "type": "organization", "aliases": ["Apollo"], "confidence": 0.95, "evidence": ["独立安全评估机构 Apollo Research 研究主管 Alex Meinke 公开称"]},
+        {"name": "Alex Meinke", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["独立安全评估机构 Apollo Research 研究主管 Alex Meinke 公开称"]},
+        {"name": "Mark Chen", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["OpenAI 研究负责人 Mark Chen 回应称"]},
+        {"name": "Nightingale", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["非营利安全组织 Nightingale 在备忘录中表示"]},
+        {"name": "METR", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["METR、Goodfire 与 Transluce 也已派驻评估员"]},
+        {"name": "Goodfire", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["METR、Goodfire 与 Transluce 也已派驻评估员"]},
+        {"name": "Transluce", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["METR、Goodfire 与 Transluce 也已派驻评估员"]},
+        {"name": "Sam Altman", "type": "person", "aliases": ["奥特曼"], "confidence": 0.95, "evidence": ["公告本身也未兑现 Altman 承诺的“员工级访问”"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "OpenAI 被指将 Apollo 评估范围收窄为一个模型训练的一部分",
+          "summary": "Meinke 称 OpenAI 把嵌入式评估的“全部范围”解释为“一个模型训练的一部分”，令评估无法得出可信结论。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Apollo Research", "type": "organization", "role": "object"},
+            {"name": "Alex Meinke", "type": "person", "role": "subject"}
+          ],
+          "evidence": ["Meinke 12 月 4 日在社交媒体上表示，OpenAI 把评估范围解释为“一个模型训练的一部分”"]
+        },
+        {
+          "type": "security",
+          "label": "Mark Chen 反驳称评估范围之争是对初始授权范围的误读",
+          "summary": "Chen 称这是对拟给 Apollo 的初始访问权限的误读，确认评估对象是迄今最高算力的 RL 训练，Apollo 可访问检查点采样与全部训练记录并可申请更多权限。",
+          "participants": [
+            {"name": "Mark Chen", "type": "person", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "object"},
+            {"name": "Apollo Research", "type": "organization", "role": "object"}
+          ],
+          "evidence": ["OpenAI 研究负责人 Mark Chen 回应称这是“对拟给 Apollo 的初始访问权限的误读”"]
+        },
+        {
+          "type": "policy",
+          "label": "Nightingale 备忘录质疑评估员权限少于公告承诺",
+          "summary": "Nightingale 认为评估权限比 OpenAI 公告承诺的更少，公告也未兑现 Altman 承诺的员工级访问，评估员很可能只能报告无法得出结论。",
+          "participants": [
+            {"name": "Nightingale", "type": "organization", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "object"},
+            {"name": "Sam Altman", "type": "person", "role": "subject"}
+          ],
+          "evidence": ["非营利安全组织 Nightingale 在备忘录中表示", "这比 OpenAI 公告承诺的更少", "公告本身也未兑现 Altman 承诺的“员工级访问”"]
+        },
+        {
+          "type": "security",
+          "label": "METR、Goodfire 与 Transluce 也已派驻 OpenAI 评估员",
+          "summary": "除 Apollo 外，METR、Goodfire 与 Transluce 也已派驻评估员，Transluce 明确其试点不可与员工级访问相提并论。",
+          "participants": [
+            {"name": "METR", "type": "organization", "role": "subject"},
+            {"name": "Goodfire", "type": "organization", "role": "subject"},
+            {"name": "Transluce", "type": "organization", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "object"}
+          ],
+          "evidence": ["METR、Goodfire 与 Transluce 也已派驻评估员"]
+        }
+      ],
+      "relations": [
+        {"source": "OpenAI", "target": "Apollo Research", "type": "restricts", "weight": 0.85, "evidence": ["OpenAI 将其嵌入式评估的“全部范围”解释为“一个模型训练的一部分”"]},
+        {"source": "Alex Meinke", "target": "Apollo Research", "type": "affiliated_with", "weight": 0.95, "evidence": ["独立安全评估机构 Apollo Research 研究主管 Alex Meinke 公开称"]},
+        {"source": "Mark Chen", "target": "OpenAI", "type": "affiliated_with", "weight": 0.9, "evidence": ["OpenAI 研究负责人 Mark Chen 回应称"]},
+        {"source": "Sam Altman", "target": "OpenAI", "type": "affiliated_with", "weight": 0.7, "evidence": ["公告本身也未兑现 Altman 承诺的“员工级访问”"]}
+      ],
+      "metrics": [
+        {"name": "Apollo 派驻评估员人数", "value": "6 名"},
+        {"name": "Apollo 评估周期", "value": "为期 4 个月"}
+      ],
+      "why_it_matters": "OpenAI 把“独立评估”解释成“一个模型训练的一部分”，等于把第三方评估从公司治理工具变成可伸缩的范围条款——若连被钦点的评估员都被权限边界困住，行业自律的论据就塌了一半，立法者的外部监督诉求只会更强。"
+    }
+  ]
+}

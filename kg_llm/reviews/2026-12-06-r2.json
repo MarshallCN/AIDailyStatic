@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-06",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 80,
+  "summary": "实体、数字与方向大多与原文一致，跨文章用 OpenAI/Anthropic/Google/NSA 连通良好。主要问题是 2026-12-06-0 把 NSA 的\"拟议框架+自愿暂停\"抽成了现行监管关系（regulates），证据也不支撑该类型；另有文章 2 关系贫乏、文章 8 的 Tensor Core 关系类型用错等中等问题。",
+  "findings": [
+    {
+      "article_id": "2026-12-06-0",
+      "severity": "high",
+      "problem": "三条关系 \"NSA --regulates--> OpenAI/Anthropic/Google\"（weight 0.9）实际走样：原文只说 NSA 拟议框架要要求许可/禁令/首发审查权，且 Google、OpenAI、Anthropic 是\"已应 NSA 要求暂停\"——这是自愿配合与拟议动向，并不存在现行强制监管关系，regulates（现行监管）把推测写成了事实。更该注意的是证据错配：\"NSA --regulates--> Anthropic\" 的证据是\"Anthropic 自 10 月起处于待命状态\"，\"NSA --regulates--> Google\" 的证据是\"Google 自 11 月起基本停摆\"——这些是时间线事实，支撑的是\"已暂停\"状态，不是监管关系，属于\"证据存在但支撑另一回事\"。",
+      "fix": "把三条 regulates 改为表达\"拟议限制/要求暂停\"的类型（如 restricts 或 NSA --directs_to_pause-->），并把证据换成拟议框架原文（\"要求参与敏感密码学工作的 AI 行业人员持有安全许可\"\"授权 NSA 先于任何人审阅重大发现\"）；\"自 10 月起待命/自 11 月起停摆\"只能留在 metrics，不能充当监管关系证据。"
+    },
+    {
+      "article_id": "2026-12-06-2",
+      "severity": "medium",
+      "problem": "整篇只抽了 1 条关系（Claude --developed_by--> Anthropic），但原文有明确的可连边主体：Anthropic 与 Nasdaq/Nasdaq 100（纳入指数）、JPMorgan（估算被动买盘）、Baird（开始覆盖给出评级与目标价）。图谱因此无法表达该文的核心——指数纳入带来的被动资金与机构评级。",
+      "fix": "补充关系：Anthropic --listed_in--> Nasdaq 100（证据\"纳斯达克确认 Anthropic 将于 12 月 21 日纳入纳斯达克 100\"）；Baird --evaluates--> Anthropic（证据\"Baird 上周开始覆盖该股，给予跑赢评级与 125 美元目标价\"）；JPMorgan --assesses-->/估算介入 Anthropic（证据\"JPMorgan 估算指数纳入将带来约 127 亿美元被动买盘\"）。"
+    },
+    {
+      "article_id": "2026-12-06-8",
+      "severity": "medium",
+      "problem": "关系 \"SiblingAttention --uses--> Tensor Core\" 类型用错：Tensor Core 是被缓解争用的硬件资源，不是 SiblingAttention 使用的\"组件\"；证据文本\"把 prefill 与 decode 注意力分别映射到张量核与向量核执行\"描述的是 GPU 单元分工，不构成 uses 关系。",
+      "fix": "删除 SiblingAttention --uses--> Tensor Core 这条关系，或用更精确的类型表达对 Tensor Core 争用的缓解（如 Tensor Core 作为被优化对象），并调整证据到原文\"缓解二者对 Tensor Core 的争用\"，避免把被争用资源写成被使用组件。"
+    },
+    {
+      "article_id": "2026-12-06-7",
+      "severity": "medium",
+      "problem": "paper 实体规范名\"Grover 算法破解密码的实际代价\"不是规范的论文/实体名，而是一句事实描述，既不像论文标题也不带 arXiv 号，会阻碍图谱跨文章连通与检索；same 类问题在 8/9 也用通用名（SiblingAttention、FireAnt）但至少是干净的名字。",
+      "fix": "把该 paper 实体规范名改为论文的统一标识（如 po\"The Real Cost of Grover...\" 或 arXiv:2612.06234），把\"破解密码的实际代价\"等描述放进 aliases，让实体名可独立检索而非一句断言。"
+    }
+  ],
+  "lessons": [
+    "关系证据必须直接支撑该关系的类型与方向：时间线/背景事实（如\"自X月起待命\"）只能进 metrics，不能充当监管、合作或评价关系的证据，证据换了主题就改关系类型或删边。",
+    "原文只写拟议/要求（\"拟限制\"\"应X要求暂停\"\"自愿配合\"）时，不得抽成现行强制监管关系（regulates），改用表达拟议或请求的类型，避免把推测写进图谱。",
+    "审计器报疑似重复实体时要先核对版本或数据是否真正同一：不同型号（GPT-6.1 vs GPT-5.6、Chronos-3 vs Chronos-2）是不同实体，不要合并；只有确指同一主体才合并并将变体进 aliases。"
+  ]
+}
