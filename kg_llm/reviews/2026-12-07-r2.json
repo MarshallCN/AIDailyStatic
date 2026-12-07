@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-07",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 77,
+  "summary": "第 2 轮已修复 r1 指出的大多数问题（MCP --developed_by--> Anthropic 方向、FAR subsidiary_of、targets 关系滥用、八号 Gemini Robotics ER 2 released_by 均已改正），但仍有多处证据与关系类型不匹配（12 号 supplies、2 号 outperforms 引成本证据），并列列举被生成 compared_with，规范名 NVIDIA/Nvidia 不一致，以及核心合并故事的两主体在关系层断开。仍需再修订一轮。",
+  "findings": [
+    {
+      "article_id": "2026-12-07-12",
+      "severity": "medium",
+      "problem": "关系 Nvidia --supplies--> CoreWeave 与 Nvidia --supplies--> Nebius 证据不匹配。所引证据是「长期依赖 Nvidia 与大型科技公司的背书与融资安排」，只支持背书与融资依赖的语义，不支撑 Nvidia 向这些厂商供货 GPU；supplies 会让读者误以为是供货关系。",
+      "fix": "删除这两条 supplies 关系，改用能反映背书/融资依赖的语义（如 backed_by 方向即 CoreWeave --backed_by--> Nvidia），或省略；不要把背书说成供货。"
+    },
+    {
+      "article_id": "2026-12-07-12",
+      "severity": "medium",
+      "problem": "关系 CoreWeave --compared_with--> Nebius 的证据只是「把 CoreWeave、Nebius 等……下调约 40%」，这是并列列举的共同出现，原文没有任何对两者做比较的语义，属于无意义关系。",
+      "fix": "删除这条 compared_with 关系；该文核心是一个事件（分析师下调预测），不应对并列对象强行生成比较边。"
+    },
+    {
+      "article_id": "2026-12-07-2",
+      "severity": "medium",
+      "problem": "关系 Copilot Fusion --outperforms--> Fable 5.2 的证据是「成本较 Fable 5.2 低 88%」，这条证据支撑的是成本优势而非榜单能力。outperforms 应该由能力领先（Terminal-Bench 领先 Opus 5.5 与 Fable 5.2 共 5.4 个百分点）支撑，否则断言与证据走样。",
+      "fix": "把这条关系的证据改为 Terminal-Bench 4.1 领先 5.4 个百分点；若想表达成本优势，改用反映「成本更低」的关系或单独用指标，不要把成本证据挂在 outperforms 上。"
+    },
+    {
+      "article_id": "2026-12-07-6",
+      "severity": "medium",
+      "problem": "规范名不一致：本篇实体规范名为「NVIDIA」，而 0/1/5/9/12 号统一用「Nvidia」。虽然 aliases 收录了 Nvidia，跨文章合并依赖别名匹配兜底，一旦别名归一逻辑不覆盖大小写变体，同一公司在图谱上会分裂成两个实体，破坏连通性。",
+      "fix": "全篇规范名统一为「Nvidia」，把「NVIDIA」「英伟达」作为别名；不要在不同文章里把同一主体的规范名写成不同拼写。"
+    },
+    {
+      "article_id": "2026-12-07-1",
+      "severity": "medium",
+      "problem": "特斯拉与 SpaceX 的合并谈判破裂是本篇核心事件（分别跌 10.4%、2.9%），但在 relations 层没有任何一条边连接这两个主体，只有事件；两核心角色在关系层断开，图谱读不出二者的关联。",
+      "fix": "补一条反映合并谈判/意向的关系边连接 特斯拉 与 SpaceX（如 negotiates_with 或 talks，表达潜在合并谈判），确保核心故事的主体在关系层连通。"
+    },
+    {
+      "article_id": "2026-12-07-15",
+      "severity": "medium",
+      "problem": "本篇唯一关系 Anthropic --uses--> Bloomsbury 的证据是诉讼语境「针对 Anthropic 未经授权使用其书籍训练 AI」，uses 会让读者误以为是正常合法使用，且全文没有任何反映和解赔偿的关系，关系层贫乏（审计也标出这篇仅 1 条关系）。",
+      "fix": "改用能反映未经授权训练语境的语义（如 Anthropic 使用了 Bloomsbury 书籍内容但属侵权），或补一条反映和解赔偿的关系（如 Anthropic --settles_with--> Bloomsbury，指向 15 亿美元和解与首笔 720 万英镑付款）；确保关系与证据语义一致，而非泛化到正常 uses。"
+    }
+  ],
+  "lessons": [
+    "同一主体在不同文章中必须使用统一的规范名（如 NVIDIA 统一为 Nvidia），并把大小写变体收进 aliases；不要靠别名匹配兜底跨文章合并。",
+    "证据只支持背书、融资或成本时，不要生成 supplies、outperforms 这类能力/供货关系——关系的类型必须由证据的实际含义决定。",
+    "对被并列列举的主体（如「A、B 等……下调」）不要生成 compared_with；仅在原文有明确对比语义时才建比较边。"
+  ]
+}

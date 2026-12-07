@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-07",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 74,
+  "summary": "抽取整体完整、指标覆盖充足，但存在两处高严重度问题：0 号的关系 Anthropic --developed_by--> MCP 方向反了（MCP 是 Anthropic 开发的，应为 object--developed_by-->subject）；15 号的 Anthropic --licenses_to--> Bloomsbury 类型错（原文是版权诉讼和解赔偿，不是授权许可）。此外 targets、compared_with 被当作兜底关系滥用（政府机构预警归因、调查统计都被标成 targets），Amazon FAR 团队被当成独立公司加了 subsidiary_of 关系。",
+  "findings": [
+    {
+      "article_id": "2026-12-07-0",
+      "severity": "high",
+      "problem": "关系 Anthropic --developed_by--> MCP 方向反了（主体错位）。原文说 MCP 是 Anthropic 的 Model Context Protocol，即 MCP 由 Anthropic 开发；按 developed_by 语义读成 Anthropic 由 MCP 开发，与事实相反。同一模式在 2 号里是正确的写法（Claude Code --developed_by--> Anthropic），此处不一致。",
+      "fix": "改为 MCP --developed_by--> Anthropic（source 是被开发对象 MCP，target 是开发者 Anthropic）。"
+    },
+    {
+      "article_id": "2026-12-07-15",
+      "severity": "high",
+      "problem": "关系 Anthropic --licenses_to--> Bloomsbury 类型用错。原文是 Anthropic 因盗用图书训练 AI 被诉达成的 15 亿美元集体和解，Bloomsbury 收到首笔赔偿款，属版权侵权和解赔偿，不是任何授权或许可协议，也不存在 Anthropic 向 Bloomsbury 授予许可的方向。同篇另一条 Anthropic --uses--> Bloomsbury 的证据（未经授权使用书籍）会让读者误以为是合法使用。",
+      "fix": "删除 Anthropic --licenses_to--> Bloomsbury；uses 若保留需标明未经授权语境（或改用结算与和解语义），不要把盗用后和解表述成许可或正常使用。"
+    },
+    {
+      "article_id": "2026-12-07-9",
+      "severity": "medium",
+      "problem": "多个 targets 关系用错：Microsoft --targets--> Storm-0940、CISA --targets--> ARTEX、FBI --targets--> ARTEX。所引证据分别只支持微软对 Storm-0940 做归因或跟踪、CISA 将该工具归类点名、FBI 发布预警，均不是攻击或打击对象；targets 会读成这些机构在攻击相应主体的反事实。",
+      "fix": "删除或改为更准确的关系：微软对 Storm-0940 是归因与观测，CISA/FBI 是对 ARTEX 点名与预警；归因与预警场景若无合适关系类型应省略，不要在归因预警场景滥用 targets。"
+    },
+    {
+      "article_id": "2026-12-07-11",
+      "severity": "medium",
+      "problem": "关系 Pew Research Center --targets--> ChatGPT 与 Pew --targets--> Gemini 用错。Pew 是对美国成年人做问卷调查、观测聊天机器人作为新闻渠道的使用情况，并非针对或瞄准 ChatGPT。",
+      "fix": "改为 Pew 调查观测用户的语义，或直接删除这两条错位关系；ChatGPT 与 Gemini 之间可保留 ChatGPT --compared_with--> Gemini（二者作为新闻渠道被并列统计）。"
+    },
+    {
+      "article_id": "2026-12-07-7",
+      "severity": "medium",
+      "problem": "实体 Amazon Frontier AI & Robotics 被标成 company，并加了 Amazon Frontier AI & Robotics --subsidiary_of--> Amazon 关系。原文只说它是 Amazon 内部一个团队（FAR 团队），没有任何独立法律主体的依据；subsidiary_of 隐含独立公司结构，属实体类型错配。",
+      "fix": "把该实体类型改为 organization 或 team，删除 --subsidiary_of--> Amazon 这一无依据关系；FAR-1 的归属直接用 FAR-1 --developed_by--> Amazon，不要标 subsidiary。"
+    },
+    {
+      "article_id": "2026-12-07-8",
+      "severity": "medium",
+      "problem": "关系 Gemini Robotics ER 2 --released_by--> Google 的证据与断言不匹配：所引证据「TTS 与 Gemini Robotics ER 2 也一并上调」只说明该产品被上调价格，并不支持「由 Google 发布」这一行为。",
+      "fix": "删除这条 released_by 关系（或改为反映价格上涨的语义）；如确需体现隶属，应引用能支撑发布或开发事实的证据。"
+    },
+    {
+      "article_id": "2026-12-07-1",
+      "severity": "medium",
+      "problem": "关系 特斯拉 --compared_with--> SpaceX 用错类型。原文讲的是两者潜在合并的商业条款（含估值）谈判破裂导致双双下跌，不是对两者做比较；compared_with 不成立，也没有比较语义。",
+      "fix": "删除这条 compared_with 关系；两家公司的实质关联是合并谈判破裂，若无对应关系类型应省略，不应退化为 compared_with 兜底。"
+    }
+  ],
+  "lessons": [
+    "developed_by 的方向必须是 被开发对象 --developed_by--> 开发者；当表述为 X 的 Y（如 Anthropic 的 MCP）时，X 是开发者应放在 target，勿把公司当成被开发者。",
+    "版权诉讼的和解或赔偿支付不是授权许可：出现盗用训练数据被诉和解或赔偿时，不要用 licenses_to 或正常 uses 表述，应选用结算语义或在不合适时省略，避免把盗用后和解误标成许可。",
+    "政府与安全机构对攻击工具或威胁组织的预警、归因、点名，以及民调机构的调查观测，都不是 targets；仅在证据明确表示发起攻击或防御打击时才用 targets，否则省略或改用更准确的关系。"
+  ]
+}

@@ -1,0 +1,912 @@
+{
+  "date": "2026-12-07",
+  "articles": [
+    {
+      "article_id": "2026-12-07-0",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.97, "evidence": ["OpenAI、Nvidia、微软与 Notion 周一联合发起"]},
+        {"name": "Nvidia", "type": "company", "aliases": ["英伟达"], "confidence": 0.97, "evidence": ["OpenAI、Nvidia、微软与 Notion 周一联合发起"]},
+        {"name": "Microsoft", "type": "company", "aliases": ["微软"], "confidence": 0.97, "evidence": ["OpenAI、Nvidia、微软与 Notion 周一联合发起"]},
+        {"name": "Notion", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["OpenAI、Nvidia、微软与 Notion 周一联合发起"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.97, "evidence": ["Anthropic 的 Model Context Protocol（MCP）"]},
+        {"name": "MCP", "type": "tool", "aliases": ["Model Context Protocol"], "confidence": 0.9, "evidence": ["Anthropic 的 Model Context Protocol（MCP）"]},
+        {"name": "AGENTS.md", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["采用并扩展 MCP、AGENTS.md 等既有标准"]}
+      ],
+      "events": [
+        {
+          "type": "partnership",
+          "label": "OpenAI、Nvidia、微软与 Notion 联合发起 Interoperable Context 倡议",
+          "summary": "四家公司发布公开信，承诺采用既定标准并在缺口处共同开发新标准，让不同平台上的 AI 智能体可以共享技能、插件与指令。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Nvidia", "type": "company", "role": "partner"},
+            {"name": "Microsoft", "type": "company", "role": "partner"},
+            {"name": "Notion", "type": "company", "role": "partner"},
+            {"name": "MCP", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["OpenAI、Nvidia、微软与 Notion 周一联合发起“Interoperable Context”倡议", "承诺“采用并扩展支持可互操作上下文的标准"]
+        },
+        {
+          "type": "trend",
+          "label": "智能体生态从“各自孤岛”走向跨平台互通",
+          "summary": "联盟承认 Anthropic 的 MCP、AGENTS.md 等既有互通努力，但称这些“只是开始”，MCP 之外正在形成更大范围的行业标准博弈。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "MCP", "type": "tool", "role": "object"},
+            {"name": "AGENTS.md", "type": "tool", "role": "object"},
+            {"name": "OpenAI", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["承认既有的互通努力——Anthropic 的 Model Context Protocol（MCP）、AGENTS.md、Agent Skills、Agent Plugins", "但称这些“只是开始”"]
+        }
+      ],
+      "relations": [
+        {"source": "OpenAI", "target": "Nvidia", "type": "partners_with", "weight": 0.8, "evidence": ["OpenAI、Nvidia、微软与 Notion 周一联合发起"]},
+        {"source": "Microsoft", "target": "OpenAI", "type": "partners_with", "weight": 0.8, "evidence": ["OpenAI、Nvidia、微软与 Notion 周一联合发起"]},
+        {"source": "Notion", "target": "OpenAI", "type": "partners_with", "weight": 0.7, "evidence": ["OpenAI、Nvidia、微软与 Notion 周一联合发起"]},
+        {"source": "MCP", "target": "Anthropic", "type": "developed_by", "weight": 0.85, "evidence": ["Anthropic 的 Model Context Protocol（MCP）"]},
+        {"source": "OpenAI", "target": "MCP", "type": "uses", "weight": 0.6, "evidence": ["采用并扩展 MCP、AGENTS.md 等既有标准"]},
+        {"source": "OpenAI", "target": "AGENTS.md", "type": "uses", "weight": 0.6, "evidence": ["采用并扩展 MCP、AGENTS.md 等既有标准"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "智能体互通正从“各自孤岛”的开局走向标准博弈——MCP 之外正在形成一套更大范围的行业标准，跨平台技能共享让企业更换或引入智能体不再需要从头“重新教会”，这决定了下一次智能体生态的权力分配。"
+    },
+    {
+      "article_id": "2026-12-07-1",
+      "entities": [
+        {"name": "Nvidia", "type": "company", "aliases": ["英伟达"], "confidence": 0.97, "evidence": ["Nvidia 因 10-Q 延期与内控披露再跌 5.7%"]},
+        {"name": "Jensen Huang", "type": "person", "aliases": ["黄仁勋"], "confidence": 0.92, "evidence": ["CEO 黄仁勋定于 12 月 10 日出席众议院情报委员会的机密听证"]},
+        {"name": "众议院情报委员会", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["CEO 黄仁勋定于 12 月 10 日出席众议院情报委员会的机密听证"]},
+        {"name": "特斯拉", "type": "company", "aliases": ["Tesla"], "confidence": 0.95, "evidence": ["特斯拉暴跌 10.4%，因与 SpaceX 就潜在合并的商业条款（含估值）谈判破裂"]},
+        {"name": "SpaceX", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["特斯拉暴跌 10.4%，因与 SpaceX 就潜在合并的商业条款（含估值）谈判破裂"]},
+        {"name": "美联储", "type": "organization", "aliases": ["Fed"], "confidence": 0.97, "evidence": ["周三美联储将公布利率决议"]},
+        {"name": "Kevin Warsh", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["主席 Kevin Warsh 的表态与周四的 CPI 数据将受密切关注"]},
+        {"name": "Meta", "type": "company", "aliases": ["Facebook"], "confidence": 0.95, "evidence": ["Meta 因在欧洲上线 Muse 智能体涨近 4%"]},
+        {"name": "Muse", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["Meta 因在欧洲上线 Muse 智能体涨近 4%"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "特斯拉与 SpaceX 潜在合并谈判破裂导致双双下跌",
+          "summary": "特斯拉因与 SpaceX 就潜在合并的商业条款含估值谈判破裂暴跌 10.4%，SpaceX 股价亦跌 2.9%。",
+          "participants": [
+            {"name": "特斯拉", "type": "company", "role": "subject"},
+            {"name": "SpaceX", "type": "company", "role": "object"}
+          ],
+          "evidence": ["特斯拉暴跌 10.4%，因与 SpaceX 就潜在合并的商业条款（含估值）谈判破裂", "SpaceX 股价亦跌 2.9%"]
+        },
+        {
+          "type": "trend",
+          "label": "Nvidia 因 10-Q 延期与内控披露续跌",
+          "summary": "Nvidia 继周五推迟 10-Q 申报并披露高管离职导致内控失效后，周一再跌 5.7%，费城半导体指数收跌约 4%，VIX 升至 23.96。",
+          "participants": [
+            {"name": "Nvidia", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["Nvidia 因 10-Q 延期与内控披露再跌 5.7%", "费城半导体指数整日跑输大盘、收跌约 4%，VIX 升至 23.96"]
+        },
+        {
+          "type": "policy",
+          "label": "黄仁勋出席众议院情报委员会机密听证",
+          "summary": "Nvidia CEO 黄仁勋定于 12 月 10 日出席众议院情报委员会的机密听证。",
+          "participants": [
+            {"name": "众议院情报委员会", "type": "organization", "role": "subject"},
+            {"name": "Jensen Huang", "type": "person", "role": "object"}
+          ],
+          "evidence": ["CEO 黄仁勋定于 12 月 10 日出席众议院情报委员会的机密听证"]
+        },
+        {
+          "type": "trend",
+          "label": "美联储周三公布利率决议",
+          "summary": "市场普遍预期加息 25 个基点，主席 Kevin Warsh 表态与周四 CPI 数据受密切关注。",
+          "participants": [
+            {"name": "美联储", "type": "organization", "role": "subject"},
+            {"name": "Kevin Warsh", "type": "person", "role": "object"}
+          ],
+          "evidence": ["周三美联储将公布利率决议", "主席 Kevin Warsh 的表态与周四的 CPI 数据将受密切关注"]
+        },
+        {
+          "type": "launch",
+          "label": "Meta 在欧洲上线 Muse 智能体",
+          "summary": "Meta 因在欧洲上线 Muse 智能体而成为唯一收涨板块的推动者，股价涨近 4%。",
+          "participants": [
+            {"name": "Meta", "type": "company", "role": "subject"},
+            {"name": "Muse", "type": "product", "role": "object"}
+          ],
+          "evidence": ["Meta 因在欧洲上线 Muse 智能体涨近 4%"]
+        }
+      ],
+      "relations": [
+        {"source": "Jensen Huang", "target": "Nvidia", "type": "affiliated_with", "weight": 0.85, "evidence": ["CEO 黄仁勋"]},
+        {"source": "Kevin Warsh", "target": "美联储", "type": "affiliated_with", "weight": 0.85, "evidence": ["主席 Kevin Warsh 的表态"]},
+        {"source": "Muse", "target": "Meta", "type": "released_by", "weight": 0.8, "evidence": ["Meta 因在欧洲上线 Muse 智能体"]},
+        {"source": "特斯拉", "target": "SpaceX", "type": "partners_with", "weight": 0.7, "evidence": ["特斯拉暴跌 10.4%，因与 SpaceX 就潜在合并的商业条款（含估值）谈判破裂"]}
+      ],
+      "metrics": [
+        {"name": "Nvidia 单日跌幅", "value": "5.7%"},
+        {"name": "特斯拉单日跌幅", "value": "10.4%"},
+        {"name": "SpaceX 单日跌幅", "value": "2.9%"},
+        {"name": "道指收盘", "value": "50,420.61 点（-0.67%）"},
+        {"name": "标普 500 跌幅", "value": "1.02%"},
+        {"name": "纳指跌幅", "value": "1.49%"},
+        {"name": "费城半导体指数跌幅", "value": "约 4%"},
+        {"name": "VIX 数值", "value": "23.96"},
+        {"name": "美联储市场预期加息幅度", "value": "25 个基点"},
+        {"name": "Meta 涨幅", "value": "近 4%"}
+      ],
+      "why_it_matters": "Nvidia 被视作“AI 的银行”、向多家 AI 公司提供融资，其 10-Q 延期与内控失效直接动摇整个 AI 交易结构基本面，叠加美联储转向谨慎与 23 小时连续交易开启高波动，AI 板块的估值叙事进入集中考验期。"
+    },
+    {
+      "article_id": "2026-12-07-2",
+      "entities": [
+        {"name": "GitHub", "type": "organization", "aliases": [], "confidence": 0.97, "evidence": ["GitHub 宣布 Copilot Fusion 正式可用"]},
+        {"name": "Copilot Fusion", "type": "product", "aliases": [], "confidence": 0.95, "evidence": ["GitHub 宣布 Copilot Fusion 正式可用"]},
+        {"name": "Project HydraFusion", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["Copilot Fusion 源自此前的 Project HydraFusion 研究预览"]},
+        {"name": "Claude Code", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["成本约为 Claude Code 搭配 Opus 5.5 的三分之一"]},
+        {"name": "Claude Opus 5.5", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["成本约为 Claude Code 搭配 Opus 5.5（max）的三分之一"]},
+        {"name": "Fable 5.2", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["领先 Opus 5.5 与 Fable 5.2 共 5.4 个百分点"]},
+        {"name": "Artificial Analysis", "type": "benchmark", "aliases": [], "confidence": 0.9, "evidence": ["位列 Artificial Analysis 编码智能体指数第一"]},
+        {"name": "Terminal-Bench 4.1", "type": "benchmark", "aliases": [], "confidence": 0.9, "evidence": ["Terminal-Bench 4.1 上解决率达 71.2%"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Claude Code 搭配 Opus 5.5"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "GitHub 发布 Copilot Fusion 编码智能体",
+          "summary": "Copilot Fusion 源自 Project HydraFusion 研究预览，按轮次自主决策调用哪个模型、如何协作与思考深度，已向全部 Copilot 套餐开放。",
+          "participants": [
+            {"name": "GitHub", "type": "organization", "role": "subject"},
+            {"name": "Copilot Fusion", "type": "product", "role": "object"},
+            {"name": "Project HydraFusion", "type": "product", "role": "object"}
+          ],
+          "evidence": ["GitHub 宣布 Copilot Fusion 正式可用", "Copilot Fusion 源自此前的 Project HydraFusion 研究预览"]
+        },
+        {
+          "type": "benchmark",
+          "label": "Copilot Fusion 登顶 Artificial Analysis 编码智能体指数并以更低成本领先",
+          "summary": "Copilot Fusion Max 位列 Artificial Analysis 编码智能体指数第一，Terminal-Bench 4.1 上解决率达 71.2%，成本约为 Claude Code 搭配 Opus 5.5 的三分之一。",
+          "participants": [
+            {"name": "Copilot Fusion", "type": "product", "role": "subject"},
+            {"name": "Artificial Analysis", "type": "benchmark", "role": "benchmark"},
+            {"name": "Claude Opus 5.5", "type": "model", "role": "competitor"}
+          ],
+          "evidence": ["位列 Artificial Analysis 编码智能体指数第一", "Terminal-Bench 4.1 上解决率达 71.2%，领先 Opus 5.5 与 Fable 5.2 共 5.4 个百分点"]
+        }
+      ],
+      "relations": [
+        {"source": "Copilot Fusion", "target": "GitHub", "type": "released_by", "weight": 0.9, "evidence": ["GitHub 宣布 Copilot Fusion 正式可用"]},
+        {"source": "Copilot Fusion", "target": "Artificial Analysis", "type": "evaluated_on", "weight": 0.85, "evidence": ["位列 Artificial Analysis 编码智能体指数第一"]},
+        {"source": "Copilot Fusion", "target": "Terminal-Bench 4.1", "type": "evaluated_on", "weight": 0.85, "evidence": ["Terminal-Bench 4.1 上解决率达 71.2%"]},
+        {"source": "Copilot Fusion", "target": "Claude Opus 5.5", "type": "outperforms", "weight": 0.8, "evidence": ["领先 Opus 5.5 与 Fable 5.2 共 5.4 个百分点"]},
+        {"source": "Copilot Fusion", "target": "Fable 5.2", "type": "outperforms", "weight": 0.8, "evidence": ["领先 Opus 5.5 与 Fable 5.2 共 5.4 个百分点"]},
+        {"source": "Copilot Fusion", "target": "Project HydraFusion", "type": "built_on", "weight": 0.7, "evidence": ["Copilot Fusion 源自此前的 Project HydraFusion 研究预览"]},
+        {"source": "Claude Code", "target": "Anthropic", "type": "developed_by", "weight": 0.8, "evidence": ["Claude Code 搭配 Opus 5.5"]},
+        {"source": "Claude Opus 5.5", "target": "Anthropic", "type": "developed_by", "weight": 0.8, "evidence": ["Claude Code 搭配 Opus 5.5"]}
+      ],
+      "metrics": [
+        {"name": "Terminal-Bench 4.1 解决率", "value": "71.2%"},
+        {"name": "领先 Opus 5.5 与 Fable 5.2 幅度", "value": "5.4 个百分点"},
+        {"name": "相较 Fable 5.2 成本降幅", "value": "88%"},
+        {"name": "相较 Opus 5.5 成本降幅", "value": "57%"},
+        {"name": "相对 Claude Code + Opus 5.5 的成本比例", "value": "三分之一"}
+      ],
+      "why_it_matters": "Fusion 把“每轮动态决定用哪个模型、思考多深”做成正式产品，用低于最贵方案三分之一的成本拿到编码智能体榜单第一，说明编码智能体的竞争正从单纯模型能力转向路由与成本工程，统一调最强模型的超额付费时代在终结。"
+    },
+    {
+      "article_id": "2026-12-07-3",
+      "entities": [
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.97, "evidence": ["Anthropic 用 7 人团队、5 个月自研了版本控制系统 Scion"]},
+        {"name": "Scion", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["自研了版本控制系统 Scion 并完成全量迁移"]},
+        {"name": "Git", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["Git 已无法支撑"]},
+        {"name": "Claude", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["随着 Claude 接管大量编码工作"]},
+        {"name": "GitHub", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["正与 GitHub、GitLab 及开源社区探讨"]},
+        {"name": "GitLab", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["正与 GitHub、GitLab 及开源社区探讨"]}
+      ],
+      "events": [
+        {
+          "type": "infra",
+          "label": "Anthropic 自研版本控制系统 Scion 并完成全量迁移",
+          "summary": "因 Claude 接管编码导致日均合并代码从 2500 次飙升至 3 万次，Anthropic 用 7 人 5 个月自研 Scion，采用客户端-服务器架构并完成全量迁移。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "Scion", "type": "tool", "role": "object"},
+            {"name": "Git", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["Anthropic 用 7 人团队、5 个月自研了版本控制系统 Scion 并完成全量迁移", "Git 已无法支撑"]
+        },
+        {
+          "type": "infra",
+          "label": "Claude 接管编码导致 Git 合并规模失控",
+          "summary": "Anthropic 日均合并代码从 5 月的约 2500 次增至 9 月的 3 万次以上，主分支历史接近 100GB，Git 的离线优先假设被永远在线的智能体打破。",
+          "participants": [
+            {"name": "Claude", "type": "model", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "object"},
+            {"name": "Git", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["随着 Claude 接管大量编码工作，Anthropic 日均合并代码从 5 月的约 2500 次增至 9 月的 3 万次以上", "Git 已无法支撑"]
+        },
+        {
+          "type": "trend",
+          "label": "Anthropic 与 GitHub、GitLab 探讨把 Scion 思路移植回 Git 生态",
+          "summary": "Anthropic 明确警告未来 6 到 12 个月内其他重度使用 AI 编码的公司会撞上同一堵墙，正与 GitHub、GitLab 及开源社区探讨把 Scion 思路移植回 Git 生态。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "GitHub", "type": "organization", "role": "partner"},
+            {"name": "GitLab", "type": "organization", "role": "partner"}
+          ],
+          "evidence": ["正与 GitHub、GitLab 及开源社区探讨如何把 Scion 的思路移植回 Git 生态"]
+        }
+      ],
+      "relations": [
+        {"source": "Scion", "target": "Anthropic", "type": "developed_by", "weight": 0.9, "evidence": ["Anthropic 用 7 人团队、5 个月自研了版本控制系统 Scion"]},
+        {"source": "Scion", "target": "Git", "type": "replaces", "weight": 0.9, "evidence": ["Git 已无法支撑", "自研了版本控制系统 Scion 并完成全量迁移"]},
+        {"source": "Claude", "target": "Anthropic", "type": "developed_by", "weight": 0.85, "evidence": ["随着 Claude 接管大量编码工作"]},
+        {"source": "Anthropic", "target": "GitHub", "type": "partners_with", "weight": 0.6, "evidence": ["正与 GitHub、GitLab 及开源社区探讨如何把 Scion 的思路移植回 Git 生态"]}
+      ],
+      "metrics": [
+        {"name": "日均合并代码 5 月基线", "value": "约 2500 次"},
+        {"name": "日均合并代码 9 月峰值", "value": "3 万次以上"},
+        {"name": "主分支历史体积", "value": "接近 100GB"},
+        {"name": "压缩工作副本体积", "value": "超 25GB"},
+        {"name": "测试系统每日代码副本拉取量", "value": "约 2500 万次"},
+        {"name": "朴素 Git 拉取日流量", "value": "超过 600PB"},
+        {"name": "9 月 9 日单日合并次数", "value": "30,401 次"},
+        {"name": "基础设施 footprint 缩小倍数", "value": "约 200 倍"},
+        {"name": "CI 释放的 CPU 容量", "value": "25%"}
+      ],
+      "why_it_matters": "当客户端几乎全是永远在线的 AI 智能体，Git 的“离线优先”假设随之崩塌——版本控制的提交、合并、历史查询全部服务端化成为重度 AI 编码团队的新范式，而 Anthropic 明确警告其他公司 6 到 12 个月内会同撞这堵墙，工程师价值也转向“说不”与把关意图。"
+    },
+    {
+      "article_id": "2026-12-07-4",
+      "entities": [
+        {"name": "Ant Group", "type": "company", "aliases": ["蚂蚁", "蚂蚁集团"], "confidence": 0.95, "evidence": ["蚂蚁把自家旗舰多模态 MoE 直接放到 MIT 许可下"]},
+        {"name": "Ling-3.2-flash", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["蚂蚁 inclusionAI 于 12 月 7 日开放 Ling-3.2-flash 权重"]},
+        {"name": "Ling-3.1-flash-1019", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["较 Ling-3.1-flash-1019 的 30 提升 3 分"]},
+        {"name": "Hugging Face", "type": "organization", "aliases": ["HuggingFace", "HF"], "confidence": 0.95, "evidence": ["权重同时上线 Hugging Face 与 ModelScope"]},
+        {"name": "ModelScope", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["权重同时上线 Hugging Face 与 ModelScope"]},
+        {"name": "vLLM", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["vLLM 与 SGLang 首日即支持"]},
+        {"name": "SGLang", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["vLLM 与 SGLang 首日即支持"]},
+        {"name": "Artificial Analysis", "type": "benchmark", "aliases": [], "confidence": 0.9, "evidence": ["Artificial Analysis 智能指数 v5.0.2 得分 33"]},
+        {"name": "DeepSWE", "type": "benchmark", "aliases": [], "confidence": 0.85, "evidence": ["既有代码库多步工程任务 DeepSWE 72.1%"]},
+        {"name": "Terminal-Bench", "type": "benchmark", "aliases": [], "confidence": 0.85, "evidence": ["Terminal-Bench-Science 0.1 通过率 19.1%"]},
+        {"name": "OmniDocBench", "type": "benchmark", "aliases": [], "confidence": 0.85, "evidence": ["文档解析 OmniDocBench 1.5 得分 92.1"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "蚂蚁开源 Ling-3.2-flash 多模态 MoE",
+          "summary": "蚂蚁 inclusionAI 距 API 首发一个月后开放 Ling-3.2-flash 权重，采用 MIT 许可，支持文本图像视频输入，权重上线 Hugging Face 与 ModelScope。",
+          "participants": [
+            {"name": "Ant Group", "type": "company", "role": "subject"},
+            {"name": "Ling-3.2-flash", "type": "model", "role": "object"},
+            {"name": "Hugging Face", "type": "organization", "role": "partner"},
+            {"name": "ModelScope", "type": "organization", "role": "partner"}
+          ],
+          "evidence": ["蚂蚁 inclusionAI 于 12 月 7 日开放 Ling-3.2-flash 权重", "权重同时上线 Hugging Face 与 ModelScope"]
+        },
+        {
+          "type": "benchmark",
+          "label": "Ling-3.2-flash 在多项基准刷新指标",
+          "summary": "蚂蚁自报 Artificial Analysis 智能指数 33 分、DeepSWE 72.1%、Terminal-Bench-Science 通过率 19.1%、OmniDocBench 得分 92.1，均较上代提升。",
+          "participants": [
+            {"name": "Ling-3.2-flash", "type": "model", "role": "subject"},
+            {"name": "Artificial Analysis", "type": "benchmark", "role": "benchmark"},
+            {"name": "Ling-3.1-flash-1019", "type": "model", "role": "competitor"}
+          ],
+          "evidence": ["Artificial Analysis 智能指数 v5.0.2 得分 33", "既有代码库多步工程任务 DeepSWE 72.1%", "文档解析 OmniDocBench 1.5 得分 92.1"]
+        },
+        {
+          "type": "infra",
+          "label": "vLLM 与 SGLang 首日支持 Ling-3.2-flash",
+          "summary": "Ling-3.2-flash 权重首日即获得 vLLM 与 SGLang 推理生态支持。",
+          "participants": [
+            {"name": "vLLM", "type": "tool", "role": "subject"},
+            {"name": "SGLang", "type": "tool", "role": "partner"},
+            {"name": "Ling-3.2-flash", "type": "model", "role": "object"}
+          ],
+          "evidence": ["vLLM 与 SGLang 首日即支持"]
+        }
+      ],
+      "relations": [
+        {"source": "Ling-3.2-flash", "target": "Ant Group", "type": "released_by", "weight": 0.9, "evidence": ["蚂蚁 inclusionAI 于 12 月 7 日开放 Ling-3.2-flash 权重"]},
+        {"source": "Ling-3.2-flash", "target": "Artificial Analysis", "type": "evaluated_on", "weight": 0.8, "evidence": ["Artificial Analysis 智能指数 v5.0.2 得分 33"]},
+        {"source": "Ling-3.2-flash", "target": "DeepSWE", "type": "evaluated_on", "weight": 0.8, "evidence": ["既有代码库多步工程任务 DeepSWE 72.1%"]},
+        {"source": "Ling-3.2-flash", "target": "Terminal-Bench", "type": "evaluated_on", "weight": 0.8, "evidence": ["Terminal-Bench-Science 0.1 通过率 19.1%"]},
+        {"source": "Ling-3.2-flash", "target": "OmniDocBench", "type": "evaluated_on", "weight": 0.8, "evidence": ["文档解析 OmniDocBench 1.5 得分 92.1"]},
+        {"source": "Ling-3.2-flash", "target": "Ling-3.1-flash-1019", "type": "outperforms", "weight": 0.8, "evidence": ["较 Ling-3.1-flash-1019 的 30 提升 3 分"]},
+        {"source": "vLLM", "target": "Ling-3.2-flash", "type": "integrates", "weight": 0.75, "evidence": ["vLLM 与 SGLang 首日即支持"]},
+        {"source": "SGLang", "target": "Ling-3.2-flash", "type": "integrates", "weight": 0.75, "evidence": ["vLLM 与 SGLang 首日即支持"]}
+      ],
+      "metrics": [
+        {"name": "Ling-3.2-flash 总参数量", "value": "560B"},
+        {"name": "Ling-3.2-flash 激活参数量", "value": "25B"},
+        {"name": "上下文长度", "value": "1M"},
+        {"name": "权重包体积", "value": "约 574.66GB"},
+        {"name": "Artificial Analysis 智能指数得分", "value": "33"},
+        {"name": "上代 Ling-3.1-flash-1019 智能指数得分", "value": "30"},
+        {"name": "DeepSWE 得分", "value": "72.1%"},
+        {"name": "上代 DeepSWE 得分", "value": "59.7%"},
+        {"name": "Terminal-Bench-Science 通过率", "value": "19.1%"},
+        {"name": "上代 Terminal-Bench-Science 通过率", "value": "4.3%"},
+        {"name": "OmniDocBench 1.5 得分", "value": "92.1"},
+        {"name": "距 API 首发时间", "value": "一个月"}
+      ],
+      "why_it_matters": "中国开源“性价比总攻”再加一城——蚂蚁把旗舰多模态 MoE 直接放到 MIT 许可并抢下 vLLM/SGLang 首日支持，但多数榜单为自测口径、唯一外部智能指数也由蚂蚁引用，能力尚未追平头部闭源前沿，评估需谨慎。"
+    },
+    {
+      "article_id": "2026-12-07-5",
+      "entities": [
+        {"name": "Cohere", "type": "company", "aliases": [], "confidence": 0.97, "evidence": ["Cohere 周一发布 2B 参数的新版开源转录模型 Transcribe 2"]},
+        {"name": "Transcribe 2", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["Cohere 周一发布 2B 参数的新版开源转录模型 Transcribe 2"]},
+        {"name": "Nano", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["面向消费级设备的 450M Nano 版本"]},
+        {"name": "Hugging Face OpenASR", "type": "benchmark", "aliases": ["OpenASR"], "confidence": 0.85, "evidence": ["Hugging Face OpenASR 排行榜最高分开源模型"]},
+        {"name": "ElevenLabs Scribe v3", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["超过 ElevenLabs Scribe v3 等闭源产品"]},
+        {"name": "Nvidia", "type": "company", "aliases": ["英伟达"], "confidence": 0.9, "evidence": ["10 月 Nvidia 发布 Nemotron Transcribe 3.5"]},
+        {"name": "Nemotron Transcribe 3.5", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["10 月 Nvidia 发布 Nemotron Transcribe 3.5（40 种语言）"]},
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.9, "evidence": ["11 月 Google 扩充 Gemma 端侧模型"]},
+        {"name": "Gemma", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["11 月 Google 扩充 Gemma 端侧模型"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Cohere 发布 Transcribe 2 与 450M 端侧 Nano 转录模型",
+          "summary": "Cohere 发布 2B 参数开源转录模型 Transcribe 2 及面向消费级设备的 450M Nano 版本，新增词级时间戳、自动语种检测与逐字/清洁双模式。",
+          "participants": [
+            {"name": "Cohere", "type": "company", "role": "subject"},
+            {"name": "Transcribe 2", "type": "model", "role": "object"},
+            {"name": "Nano", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Cohere 周一发布 2B 参数的新版开源转录模型 Transcribe 2", "面向消费级设备的 450M Nano 版本"]
+        },
+        {
+          "type": "benchmark",
+          "label": "Cohere 声称 Transcribe 2 登顶 Hugging Face OpenASR 排行榜",
+          "summary": "Cohere 声称 Transcribe 2 是 Hugging Face OpenASR 排行榜上得分最高的开源模型，且超过 ElevenLabs Scribe v3 等闭源产品。",
+          "participants": [
+            {"name": "Transcribe 2", "type": "model", "role": "subject"},
+            {"name": "Hugging Face OpenASR", "type": "benchmark", "role": "benchmark"},
+            {"name": "ElevenLabs Scribe v3", "type": "model", "role": "competitor"}
+          ],
+          "evidence": ["Hugging Face OpenASR 排行榜上得分最高的开源模型", "超过 ElevenLabs Scribe v3 等闭源产品"]
+        },
+        {
+          "type": "trend",
+          "label": "开源语音识别竞争加速",
+          "summary": "在 Nvidia 发布 Nemotron Transcribe 3.5、Google 扩充 Gemma 端侧模型之后，开源语音识别的竞争正在加速。",
+          "participants": [
+            {"name": "Nvidia", "type": "company", "role": "subject"},
+            {"name": "Nemotron Transcribe 3.5", "type": "model", "role": "object"},
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Gemma", "type": "model", "role": "object"}
+          ],
+          "evidence": ["10 月 Nvidia 发布 Nemotron Transcribe 3.5（40 种语言）", "开源语音识别的竞争正在加速"]
+        }
+      ],
+      "relations": [
+        {"source": "Transcribe 2", "target": "Cohere", "type": "released_by", "weight": 0.9, "evidence": ["Cohere 周一发布 2B 参数的新版开源转录模型 Transcribe 2"]},
+        {"source": "Nano", "target": "Cohere", "type": "released_by", "weight": 0.85, "evidence": ["面向消费级设备的 450M Nano 版本"]},
+        {"source": "Transcribe 2", "target": "Hugging Face OpenASR", "type": "evaluated_on", "weight": 0.85, "evidence": ["Hugging Face OpenASR 排行榜上得分最高的开源模型"]},
+        {"source": "Transcribe 2", "target": "ElevenLabs Scribe v3", "type": "outperforms", "weight": 0.8, "evidence": ["超过 ElevenLabs Scribe v3 等闭源产品"]},
+        {"source": "Nemotron Transcribe 3.5", "target": "Nvidia", "type": "released_by", "weight": 0.85, "evidence": ["10 月 Nvidia 发布 Nemotron Transcribe 3.5（40 种语言）"]},
+        {"source": "Gemma", "target": "Google", "type": "developed_by", "weight": 0.85, "evidence": ["11 月 Google 扩充 Gemma 端侧模型"]}
+      ],
+      "metrics": [
+        {"name": "Transcribe 2 参数量", "value": "2B"},
+        {"name": "Nano 参数量", "value": "450M"},
+        {"name": "初版支持语言数", "value": "14 种"},
+        {"name": "Nemotron Transcribe 3.5 支持语言数", "value": "40 种"}
+      ],
+      "why_it_matters": "开源转录的竞争点从通用准确率转向端侧小模型与低成本，Cohere 直接向闭源 Scribe 开火，但“登顶 OpenASR”仍是自述口径，需外部复测才能坐实其真实地位。"
+    },
+    {
+      "article_id": "2026-12-07-6",
+      "entities": [
+        {"name": "Nvidia", "type": "company", "aliases": ["NVIDIA", "英伟达"], "confidence": 0.97, "evidence": ["NVIDIA 展示多项开源成果"]},
+        {"name": "Nemotron-Labs-Sigma", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["8B 级块式文本生成模型 Nemotron-Labs-Sigma"]},
+        {"name": "Nemotron-Cascade", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["分域级联训练超越教师的 Nemotron-Cascade"]},
+        {"name": "DeepSeek-R1-0528", "type": "model", "aliases": ["DeepSeek"], "confidence": 0.85, "evidence": ["超越其教师 DeepSeek-R1-0528"]},
+        {"name": "STRATA", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["全球风暴级气候模型 STRATA"]},
+        {"name": "劳伦斯伯克利国家实验室", "type": "organization", "aliases": ["LBNL"], "confidence": 0.85, "evidence": ["与劳伦斯伯克利国家实验室合作开发的 STRATA"]},
+        {"name": "太平洋西北国家实验室", "type": "organization", "aliases": [], "confidence": 0.8, "evidence": ["与劳伦斯伯克利国家实验室、太平洋西北国家实验室合作开发"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "Nvidia 在 NeurIPS 2026 开源多款模型",
+          "summary": "Nvidia 展示块式生成模型 Nemotron-Labs-Sigma、级联训练 Nemotron-Cascade 与气候大模型 STRATA等开源成果，代码权重与训练数据全部公开。",
+          "participants": [
+            {"name": "Nvidia", "type": "company", "role": "subject"},
+            {"name": "Nemotron-Labs-Sigma", "type": "model", "role": "object"},
+            {"name": "Nemotron-Cascade", "type": "model", "role": "object"},
+            {"name": "STRATA", "type": "model", "role": "object"}
+          ],
+          "evidence": ["NVIDIA 展示多项开源成果：8B 级块式文本生成模型 Nemotron-Labs-Sigma", "代码、权重与三套训练数据（sdecadal、sdy1、sdy2）全部公开"]
+        },
+        {
+          "type": "research",
+          "label": "Nemotron-Cascade 用分域级联训练超越教师",
+          "summary": "获奖论文 Nemotron-Cascade 采用一次只训一个领域的级联训练法，14B 模型在编码基准上超越其教师 DeepSeek-R1-0528 并几乎不遗忘早期阶段技能。",
+          "participants": [
+            {"name": "Nemotron-Cascade", "type": "model", "role": "subject"},
+            {"name": "DeepSeek-R1-0528", "type": "model", "role": "object"},
+            {"name": "Nvidia", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["Nemotron-Cascade 则展示了一种“一次只训一个领域”的级联训练法", "在编码基准上超越其教师 DeepSeek-R1-0528"]
+        },
+        {
+          "type": "research",
+          "label": "Nvidia 与劳伦斯伯克利实验室开源全球风暴级气候模型 STRATA",
+          "summary": "STRATA 是首个模仿超级计算机全球大气模拟的开源模型，由 Nvidia 与劳伦斯伯克利国家实验室、太平洋西北国家实验室合作开发，能耗约为传统方法的 1/50。",
+          "participants": [
+            {"name": "Nvidia", "type": "company", "role": "subject"},
+            {"name": "劳伦斯伯克利国家实验室", "type": "organization", "role": "partner"},
+            {"name": "太平洋西北国家实验室", "type": "organization", "role": "partner"},
+            {"name": "STRATA", "type": "model", "role": "object"}
+          ],
+          "evidence": ["STRATA 是首个模仿超级计算机全球大气模拟（精细到单体风暴）的开源模型", "能耗约为传统方法的 1/50"]
+        }
+      ],
+      "relations": [
+        {"source": "Nemotron-Labs-Sigma", "target": "Nvidia", "type": "released_by", "weight": 0.85, "evidence": ["8B 级块式文本生成模型 Nemotron-Labs-Sigma"]},
+        {"source": "Nemotron-Cascade", "target": "Nvidia", "type": "developed_by", "weight": 0.85, "evidence": ["NVIDIA 展示多项开源成果"]},
+        {"source": "Nemotron-Cascade", "target": "DeepSeek-R1-0528", "type": "outperforms", "weight": 0.9, "evidence": ["在编码基准上超越其教师 DeepSeek-R1-0528"]},
+        {"source": "STRATA", "target": "Nvidia", "type": "developed_by", "weight": 0.85, "evidence": ["由 NVIDIA 与劳伦斯伯克利国家实验室、太平洋西北国家实验室合作开发"]},
+        {"source": "STRATA", "target": "劳伦斯伯克利国家实验室", "type": "developed_by", "weight": 0.85, "evidence": ["由 NVIDIA 与劳伦斯伯克利国家实验室、太平洋西北国家实验室合作开发"]},
+        {"source": "Nvidia", "target": "劳伦斯伯克利国家实验室", "type": "partners_with", "weight": 0.8, "evidence": ["由 NVIDIA 与劳伦斯伯克利国家实验室、太平洋西北国家实验室合作开发"]}
+      ],
+      "metrics": [
+        {"name": "Nemotron-Labs-Sigma 参数量级", "value": "8B"},
+        {"name": "每个 pass 写出 token 数", "value": "16 个以上"},
+        {"name": "Nemotron-Labs-Sigma 两周下载量", "value": "超 4 万次"},
+        {"name": "Nemotron-Cascade 参数量", "value": "14B"},
+        {"name": "Nemotron-Cascade 达到的 IOI 水平", "value": "2025 年国际信息学奥林匹克银牌"},
+        {"name": "STRATA 全球模拟分辨率", "value": "约 5 公里"},
+        {"name": "STRATA 相对传统方法能耗比例", "value": "约 1/50"}
+      ],
+      "why_it_matters": "生成范式正从逐 token 自回归转向“块生成”，大幅缩短智能体长循环等待并两周验证了市场热度；同时 NVIDIA 把全球大气模拟这类超大算力任务压到约 1/50 能耗，开源从模型复制走向机制与算力效率实验。"
+    },
+    {
+      "article_id": "2026-12-07-7",
+      "entities": [
+        {"name": "Amazon", "type": "company", "aliases": ["亚马逊"], "confidence": 0.97, "evidence": ["Amazon Frontier AI & Robotics（FAR）团队发布 62B 参数的机器人原生基础模型 FAR-1"]},
+        {"name": "FAR-1", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["Amazon Frontier AI & Robotics（FAR）团队发布 62B 参数的机器人原生基础模型 FAR-1"]},
+        {"name": "Amazon Frontier AI & Robotics", "type": "organization", "aliases": ["FAR 团队"], "confidence": 0.85, "evidence": ["Amazon Frontier AI & Robotics（FAR）团队发布 62B 参数的机器人原生基础模型 FAR-1"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Amazon 发布机器人原生基础模型 FAR-1",
+          "summary": "Amazon FAR 团队发布 62B 参数的机器人原生多模态模型 FAR-1，同时处理相机图像、文本、深度与空间关系，可在 200 毫秒内处理一帧新相机图像。",
+          "participants": [
+            {"name": "Amazon", "type": "company", "role": "subject"},
+            {"name": "Amazon Frontier AI & Robotics", "type": "organization", "role": "subject"},
+            {"name": "FAR-1", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Amazon Frontier AI & Robotics（FAR）团队发布 62B 参数的机器人原生基础模型 FAR-1", "可在 200 毫秒内处理一帧新相机图像"]
+        },
+        {
+          "type": "trend",
+          "label": "FAR-1 已部署约 500 台生产机器人并计划 2027 年扩大 10 倍",
+          "summary": "FAR-1 已上线约 500 台生产机器人，约为 Amazon 运营机器人总量的两千分之一，并计划 2027 年扩大一个数量级。",
+          "participants": [
+            {"name": "FAR-1", "type": "model", "role": "subject"},
+            {"name": "Amazon", "type": "company", "role": "object"}
+          ],
+          "evidence": ["FAR-1 已上线约 500 台生产机器人（约为 Amazon 运营机器人总量的两千分之一）", "并计划 2027 年扩大一个数量级"]
+        }
+      ],
+      "relations": [
+        {"source": "FAR-1", "target": "Amazon", "type": "released_by", "weight": 0.9, "evidence": ["Amazon Frontier AI & Robotics（FAR）团队发布 62B 参数的机器人原生基础模型 FAR-1"]},
+        {"source": "FAR-1", "target": "Amazon Frontier AI & Robotics", "type": "developed_by", "weight": 0.85, "evidence": ["Amazon Frontier AI & Robotics（FAR）团队发布"]}
+      ],
+      "metrics": [
+        {"name": "FAR-1 总参数量", "value": "62B（2B 视觉 + 60B 推理）"},
+        {"name": "单帧图像处理延迟", "value": "200 毫秒"},
+        {"name": "已部署生产机器人数量", "value": "约 500 台"},
+        {"name": "占 Amazon 运营机器人比例", "value": "约两千分之一"},
+        {"name": "2027 年扩大倍数", "value": "10 倍"}
+      ],
+      "why_it_matters": "Amazon 的策略是先批量部署再让真实杂乱场景数据回流，而不是先刷齐全能力再上线——这验证了“部署规模即数据飞轮”的机器人范式，但导航与抓取仍是短板，说明机器人基础模型还停留在地基阶段。"
+    },
+    {
+      "article_id": "2026-12-07-8",
+      "entities": [
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.97, "evidence": ["Google 将 Gemini 4 Carbon 与 Argon 的 API 价格翻倍"]},
+        {"name": "Gemini 4 Carbon", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["Google 将 Gemini 4 Carbon 与 Argon 的 API 价格翻倍"]},
+        {"name": "Gemini 4 Argon", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["Google 将 Gemini 4 Carbon 与 Argon 的 API 价格翻倍"]},
+        {"name": "Gemini 4 Neon", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["需要更快响应则被引导至 Gemini 4 Neon（$3/$15 每百万 token）"]},
+        {"name": "Gemini 3.8 Flash", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["Gemini 3.8 Flash 与 3.6 Flash 输入价将从 $0.75 涨至 $1.50"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "Google 将 Gemini 4 Carbon 与 Argon 的 API 价格翻倍",
+          "summary": "Carbon 与 Argon 输入价从 $2 涨至 $4、输出从 $10 涨至 $20，缓存输入从 $0.10 涨至 $0.20，官方称这是 50% 上市折扣到期回归常规价。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Gemini 4 Carbon", "type": "model", "role": "object"},
+            {"name": "Gemini 4 Argon", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Google 将 Gemini 4 Carbon 与 Argon 的 API 价格翻倍", "这些更新反映了发布时承诺的 50% 入门折扣按计划到期"]
+        },
+        {
+          "type": "trend",
+          "label": "Gemini 4 Argon 被标记弃用并转向 Carbon",
+          "summary": "Argon 自 12 月 15 日起 API 请求将转向 Carbon 并按 Carbon 费率计费，需要更快响应则被引导至 Gemini 4 Neon。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Gemini 4 Argon", "type": "model", "role": "object"},
+            {"name": "Gemini 4 Carbon", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Argon 的 API 请求将转向 Carbon 并按 Carbon 费率计费", "需要更快响应则被引导至 Gemini 4 Neon"]
+        },
+        {
+          "type": "trend",
+          "label": "Gemini 3.8 Flash 明年起加价",
+          "summary": "2027 年 1 月 1 日起 Gemini 3.8 Flash 输入价将从 $0.75 涨至 $1.50、输出从 $3.75 涨至 $7.50，缓存价同步翻倍。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Gemini 3.8 Flash", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Gemini 3.8 Flash 与 3.6 Flash 输入价将从 $0.75 涨至 $1.50、输出从 $3.75 涨至 $7.50"]
+        }
+      ],
+      "relations": [
+        {"source": "Gemini 4 Carbon", "target": "Google", "type": "developed_by", "weight": 0.85, "evidence": ["Google 将 Gemini 4 Carbon 与 Argon 的 API 价格翻倍"]},
+        {"source": "Gemini 4 Argon", "target": "Google", "type": "developed_by", "weight": 0.85, "evidence": ["Google 将 Gemini 4 Carbon 与 Argon 的 API 价格翻倍"]},
+        {"source": "Gemini 4 Carbon", "target": "Gemini 4 Argon", "type": "replaces", "weight": 0.8, "evidence": ["Argon 的 API 请求将转向 Carbon 并按 Carbon 费率计费"]},
+        {"source": "Gemini 4 Neon", "target": "Google", "type": "developed_by", "weight": 0.8, "evidence": ["需要更快响应则被引导至 Gemini 4 Neon"]},
+        {"source": "Gemini 3.8 Flash", "target": "Google", "type": "developed_by", "weight": 0.8, "evidence": ["Gemini 3.8 Flash 与 3.6 Flash 输入价将从 $0.75 涨至 $1.50"]}
+      ],
+      "metrics": [
+        {"name": "Gemini 4 Carbon/Argon 输入价", "value": "$2 → $4 每百万 token"},
+        {"name": "Gemini 4 Carbon/Argon 输出价", "value": "$10 → $20 每百万 token"},
+        {"name": "Gemini 4 Carbon/Argon 缓存输入价", "value": "$0.10 → $0.20 每百万 token"},
+        {"name": "Gemini 4 Neon 价格", "value": "$3/$15 每百万 token"},
+        {"name": "Argon 弃用生效日期", "value": "12 月 15 日"},
+        {"name": "Gemini 3.8 Flash 输入价上调", "value": "$0.75 → $1.50"},
+        {"name": "Gemini 3.8 Flash 输出价上调", "value": "$3.75 → $7.50"},
+        {"name": "上市时 50% 入门折扣到期", "value": "50%"}
+      ],
+      "why_it_matters": "上市 50% 折扣到期回归常规价并弃用合并 Argon，说明头部编码模型进入价格正常化与获利期；在 Gartner 已警告按量计费可能让账单剧烈波动的背景下，同一型号直接翻倍是开发者的成本风险信号。"
+    },
+    {
+      "article_id": "2026-12-07-9",
+      "entities": [
+        {"name": "FBI", "type": "organization", "aliases": [], "confidence": 0.97, "evidence": ["FBI 在 12 月 5 日发布的最新公告中警告"]},
+        {"name": "IC3", "type": "organization", "aliases": ["互联网犯罪投诉中心"], "confidence": 0.85, "evidence": ["FBI 通过互联网犯罪投诉中心（IC3）发布 PSA"]},
+        {"name": "ARTEX", "type": "tool", "aliases": [], "confidence": 0.95, "evidence": ["ARTEX 是一个用 Go 编写的开源自主渗透测试平台"]},
+        {"name": "Microsoft", "type": "company", "aliases": ["微软"], "confidence": 0.9, "evidence": ["微软追踪为 Storm-0940（中国背景）的组织"]},
+        {"name": "Storm-0940", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["微软追踪为 Storm-0940（中国背景）的组织"]},
+        {"name": "ConnectWise Cloud Backup", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["被窃的 ConnectWise Cloud Backup 凭据"]},
+        {"name": "CISA", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["CISA 将此类工具统称为“智能体攻击框架”（AOF）"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.9, "evidence": ["接入外部大模型（Anthropic Claude、OpenAI GPT 以及 DeepSeek、GLM、Grok、Kimi 等"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["接入外部大模型（Anthropic Claude、OpenAI GPT 以及 DeepSeek、GLM、Grok、Kimi 等"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "FBI 警告 ARTEX 等自主 AI 攻击框架发起全球性攻击",
+          "summary": "FBI 通过 IC3 发布 PSA，警告攻击者利用 ARTEX 等自主框架把侦察、提权到数据窃取的整个入侵链条自动化，自 10 月以来已针对全球政府与关键机构发起活动。",
+          "participants": [
+            {"name": "FBI", "type": "organization", "role": "subject"},
+            {"name": "ARTEX", "type": "tool", "role": "object"},
+            {"name": "IC3", "type": "organization", "role": "subject"}
+          ],
+          "evidence": ["FBI 在 12 月 5 日发布的最新公告中警告", "把侦察、提权到数据窃取的整个入侵链条自动化"]
+        },
+        {
+          "type": "security",
+          "label": "Storm-0940 利用被窃凭据发起供应链攻击",
+          "summary": "微软追踪的中国背景组织 Storm-0940 利用被窃的 ConnectWise Cloud Backup 凭据，对 2,250 多个下游租户发起登录尝试。",
+          "participants": [
+            {"name": "Storm-0940", "type": "organization", "role": "subject"},
+            {"name": "ConnectWise Cloud Backup", "type": "product", "role": "object"},
+            {"name": "Microsoft", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["微软追踪为 Storm-0940（中国背景）的组织利用被窃的 ConnectWise Cloud Backup 凭据，对 2,250 多个下游租户发起登录尝试"]
+        },
+        {
+          "type": "policy",
+          "label": "CISA 将自主攻击工具统称为智能体攻击框架",
+          "summary": "CISA 将 ARTEX、Cairn、PentAGI、HexStrike、Cyber Strike AI 五个框架统称为智能体攻击框架（AOF）。",
+          "participants": [
+            {"name": "CISA", "type": "organization", "role": "subject"},
+            {"name": "ARTEX", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["CISA 将此类工具统称为“智能体攻击框架”（AOF）", "点名 ARTEX、Cairn、PentAGI、HexStrike、Cyber Strike AI 五个框架"]
+        }
+      ],
+      "relations": [
+        {"source": "ARTEX", "target": "Anthropic", "type": "uses", "weight": 0.8, "evidence": ["接入外部大模型（Anthropic Claude、OpenAI GPT 以及 DeepSeek、GLM、Grok、Kimi 等"]},
+        {"source": "ARTEX", "target": "OpenAI", "type": "uses", "weight": 0.8, "evidence": ["接入外部大模型（Anthropic Claude、OpenAI GPT 以及 DeepSeek、GLM、Grok、Kimi 等"]},
+        {"source": "Storm-0940", "target": "ConnectWise Cloud Backup", "type": "uses", "weight": 0.85, "evidence": ["利用被窃的 ConnectWise Cloud Backup 凭据"]}
+      ],
+      "metrics": [
+        {"name": "公开暴露的 ARTEX 控制台数量", "value": "8,427 个"},
+        {"name": "仓库下架后新增的控制台数量", "value": "7,596 个"},
+        {"name": "仓库下架日期", "value": "10 月 8 日"},
+        {"name": "韩国金融机构被窃个人信息", "value": "约 6.7 万人"},
+        {"name": "Storm-0940 攻击的下游租户数", "value": "2,250 多个"},
+        {"name": "从锁定目标到特权访问最快耗时", "value": "不足 3 小时"}
+      ],
+      "why_it_matters": "攻击链从锁定目标到获得特权访问最快不足 3 小时、且源码下架后付费版与分支仍在流传，安全对抗正从“人攻人”升级为“机器对机器”，自动化检测与防护必须对齐到 SI 攻击的速率。"
+    },
+    {
+      "article_id": "2026-12-07-10",
+      "entities": [
+        {"name": "联合国", "type": "organization", "aliases": ["UN"], "confidence": 0.95, "evidence": ["联合国秘书长古特雷斯周一在日内瓦《生物武器公约》强化工作组会议上警告"]},
+        {"name": "António Guterres", "type": "person", "aliases": ["古特雷斯"], "confidence": 0.95, "evidence": ["古特雷斯以视频方式向《生物武器公约》（BWC）强化工作组发表讲话"]},
+        {"name": "《生物武器公约》", "type": "policy", "aliases": ["BWC"], "confidence": 0.9, "evidence": ["向《生物武器公约》（BWC）强化工作组发表讲话"]},
+        {"name": "阿联酋", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["阿联酋候选人 Lana Nusseibeh"]},
+        {"name": "Lana Nusseibeh", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["阿联酋候选人 Lana Nusseibeh（有望成为联合国首位女性秘书长）"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "古特雷斯警告 AI 与生物技术融合可能引发生物武器灾难",
+          "summary": "古特雷斯向《生物武器公约》强化工作组表示 AI 与生物技术融合“可能释放一场世界永远无法恢复的生物武器灾难”，技术正在超越制度的治理能力。",
+          "participants": [
+            {"name": "António Guterres", "type": "person", "role": "subject"},
+            {"name": "《生物武器公约》", "type": "policy", "role": "object"},
+            {"name": "联合国", "type": "organization", "role": "subject"}
+          ],
+          "evidence": ["AI 与生物技术的融合“可能释放一场世界永远无法恢复的生物武器灾难”", "“技术正在超越制度的治理能力”"]
+        },
+        {
+          "type": "policy",
+          "label": "《生物武器公约》工作组谋求共识提交 2027 年审议大会",
+          "summary": "本周工作组目标就建议达成共识，提交 2027 年第十次审议大会，讨论科技评估机制、国际合作与履约核查。",
+          "participants": [
+            {"name": "《生物武器公约》", "type": "policy", "role": "subject"},
+            {"name": "联合国", "type": "organization", "role": "subject"}
+          ],
+          "evidence": ["就一套建议达成共识，提交 2027 年第十次审议大会"]
+        },
+        {
+          "type": "policy",
+          "label": "Lana Nusseibeh 把 AI 治理写入竞选纲领",
+          "summary": "任期即将结束的古特雷斯卸任后，阿联酋候选人 Lana Nusseibeh 提议建立 AI 相关事件的自愿报告系统并对最强大 AI 系统开展联合自愿测试。",
+          "participants": [
+            {"name": "Lana Nusseibeh", "type": "person", "role": "subject"},
+            {"name": "阿联酋", "type": "organization", "role": "subject"}
+          ],
+          "evidence": ["阿联酋候选人 Lana Nusseibeh（有望成为联合国首位女性秘书长）已把 AI 写入竞选纲领", "提议建立 AI 相关事件的自愿报告系统"]
+        }
+      ],
+      "relations": [
+        {"source": "António Guterres", "target": "联合国", "type": "affiliated_with", "weight": 0.9, "evidence": ["联合国秘书长古特雷斯"]},
+        {"source": "联合国", "target": "《生物武器公约》", "type": "regulates", "weight": 0.8, "evidence": ["联合国秘书长古特雷斯周一在日内瓦《生物武器公约》强化工作组会议上警告"]},
+        {"source": "Lana Nusseibeh", "target": "阿联酋", "type": "affiliated_with", "weight": 0.85, "evidence": ["阿联酋候选人 Lana Nusseibeh"]}
+      ],
+      "metrics": [
+        {"name": "协议生效年份", "value": "1975 年"},
+        {"name": "第十次审议大会年份", "value": "2027 年"}
+      ],
+      "why_it_matters": "AI 让“生物学的毁灭性能力比以往任何时候都更容易获得、更快释放”，治理喊话从技术风险上升到“技术超越制度”的机构性危机，并已进入下任秘书长竞选议程成为权力议题。"
+    },
+    {
+      "article_id": "2026-12-07-11",
+      "entities": [
+        {"name": "Pew Research Center", "type": "organization", "aliases": ["Pew 研究中心"], "confidence": 0.95, "evidence": ["Pew 研究中心最新调查显示"]},
+        {"name": "ChatGPT", "type": "product", "aliases": [], "confidence": 0.92, "evidence": ["用 ChatGPT、Gemini 等聊天机器人获取新闻"]},
+        {"name": "Gemini", "type": "product", "aliases": [], "confidence": 0.92, "evidence": ["用 ChatGPT、Gemini 等聊天机器人获取新闻"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "Pew 调查显示 15% 美国成年人用聊天机器人获取新闻",
+          "summary": "2026 年 15% 的美国成年人至少偶尔用 ChatGPT、Gemini 等聊天机器人获取新闻，高于 2025 年的 9%，但 65% 的人从不这样做。",
+          "participants": [
+            {"name": "Pew Research Center", "type": "organization", "role": "subject"},
+            {"name": "ChatGPT", "type": "product", "role": "object"},
+            {"name": "Gemini", "type": "product", "role": "object"}
+          ],
+          "evidence": ["有 15% 的美国成年人至少偶尔用 ChatGPT、Gemini 等聊天机器人获取新闻", "高于 2025 年的 9%"]
+        },
+        {
+          "type": "research",
+          "label": "57% 的聊天机器人新闻用户遇到过不实信息",
+          "summary": "在曾经用聊天机器人获取新闻的成年人中，57% 表示至少有时遇到其认为不准确的信息，仅 25% 认为 AI 摘要非常有或比较有用。",
+          "participants": [
+            {"name": "Pew Research Center", "type": "organization", "role": "subject"},
+            {"name": "ChatGPT", "type": "product", "role": "object"}
+          ],
+          "evidence": ["57% 表示至少有时会遇到其认为不准确的信息", "仅 25% 认为这些摘要“非常或比较有用”"]
+        }
+      ],
+      "relations": [
+        {"source": "ChatGPT", "target": "Gemini", "type": "compared_with", "weight": 0.5, "evidence": ["用 ChatGPT、Gemini 等聊天机器人获取新闻"]}
+      ],
+      "metrics": [
+        {"name": "2026 年用聊天机器人获取新闻的成年人比例", "value": "15%"},
+        {"name": "2025 年该比例", "value": "9%"},
+        {"name": "从不使用比例", "value": "65%"},
+        {"name": "作为首选新闻渠道比例", "value": "1%"},
+        {"name": "遇到不准确信息的用户比例", "value": "57%"},
+        {"name": "认为 AI 摘要非常或比较有用比例", "value": "25%"},
+        {"name": "碰到过 AI 摘要的成年人比例", "value": "77%"}
+      ],
+      "why_it_matters": "聊天机器人作为新闻渠道的渗透率在涨但信任数据更刺眼——超半数用户遇到过不准确信息、认为 AI 摘要有用的仅 25%，新闻消费正走向“低信任高频”；若幻觉不解决，渗透率增长将不可持续。"
+    },
+    {
+      "article_id": "2026-12-07-12",
+      "entities": [
+        {"name": "CoreWeave", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["把 CoreWeave、Nebius 等 Neocloud 厂商到 2030 年的数据中心支出预测下调约 40%"]},
+        {"name": "Nebius", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["把 CoreWeave、Nebius 等 Neocloud 厂商到 2030 年的数据中心支出预测下调约 40%"]},
+        {"name": "Nvidia", "type": "company", "aliases": ["英伟达"], "confidence": 0.9, "evidence": ["长期依赖 Nvidia 与大型科技公司的背书与融资安排"]},
+        {"name": "高盛", "type": "company", "aliases": ["Goldman Sachs"], "confidence": 0.92, "evidence": ["继高盛上调 2028 年全球 AI 资本开支至 2.01 万亿美元之后"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "分析师下调 Neocloud 厂商数据中心支出预测约 40%",
+          "summary": "Bloomberg 报道分析师把 CoreWeave、Nebius 等厂商到 2030 年的数据中心支出预测下调约 40%，理由是融资渠道收紧与建设障碍。",
+          "participants": [
+            {"name": "CoreWeave", "type": "company", "role": "object"},
+            {"name": "Nebius", "type": "company", "role": "object"}
+          ],
+          "evidence": ["把 CoreWeave、Nebius 等 Neocloud 厂商到 2030 年的数据中心支出预测下调约 40%", "理由是融资渠道收紧与建设障碍"]
+        },
+        {
+          "type": "trend",
+          "label": "高盛上调 2028 年全球 AI 资本开支至 2.01 万亿美元",
+          "summary": "与下调预测并存的另一条预测线是，高盛上调 2028 年全球 AI 资本开支至 2.01 万亿美元。",
+          "participants": [
+            {"name": "高盛", "type": "company", "role": "subject"}
+          ],
+          "evidence": ["继高盛上调 2028 年全球 AI 资本开支至 2.01 万亿美元之后"]
+        }
+      ],
+      "relations": [
+        {"source": "Nvidia", "target": "CoreWeave", "type": "invests_in", "weight": 0.7, "evidence": ["长期依赖 Nvidia 与大型科技公司的背书与融资安排"]},
+        {"source": "Nvidia", "target": "Nebius", "type": "invests_in", "weight": 0.7, "evidence": ["长期依赖 Nvidia 与大型科技公司的背书与融资安排"]}
+      ],
+      "metrics": [
+        {"name": "Neocloud 数据中心支出预测下调幅度", "value": "约 40%"},
+        {"name": "高盛 2028 年全球 AI 资本开支预测", "value": "2.01 万亿美元"}
+      ],
+      "why_it_matters": "这不是 AI 需求消失而是“资本成本”重新进入算力扩张方程——高杠杆、长周期、无投资级评级的 Neocloud 支出最先被压缩，与高盛的天文数字上调线同时存在，说明 2027 的算力供给节奏充满不确定性。"
+    },
+    {
+      "article_id": "2026-12-07-13",
+      "entities": [
+        {"name": "三星电子", "type": "company", "aliases": ["Samsung Electronics", "三星"], "confidence": 0.95, "evidence": ["三星电子正就收购数据中心冷却公司 Modexus Solutions（原 Modine）进入深入谈判"]},
+        {"name": "Modexus Solutions", "type": "company", "aliases": ["Modine"], "confidence": 0.92, "evidence": ["Modexus Solutions 前身是工业热管理公司 Modine"]},
+        {"name": "Vertiv", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["三星将直接与 Vertiv、台达等数据中心热管理龙头正面竞争"]},
+        {"name": "台达", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["三星将直接与 Vertiv、台达等数据中心热管理龙头正面竞争"]}
+      ],
+      "events": [
+        {
+          "type": "acquisition",
+          "label": "三星电子洽谈收购数据中心液冷厂商 Modexus Solutions",
+          "summary": "三星电子正就收购 Modexus Solutions 进入深入谈判，交易企业价值约 150 亿美元，消息公布当日 Modexus 股价大涨 32.6%。",
+          "participants": [
+            {"name": "三星电子", "type": "company", "role": "subject"},
+            {"name": "Modexus Solutions", "type": "company", "role": "object"}
+          ],
+          "evidence": ["三星电子正就收购数据中心冷却公司 Modexus Solutions（原 Modine）进入深入谈判", "交易企业价值约 150 亿美元"]
+        },
+        {
+          "type": "trend",
+          "label": "液冷从可选变为 AI 算力刚需",
+          "summary": "单机柜功率密度攀升使风冷触及物理极限，液冷正从可选变为刚需，三星若达成交易将直接与 Vertiv、台达等龙头竞争。",
+          "participants": [
+            {"name": "三星电子", "type": "company", "role": "subject"},
+            {"name": "Vertiv", "type": "company", "role": "competitor"},
+            {"name": "台达", "type": "company", "role": "competitor"}
+          ],
+          "evidence": ["随着单机柜功率密度持续攀升，风冷触及物理极限，液冷正从可选变为刚需"]
+        }
+      ],
+      "relations": [
+        {"source": "三星电子", "target": "Modexus Solutions", "type": "acquires", "weight": 0.9, "evidence": ["三星电子正就收购数据中心冷却公司 Modexus Solutions（原 Modine）进入深入谈判"]},
+        {"source": "三星电子", "target": "Vertiv", "type": "competes_with", "weight": 0.8, "evidence": ["三星将直接与 Vertiv、台达等数据中心热管理龙头正面竞争"]},
+        {"source": "三星电子", "target": "台达", "type": "competes_with", "weight": 0.8, "evidence": ["三星将直接与 Vertiv、台达等数据中心热管理龙头正面竞争"]}
+      ],
+      "metrics": [
+        {"name": "Modexus 交易企业价值", "value": "约 150 亿美元"},
+        {"name": "消息公布当日 Modexus 股价涨幅", "value": "32.6%"}
+      ],
+      "why_it_matters": "存储芯片商把触角从 HBM 延伸到液冷，构成“芯片+冷却”的垂直整合并直接对标 Vertiv、台达，资本也侧面佐证单机柜功率密度让液冷从可选变为刚需。"
+    },
+    {
+      "article_id": "2026-12-07-14",
+      "entities": [
+        {"name": "生数科技", "type": "company", "aliases": ["Shengshu Technology"], "confidence": 0.95, "evidence": ["生数科技与清华团队发布 Vidu S3 系列"]},
+        {"name": "清华大学", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["生数科技与清华团队发布 Vidu S3 系列"]},
+        {"name": "Vidu S3", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["生数科技与清华团队发布 Vidu S3 系列"]},
+        {"name": "S3-Avatar", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["S3-Avatar 可根据语音、文本指令与视觉参考生成角色视频"]},
+        {"name": "S3-Editing", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["S3-Editing 对流式输入视频进行服装替换、风格迁移"]},
+        {"name": "S3-Game", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["S3-Game 则把游戏描述变成可玩的场景"]},
+        {"name": "Sora", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["这与 Sora 等需要大规模算力的生成范式形成对比"]},
+        {"name": "Hugging Face", "type": "organization", "aliases": ["HuggingFace", "HF"], "confidence": 0.9, "evidence": ["权重将可在 Hugging Face（GensPI/Vidu-S3）与 GitHub（shengshu-ai/Vidu-S3）获取"]},
+        {"name": "GitHub", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["权重将可在 Hugging Face（GensPI/Vidu-S3）与 GitHub（shengshu-ai/Vidu-S3）获取"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "生数科技与清华团队发布 Vidu S3 系列论文",
+          "summary": "基于大型 MoE 主干，Vidu S3 覆盖角色交互、视频流编辑与代码驱动游戏生成三类任务，全部模型在消费级 GPU 上实时生成 1080p 视频。",
+          "participants": [
+            {"name": "生数科技", "type": "company", "role": "subject"},
+            {"name": "清华大学", "type": "organization", "role": "subject"},
+            {"name": "Vidu S3", "type": "model", "role": "object"}
+          ],
+          "evidence": ["生数科技与清华团队发布 Vidu S3 系列", "在消费级 GPU 上实时输出 1080p 视频"]
+        },
+        {
+          "type": "open_source",
+          "label": "Vidu S3 权重在 Hugging Face 与 GitHub 开源",
+          "summary": "自 2026 年 12 月 7 日起 Vidu S3 权重可在 Hugging Face 与 GitHub 公开下载。",
+          "participants": [
+            {"name": "生数科技", "type": "company", "role": "subject"},
+            {"name": "Vidu S3", "type": "model", "role": "object"},
+            {"name": "Hugging Face", "type": "organization", "role": "partner"},
+            {"name": "GitHub", "type": "organization", "role": "partner"}
+          ],
+          "evidence": ["自 2026 年 12 月 7 日起权重将可在 Hugging Face（GensPI/Vidu-S3）与 GitHub（shengshu-ai/Vidu-S3）获取"]
+        },
+        {
+          "type": "launch",
+          "label": "Vidu S3 三模型覆盖角色、编辑与游戏生成",
+          "summary": "S3-Avatar、S3-Editing、S3-Game 三个模型均支持左右眼同步视图，可用于空间交互。",
+          "participants": [
+            {"name": "Vidu S3", "type": "model", "role": "subject"},
+            {"name": "S3-Avatar", "type": "product", "role": "object"},
+            {"name": "S3-Editing", "type": "product", "role": "object"},
+            {"name": "S3-Game", "type": "product", "role": "object"}
+          ],
+          "evidence": ["S3-Avatar 可根据语音、文本指令与视觉参考生成角色视频", "S3-Game 则把游戏描述变成可玩的场景"]
+        }
+      ],
+      "relations": [
+        {"source": "Vidu S3", "target": "生数科技", "type": "developed_by", "weight": 0.9, "evidence": ["生数科技与清华团队发布 Vidu S3 系列"]},
+        {"source": "Vidu S3", "target": "清华大学", "type": "developed_by", "weight": 0.85, "evidence": ["生数科技与清华团队发布 Vidu S3 系列"]},
+        {"source": "Vidu S3", "target": "Sora", "type": "compared_with", "weight": 0.8, "evidence": ["这与 Sora 等需要大规模算力的生成范式形成对比"]},
+        {"source": "生数科技", "target": "清华大学", "type": "partners_with", "weight": 0.8, "evidence": ["生数科技与清华团队发布 Vidu S3 系列"]}
+      ],
+      "metrics": [
+        {"name": "视频输出分辨率", "value": "1080p"},
+        {"name": "权重开源日期", "value": "2026 年 12 月 7 日"}
+      ],
+      "why_it_matters": "实时 1080p 视频生成被压到消费级 GPU，把视频生成的算力门槛从“规模中心”移回本地与边缘，直接对标 Sora 的重算力范式——推理成本成为视频生成竞赛的下一个主战场。"
+    },
+    {
+      "article_id": "2026-12-07-15",
+      "entities": [
+        {"name": "Bloomsbury", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["出版巨头 Bloomsbury（《哈利·波特》出版商）宣布收到 Anthropic 版权和解协议的首笔付款 720 万英镑"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.97, "evidence": ["Anthropic 因“盗用图书训练 AI”而达成的 15 亿美元集体和解"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "Bloomsbury 收到 Anthropic 版权和解首笔付款 720 万英镑",
+          "summary": "Bloomsbury 公布收到 Anthropic 因盗用图书训练 AI 达成的 15 亿美元集体和解的首笔付款 720 万英镑，约合 930 万美元。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "Bloomsbury", "type": "company", "role": "object"}
+          ],
+          "evidence": ["宣布收到 Anthropic 版权和解协议的首笔付款 720 万英镑", "该和解总额达 15 亿美元"]
+        },
+        {
+          "type": "trend",
+          "label": "AI 实验室开始为训练数据付费开启版权清算落地",
+          "summary": "大型出版商与 AI 实验室之间的版权清算开始实质性落地，后续影响将贯穿 2027 年，类似和解可能被其他实验室与内容方复制。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "Bloomsbury", "type": "company", "role": "object"}
+          ],
+          "evidence": ["这是大型出版商与 AI 实验室之间版权清算开始实质性落地的首批信号之一", "类似和解是否会被其他实验室与内容方复制"]
+        }
+      ],
+      "relations": [
+        {"source": "Anthropic", "target": "Bloomsbury", "type": "settles_with", "weight": 0.9, "evidence": ["该和解总额达 15 亿美元", "宣布收到 Anthropic 版权和解协议的首笔付款 720 万英镑"]},
+        {"source": "Bloomsbury", "target": "Anthropic", "type": "licenses_to", "weight": 0.7, "evidence": ["针对 Anthropic 未经授权使用其书籍训练 AI 的诉讼", "该和解总额达 15 亿美元"]}
+      ],
+      "metrics": [
+        {"name": "Anthropic 首笔版权和解付款", "value": "720 万英镑（约 930 万美元）"},
+        {"name": "Anthropic 版权和解总金额", "value": "15 亿美元"}
+      ],
+      "why_it_matters": "首批大型内容方真金白银落袋，AI 训练数据的“盗用后和解”从纸面走向现金到账——这会滚雪球式重估所有实验室的训练成本，并在 2027 年被其他内容方复制，重塑内容与 AI 行业的利益分配。"
+    }
+  ]
+}
