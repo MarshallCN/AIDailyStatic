@@ -1,5 +1,5 @@
 window.INSIGHT_MANIFEST = {
-  version: '20261206231918',
+  version: '20261207070745',
   files: [
     '2026-12-06.json',
     '2026-12-05.json',
