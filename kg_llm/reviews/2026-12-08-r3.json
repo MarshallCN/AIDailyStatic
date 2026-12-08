@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-08",
+  "round": 3,
+  "verdict": "revise",
+  "quality_score": 84,
+  "summary": "实体与数字大多忠实原文、方向正确，但存在几处关系类型用错或弱证据撑起的边（如把数据中心园区建设标成 invests_in、把\"上线于生态\"当成 integrates），以及若干关键主体缺边成孤立点（互操作宣言的 Nvidia/微软/OpenAI、\"自我监管串谋\"诉讼的四方被告）。审计把 SB 53 与 SB 6 标为疑似重复，但二者语义上确是不同法案，不应合并。",
+  "findings": [
+    {
+      "article_id": "2026-12-08-7",
+      "severity": "medium",
+      "problem": "关系 \"Applied Digital --invests_in--> Delta Forge 1\" 类型用错，方向也值得斟酌。Delta Forge 1 是一处正在开发建设的 AI Factory 园区，ancing资金是发债来\"开发施工\"该项目，不是对公司或项目的股权/信贷注资本身。invests_in 用于\"投资方出资给被投公司\"的语义在此不成立。",
+      "fix": "将 \"Applied Digital --invests_in--> Delta Forge 1\" 改为建设类关系（如 \"Applied Digital --develops--> Delta Forge 1\" 或 \"funds\"），证据不变；若规则表无建设类关系，则删掉该边并保留 metrics 里的 150MW 容量。"
+    },
+    {
+      "article_id": "2026-12-08-3",
+      "severity": "medium",
+      "problem": "宣言参与方 Nvidia、Microsoft、OpenAI 只出现在事件的 participants 里，relations 完全没有边承接这几大签署方，导致守信主体成为无关系节点；同时第三个事件\"Anthropic 缺席互操作宣言\"的 participants 为空数组。",
+      "fix": "为四家签署方各补一条到 Interoperable Context 宣言的参与/签署关系（source 为 Notion/Nvidia/Microsoft/OpenAI 之一，target 指向宣言，type 用 signs/participates 类），或至少用一条以 Notion 为 source 的 partners_with 覆盖全部四方；\"Anthropic 缺席\"事件若无具体关系支撑应删除或把 Anthropic 作为参与者写入。"
+    },
+    {
+      "article_id": "2026-12-08-2",
+      "severity": "medium",
+      "problem": "\"自我监管串谋\"诉讼事件列出 OpenAI、Anthropic、Google、SpaceXAI 四个被告参与者，但 relations 中没有任何一条边连接这些主体（也无诉讼实体），四个被告在图上表现为完全孤立，关键叙事（这四家被起诉）丢失。",
+      "fix": "为诉讼事件建立至少一条关系把四家被告连起来，或建立被诉关系（如共同被告关系），否则删掉冗余的 participants 留满 while 各自作为实体并通过事件承载；不要把该事件变成零边悬空。"
+    },
+    {
+      "article_id": "2026-12-08-0",
+      "severity": "medium",
+      "problem": "关系 \"Adobe --integrates--> Nano Banana 3\" 与 \"Figma Weave --integrates--> Nano Banana 3\" 方向/主体存疑且证据弱。原文只说产品\"已于……Adobe、Figma Weave……等生态全球上线\"，即该模型入驻这些生态，并非这些公司集成（integrate）该模型；共同出现\"上线于 X 生态\"不足以支撑 integrates 这种双向产品集成关系。",
+      "fix": "保留时改方向为 \"Nano Banana 3 --deployed_in/available_on--> Adobe/Figma Weave\"（若规则表有此类型），或降级为低权重的 distribution 类关系；若没有合适类型，删掉这两条边，避免过度解读。"
+    },
+    {
+      "article_id": "2026-12-08-13",
+      "severity": "medium",
+      "problem": "确定性审计将 \"SB 53\" 与 \"SB 6\" 判为疑似重复建议合并，但语义上二者是两个不同法案——SB 53 是加州既有首部前沿模型法基础，SB 6 是本次新增的\"把开发失控 AI 定为重罪\"的刑事化条款。合并会让图谱失去\"新法在旧法之上\"和\"新增刑事化\"两个事实。",
+      "fix": "保留 SB 53 与 SB 6 为两个独立规范名，勿按审计建议合并；若需要连接，用 AB 1 \"built_on SB 53\" 表达递进关系即可，SB 6 保持独立实体。"
+    }
+  ],
+  "lessons": [
+    "基础设施/建设项目类新闻中，公司向园区/数据中心项目投建资金用建设（develops/funds）类关系，不要把 invests_in 用在项目上——invests_in 只用于出资方对被投公司本身。",
+    "一篇\"头条汇总/速览\"聚合文常含多条彼此无关的新闻，必须拆成各自独立的事件与关系，并为每个主要签署方/被告实体制出至少一条边，别让关键主体在图上孤立。",
+    "\"产品上线于 X 生态\"只是共同出现，不构成 X integrates 该产品的双向关系——先用行动方向（谁集成谁、谁是行为主体）确认，再决定是否保留边。"
+  ]
+}

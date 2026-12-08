@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-08",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 74,
+  "summary": "抽取整体扎实：命名跨文章一致、证据可溯源、关键数字进了 metrics、事件切分合理。主要问题是三篇存在弱证据归因与遗漏——2026-12-08-3 把集体宣言的采纳承诺拆成单公司的 uses 边、2026-12-08-14 把异议/转述表述建成 restricts/regulates 强关系边、2026-12-08-13 遗漏被源文点名的重要法案 SB 6。",
+  "findings": [
+    {
+      "article_id": "2026-12-08-3",
+      "severity": "medium",
+      "problem": "关系 \"OpenAI --uses--> MCP\" 和 \"Microsoft --uses--> AGENTS.md\" 的证据都是同一句\"采纳并扩展现有标准（MCP、AGENTS.md、Agent Skills、Agent Plugins）\"。这句是 Interoperable Context 集体宣言的措辞，不针对 OpenAI 或微软单独使用这些标准——证据只支撑集体层面的采纳承诺，却被拆成了单公司的关系边。事件2的 participants 同理把 OpenAI 单独作 subject，其余签署方没参与该事件。",
+      "fix": "删除这两条单公司的 uses 边（以及事件2中只把 OpenAI 当 subject 的设定），把\"采纳并扩展现有标准\"表述为集体事件（Notion/Nvidia/微软/OpenAI 共同承诺采纳并扩展 MCP、AGENTS.md、Agent Skills、Agent Plugins 等标准），不要为证据未指向的具体公司建 uses。"
+    },
+    {
+      "article_id": "2026-12-08-13",
+      "severity": "medium",
+      "problem": "源文 detail 明确\"另有 SB 6 拟把'开发知情或应知可能变得无法被人类控制'的 AI 定为重罪\"，这是本则政策新闻的核心之一（why_it_matters 也点名刑事化），但抽取既无 SB 6 实体、也无对应事件或关系，只在事件1的 summary 里捎带一句。遗漏了被源文点名的重要法案主体。",
+      "fix": "补 SB 6 实体（type policy，aliases 如\"SB 6\"），加一个 policy 事件：SB 6 拟将开发知情或应知可能无法被人类控制的 AI 定为重罪；并在事件1的 participants 中补入 SB 6（role object）。"
+    },
+    {
+      "article_id": "2026-12-08-14",
+      "severity": "medium",
+      "problem": "关系 \"Nvidia --restricts--> Megaspeed\"（weight 0.5）的证据是\"Teter 对商务部与司法部关于何时切断 Megaspeed 的说法提出异议\"。这句只表明 Nvidia（经 Teter）对切断时点有异议，并没有直接断言 Nvidia 已切断 Megaspeed，证据不足以支撑一条独立 restricts 强关系边。",
+      "fix": "删除 \"Nvidia --restricts--> Megaspeed\"。如需保留对证人陈述的捕获，改写为\"Tim Teter 对商务部与司法部关于何时切断 Megaspeed的处理时点提出异议\"，归到对应 policy 事件的 summary 层面，而非 Nvidia 与 Megaspeed 的直接关系边。"
+    },
+    {
+      "article_id": "2026-12-08-14",
+      "severity": "medium",
+      "problem": "关系 \"美国商务部 --regulates--> Nvidia\" 的证据同样是 Megaspeed 切断时点异议（Teter 的异议），源文没有陈述商务部对 Nvidia 存在直接的监管关系，证据不支撑这条 regulates 边。",
+      "fix": "删除 \"美国商务部 --regulates--> Nvidia\"。商务部/司法部的角色应落到\"对华芯片出口执法（Chris Megaspeed 处置）\"这一政策语境里，而不是与 Nvidia 一对一的 regulates 关系。"
+    },
+    {
+      "article_id": "2026-12-08-7",
+      "severity": "low",
+      "problem": "实体 \"Delta Forge 1\" 类型标为 product，但源文指的是一座数据中心建筑/园区（路易斯安那 Boyce 的 AI Factory 园区），是设施而非产品，实体类型错配（同属园区类型的还有核心角色漏标风险）。",
+      "fix": "把 Delta Forge 1 的类型改为 facility/infrastructure（或数据集中已有的园区/设施类型），不要标 product。"
+    },
+    {
+      "article_id": "2026-12-08-8",
+      "severity": "low",
+      "problem": "实体 \"Qwen\" 类型标为 company，但源文\"对 DeepSeek、Qwen 路线的一种差异化回应\"指的是模型路线（Qwen 是通义千问模型系列），与 DeepSeek（可作 company）类型不同，把模型标成公司是类型错配。",
+      "fix": "将 Qwen 类型改为 model；若数据集不想引入过多副角实体，可仅保留 DeepSeek（company），删除 Qwen 或改类型后再保留。"
+    },
+    {
+      "article_id": "2026-12-08-11",
+      "severity": "low",
+      "problem": "三个事件的 participants 都把 arXiv 作为 object（例如 TraceGate --→ arXiv），但 arXiv 只是论文发布平台，并没有执行论文描述的动作，把平台放进事件参与者是无意义噪声。",
+      "fix": "删除各事件 participants 中的 arXiv；事件只保留论文主体（TraceGate）与涉及的工具/基准（Tauri、Rust）。arXiv 作为 paper 的发布渠道不必进入参与者列表。"
+    }
+  ],
+  "lessons": [
+    "集体宣言或联合声明中多方共同承诺的举措，只能落到集体层面，不要凭出席名单给单个签署方建 uses/partners 边；证据未指向具体一方就不要归给它。",
+    "被源文明确点名且构成独立主题的对象（如单独一部法案、一个被指控主体）必须有实体捕获，即使没有独立事件；不要只在某个事件的 summary 里捎带一句。",
+    "异议/引用/转述类表述只建立发言人与话题之间的弱关联，不要据此建 restricts/regulates/partners 等强关系边。"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-08",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 79,
+  "summary": "抽取覆盖完整、实体与事件丰富，整体事实未发现造假或关系方向颠倒，但存在多处证据与断言不匹配、非动作主体被设为事件参与者、以及实体类型错配的中等问题，medium 级问题超过 2 条，需修订后发布。",
+  "findings": [
+    {
+      "article_id": "2026-12-08-5",
+      "severity": "medium",
+      "problem": "关系 \"MedGemma 2 E4B --uses--> LiteRT-LM\" 的 evidence 引文是 \"把 MedGemma 2 E4B 的端侧支持带到 Google AI Edge：基于 Gemma 4 的该模型\"，逐字不含 LiteRT-LM，证据并不支撑这条关系。LiteRT-LM 只出现在原文标题/摘要（\"通过 LiteRT-LM 带到端侧\"），detail 正文未点名。",
+      "fix": "改用逐字点名 LiteRT-LM 的引文（如原文摘要\"把 MedGemma 2 E4B 通过 LiteRT-LM 带到端侧\"）作为该关系证据；若正文确无出处，则明确标注该关系来自摘要而非正文。EmbeddingGemma 2 与 Pixel TPU 两条 uses 关系同理，确认 evidence 各自点名所支撑的工具。"
+    },
+    {
+      "article_id": "2026-12-08-7",
+      "severity": "medium",
+      "problem": "实体 Delta Forge 1 类型标为 \"hardware\"，但它是数据中心园区/设施（\"路易斯安那 Boyce 的 AI Factory 园区\"、一座 150MW 数据中心建筑），不是可枚举的硬件设备。",
+      "fix": "将 Delta Forge 1 类型改为 facility/campus 类（或项目/基础设施），不要标 hardware；其参与的基础设施事件与 \"Applied Digital --invests_in--> Delta Forge 1\" 关系保留。"
+    },
+    {
+      "article_id": "2026-12-08-12",
+      "severity": "medium",
+      "problem": "论文事件 \"State Tokens 提出训练后用状态 token 拨盘调节价值观\" 把 arXiv 设为参与者且 role=object，读取为\"论文作用于 arXiv\"，但 arXiv 只是论文托管平台，不是研究对象或动作对象。",
+      "fix": "从事件 participants 中删除 arXiv（课题主体只有 State Tokens）；若保留 arXiv 实体，仅作背景说明，不作为该论文事件的参与方。"
+    },
+    {
+      "article_id": "2026-12-08-3",
+      "severity": "medium",
+      "problem": "事件 \"Anthropic 缺席互操作宣言引发标准控制权讨论\" 把 Anthropic 设为 subject/主动参与者，但本文中 Anthropic 未发生任何动作——其缺席是被讨论的评论性事实，把 Anthropic 放进 participants 会误读成\"Anthropic 参与了宣言\"。",
+      "fix": "将这一条划为 trend 分析事件（可去掉 participant 名单，或仅保留非 actor 的说明），把\"Anthropic 缺席、MCP/Agent Skills 的作者未入列\"内容并入该条 summary/why_it_matters，不把 Anthropic 作为主动参与方。"
+    },
+    {
+      "article_id": "2026-12-08-8",
+      "severity": "low",
+      "problem": "关系 \"GigaChat 4 --released_by--> Sber\" 与 \"GigaChat 4 --developed_by--> Sber\" 语义几乎重复，属冗余边。",
+      "fix": "保留 developed_by，删除 released_by；开源发布的事实由 open_source 事件承载即可，不必再补一条关系。"
+    },
+    {
+      "article_id": "2026-12-08-0",
+      "severity": "low",
+      "problem": "实体 C2PA 类型标为 \"tool\"，但 C2PA 是内容溯源标准/规范，并非工具（SynthID 标 tool 合理）。",
+      "fix": "将 C2PA 类型改为标准/standard 类，避免与工具混同。"
+    },
+    {
+      "article_id": "2026-12-08-13",
+      "severity": "low",
+      "problem": "审计器建议把实体 \"SB 53\" 与 \"SB 6\" 合并为同一规范名——这是结构性去重的误报：SB 53 是加州首部前沿模型法，SB 6 是拟将\"开发失控 AI\"入罪的新单独立法，二者是不同法案，不应合并。当前抽取保持二者独立是正确的。",
+      "fix": "维持 SB 53 与 SB 6 为独立实体，不要按审计建议合并；此条仅作提示，勿把两者当成重复实体处理。"
+    }
+  ],
+  "lessons": [
+    "为模型/产品抽取 uses/integrates 关系时，evidence 必须逐字包含所支撑的工具或平台名；只引用泛化总述原文不构成对具体关系的背书。",
+    "事件 participants 只放实际执行动作的主体；缺席、被点名或被评论的第三方不作为 actor 参与方，此类评论性内容并入 why_it_matters 或标为 trend。",
+    "数据园区、设施、建筑与论文托管平台（如 arXiv）不作为 hardware 或动作对象类型，分别用 facility/基础设施类和背景说明处理。"
+  ]
+}
