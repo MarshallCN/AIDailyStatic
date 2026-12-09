@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-09",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 80,
+  "summary": "证据基本扎实、无明显幻觉，覆盖与跨文连通良好（Claude Fable 5.2 全篇统一）。但系统性地存在关系方向反转（released_by 的 source/target 颠倒，至少 2 处）和关系类型失真（uses/supplies/outperforms 被证据和语义撑不住），且多处实体类型错配（望远镜、数据中心、国家标成 tool/organization），需修订。",
+  "findings": [
+    {
+      "article_id": "2026-12-09-0",
+      "severity": "high",
+      "problem": "关系 Anthropic --released_by--> Usage Policy 方向反了：released_by 的 source 应是被发布的对象、target 是发布者，这条读成 Anthropic 由 Usage Policy 发布，与事实相反。release 类关系方向反转问题在 2026-12-09-2 的 Anthropic --released_by--> Claude Desktop 上重复出现，属于系统性错误。",
+      "fix": "改为 Usage Policy --released_by--> Anthropic（证据：Anthropic 更新了用户政策）。同样把 2026-12-09-2 的 Anthropic --released_by--> Claude Desktop 改为 Claude Desktop --released_by--> Anthropic，并全局排查所有 released_by 边，保证被发布的产品或政策在 source、发布者在 target。"
+    },
+    {
+      "article_id": "2026-12-09-14",
+      "severity": "high",
+      "problem": "关系 Cohere --supplies--> OpenRouter 语义颠倒：原文 API 通过 OpenRouter 提供，是 OpenRouter 托管或分发 Cohere 的 API，而非 Cohere 向 OpenRouter 供货，读反。",
+      "fix": "改为 OpenRouter --distributes--> Transcribe 2，或 Cohere --offers_via--> OpenRouter（OpenRouter 是分发渠道方）。"
+    },
+    {
+      "article_id": "2026-12-09-9",
+      "severity": "medium",
+      "problem": "关系 Aurora --uses--> PJM 类型不当：Aurora 是数据中心、PJM 是供电运营商，uses 读成数据中心使用运营商无意义；且 Aurora 被标为 organization（数据中心应标为设施类）。",
+      "fix": "关系改为 Aurora --powered_by--> PJM 或 PJM --supplies--> Aurora（证据：由 PJM 供电）。把 Aurora 的实体类型从 organization 改为设施类（data_center / infrastructure）。"
+    },
+    {
+      "article_id": "2026-12-09-15",
+      "severity": "medium",
+      "problem": "关系 HappyWan --outperforms--> Seedance 2.5 与 HappyWan --outperforms--> Veo 3.1 的证据只支撑生成时长更长（45 秒对 30 秒与 8 秒），并非总体性能占优；把时长指标当成 outperforms 会夸大无法成立的事实。",
+      "fix": "改用更窄的关系类型如 HappyWan --exceeds_in_generation_length--> （或删去并把时长保留进 metrics），不要使用泛指的 outperform。"
+    },
+    {
+      "article_id": "2026-12-09-13",
+      "severity": "medium",
+      "problem": "关系 欧盟委员会 --regulates--> Meta 把过去的一个先例（迫使 Meta 开放 WhatsApp 的临时措施）写成今日欧盟对 Meta 的监管关系，证据不支撑当前对 Meta 的监管，过度概括。",
+      "fix": "删除该关系（WhatsApp 临时措施是本篇引述的先例而非本次认定对象），或仅在事件描述中提及而不建 regulates 边。"
+    },
+    {
+      "article_id": "2026-12-09-0",
+      "severity": "medium",
+      "problem": "关系 OpenAI --partners_with--> Anthropic 的证据只支持两家实验室此前联合披露，联合披露不等于合作关系，违背共同出现不等于合作原则。",
+      "fix": "改用证据可支撑的关系，例如 OpenAI --jointly_disclosed_with--> Anthropic；若无合适类型则删除该边，保留事件描述。"
+    },
+    {
+      "article_id": "2026-12-09-4",
+      "severity": "medium",
+      "problem": "实体 TESS 类型标为 tool 不当：TESS 是太空望远镜/巡天任务，不是工具；实体 TESS TNO-2 标为 topic 也较弱（它是矮行星候选体）。",
+      "fix": "把 TESS 类型改为 telescope / space_mission，把 TESS TNO-2 改为矮行星候选体（dwarf_planet_candidate / celestial_body），不要用 tool 与 topic 兜底。"
+    }
+  ],
+  "lessons": [
+    "released_by / 归属类关系的方向固定为：source 是被发布或被归属的对象，target 是发布者或归属方；不能让发布者出现在 source。",
+    "实体类型按实体的本质标注：望远镜与观测任务不要标 tool，数据中心与设施不要标 organization，国家与地区不要标 organization；找不到合适类型时用宽松类别而非错配兜底。",
+    "关系类型必须由证据直接支撑：生成时长更长不能断言 outperforms，联合披露不能断言 partners_with，过去的先例不能写成当前的 regulates；证据指不到的类型就换窄类型或删除。"
+  ]
+}

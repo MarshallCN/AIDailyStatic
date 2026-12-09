@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-09",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 80,
+  "summary": "抽取整体事实准确、实体与事件丰富，跨文章连通良好，未发现幻觉、虚构实体或关系方向整体颠倒；但存在多处证据与断言错配（护栏部署被当作 developed_by 的证据）、一处 reversed/无意义的关系类型，以及把一个联合开发产品记成单方研发、把两份独立报告的数值并置硬生成 compared_with 的中等问题，medium 级问题超过 2 条，需修订后发布。",
+  "findings": [
+    {
+      "article_id": "2026-12-09-0",
+      "severity": "medium",
+      "problem": "三条 developed_by 关系（Opus 5.5、Claude Fable 5.2、Mythos 5.2 --developed_by--> Anthropic）��� Claude --developed_by--> Anthropic 的 evidence 引文都是\"自动化护栏已部署到 Opus 5.5...\"或\"禁止用 Claude 开发...\"，这些证据说的是政策与护栏部署，并不支撑\"研发/来源\"这一断言，属证据与断言错配（evidence 存在但支撑的是另一回事）。",
+      "fix": "为这四条 developed_by 关系补上真正讲模型来源的引文（如原文对 Opus 5.5/Fable/Mythos 为 Anthropic 模型的表述），若正文无直接研发来源表述，则删除这些 developed_by 关系，只保留 restricts/policy 类关系（Anthropic --restricts--> Claude、Anthropic --restricts--> Opus 5.5 等由政策事件承载）。"
+    },
+    {
+      "article_id": "2026-12-09-7",
+      "severity": "medium",
+      "problem": "关系 \"ToxTrace --authored_by--> The Mismeasure of Toxicity\" 语义颠倒/无意义：读作\"ToxTrace 由论文所创作\"，但 ToxTrace 与论文是同一批作者发布的工具与论文，论文不是作者主体。这是把\"同源发布\"错写成两个对象间的 authored_by 关系。",
+      "fix": "删除 ToxTrace 与论文之间的 authored_by 关系（两者都源自同一研究团队，不是彼此的作者）；\"作者发布 ToxTrace\"的事实由 open_source 事件承载即可，不必落到关系层。"
+    },
+    {
+      "article_id": "2026-12-09-3",
+      "severity": "medium",
+      "problem": "关系 \"QuickBooks in Claude --developed_by--> Anthropic\" 把联合产品记成 Anthropic 单方研发，但原文明确说这是 Intuit 与 Anthropic 的联合工程师团队（Intuit AI Acceleration + Anthropic Applied AI）打造的\"原生应���\"，Intuit 也是开发方。",
+      "fix": "删去 QuickBooks in Claude --developed_by--> Anthropic 这条单方研发关系，改以 Intuit --partners_with--> Anthropic（已有）承载合作，并如需保留开发归属可写为 QuickBooks in Claude --developed_by--> Intuit 与 --developed_by--> Anthropic 两条并列，或注明联合开发。"
+    },
+    {
+      "article_id": "2026-12-09-5",
+      "severity": "medium",
+      "problem": "关系 \"OpenAI --compared_with--> GLM-5.3\" 不成立：OpenAI 并未把自家模型与 GLM-5.3 对比评测，原文只是并置 OpenAI 内部模型约 0.008% 与 Apollo 在 GLM-5.3 上报告的 0.1%–0.2% 两组数值，且明确说\"两者方法不同、不可直接比较\"。",
+      "fix": "删除 OpenAI --compared_with--> GLM-5.3 关系（evidence\"两者方法不同、不可直接比较\"恰说明不存在对比关系）；两组比例的并置保留在事件/metrics 里即可，不生成主体间的 compared_with 边。"
+    },
+    {
+      "article_id": "2026-12-09-0",
+      "severity": "low",
+      "problem": "事件/实体把\"Google 宣布 Chrome 与 Edge 2027-03-15 起不再信任 ECDSA P-256 证书\"的弃用完全归到 Google，但原文是 Chrome 与 Edge（Edge 属微软）两类浏览器，Google 只能宣布 Chrome 侧，不能决定微软 Edge 的证书策略。",
+      "fix": "弃用证书的主体请表述为\"Chrome 与 Edge\"（或 Google 与微软的浏览器共同动作），不要把 Edge 的弃用单独记成 Google 的举措；如关系只保留一条 deprecates，可聚焦 Chrome/Google，并在 summary 标注是双浏览器联合决定。"
+    }
+  ],
+  "lessons": [
+    "developed_by/研发关系的 evidence 必须是讲模型或产品来源的引文，不能用\"护栏部署到该模型\"\"政策禁止使用\"等非研发事实充当证据；没有研发来源证据就删除该关系。",
+    "多方联合开发的产品不能把 developed_by 指向单一公司，应由 partners_with 承载合作并列出全部开发方，避免把共同研发记成单方成果。",
+    "compared_with 关系只在 A 实际对比或评测了 B 且证��点名 B 时才建立；把两份独立研究或报告报告的数值并置不等于两主体存在对比关系，应删除该边。"
+  ]
+}
