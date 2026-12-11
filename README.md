@@ -12,21 +12,30 @@
 
 ```text
 .
-├── index.html
+├── index.html / app.js            # 新闻首页
+├── detail.html / detail.js        # 文章详情
+├── wordcloud.html / wordcloud.js  # 词云
+├── clues.html / clues.js          # 线索：技术主题时间树
+├── insights.html / insights.js    # 洞察：知识簇地图 + 周报
 ├── styles.css
-├── app.js
-├── detail.html
-├── detail.js
-├── prompts/
-│   ├── PROMPT.md
-│   ├── kg-extract.md
-│   └── insights.md
-├── vendor/
-│   └── jquery-3.7.1.min.js
+├── prompts/                       # 日报、KG 抽取/审稿、周报、知识簇、主题总结与月度评估模板
+├── scripts/
+│   ├── ai_daily.py                # CLI 入口
+│   ├── static_pipeline.py         # 解析新闻、日 KG、记忆、经验库与规范名表
+│   ├── clue_topics.py             # 线索主题匹配、主题树、月度自动加主题
+│   ├── knowledge_map.py           # 知识单元聚类与知识簇地图
+│   ├── weekly_insights.py         # 周报构建与校验
+│   └── kg_audit.py                # KG 抽取确定性审计
+├── clues/                         # 主题定义 topics.json + 生成的主题树（见 clues/README.md）
+├── clue_llm/                      # LLM 主题趋势总结
+├── kg/ kg_llm/                    # 日 KG 产物 / LLM 抽取
+├── insights/ insight_llm/         # 知识簇地图与周报 / LLM 周报与簇命名
+├── kimi/                          # papers.cool Kimi 论文 FAQ 缓存
+├── memory/                        # 近期/长期记忆（recent.json 不提交）
+├── vendor/                        # jQuery、d3、marked、wordcloud2
 └── news/
-    ├── manifest.js        # 新闻清单（列出每日 Markdown 文件）
+    ├── manifest.js                # 新闻清单（列出每日 Markdown 文件）
     ├── 2026-03-14.md
-    ├── 2026-03-13.md
     └── ...
 ```
 
@@ -98,12 +107,13 @@ window.NEWS_MANIFEST = {
 
 ## 可视化说明
 
-项目当前包含两个分析视图：
+项目包含三个分析视图，都是纯静态页面，数据由 `scripts/ai_daily.py` 预先构建：
 
 - `wordcloud.html`：高频词云
-- `clues.html`：线索知识图谱
+- `clues.html`：**线索**——按技术主题组织的、带时间轴的树，看一个技术方向的纵向演进
+- `insights.html`：**洞察**——近期知识的横向聚类（知识簇地图）+ 每周一的 LLM 周报
 
-这两个视图都属于“帮助浏览新闻、发现模式”的辅助工具，不是事实数据库，也不做因果判断。
+线索和洞察分工明确、互不重复：线索 = 技术主题的纵向时间演进；洞察 = 近期知识的横向聚类和周度判断。
 
 ### 高频词云是什么
 
@@ -120,70 +130,35 @@ window.NEWS_MANIFEST = {
 
 这意味着词云更接近“过滤后的高频词统计”，不是 TF-IDF、TextRank 或大模型语义抽取。
 
-### 线索知识图谱是什么
+### 线索：技术主题时间树
 
-线索页会把当前筛选范围内的新闻组织成一张图，图中同时包含：
+- 主题定义在 `clues/topics.json`：每个主题有中英文关键词、歧义排除词和若干子方向分支。预置主题：KV cache 显存管理、模型权重切换、模型量化、投机解码、LLM 服务调度和路由。
+- 每天重建时，脚本用关键词确定性地匹配全部历史新闻和论文（论文额外匹配 Kimi FAQ 里的问题与方法），把命中的条目按日期挂到对应分支上，产物是 `clues/<topic>.json` 和 `clues/manifest.js`。新内容每天自动挂树，不调用 LLM。
+- 页面：主题根 → 分支 → 按日期排列的新闻（圆点）和论文（方块），横向时间轴可缩放拖动；点节点看摘要并跳到站内详情页。下方按分支列出全部条目。
+- 每个主题有一段由 LLM 写的技术线索/趋势总结（`clue_llm/<topic>.json`），每周一只刷新有新内容的主题；构建时校验证据 ID 必须是这棵树上真实存在的条目。
+- 匹配不到 4 条的主题显示「内容积累中」，不生成总结、不硬凑。
+- 如何新增主题、关键词语法见 [`clues/README.md`](clues/README.md)。
 
-- 文章节点
-- 来源节点
-- 分类节点
-- 从文章正文中抽取出的实体节点
+#### Hermes 每月自动加主题
 
-它的目标不是给出结论，而是把“哪些实体在多篇新闻里一起出现、围绕哪些主题聚集”可视化出来。
+Hermes 可以根据近期新闻自己添加技术主题，**每个自然月最多 1 个**，当月没有显著方向就不加：
 
-### 知识图谱里的箭头是什么意思
+- 周一的周报任务检查本月是否评估过，没评估过才评估一次（每月最多触发一次）。
+- 候选来自近 90 天 LLM 抽取里高频、且大多不在现有主题里的实体；Hermes 从中提炼技术方向（例如从大量 Cerebras 新闻提炼出「晶圆级芯片」），写出关键词和分支。
+- 只能通过 `clue-topic-add --added-by hermes` 添加：代码按提案关键词在近 90 天实际匹配，要求 ≥8 条、≥4 个自然周、论文 ≥2 篇或来源 ≥5 个、近 30 天 ≥3 条、与现有主题重合 ≤50%、命中比例 ≤15%；同月第二个 Hermes 主题会被拒绝（构建时也会剔除）。
+- 主题里记录 `added_by`、`added_at`、`reason`（引用具体文章）和门槛统计；每次评估都写入 `clues/auto-topic-log.jsonl`。
 
-图里有两类边，所以你会看到有的线有箭头，有的没有：
+### 洞察：知识簇地图 + 周报
 
-- 有箭头：表示文章与其属性之间的归属关系，例如 `文章 -> 来源`、`文章 -> 分类`、`文章 -> 实体`
-- 没箭头：表示实体与实体之间的强共现关系，也就是“它们在多篇新闻里反复一起出现”
-
-因此，箭头不是“影响方向”或“因果方向”，只是为了区分两种不同类型的连接。
-
-### 实体是怎么抽出来的
-
-线索页中的“实体”不是命名实体识别模型直接抽取的结果，而是一套规则化的候选提取流程：
-
-- 从 `title + summary` 和 `detail` 中抽取候选词。
-- 用几组英文模式优先识别看起来像专名的短语，例如首字母大写短语、全大写缩写、带 `+` 的词。
-- 再对文本做中英文分词，补充更多候选词。
-- 对候选词做归一化，例如统一大小写、清理首尾符号、合并空白。
-- 过滤停用词、噪声词、过短词、纯数字词。
-- 固定分类词 `应用/产业`、`论文`、`基础设施`、`观察`、`安全`、`生态`、`开源` 不再重复作为实体节点出现，而是保留为分类节点。
-
-为了强调“标题和摘要中的词更重要”，系统还会做一个简单加权：
-
-- 标题/摘要中命中英文实体模式：权重更高
-- 正文中命中英文实体模式：权重较低
-- 标题/摘要中的分词结果：权重中等
-- 正文前部的分词结果：权重较低
-
-每篇新闻最终只保留一小组得分最高的实体候选，再进入后续的共现计算。
-
-### 线索是怎么筛出来的
-
-线索页不是简单把所有词都连起来，而是会继续做一层过滤和归纳：
-
-- 每篇新闻先保留得分最高的一组实体候选。
-- 全局再保留在当前时间范围内更常见的一部分实体，避免图过于嘈杂。
-- 如果两个实体在多篇新闻中共同出现，就会形成一条实体共现边。
-- 只有达到最低共现阈值的边，才会被当作“强共现边”显示出来。
-- 再把强共现边连成若干实体社区（连通分量），生成线索卡片。
-- 每张线索卡片会附带证据新闻、主导分类和对应子图。
-
-因此，线索卡片代表的是“可解释的重复共现模式”，不是自动生成的新闻摘要，更不是事实判断。
-
-### 怎么理解线索结果
-
-阅读线索图谱时，建议把它当成一个探索工具：
-
-- 它适合帮助你快速发现同一时间窗里反复一起出现的人名、机构名、主题词和分类。
-- 它不保证抽出的每个实体都完全准确，也不保证所有重要关系都能被覆盖。
-- 如果某条线索看起来有意思，最好点击证据新闻继续读原文，而不是只看图本身。
+- **知识单元**：有 LLM 抽取的文章，每个事件（发布、研究结论、基准结果、政策动作……）是一个单元；没有抽取的文章退化为「标题 + 摘要」；论文额外带上 Kimi FAQ 的问题与方法。
+- **聚类**：相似度 = 文本 TF-IDF 余弦 + IDF 加权的共同参与实体（不是实体共现图），用平均连接层次聚类得到最多 10 个、每个至少 3 篇文章的知识簇。簇之间按「具体的」共同实体和跨簇显式关系连边（OpenAI、Google 这类到处出现的主体不算）。
+- **下钻**：每个簇有一张只含 LLM 抽取出的显式关系的小图（带中文边标签，最多 22 个实体），没有文章/来源/分类这类枢纽节点。
+- **节奏**：地图每周锚定在周报日期（窗口 14 天），周一由 LLM 为每个簇命名、写综合结论和「接下来看」（`insight_llm/clusters/<date>.json`）；之后每天新增的知识单元按相似度挂到最接近的簇上，挂不上的列为「待归类」，下周重新聚类。没有 LLM 命名时暂用簇内代表事件做名字并明确标注。
+- **周报**：每周一 LLM 写的 `insight_llm/<date>.json`（overview + themes），构建时补全证据文章、丢弃不存在的 ID，并与同周知识簇按共同证据关联。非周一不再生成任何确定性「洞察」。
 
 ### 全屏浏览
 
-词云区域和知识图谱区域都提供右上角的全屏切换按钮，适合在大屏上查看布局和细节；退出全屏可再次点击按钮或使用 `Esc`。
+词云、线索时间树和知识簇地图都提供右上角的全屏切换按钮；退出全屏可再次点击按钮或使用 `Esc`。
 
 ## 本地打开说明
 
@@ -313,40 +288,47 @@ python scripts/ai_daily.py validate --date 2026-03-17 --input draft.md
 python scripts/ai_daily.py publish --date 2026-03-17 --input draft.md
 ```
 
-## 静态 KG / 洞察升级
+## 静态产物与定时流程
 
-项目现在除了新闻列表、词云和线索页之外，还新增了一套纯静态的知识图谱与洞察产物链路，整个站点仍然可以直接部署到 GitHub Pages。
+整个站点仍然可以直接部署到 GitHub Pages；所有页面数据都是预先构建的静态文件。
 
-- `clues.html`：改为本地 `d3` 力导向动态图，支持拖拽、缩放、图例、右侧详情面板，以及“全图 / 线索子图”切换。
-- `insights.html`：新增静态洞察报告页，支持按 `?date=YYYY-MM-DD` 浏览日报告，保留主题子图、证据新闻索引和稳定文章 ID。
-- `kg/*.json`：每天一份 KG 日产物，包含 `signal_records`、滚动 `clue_packets` 和分析窗口信息。
-- `insights/*.json`：每天一份静态洞察报告。
-- `memory/recent.json` 与 `memory/archive.json`：分别保存近 30 天详细记忆和更早历史的压缩长期记忆。
-- `prompts/kg-extract.md`：KG 抽取的通用模板。
-- `prompts/insights.md`：洞察报告的通用模板。
+| 路径 | 内容 | 更新 |
+| --- | --- | --- |
+| `kg/YYYY-MM-DD.json` | 当天文章 + 规则/LLM 合并后的结构化信号（实体、事件、显式关系、metrics） | 每天（内容不变的历史文件不会重写） |
+| `kg_llm/YYYY-MM-DD.json` | Hermes 抽取代理的 LLM 抽取，覆盖规则抽取 | 每天 |
+| `clues/` | 技术主题定义、主题树、manifest、自动加主题记录 | 每天挂树；主题定义按需 |
+| `clue_llm/<topic>.json` | 主题的一段话趋势总结 | 每周一（有新内容才刷新） |
+| `insights/knowledge-map.json` | 知识簇地图（含簇内关系图、簇间连边、之后挂上的新知识） | 每天 |
+| `insights/weekly/YYYY-MM-DD.json` | 周报（由 `insight_llm/` 构建） | 每周一 |
+| `insight_llm/YYYY-MM-DD.json`、`insight_llm/clusters/YYYY-MM-DD.json` | LLM 周报、知识簇命名与结论 | 每周一 |
+| `memory/archive.json` | 早于 30 天的周级压缩记忆 | 每天 |
+| `memory/recent.json` | 近 30 天详细记忆（gitignore，永不提交） | 每天 |
 
-### 新增命令
+每天 23:00（Europe/London）`aidaily-run-today.sh`：发布代理写新闻 → `aidaily-kg-loop.sh`（抽取代理 ↔ 确定性审计 ↔ 审稿代理，最多 2 轮，审稿无 high 级问题且审计及格即通过）→ `repair-static` 确定性重建 → 脚本提交。
 
-```powershell
-python scripts/ai_daily.py kg-prompt --date 2026-03-26
-python scripts/ai_daily.py kg-build --date 2026-03-26
-python scripts/ai_daily.py insight-prompt --date 2026-03-26
-python scripts/ai_daily.py insight-build --date 2026-03-26
-python scripts/ai_daily.py memory-refresh
-python scripts/ai_daily.py repair-static
+每周一 07:00 `aidaily-run-weekly-insights.sh`：确定性重建 → Hermes 写周报 → Hermes 为知识簇命名 → 月度自动加主题评估（每月最多一次）→ Hermes 刷新有新内容的主题总结 → 再次重建 → 提交。每一步写完都有对应的 `*-validate` 命令校验，失败会把报错交回 Hermes 重试一次。
+
+### 知识图谱抽取闭环
+
+- `prompts/kg-extract.md`：抽取模板，正文里的「长期规则」由历次审稿教训归并而来，永久有效。
+- `prompts/kg-lessons.md`：近期经验层，只保留最近 21 天、最多 15 条新教训，旧条目自动移进 `prompts/kg-lessons-archive.md`；「实体规范名对照」由 `kg-lessons-update` 按近 30 天高频实体自动扩充。
+- `scripts/kg_audit.py`：确定性审计（及格线 85）。除结构指标外，`rules` 分项机械检查关系方向、invests_in 对象、参与者是否在实体表、关系词表、规范名、证据截断等，违例扣分但不硬阻断。
+- 审稿代理默认用 `anthropic/claude-haiku-5.5`（与抽取用的 DeepSeek 不同家族），可用 `KG_REVIEW_MODEL` 覆盖。
+
+### 常用命令
+
+```bash
+python3 scripts/ai_daily.py repair-static            # 重建全部静态产物（日 KG、线索树、知识簇、周报、记忆）
+python3 scripts/ai_daily.py clue-validate            # 校验主题配置（含 Hermes 每月最多 1 个）
+python3 scripts/ai_daily.py clue-build               # 只重建线索主题树
+python3 scripts/ai_daily.py clue-summary-plan        # 哪些主题需要刷新总结
+python3 scripts/ai_daily.py clue-summary-prompt --topic kv-cache
+python3 scripts/ai_daily.py clue-topic-candidates --date 2026-12-14
+python3 scripts/ai_daily.py clue-topic-add --proposal proposal.json --added-by user
+python3 scripts/ai_daily.py insight-prompt --date 2026-12-13 --window-days 7
+python3 scripts/ai_daily.py cluster-prompt --date 2026-12-13
+python3 scripts/ai_daily.py kg-audit --date 2026-12-13
+python3 scripts/ai_daily.py kg-review-gate --review kg_llm/reviews/2026-12-13-r1.json
 ```
 
-`kg-prompt` 与 `insight-prompt` 现在只按需渲染 prompt 到标准输出或你指定的文件，不会再自动写入 `drafts/generated/`。
-
-### 发布后的离线流程
-
-```powershell
-python scripts/ai_daily.py publish --date 2026-03-26 --input draft.md
-```
-
-执行 `publish` 后，脚本现在会继续自动：
-
-1. 写入 `news/YYYY-MM-DD.md` 并更新 `news/manifest.js`
-2. 重建静态 KG 日产物与 `kg/manifest.js`
-3. 重建静态洞察报告与 `insights/manifest.js`
-4. 刷新近期 / 长期记忆文件
+`publish` 写入新闻后也会自动执行同样的确定性重建（默认读取 `kg_llm/` 与 `insight_llm/`）。
