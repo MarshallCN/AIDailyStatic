@@ -18,6 +18,11 @@
     maxRows: 4,
     axisHeight: 34
   };
+  const BRANCH_LIST = {
+    itemsPerPage: 10,
+    blocksPerPage: 6,
+    loadThreshold: 48
+  };
 
   const state = {
     manifest: window.CLUE_MANIFEST || { topics: [] },
@@ -27,7 +32,10 @@
     selectedId: '',
     loadSeq: 0,
     resizeTimer: 0,
-    zoom: null
+    zoom: null,
+    branchGroups: [],
+    branchBlocksShown: 0,
+    branchObserver: null
   };
 
   const $picker = document.getElementById('topic-picker');
@@ -422,24 +430,114 @@
     ].join('');
   }
 
+  function branchItemHtml(item) {
+    return '<li><span class="branch-date">' + escapeHtml(item.date) + '</span><span class="kind-badge kind-' + escapeHtml(item.kind) + '">' +
+      escapeHtml(KIND_LABEL[item.kind] || '') + '</span><a href="' + detailLink(item.article_id) + '">' + escapeHtml(item.title) + '</a>' +
+      ' <button type="button" class="link-button" data-select="' + escapeHtml(item.article_id) + '">在树上定位</button></li>';
+  }
+
+  function branchBlockHtml(group, index, notes) {
+    const branch = group.branch;
+    const total = group.entries.length;
+    return [
+      '<section class="branch-block">',
+      '<h3>', escapeHtml(branch.title), ' <span class="branch-count">', String(total), '</span></h3>',
+      notes[branch.id] ? '<p class="branch-note">' + escapeHtml(notes[branch.id]) + '</p>' : '',
+      total
+        ? '<ol class="branch-items" data-group="' + index + '" data-shown="0"></ol><div class="branch-foot" data-foot="' + index + '"></div>'
+        : '<p class="term-placeholder">暂无内容，匹配到后会自动挂到这里。</p>',
+      '</section>'
+    ].join('');
+  }
+
+  function updateBranchFoot(list) {
+    const index = list.getAttribute('data-group');
+    const foot = $branches.querySelector('[data-foot="' + index + '"]');
+    if (!foot) return;
+    const total = state.branchGroups[Number(index)].entries.length;
+    const shown = Number(list.getAttribute('data-shown'));
+    if (total <= BRANCH_LIST.itemsPerPage) {
+      foot.textContent = '';
+    } else if (shown < total) {
+      foot.textContent = '已显示 ' + shown + ' / ' + total + ' 条，在列表内向下滚动加载更多';
+    } else {
+      foot.textContent = '已全部显示 ' + total + ' 条';
+    }
+  }
+
+  function appendBranchItems(list) {
+    const group = state.branchGroups[Number(list.getAttribute('data-group'))];
+    const shown = Number(list.getAttribute('data-shown'));
+    const next = group ? group.entries.slice(shown, shown + BRANCH_LIST.itemsPerPage) : [];
+    if (!next.length) return false;
+    list.insertAdjacentHTML('beforeend', next.map(branchItemHtml).join(''));
+    list.setAttribute('data-shown', String(shown + next.length));
+    updateBranchFoot(list);
+    return true;
+  }
+
+  // A list that does not overflow its max-height cannot be wheel-scrolled, so it would never ask for more.
+  function fillBranchList(list) {
+    while (list.scrollHeight <= list.clientHeight && appendBranchItems(list)) {
+      // keep loading until the list scrolls or runs out of entries
+    }
+  }
+
+  function appendBranchBlocks() {
+    const notes = (state.payload && state.payload.summary && state.payload.summary.branch_notes) || {};
+    const start = state.branchBlocksShown;
+    const groups = state.branchGroups.slice(start, start + BRANCH_LIST.blocksPerPage);
+    if (!groups.length) return false;
+    $branches.insertAdjacentHTML('beforeend', groups.map(function (group, offset) {
+      return branchBlockHtml(group, start + offset, notes);
+    }).join(''));
+    state.branchBlocksShown = start + groups.length;
+    $branches.querySelectorAll('.branch-items[data-shown="0"]').forEach(function (list) {
+      appendBranchItems(list);
+      fillBranchList(list);
+    });
+    return true;
+  }
+
+  function watchBranchSentinel() {
+    if (state.branchObserver) state.branchObserver.disconnect();
+    state.branchObserver = null;
+    if (state.branchBlocksShown >= state.branchGroups.length) return;
+    if (!('IntersectionObserver' in window)) {
+      while (appendBranchBlocks()) {
+        // render every block when the browser cannot report scroll position
+      }
+      return;
+    }
+    const sentinel = document.createElement('div');
+    sentinel.className = 'branch-sentinel';
+    $branches.after(sentinel);
+    state.branchObserver = new IntersectionObserver(function (records) {
+      if (!records.some(function (record) { return record.isIntersecting; })) return;
+      appendBranchBlocks();
+      if (state.branchBlocksShown >= state.branchGroups.length) {
+        state.branchObserver.disconnect();
+        state.branchObserver = null;
+        sentinel.remove();
+      }
+    }, { rootMargin: '0px 0px 200px 0px' });
+    state.branchObserver.observe(sentinel);
+  }
+
   function renderBranches(payload) {
     const items = itemMap(payload);
-    const notes = (payload.summary && payload.summary.branch_notes) || {};
-    $branchMeta.textContent = (payload.branches || []).length + ' 个分支';
-    $branches.innerHTML = (payload.branches || []).map(function (branch) {
+    state.branchGroups = (payload.branches || []).map(function (branch) {
       const entries = (branch.item_ids || []).map(function (articleId) { return items.get(articleId); }).filter(Boolean);
-      return [
-        '<section class="branch-block">',
-        '<h3>', escapeHtml(branch.title), ' <span class="branch-count">', String(entries.length), '</span></h3>',
-        notes[branch.id] ? '<p class="branch-note">' + escapeHtml(notes[branch.id]) + '</p>' : '',
-        entries.length ? '<ol class="branch-items">' + entries.map(function (item) {
-          return '<li><span class="branch-date">' + escapeHtml(item.date) + '</span><span class="kind-badge kind-' + escapeHtml(item.kind) + '">' +
-            escapeHtml(KIND_LABEL[item.kind] || '') + '</span><a href="' + detailLink(item.article_id) + '">' + escapeHtml(item.title) + '</a>' +
-            ' <button type="button" class="link-button" data-select="' + escapeHtml(item.article_id) + '">在树上定位</button></li>';
-        }).join('') + '</ol>' : '<p class="term-placeholder">暂无内容，匹配到后会自动挂到这里。</p>',
-        '</section>'
-      ].join('');
-    }).join('');
+      entries.sort(function (left, right) { return String(right.date).localeCompare(String(left.date)); });
+      return { branch: branch, entries: entries };
+    });
+    const totalItems = state.branchGroups.reduce(function (sum, group) { return sum + group.entries.length; }, 0);
+    $branchMeta.textContent = state.branchGroups.length + ' 个分支 · ' + totalItems + ' 条，新内容在前';
+    $branches.innerHTML = '';
+    document.querySelectorAll('.branch-sentinel').forEach(function (node) { node.remove(); });
+    state.branchBlocksShown = 0;
+    appendBranchBlocks();
+    watchBranchSentinel();
   }
 
   function selectItem(articleId) {
@@ -491,6 +589,13 @@
     document.getElementById('tree-fit').addEventListener('click', function () {
       if (state.payload) renderTree(state.payload);
     });
+    $branches.addEventListener('scroll', function (event) {
+      const list = event.target;
+      if (!list.classList || !list.classList.contains('branch-items')) return;
+      if (list.scrollTop + list.clientHeight >= list.scrollHeight - BRANCH_LIST.loadThreshold) {
+        appendBranchItems(list);
+      }
+    }, true);
     document.addEventListener('click', function (event) {
       const target = event.target.closest('[data-select]');
       if (!target || !state.payload) return;
