@@ -1,0 +1,650 @@
+{
+  "topic": {
+    "id": "quantization",
+    "title": "模型量化",
+    "title_en": "Model quantization",
+    "description": "权重、激活与 KV 的低比特量化：训练后量化、量化感知训练与原生低比特模型、FP8/FP4 等低精度格式的硬件支持，以及量化带来的端侧与本地部署。",
+    "added_by": "user",
+    "added_at": "2026-12-11",
+    "reason": "用户预置主题"
+  },
+  "status": "ok",
+  "stats": {
+    "items": 31,
+    "news": 25,
+    "papers": 6,
+    "first_date": "2026-03-16",
+    "last_date": "2026-12-08",
+    "months": {
+      "2026-03": 3,
+      "2026-09": 5,
+      "2026-10": 7,
+      "2026-11": 14,
+      "2026-12": 2
+    }
+  },
+  "branches": [
+    {
+      "id": "ptq",
+      "title": "训练后量化（PTQ / GPTQ / AWQ）",
+      "item_ids": [
+        "2026-11-17-9"
+      ]
+    },
+    {
+      "id": "qat",
+      "title": "量化感知训练与原生低比特",
+      "item_ids": [
+        "2026-11-11-6",
+        "2026-11-24-10"
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "低精度格式与硬件支持",
+      "item_ids": [
+        "2026-03-16-11",
+        "2026-09-16-2",
+        "2026-09-28-4",
+        "2026-09-29-9",
+        "2026-10-14-11",
+        "2026-10-17-1",
+        "2026-10-18-5",
+        "2026-10-21-10",
+        "2026-11-02-6",
+        "2026-11-06-0",
+        "2026-11-06-2",
+        "2026-11-06-3",
+        "2026-11-07-4",
+        "2026-11-12-4",
+        "2026-11-13-7",
+        "2026-11-21-3",
+        "2026-11-27-9"
+      ]
+    },
+    {
+      "id": "kv-act",
+      "title": "KV 与激活量化",
+      "item_ids": [
+        "2026-03-27-3",
+        "2026-03-29-2"
+      ]
+    },
+    {
+      "id": "edge",
+      "title": "端侧与本地部署",
+      "item_ids": [
+        "2026-09-21-8",
+        "2026-09-24-8",
+        "2026-10-18-0",
+        "2026-10-27-12",
+        "2026-10-28-10",
+        "2026-11-20-8",
+        "2026-11-28-1",
+        "2026-12-05-5",
+        "2026-12-08-5"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "article_id": "2026-03-16-11",
+      "date": "2026-03-16",
+      "title": "低精度张量运算优化：MXNorm 实现高效标准化操作",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2603.13180",
+      "category": [
+        "论文",
+        "基础设施"
+      ],
+      "kind": "paper",
+      "summary": "论文提出 MXNorm，复用 MXFP 块尺度实现高效张量标准化，为低精度计算优化提供新思路。",
+      "score": 6.5,
+      "branch": "formats",
+      "matched": [
+        "MXFP8",
+        "低精度"
+      ]
+    },
+    {
+      "article_id": "2026-03-27-3",
+      "date": "2026-03-24",
+      "title": "Google TurboQuant 用极致压缩刷新 KV 缓存效率",
+      "source": "Google Research",
+      "url": "https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "Google Research 提出 TurboQuant，将 PolarQuant 与 QJL 联手实现 3-bit KV 缓存、零精度损失并显著加速注意力计算。",
+      "score": 4.0,
+      "branch": "kv-act",
+      "matched": [
+        "quantized",
+        "量化版"
+      ]
+    },
+    {
+      "article_id": "2026-03-29-2",
+      "date": "2026-03-29",
+      "title": "Google TurboQuant 论文提出 PolarQuant + QJL 压缩",
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/ai/2026/03/google-says-new-turboquant-compression-can-lower-ai-memory-usage-without-sacrificing-quality/",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "Google Research 的 TurboQuant 论文用 PolarQuant 和 Quantized JL 组合压缩键值缓存，声称在不损失质量的情况下实现最多 6 倍内存和 8 倍 attention 速度提升。",
+      "score": 6.5,
+      "branch": "kv-act",
+      "matched": [
+        "quantize",
+        "quantized"
+      ]
+    },
+    {
+      "article_id": "2026-09-16-2",
+      "date": "2026-09-16",
+      "title": "基础设施：NVIDIA Vera Rubin NVL72 在 MLPerf Inference v6.1 首秀领先，吞吐最高达 GB300 的 3.7 倍",
+      "source": "NVIDIA Blog",
+      "url": "https://blogs.nvidia.com/blog/vera-rubin-nvl72-mlperf-inference/",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "MLPerf Inference v6.1 当日发布，NVIDIA Vera Rubin NVL72 首次提交预览成绩即领先，对 Qwen3-VL 吞吐最高比 GB300 NVL72 提升 3.7 倍，同时验证\"从兆瓦到 token\"的推理经济新标尺。",
+      "score": 3.0,
+      "branch": "formats",
+      "matched": [
+        "NVFP4"
+      ]
+    },
+    {
+      "article_id": "2026-09-21-8",
+      "date": "2026-09-21",
+      "title": "论文：Edge0——35B 稀疏 MoE\"住在 SSD 里\"，用训练好的预路由在普通 24GB 桌面跑出约 20 token/s",
+      "source": "arXiv 2609.18063",
+      "url": "https://arxiv.org/html/2609.18063",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "AutoArk 团队提出 Edge0：一个流式 MoE 推理引擎，让 35B 级专家权重\"住在 SSD 上、按需 mmap 流进内存\"，并用一个\"预路由（prerouter）\"——每层一个小头，提前一个 token 预测下一层的路由，且预测结果直接当作路由本身（staged 专家集 = 路由集，什么都不丢弃）——让磁盘读取躲在前向计算之后，从而消除逐层磁盘延迟造成的停顿。配合一个\"未合并\"的恢复 LoRA（补偿 int4 量化与路由替换的精度损失），Edge0 在单张 24GB 机器上以约 20 token/s 服务 35B MoE、峰值活跃内存 3GiB，五个公开基准上距其 fp16 教师仅差几分；8B 档也能跑，框架、权重、适配器全部开放。",
+      "score": 8.0,
+      "branch": "edge",
+      "matched": [
+        "INT4",
+        "量化到",
+        "量化后"
+      ]
+    },
+    {
+      "article_id": "2026-09-24-8",
+      "date": "2026-09-24",
+      "title": "PrismML 把二值化小模型带到骁龙智能眼镜，主打端侧隐私",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/09/24/prismml-brings-its-tiny-llms-to-qualcomm-powered-smart-glasses/",
+      "category": [
+        "应用/产业"
+      ],
+      "kind": "news",
+      "summary": "由Caltech研究员创立、获UC Berkeley的Ion Stoica指导的PrismML，在骁龙峰会上展示了可在Snapdragon AR1 眼镜上本地运行的1-bit Bonsai 小模型。",
+      "score": 8.5,
+      "branch": "edge",
+      "matched": [
+        "1-bit",
+        "二值化"
+      ]
+    },
+    {
+      "article_id": "2026-09-28-4",
+      "date": "2026-09-28",
+      "title": "H 公司发布 Holo4 通用计算机使用 agent 模型",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/blog/Hcompany/holo4",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "H 公司开源 Holo4 系列 agentic 模型（27B 稠密 + 35B-A3B MoE），同一模型可跨桌面、网页、安卓、代码沙箱与 API 工作，以远低于前沿闭源模型的成本逼近其成绩。",
+      "score": 4.5,
+      "branch": "formats",
+      "matched": [
+        "GGUF",
+        "NVFP4",
+        "cs:FP8"
+      ]
+    },
+    {
+      "article_id": "2026-09-29-9",
+      "date": "2026-09-29",
+      "title": "Semianalysis：GLM-5.3 稀疏注意力如何影响 HBM 内存",
+      "source": "Semianalysis",
+      "url": "internal:semianalysis/2026-09-28__sparse-savings-persistent-demand-inside-glm53__member-visible",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "Semianalysis 详解 GLM-5.3 稀疏注意力的推理代价：稀疏化降低 SDPA 访存，却不降低 HBM 容量瓶颈；真正的效率来自记忆层级（HiSparse 的 HBM↔DRAM 卸载）、引擎优化（vLLM/ATOM/TileRT）与成本/吞吐权衡。",
+      "score": 3.5,
+      "branch": "formats",
+      "matched": [
+        "cs:FP4",
+        "cs:FP8"
+      ]
+    },
+    {
+      "article_id": "2026-10-14-11",
+      "date": "2026-10-14",
+      "title": "开源：Aleph Alpha 发布 Kolibri-1——78B 稀疏 MoE、单张 H200 即可运行的主权模型",
+      "source": "ThreatFrontier",
+      "url": "https://threatfrontier.com/articles/aleph-alpha-kolibri-1-78b-moe-open-weights-single-h200",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "Aleph Alpha 发布 Kolibri-1：Apache-2.0 开源的德英双语 78B 稀疏 MoE 推理模型，每次仅激活 3.46B 参数、上下文窗口达 1,048,576 token，FP8 权重约 78GB，单张 H200（或 B200/B300，或两张 80GB 的 A100/H100）即可运行。模型主要面向希望在本国硬件上运行主权模型的团队（尤其在欧盟），通过 vLLM 与 aleph-alpha-inference 提供服务。",
+      "score": 5.0,
+      "branch": "formats",
+      "matched": [
+        "cs:FP8"
+      ]
+    },
+    {
+      "article_id": "2026-10-17-1",
+      "date": "2026-10-17",
+      "title": "Reflection 开源 501B 权重模型 Beam，主打代码与智能体工作负载",
+      "source": "Reflection AI Blog",
+      "url": "https://reflection.ai/blog/introducing-beam",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "Reflection 以 Apache 2.0 释出首个开源权重模型 Beam（501B 总参 / 23B 激活），面向编码、推理与智能体任务，并以 BF16 / FP8 / NVFP4 多规格发布。",
+      "score": 9.0,
+      "branch": "formats",
+      "matched": [
+        "NVFP4",
+        "cs:FP8"
+      ]
+    },
+    {
+      "article_id": "2026-10-18-0",
+      "date": "2026-10-18",
+      "title": "Meta 发布 Muse Spark Open：美系最强大的开源权重模型，816B 参数可跑在两台 Mac Studio 上",
+      "source": "Meta AI Research",
+      "url": "https://research.meta.ai/blog/muse-spark-open",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "Meta 开源 Muse Spark Open（816B 总参 / 42B 激活），宣称美系最强开源权重模型，原生多模态 MoE、1M 上下文，可透过 MLX 跑在两台 M5 Ultra Mac Studio 上。",
+      "score": 3.0,
+      "branch": "edge",
+      "matched": [
+        "NVFP4",
+        "cs:FP8"
+      ]
+    },
+    {
+      "article_id": "2026-10-18-5",
+      "date": "2026-10-18",
+      "title": "NVIDIA RTX Spark 笔记本开售：$2,399 起，Blackwell RTX GPU + Grace CPU 统一内存最高 128GB",
+      "source": "NVIDIA Blog",
+      "url": "https://blogs.nvidia.com/blog/local-ai-rtx-spark-laptops-software-updates/",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "首款 RTX Spark Windows 笔记本开售（起价 $2,399），把 Blackwell RTX GPU 与 Grace CPU 整合进 14-16 英寸机身，最高 128GB 统一内存、1 petaflop FP4 本地 AI 算力。",
+      "score": 5.0,
+      "branch": "formats",
+      "matched": [
+        "cs:FP4"
+      ]
+    },
+    {
+      "article_id": "2026-10-21-10",
+      "date": "2026-10-21",
+      "title": "DeepSeek 上传正在运行其 API 的确切 FP8 权重，成为 Hugging Face 当日最热模型",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "DeepSeek 把驱动自家网站、应用与 API 的 FP8 权重以 MIT 许可上传，一周内成为 Hugging Face Hub 当日排名第一的最热模型。",
+      "score": 5.0,
+      "branch": "formats",
+      "matched": [
+        "cs:FP8"
+      ]
+    },
+    {
+      "article_id": "2026-10-27-12",
+      "date": "2026-10-27",
+      "title": "Infinity Machine: 可自我改进的科研agent, 在量子与芯片设计上刷新SOTA",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.35579",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "论文提出Infinity Machine, 一个自主、自我改进的科研agent: 在量子计算与芯片设计等多项任务上超过当前SOTA, 包括深度6 Golay态制备、将SABRE量子布线开销从68,559降到12,087门, 以及通过完整开放RTL-to-GDS流程把INT8脉动阵列每MAC能耗降低77.7%。",
+      "score": 3.0,
+      "branch": "edge",
+      "matched": [
+        "INT8"
+      ]
+    },
+    {
+      "article_id": "2026-10-28-10",
+      "date": "2026-10-28",
+      "title": "Qwen3.5-4B-3D-Coder开源: 4B小模型专注Three.js场景生成",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "CCORE发布Qwen3.5-4B-3D-Coder: 基于Qwen3.5-4B的独立微调, 面向通用代码与高质量Three.js交互3D场景生成; 10月28日放出完整FP16权重、GGUF量化版与MIT许可的训练集(4,146个场景)。",
+      "score": 6.0,
+      "branch": "edge",
+      "matched": [
+        "GGUF",
+        "量化版"
+      ]
+    },
+    {
+      "article_id": "2026-11-02-6",
+      "date": "2026-11-02",
+      "title": "NVIDIA 低调下调 Rubin GPU 规格：HBM4 带宽与 NVLink 缩水，首批生产硬件已到",
+      "source": "ServeTheHome",
+      "url": "https://www.servethehome.com/nvidia-updates-rubin-gpu-specs-as-first-production-hardware-arrives/",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "随着 Vera Rubin 量产拉开，NVIDIA 悄悄把 Rubin GPU 的 HBM4 内存带宽从22降至19.2TB/s（约11%）、NVLink从3.6降至3.0TB/s（约17%），HGX NVL8 内存容量则由2.3降为2.0TB。",
+      "score": 3.0,
+      "branch": "formats",
+      "matched": [
+        "cs:FP4",
+        "cs:FP8"
+      ]
+    },
+    {
+      "article_id": "2026-11-06-0",
+      "date": "2026-11-06",
+      "title": "“铁木王座”：Google TPUv7 首次凭公开 AgentX 推理基准挑战英伟达的护城河",
+      "source": "Semianalysis",
+      "url": "internal:semianalysis/2026-11-05__tpu-strikes-the-king__member-visible",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "SemiAnalysis 公布英伟达之外的第三方 TPUv7（Ironwood）长上下文多轮 agentic 推理结果，宣称在单位美元性能上对 B200/B300 乃至 GB300 实现反超，直接冲击英伟达软件护城河这一叙事。",
+      "score": 3.5,
+      "branch": "formats",
+      "matched": [
+        "cs:FP4",
+        "cs:FP8"
+      ]
+    },
+    {
+      "article_id": "2026-11-06-2",
+      "date": "2026-11-06",
+      "title": "百度发布 280B 参数开源 MoE 基座 ERNIE-5.5-Flash-Base",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "百度低调在 Hugging Face 放出文心 ERNIE-5.5-Flash-Base 权重：280B 总参数、每 token 激活 14B 的 MoE 基座模型，从零预训练 33.5T token，FP8/BF16 双格式开放。",
+      "score": 5.0,
+      "branch": "formats",
+      "matched": [
+        "cs:FP8"
+      ]
+    },
+    {
+      "article_id": "2026-11-06-3",
+      "date": "2026-11-06",
+      "title": "月之暗面开放 Kimi K3.1 Pro 权重：2.8T 参数多模态 MoE agent 模型",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "Moonshot AI 在 Hugging Face 放出 Kimi K3.1 Pro 权重：原生多模态 agent 模型，MoE 2.8T 总参数、每 token 激活 104B，约 1M 上下文，权重以 MXFP4 量化分发，同日开放 OpenAI/Anthropic 兼容 API。",
+      "score": 6.5,
+      "branch": "formats",
+      "matched": [
+        "MXFP4",
+        "MXFP8"
+      ]
+    },
+    {
+      "article_id": "2026-11-07-4",
+      "date": "2026-11-07",
+      "title": "NVIDIA Vera Rubin 规格回落、开始向云厂商出货：HBM4 带宽降至 19.2TB/s",
+      "source": "NVIDIA",
+      "url": "https://developer.nvidia.com/blog/five-ways-nvidia-co-design-maximizes-the-value-of-every-byte-in-the-ai-factory/",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "随着第一批 Vera Rubin 生产系统进入云厂商，NVIDIA 在公开文档中下调了关键规格——旗舰 GPU 的 HBM4 带宽从 22TB/s 降至 19.2TB/s（降 13%），NVLink 6 从 3.6TB/s 降至 3.0TB/s。",
+      "score": 3.5,
+      "branch": "formats",
+      "matched": [
+        "NVFP4",
+        "cs:FP4"
+      ]
+    },
+    {
+      "article_id": "2026-11-11-6",
+      "date": "2026-11-11",
+      "title": "Moonshot 发布 Kimi K3.1 Pro：2.8T 参数、104B 激活的开源多模态 agent 模型，1M 上下文",
+      "source": "Moonshot AI",
+      "url": "https://www.kimi.ai/blog/kimi-k3-1-pro",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "月之暗面发布 Kimi K3.1 Pro，2.8T 总参数、104B 激活的原生多模态 agent 模型，1M 上下文，K3.1 系列首作，完整权重将开放。",
+      "score": 3.0,
+      "branch": "qat",
+      "matched": [
+        "MXFP4",
+        "量化感知"
+      ]
+    },
+    {
+      "article_id": "2026-11-12-4",
+      "date": "2026-11-12",
+      "title": "Reflection 开源 501B 参数编码/推理模型 Beam：1M 上下文、24%B 激活，Apache 2.0 + 40 余家生态伙伴",
+      "source": "Reflection",
+      "url": "https://reflection.ai/blog/beam-is-available",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "Anthropic 前 CTO 团队创立的 Reflection 发布首个开源权重模型 Beam：稀疏 MoE、501B 总参数 / 23B 激活、1M 上下文，主打编码与长程 agent 任务，Apache 2.0 授权并配 40+ 伙伴。",
+      "score": 3.5,
+      "branch": "formats",
+      "matched": [
+        "NVFP4",
+        "cs:FP8"
+      ]
+    },
+    {
+      "article_id": "2026-11-13-7",
+      "date": "2026-11-13",
+      "title": "Thinking Machines Lab 开放 594B 参数的 Inkling 2 Small 权重（Apache 2.0）",
+      "source": "Open Model Weights",
+      "url": "https://openmodelweights.com/news/thinking-machines-inkling2-small-apache-weights-594b-20261113",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "Thinking Machines Lab 发布 Inkling 2 Small 权重的 Apache 2.0 可下载版本，多模态 MoE 共 594B 参数、每 token 激活约 17B。",
+      "score": 3.5,
+      "branch": "formats",
+      "matched": [
+        "MXFP8",
+        "NVFP4"
+      ]
+    },
+    {
+      "article_id": "2026-11-17-9",
+      "date": "2026-11-17",
+      "title": "SenseNova 开源 9B 循环解码器多模态模型 SenseNova-Loop-9B",
+      "source": "SenseNova",
+      "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "商汤 SenseNova 于 11 月 17 日正式开源 SenseNova-Loop-9B，以循环复用网络层扩展计算深度，512K 上下文并以 Apache 2.0 发布。",
+      "score": 4.0,
+      "branch": "ptq",
+      "matched": [
+        "AWQ",
+        "量化版"
+      ]
+    },
+    {
+      "article_id": "2026-11-20-8",
+      "date": "2026-11-20",
+      "title": "Thinking Machines 开源循环 Transformer 模型 Inkling 2 Mini：可离线跑在笔记本上，中间层重复执行",
+      "source": "Thinking Machines",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "Mira Murati 的 Thinking Machines Lab 发布 Inkling 2 Mini：26.4B 总参数、3.4B 激活的循环 MoE，中间两层对每个 token 重复执行三次，总内存约 20GB 可离线跑在笔记本，在 <100B 开源模型中领跑 DeepSWE v1.1（48.2%）与 Vals Index v2.2（46.5%）。",
+      "score": 3.0,
+      "branch": "edge",
+      "matched": [
+        "MXFP8",
+        "NVFP4"
+      ]
+    },
+    {
+      "article_id": "2026-11-21-3",
+      "date": "2026-11-21",
+      "title": "Reflection 发布 Beam 完整技术报告：501B 开源 MoE，10.5K 张 GB300 上 4 周跑完超 1 亿次 RL rollout，未见平台期",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2611.26358",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "新实验室 Reflection 公开 Beam（501.3B 总参/23.4B 激活、Apache 2.0）的完整技术报告：23.8T token 预训练 + 10.5K GB300 上超 1 亿次 rollout 的异步 RL，称是开放实验室迄今最大规模 RL 之一，且随 RL 算力增加未见平台期。",
+      "score": 3.0,
+      "branch": "formats",
+      "matched": [
+        "NVFP4",
+        "cs:FP8"
+      ]
+    },
+    {
+      "article_id": "2026-11-24-10",
+      "date": "2026-11-24",
+      "title": "商汤发布 SenseNova U1.6：开源 8B 图像模型自带“文字自纠错”",
+      "source": "i10x",
+      "url": "https://i10x.ai/news/sensenova-u1-6-open-image-model-self-correction",
+      "category": [
+        "应用/产业",
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "商汤发布开源 8B 多模态模型 SenseNova U1.6，在生成海报/信息图后自我检查并按提示修正文字错误，Apache-2.0 权重与 ComfyUI 当天可用。",
+      "score": 4.5,
+      "branch": "qat",
+      "matched": [
+        "GGUF",
+        "INT8",
+        "cs:FP8"
+      ]
+    },
+    {
+      "article_id": "2026-11-27-9",
+      "date": "2026-11-27",
+      "title": "开源：Lightricks 更新 LTX-2.5，原生多镜头+扩散视频解码器",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "Lightricks 刷新开源视频模型 LTX-2.5，加入原生多镜头生成、扩散渲染与新的扩散视频解码器，并针对 Blackwell 提供 NVFP4 量化路径。",
+      "score": 6.5,
+      "branch": "formats",
+      "matched": [
+        "NVFP4",
+        "quantization"
+      ]
+    },
+    {
+      "article_id": "2026-11-28-1",
+      "date": "2026-11-28",
+      "title": "俄罗斯Sber开源708B旗舰GigaChat 4：MIT协议、百万token上下文",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "俄罗斯最大银行Sber在AI Journey大会上发布旗舰GigaChat 4，708B总参/41B激活的MoE模型，MIT开源，1M上下文，SWE-bench Verified 80.89%。",
+      "score": 3.0,
+      "branch": "edge",
+      "matched": [
+        "GGUF",
+        "cs:FP8"
+      ]
+    },
+    {
+      "article_id": "2026-12-05-5",
+      "date": "2026-12-05",
+      "title": "阿里开源 Qwen4-35B-A3B：1M 上下文、Apache 2.0 首个小型开源 Qwen4",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "阿里通义团队在 Hugging Face 与 ModelScope 以 Apache 2.0 发布首批小参数开源 Qwen4 权重——Qwen4-35B-A3B，原生支持 100 万 token 上下文与图文视频输入，单卡可运行的量化版当天即被大量社区适配。",
+      "score": 3.5,
+      "branch": "edge",
+      "matched": [
+        "量化版"
+      ]
+    },
+    {
+      "article_id": "2026-12-08-5",
+      "date": "2026-12-08",
+      "title": "Google 将 MedGemma 2 医疗模型带到端侧，离线运行仅需 4–5GB 内存",
+      "source": "Google Developers Blog",
+      "url": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/",
+      "category": [
+        "应用/产业"
+      ],
+      "kind": "news",
+      "summary": "谷歌把医疗模型 MedGemma 2 E4B 通过 LiteRT-LM 带到端侧，混合精度量化后约 4–5GB 活跃内存即可在手机、笔记本离线运行，面向诊所与资源受限地区。",
+      "score": 7.0,
+      "branch": "edge",
+      "matched": [
+        "cs:PTQ",
+        "后训练量化",
+        "量化后"
+      ]
+    }
+  ],
+  "summary": null,
+  "summary_problems": []
+}

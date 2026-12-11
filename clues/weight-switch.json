@@ -1,0 +1,73 @@
+{
+  "topic": {
+    "id": "weight-switch",
+    "title": "模型权重切换",
+    "title_en": "Model weight switching",
+    "description": "推理与训练系统里动态加载、切换、同步和卸载模型权重：多 LoRA 热插拔、冷启动与快速加载、RL 训练-推理权重同步、专家/权重按需换入换出、多模型复用。",
+    "added_by": "user",
+    "added_at": "2026-12-11",
+    "reason": "用户预置主题"
+  },
+  "status": "accumulating",
+  "stats": {
+    "items": 1,
+    "news": 0,
+    "papers": 1,
+    "first_date": "2026-09-21",
+    "last_date": "2026-09-21",
+    "months": {
+      "2026-09": 1
+    }
+  },
+  "branches": [
+    {
+      "id": "lora",
+      "title": "多 LoRA 与适配器热插拔",
+      "item_ids": []
+    },
+    {
+      "id": "loading",
+      "title": "冷启动与快速加载",
+      "item_ids": []
+    },
+    {
+      "id": "rl-sync",
+      "title": "RL 训练-推理权重同步",
+      "item_ids": []
+    },
+    {
+      "id": "offload",
+      "title": "权重卸载与按需换入",
+      "item_ids": [
+        "2026-09-21-8"
+      ]
+    },
+    {
+      "id": "multiplex",
+      "title": "多模型复用与切换",
+      "item_ids": []
+    }
+  ],
+  "items": [
+    {
+      "article_id": "2026-09-21-8",
+      "date": "2026-09-21",
+      "title": "论文：Edge0——35B 稀疏 MoE\"住在 SSD 里\"，用训练好的预路由在普通 24GB 桌面跑出约 20 token/s",
+      "source": "arXiv 2609.18063",
+      "url": "https://arxiv.org/html/2609.18063",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "AutoArk 团队提出 Edge0：一个流式 MoE 推理引擎，让 35B 级专家权重\"住在 SSD 上、按需 mmap 流进内存\"，并用一个\"预路由（prerouter）\"——每层一个小头，提前一个 token 预测下一层的路由，且预测结果直接当作路由本身（staged 专家集 = 路由集，什么都不丢弃）——让磁盘读取躲在前向计算之后，从而消除逐层磁盘延迟造成的停顿。配合一个\"未合并\"的恢复 LoRA（补偿 int4 量化与路由替换的精度损失），Edge0 在单张 24GB 机器上以约 20 token/s 服务 35B MoE、峰值活跃内存 3GiB，五个公开基准上距其 fp16 教师仅差几分；8B 档也能跑，框架、权重、适配器全部开放。",
+      "score": 5.5,
+      "branch": "offload",
+      "matched": [
+        "住在 SSD",
+        "卸载到 SSD"
+      ]
+    }
+  ],
+  "summary": null,
+  "summary_problems": []
+}

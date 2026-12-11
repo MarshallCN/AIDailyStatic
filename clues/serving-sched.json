@@ -1,0 +1,354 @@
+{
+  "topic": {
+    "id": "serving-sched",
+    "title": "LLM 服务调度和路由",
+    "title_en": "LLM serving scheduling and routing",
+    "description": "LLM 推理服务的请求调度与批处理、prefill/decode 拆分与分布式推理、跨模型路由与级联，以及承载这些能力的推理引擎和服务框架。",
+    "added_by": "user",
+    "added_at": "2026-12-11",
+    "reason": "用户预置主题"
+  },
+  "status": "ok",
+  "stats": {
+    "items": 15,
+    "news": 12,
+    "papers": 3,
+    "first_date": "2026-04-14",
+    "last_date": "2026-12-06",
+    "months": {
+      "2026-04": 1,
+      "2026-07": 2,
+      "2026-08": 3,
+      "2026-09": 3,
+      "2026-11": 1,
+      "2026-12": 5
+    }
+  },
+  "branches": [
+    {
+      "id": "batching",
+      "title": "批处理与请求调度",
+      "item_ids": [
+        "2026-04-14-2"
+      ]
+    },
+    {
+      "id": "disagg",
+      "title": "Prefill/Decode 拆分与分布式推理",
+      "item_ids": [
+        "2026-07-02-6",
+        "2026-09-16-2",
+        "2026-09-21-11",
+        "2026-09-29-9",
+        "2026-11-06-0",
+        "2026-12-01-6",
+        "2026-12-02-3",
+        "2026-12-04-13",
+        "2026-12-06-8"
+      ]
+    },
+    {
+      "id": "routing",
+      "title": "模型路由与级联",
+      "item_ids": [
+        "2026-08-19-0",
+        "2026-08-20-5",
+        "2026-08-29-2"
+      ]
+    },
+    {
+      "id": "engines",
+      "title": "推理引擎与服务框架",
+      "item_ids": [
+        "2026-12-01-11"
+      ]
+    },
+    {
+      "id": "_other",
+      "title": "综合进展",
+      "item_ids": [
+        "2026-07-12-5"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "article_id": "2026-04-14-2",
+      "date": "2026-04-14",
+      "title": "Google Cloud 展示面向 agentic AI 的基础设施升级",
+      "source": "Google Cloud Blog",
+      "url": "https://cloud.google.com/blog/products/compute/google-cloud-ai-infrastructure-at-nvidia-gtc-2026/",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "Google Cloud 在 GTC 2026 展示了面向 agentic AI 和 MoE 负载的新一轮 AI 基础设施升级。",
+      "score": 4.0,
+      "branch": "batching",
+      "matched": [
+        "cs:Dynamo",
+        "inference gateway"
+      ]
+    },
+    {
+      "article_id": "2026-07-02-6",
+      "date": "2026-07-02",
+      "title": "论文：7 月 2 日论文榜关注视频生成服务和 MoE 推理路由",
+      "source": "Hugging Face",
+      "url": "https://arxiv.org/abs/2606.19271",
+      "category": [
+        "论文",
+        "基础设施"
+      ],
+      "kind": "paper",
+      "summary": "Hugging Face 7 月 2 日 Daily Papers 中，TurboServe 和 ELDR 分别聚焦流式视频生成服务与 MoE serving 路由效率。",
+      "score": 4.0,
+      "branch": "disagg",
+      "matched": [
+        "推理调度"
+      ]
+    },
+    {
+      "article_id": "2026-07-12-5",
+      "date": "2026-07-12",
+      "title": "arXiv 论文研究 Lean 验证语料上的 LLM 路由失败",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2607.04534",
+      "category": [
+        "论文",
+        "安全"
+      ],
+      "kind": "paper",
+      "summary": "研究使用 Lean-verified algebraic corpus 分析 LLM 在结构化证明机制选择中的失败模式。",
+      "score": 4.0,
+      "branch": "_other",
+      "matched": [
+        "LLM 路由"
+      ]
+    },
+    {
+      "article_id": "2026-08-19-0",
+      "date": "2026-08-19",
+      "title": "Stripe 收购 OpenRouter，模型路由成为支付基础设施入口",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/08/19/stripe-didnt-really-buy-openrouter-because-of-the-singularity/",
+      "category": [
+        "应用/产业",
+        "基础设施",
+        "生态"
+      ],
+      "kind": "news",
+      "summary": "支付巨头想要一家在不同人工智能模型之间路由提示的初创公司做什么？ Stripe 说这是因为“奇点”，但实际上有一个更真实、更强大的原因。",
+      "score": 4.0,
+      "branch": "routing",
+      "matched": [
+        "模型路由"
+      ]
+    },
+    {
+      "article_id": "2026-08-20-5",
+      "date": "2026-08-20",
+      "title": "Ramp 推出多模型路由服务 Router",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/08/20/ramp-launches-its-own-ai-model-router-called-router/",
+      "category": [
+        "基础设施",
+        "生态",
+        "应用/产业"
+      ],
+      "kind": "news",
+      "summary": "Ramp 推出了自己的人工智能模型路由服务，称为 Router，允许用户和公司通过 API 使用和切换各种大型语言模型。",
+      "score": 12.5,
+      "branch": "routing",
+      "matched": [
+        "多模型路由",
+        "模型路由",
+        "路由服务"
+      ]
+    },
+    {
+      "article_id": "2026-08-29-2",
+      "date": "2026-08-29",
+      "title": "OpenAI 将停止向 SpaceX 旗下 Cursor 提供模型",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/media-telecom/openai-end-partnership-with-spacexs-cursor-2026-08-29/",
+      "category": [
+        "应用/产业",
+        "生态"
+      ],
+      "kind": "news",
+      "summary": "OpenAI 宣布计划停止向已被 SpaceX 收购的编程工具 Cursor 供应模型，理由是无法确信 SpaceX 会遵守服务条款。",
+      "score": 3.5,
+      "branch": "routing",
+      "matched": [
+        "多模型路由",
+        "模型路由"
+      ]
+    },
+    {
+      "article_id": "2026-09-16-2",
+      "date": "2026-09-16",
+      "title": "基础设施：NVIDIA Vera Rubin NVL72 在 MLPerf Inference v6.1 首秀领先，吞吐最高达 GB300 的 3.7 倍",
+      "source": "NVIDIA Blog",
+      "url": "https://blogs.nvidia.com/blog/vera-rubin-nvl72-mlperf-inference/",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "MLPerf Inference v6.1 当日发布，NVIDIA Vera Rubin NVL72 首次提交预览成绩即领先，对 Qwen3-VL 吞吐最高比 GB300 NVL72 提升 3.7 倍，同时验证\"从兆瓦到 token\"的推理经济新标尺。",
+      "score": 5.0,
+      "branch": "disagg",
+      "matched": [
+        "disaggregated serving",
+        "prefill/decode"
+      ]
+    },
+    {
+      "article_id": "2026-09-21-11",
+      "date": "2026-09-21",
+      "title": "基础设施：Semianalysis 拆解推理\"token 工厂\"——MoE 时代瓶颈在数据搬运而非算力，KV 可移动性与调度成为竞争力来源",
+      "source": "Semianalysis",
+      "url": "internal:semianalysis/2026-09-21__computation-and-data-movement-for__member-visible",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "Semianalysis 这篇内部稿用\"数据搬运\"重新框定推理服务：混合专家（MoE）改变了每个 token 上哪些张量活跃、什么数据必须贴在一起、哪条链路需要强本地带宽，并把一次推理拆成 prefill、midfill、decode attention、decode experts 四个算力强度与带宽诉求各异的阶段——服务的真正问题不是\"生成 token\"，而是存储、网络、编排与调度如何连接这些阶段、共同决定有效吞吐。",
+      "score": 11.0,
+      "branch": "disagg",
+      "matched": [
+        "cs:Dynamo",
+        "token 工厂",
+        "连续批处理"
+      ]
+    },
+    {
+      "article_id": "2026-09-29-9",
+      "date": "2026-09-29",
+      "title": "Semianalysis：GLM-5.3 稀疏注意力如何影响 HBM 内存",
+      "source": "Semianalysis",
+      "url": "internal:semianalysis/2026-09-28__sparse-savings-persistent-demand-inside-glm53__member-visible",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "Semianalysis 详解 GLM-5.3 稀疏注意力的推理代价：稀疏化降低 SDPA 访存，却不降低 HBM 容量瓶颈；真正的效率来自记忆层级（HiSparse 的 HBM↔DRAM 卸载）、引擎优化（vLLM/ATOM/TileRT）与成本/吞吐权衡。",
+      "score": 6.0,
+      "branch": "disagg",
+      "matched": [
+        "cs:Dynamo"
+      ]
+    },
+    {
+      "article_id": "2026-11-06-0",
+      "date": "2026-11-06",
+      "title": "“铁木王座”：Google TPUv7 首次凭公开 AgentX 推理基准挑战英伟达的护城河",
+      "source": "Semianalysis",
+      "url": "internal:semianalysis/2026-11-05__tpu-strikes-the-king__member-visible",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "SemiAnalysis 公布英伟达之外的第三方 TPUv7（Ironwood）长上下文多轮 agentic 推理结果，宣称在单位美元性能上对 B200/B300 乃至 GB300 实现反超，直接冲击英伟达软件护城河这一叙事。",
+      "score": 3.0,
+      "branch": "disagg",
+      "matched": [
+        "llm-d"
+      ]
+    },
+    {
+      "article_id": "2026-12-01-6",
+      "date": "2026-12-01",
+      "title": "Cerebras 与 Nvidia 合作拆分 AI 推理：GB300 做 prefill、晶圆级芯片做 decode",
+      "source": "NVIDIA",
+      "url": "https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "Cerebras 与 Nvidia 宣布多年战略合作，用“解耦推理”加速智能体：Nvidia GB300 NVL72 负责提示词处理（prefill），Cerebras CS-3 晶圆级引擎负责极速 token 生成（decode），由 Nvidia Dynamo 统一编排。",
+      "score": 9.5,
+      "branch": "disagg",
+      "matched": [
+        "cs:Dynamo",
+        "拆分 AI 推理"
+      ]
+    },
+    {
+      "article_id": "2026-12-01-11",
+      "date": "2026-12-01",
+      "title": "DeepSeek 开源 DeepInfer 推理引擎：支持华为昇腾 950",
+      "source": "ExplainX",
+      "url": "https://explainx.ai/blog/deepseek-deepinfer-huawei-ascend-production-code-december-2026",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "DeepSeek 开源推理引擎 DeepInfer，含 FlashMLA、DeepGEMM、自研 TileLang 内核及 regex/JSON schema/EBNF 结构化输出，支持华为昇腾 950；仓库明确不包含 KV 缓存、prefill/decode 解耦与副本负载均衡。",
+      "score": 7.5,
+      "branch": "engines",
+      "matched": [
+        "prefill/decode"
+      ]
+    },
+    {
+      "article_id": "2026-12-02-3",
+      "date": "2026-12-02",
+      "title": "AWS 发布 SRAM 推理芯片 Trainium3SR 与 Trainium4 更新：Vera Rubin 上云 EC2",
+      "source": "TrendForce",
+      "url": "https://trendforce.com/news/2026/12/02/news-aws-unveils-sram-based-trainium3sr-deepening-competition-with-cerebras-as-nvidia-expands-ties",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "AWS 在 re:Invent 推出 SRAM 存储的推理芯片 Trainium3SR（限时预览），与 Trainium3 分工做 prefill/decode，用于提升 token 生成速度；同时披露 Trainium4 性能目标超预期并确认 EC2 P7-VeraRubin 实例可用，进一步加码对 Nvidia 与 Cerebras 的竞争。",
+      "score": 5.5,
+      "branch": "disagg",
+      "matched": [
+        "cs:Dynamo",
+        "prefill/decode"
+      ]
+    },
+    {
+      "article_id": "2026-12-04-13",
+      "date": "2026-12-04",
+      "title": "Cerebras 搭上英伟达做“分离式推理”，随后被 OpenAI 收入传闻重创",
+      "source": "Moby",
+      "url": "https://moby.co/news/news-cerebras-hitched-its-wagon-to-nvidia-then-nvidia-had-a-week",
+      "category": [
+        "生态"
+      ],
+      "kind": "news",
+      "summary": "Cerebras 周二宣布与英伟达达成多年合作（Nvidia 处理 prefill、Cerebras 晶圆生成 token），股价一度涨 27%；周五却因 OpenAI 收入不及目标传闻暴跌近 18%。",
+      "score": 8.0,
+      "branch": "disagg",
+      "matched": [
+        "cs:Dynamo",
+        "disaggregated inference",
+        "分离式推理"
+      ]
+    },
+    {
+      "article_id": "2026-12-06-8",
+      "date": "2026-12-06",
+      "title": "论文：SiblingAttention 通过张量-向量分工实现 prefill-decode 注意力并行，vLLM 吞吐最高提升 15.4%",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.05716",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "新论文提出 SiblingAttention 注意力内核：把 prefill 与 decode 注意力分别映射到张量核与向量核执行，缓解二者对 Tensor Core 的争用，在 Hopper GPU 上较 POD-Attention 平均提速最高 2.07 倍，接入 vLLM 后吞吐提升最高 15.4%。",
+      "score": 14.0,
+      "branch": "disagg",
+      "matched": [
+        "chunked prefill",
+        "prefill 与 decode",
+        "prefill-decode",
+        "prefill/decode"
+      ]
+    }
+  ],
+  "summary": null,
+  "summary_problems": []
+}

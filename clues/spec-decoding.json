@@ -1,0 +1,281 @@
+{
+  "topic": {
+    "id": "spec-decoding",
+    "title": "投机解码",
+    "title_en": "Speculative decoding",
+    "description": "用草稿模型或多 token 预测先猜后验，在不损失输出质量的前提下降低解码延迟：drafter 训练、自投机（Medusa/EAGLE/MTP）、自适应策略与推理系统集成。",
+    "added_by": "user",
+    "added_at": "2026-12-11",
+    "reason": "用户预置主题"
+  },
+  "status": "ok",
+  "stats": {
+    "items": 11,
+    "news": 4,
+    "papers": 7,
+    "first_date": "2026-03-16",
+    "last_date": "2026-11-24",
+    "months": {
+      "2026-03": 3,
+      "2026-09": 3,
+      "2026-10": 2,
+      "2026-11": 3
+    }
+  },
+  "branches": [
+    {
+      "id": "drafter",
+      "title": "草稿模型与 drafter 训练",
+      "item_ids": [
+        "2026-03-20-7",
+        "2026-09-10-7",
+        "2026-11-21-3"
+      ]
+    },
+    {
+      "id": "self-spec",
+      "title": "自投机与多 token 预测",
+      "item_ids": [
+        "2026-09-22-3"
+      ]
+    },
+    {
+      "id": "adaptive",
+      "title": "接受率与自适应策略",
+      "item_ids": [
+        "2026-03-16-12",
+        "2026-10-21-12"
+      ]
+    },
+    {
+      "id": "system",
+      "title": "系统集成与场景化",
+      "item_ids": [
+        "2026-03-21-7",
+        "2026-09-27-9",
+        "2026-10-22-6",
+        "2026-11-12-4",
+        "2026-11-24-2"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "article_id": "2026-03-16-12",
+      "date": "2026-03-16",
+      "title": "推测解码与在线学习融合：When Drafts Evolve 提升 LLM 推理效率",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2603.12617",
+      "category": [
+        "论文",
+        "基础设施"
+      ],
+      "kind": "paper",
+      "summary": "论文将推测解码与在线学习结合，提出 When Drafts Evolve 方法动态优化采样策略，降低 LLM 推理延迟。",
+      "score": 11.5,
+      "branch": "adaptive",
+      "matched": [
+        "draft model",
+        "speculative decoding",
+        "推测解码",
+        "草稿模型"
+      ]
+    },
+    {
+      "article_id": "2026-03-20-7",
+      "date": "2026-03-20",
+      "title": "SpecForge 试图把 speculative decoding 从技巧做成生产级训练框架，并同步补上高质量 draft model 缺口",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2603.18567",
+      "category": [
+        "论文",
+        "基础设施",
+        "开源"
+      ],
+      "kind": "paper",
+      "summary": "出现在 3 月 20 日 arXiv 新列表中的 SpecForge 提出面向 speculative decoding 的开源训练框架，并报告最高 9.9 倍训练提速与 4.48 倍端到端推理加速。",
+      "score": 13.5,
+      "branch": "drafter",
+      "matched": [
+        "cs:EAGLE",
+        "draft model",
+        "speculative decoding",
+        "推测解码",
+        "草稿模型"
+      ]
+    },
+    {
+      "article_id": "2026-03-21-7",
+      "date": "2026-03-21",
+      "title": "PicoSpec 探索边缘-云协同 speculative decoding，在带宽受限场景实现最高 2.9 倍加速",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2603.19133",
+      "category": [
+        "论文",
+        "基础设施"
+      ],
+      "kind": "paper",
+      "summary": "PicoSpec 论文提出训练无关的边缘-云协同 speculative decoding 框架，通过异步流水与压缩采样降低等待与通信开销。",
+      "score": 6.0,
+      "branch": "system",
+      "matched": [
+        "speculative decoding",
+        "推测解码"
+      ]
+    },
+    {
+      "article_id": "2026-09-10-7",
+      "date": "2026-09-10",
+      "title": "论文：Osprey——与目标无关的预训练让小模型成为更强的投机解码 drafter",
+      "source": "arXiv（论文 cs.CL）",
+      "url": "https://arxiv.org/abs/2609.09338",
+      "category": [
+        "论文",
+        "基础设施"
+      ],
+      "kind": "paper",
+      "summary": "论文提出 Osprey，从现成预训练小语言模型自举投机解码 drafter，把广泛预训练当作可复用、与目标无关的资产，仅需轻量适配即可迁移到各目标，把 Qwen3-8B、Llama-3.3-70B 与 MiniMax-M2.5 的平均接受长度分别提升约 16%、21% 与 23%。",
+      "score": 10.0,
+      "branch": "drafter",
+      "matched": [
+        "drafter",
+        "投机解码"
+      ]
+    },
+    {
+      "article_id": "2026-09-22-3",
+      "date": "2026-09-22",
+      "title": "开源：小米开源 MiMo-V2.6 Pro/Flash（MIT）——OpenAI Weights 指数 46 登顶开源榜，旗舰 Pro 输入仅 $0.435/百万 token",
+      "source": "SiliconANGLE / TechNode",
+      "url": "https://siliconangle.com/2026/09/22/xiaomi-introduces-mimo-v2-6-series-open-source-ai-model-family",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "小米于 9 月 22 日宣布开源 MiMo-V2.6 系列：两支原生全模态模型 MiMo-V2.6-Pro（1.02T 总参数、42B 激活，稀疏 MoE）与 MiMo-V2.6-Flash（309B/15B 激活），外加面向极致速度的 Pro-UltraSpeed 变体与 Distill-Qwen-9B。全部 MIT 许可（无收入上限、无研究专用条款）、1M token 上下文。Pro 在 Artificial Analysis 智能指数上得 46，登顶开源权重榜；API 定价 Pro $0.435/$0.87、Flash $0.14/$0.28 每百万 token。全部权重、技术报告、训练环境与 RL 代码一并公开。",
+      "score": 3.5,
+      "branch": "self-spec",
+      "matched": [
+        "multi-token prediction",
+        "投机解码"
+      ]
+    },
+    {
+      "article_id": "2026-09-27-9",
+      "date": "2026-09-27",
+      "title": "AgentSpec：面向 LLM 智能体批量推理的投机解码——按工作流结构切段起草、消除冗余预算",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2608.24004",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "论文系统分析后发现现役投机解码随批量增大而严重退化（高拒绝率 + 动态词元预算利用不足），提出 AgentSpec：结构隔离起草把投机约束在语义连贯的工作流段内、冗余感知预算分配按智能体级信息分配动态预算，在五种负载、四种模型上超越 SOTA。",
+      "score": 7.5,
+      "branch": "system",
+      "matched": [
+        "cs:EAGLE",
+        "draft model",
+        "speculative decoding",
+        "投机解码",
+        "草稿模型"
+      ]
+    },
+    {
+      "article_id": "2026-10-21-12",
+      "date": "2026-10-21",
+      "title": "论文：Adaptive Multi-Token Prediction——把投机解码的“预测跨度”当作在线控制问题",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.28619",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "提出 AMTP，一个无需重训练的轻量控制器，依据验证反馈自适应选择多 token 预测的跨度，最高带来 4.1 倍解码加速。",
+      "score": 19.5,
+      "branch": "adaptive",
+      "matched": [
+        "Medusa",
+        "cs:EAGLE",
+        "cs:MTP",
+        "multi-token prediction",
+        "多 token 预测",
+        "投机解码"
+      ]
+    },
+    {
+      "article_id": "2026-10-22-6",
+      "date": "2026-10-22",
+      "title": "DeepSeek 开源 DeepInfer：单集群日服务 155 万亿 token 的生产级推理引擎",
+      "source": "GitHub",
+      "url": "https://github.com/deepseek-ai/DeepInfer",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "DeepSeek 以 Apache 2.0 许可发布其生产推理框架 DeepInfer——官方披露单集群日服务 155 万亿 token、闲时每 GPU 每小时收入约 38 美元，同时支持 NVIDIA Blackwell SM100 与华为昇腾 950。",
+      "score": 4.0,
+      "branch": "system",
+      "matched": [
+        "投机解码",
+        "草稿模型"
+      ]
+    },
+    {
+      "article_id": "2026-11-12-4",
+      "date": "2026-11-12",
+      "title": "Reflection 开源 501B 参数编码/推理模型 Beam：1M 上下文、24%B 激活，Apache 2.0 + 40 余家生态伙伴",
+      "source": "Reflection",
+      "url": "https://reflection.ai/blog/beam-is-available",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "Anthropic 前 CTO 团队创立的 Reflection 发布首个开源权重模型 Beam：稀疏 MoE、501B 总参数 / 23B 激活、1M 上下文，主打编码与长程 agent 任务，Apache 2.0 授权并配 40+ 伙伴。",
+      "score": 3.5,
+      "branch": "system",
+      "matched": [
+        "drafter",
+        "投机解码"
+      ]
+    },
+    {
+      "article_id": "2026-11-21-3",
+      "date": "2026-11-21",
+      "title": "Reflection 发布 Beam 完整技术报告：501B 开源 MoE，10.5K 张 GB300 上 4 周跑完超 1 亿次 RL rollout，未见平台期",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2611.26358",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "新实验室 Reflection 公开 Beam（501.3B 总参/23.4B 激活、Apache 2.0）的完整技术报告：23.8T token 预训练 + 10.5K GB300 上超 1 亿次 rollout 的异步 RL，称是开放实验室迄今最大规模 RL 之一，且随 RL 算力增加未见平台期。",
+      "score": 3.5,
+      "branch": "drafter",
+      "matched": [
+        "推测解码",
+        "草稿模型"
+      ]
+    },
+    {
+      "article_id": "2026-11-24-2",
+      "date": "2026-11-24",
+      "title": "蚂蚁 inclusionAI 开源 Ling-3.2-air：124B MoE、5.5B 激活、MIT 许可",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "蚂蚁集团 inclusionAI 发布 124B 总参数、5.5B 激活的混合线性 MoE 模型 Ling-3.2-air，MIT 许可开源，工作流自动化与专业文档推理大幅增强。",
+      "score": 3.5,
+      "branch": "system",
+      "matched": [
+        "cs:MTP",
+        "投机解码"
+      ]
+    }
+  ],
+  "summary": null,
+  "summary_problems": []
+}

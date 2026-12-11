@@ -1,0 +1,82 @@
+window.CLUE_MANIFEST = {
+  "version": "3950ac6f59b4",
+  "latest_date": "2026-12-10",
+  "min_items": 4,
+  "topics": [
+    {
+      "id": "kv-cache",
+      "title": "KV cache 显存管理",
+      "title_en": "KV cache memory management",
+      "added_by": "user",
+      "added_at": "2026-12-11",
+      "status": "ok",
+      "items": 18,
+      "news": 11,
+      "papers": 7,
+      "first_date": "2026-03-17",
+      "last_date": "2026-12-04",
+      "summary_excerpt": "",
+      "summary_date": ""
+    },
+    {
+      "id": "weight-switch",
+      "title": "模型权重切换",
+      "title_en": "Model weight switching",
+      "added_by": "user",
+      "added_at": "2026-12-11",
+      "status": "accumulating",
+      "items": 1,
+      "news": 0,
+      "papers": 1,
+      "first_date": "2026-09-21",
+      "last_date": "2026-09-21",
+      "summary_excerpt": "",
+      "summary_date": ""
+    },
+    {
+      "id": "quantization",
+      "title": "模型量化",
+      "title_en": "Model quantization",
+      "added_by": "user",
+      "added_at": "2026-12-11",
+      "status": "ok",
+      "items": 31,
+      "news": 25,
+      "papers": 6,
+      "first_date": "2026-03-16",
+      "last_date": "2026-12-08",
+      "summary_excerpt": "",
+      "summary_date": ""
+    },
+    {
+      "id": "spec-decoding",
+      "title": "投机解码",
+      "title_en": "Speculative decoding",
+      "added_by": "user",
+      "added_at": "2026-12-11",
+      "status": "ok",
+      "items": 11,
+      "news": 4,
+      "papers": 7,
+      "first_date": "2026-03-16",
+      "last_date": "2026-11-24",
+      "summary_excerpt": "",
+      "summary_date": ""
+    },
+    {
+      "id": "serving-sched",
+      "title": "LLM 服务调度和路由",
+      "title_en": "LLM serving scheduling and routing",
+      "added_by": "user",
+      "added_at": "2026-12-11",
+      "status": "ok",
+      "items": 15,
+      "news": 12,
+      "papers": 3,
+      "first_date": "2026-04-14",
+      "last_date": "2026-12-06",
+      "summary_excerpt": "",
+      "summary_date": ""
+    }
+  ]
+};

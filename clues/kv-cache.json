@@ -1,0 +1,402 @@
+{
+  "topic": {
+    "id": "kv-cache",
+    "title": "KV cache 显存管理",
+    "title_en": "KV cache memory management",
+    "description": "推理时 KV cache 的显存占用、复用、压缩、驱逐与分层卸载，以及围绕它的注意力内核与长上下文系统设计。",
+    "added_by": "user",
+    "added_at": "2026-12-11",
+    "reason": "用户预置主题"
+  },
+  "status": "ok",
+  "stats": {
+    "items": 18,
+    "news": 11,
+    "papers": 7,
+    "first_date": "2026-03-17",
+    "last_date": "2026-12-04",
+    "months": {
+      "2026-03": 3,
+      "2026-08": 1,
+      "2026-09": 5,
+      "2026-10": 3,
+      "2026-11": 4,
+      "2026-12": 2
+    }
+  },
+  "branches": [
+    {
+      "id": "paging",
+      "title": "分页与显存池化",
+      "item_ids": []
+    },
+    {
+      "id": "compression",
+      "title": "压缩、量化与低秩",
+      "item_ids": [
+        "2026-03-27-3",
+        "2026-03-29-2",
+        "2026-09-02-4",
+        "2026-09-16-2",
+        "2026-10-22-0",
+        "2026-10-22-6",
+        "2026-11-17-9",
+        "2026-11-29-12",
+        "2026-12-01-11"
+      ]
+    },
+    {
+      "id": "sparse",
+      "title": "驱逐与稀疏注意力",
+      "item_ids": [
+        "2026-08-15-5",
+        "2026-09-19-11",
+        "2026-11-24-4",
+        "2026-12-04-0"
+      ]
+    },
+    {
+      "id": "offload",
+      "title": "分层存储与卸载",
+      "item_ids": [
+        "2026-09-21-11",
+        "2026-09-29-9",
+        "2026-10-12-7"
+      ]
+    },
+    {
+      "id": "reuse",
+      "title": "前缀复用与上下文缓存",
+      "item_ids": [
+        "2026-03-17-6",
+        "2026-11-20-1"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "article_id": "2026-03-17-6",
+      "date": "2026-03-17",
+      "title": "RelayCaching 论文提出复用解码期 KV Cache，加速多代理 LLM 协作",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2603.13289",
+      "category": [
+        "论文",
+        "基础设施"
+      ],
+      "kind": "paper",
+      "summary": "出现在 3 月 17 日 arXiv 新列表的 RelayCaching 论文提出在多代理协作中复用解码期 KV Cache，可将首 token 延迟最高降低 4.7 倍。",
+      "score": 7.0,
+      "branch": "reuse",
+      "matched": [
+        "KV cache",
+        "KV 缓存",
+        "prefix caching",
+        "前缀缓存"
+      ]
+    },
+    {
+      "article_id": "2026-03-27-3",
+      "date": "2026-03-24",
+      "title": "Google TurboQuant 用极致压缩刷新 KV 缓存效率",
+      "source": "Google Research",
+      "url": "https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "Google Research 提出 TurboQuant，将 PolarQuant 与 QJL 联手实现 3-bit KV 缓存、零精度损失并显著加速注意力计算。",
+      "score": 5.0,
+      "branch": "compression",
+      "matched": [
+        "KV 缓存"
+      ]
+    },
+    {
+      "article_id": "2026-03-29-2",
+      "date": "2026-03-29",
+      "title": "Google TurboQuant 论文提出 PolarQuant + QJL 压缩",
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/ai/2026/03/google-says-new-turboquant-compression-can-lower-ai-memory-usage-without-sacrificing-quality/",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "Google Research 的 TurboQuant 论文用 PolarQuant 和 Quantized JL 组合压缩键值缓存，声称在不损失质量的情况下实现最多 6 倍内存和 8 倍 attention 速度提升。",
+      "score": 5.0,
+      "branch": "compression",
+      "matched": [
+        "键值缓存"
+      ]
+    },
+    {
+      "article_id": "2026-08-15-5",
+      "date": "2026-08-15",
+      "title": "论文：OasisKV：通过前向稀疏预取将解码中 KV 缓存扩展到 HBM 之外",
+      "source": "arXiv / Hugging Face Daily Papers",
+      "url": "https://arxiv.org/abs/2608.08097",
+      "category": [
+        "论文",
+        "基础设施"
+      ],
+      "kind": "paper",
+      "summary": "大型语言模型 (LLM) 推理服务越来越受到内存而非计算的限制。随着长上下文和长格式推理工作负载变得越来越普遍，键值 (KV) 缓存在 LLM 令牌生成（即解码）期间主导内存占用和内存流量。特别是，HBM 容量已成为一种稀缺且昂贵的资源，严重限制了推理批量大小和系统吞吐量。本文提出了 OasisKV，一种以内存为中心的 LLM 推理系统设计，通过在 LLM 解码期间将完整的 KV 缓存存储与 HBM 解耦来减轻​​ HBM 容量压力。由于解码时注意力本质上是稀疏的，因此 OasisKV 仅保留 HBM 中最相关标记。",
+      "score": 7.0,
+      "branch": "sparse",
+      "matched": [
+        "KV 缓存",
+        "前缀缓存"
+      ]
+    },
+    {
+      "article_id": "2026-09-02-4",
+      "date": "2026-09-02",
+      "title": "论文：SMELT 证明预算对齐后循环 Transformer 仍能省训练算力",
+      "source": "arXiv / Hugging Face Daily Papers",
+      "url": "https://arxiv.org/abs/2609.01343",
+      "category": [
+        "论文",
+        "基础设施"
+      ],
+      "kind": "paper",
+      "summary": "SMELT 在匹配每 token FLOPs、非嵌入参数和 KV 缓存后，让 MoE Transformer 中间层循环两次，训练算力节省约 6.8% 到 18%。",
+      "score": 5.0,
+      "branch": "compression",
+      "matched": [
+        "KV 缓存"
+      ]
+    },
+    {
+      "article_id": "2026-09-16-2",
+      "date": "2026-09-16",
+      "title": "基础设施：NVIDIA Vera Rubin NVL72 在 MLPerf Inference v6.1 首秀领先，吞吐最高达 GB300 的 3.7 倍",
+      "source": "NVIDIA Blog",
+      "url": "https://blogs.nvidia.com/blog/vera-rubin-nvl72-mlperf-inference/",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "MLPerf Inference v6.1 当日发布，NVIDIA Vera Rubin NVL72 首次提交预览成绩即领先，对 Qwen3-VL 吞吐最高比 GB300 NVL72 提升 3.7 倍，同时验证\"从兆瓦到 token\"的推理经济新标尺。",
+      "score": 3.0,
+      "branch": "compression",
+      "matched": [
+        "KV cache"
+      ]
+    },
+    {
+      "article_id": "2026-09-19-11",
+      "date": "2026-09-19",
+      "title": "基础设施：Semianalysis 拆解 Engram——嵌入表卸到内存和固态盘之后，同等质量不再被高带宽内存容量卡住",
+      "source": "Semianalysis",
+      "url": "internal:semianalysis/2026-09-18__engrams-embedding-entendre-codesign__member-visible",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "Semianalysis 9 月 18 日的专题认为，Engram 把重复的局部模式做成可预取的嵌入行，DeepSeek-V4.1-Flash 约 189 GiB 的表可以卸到主机内存甚至固态盘，从而把稀缺的高带宽内存留给权重和 KV cache。",
+      "score": 6.0,
+      "branch": "sparse",
+      "matched": [
+        "KV cache"
+      ]
+    },
+    {
+      "article_id": "2026-09-21-11",
+      "date": "2026-09-21",
+      "title": "基础设施：Semianalysis 拆解推理\"token 工厂\"——MoE 时代瓶颈在数据搬运而非算力，KV 可移动性与调度成为竞争力来源",
+      "source": "Semianalysis",
+      "url": "internal:semianalysis/2026-09-21__computation-and-data-movement-for__member-visible",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "Semianalysis 这篇内部稿用\"数据搬运\"重新框定推理服务：混合专家（MoE）改变了每个 token 上哪些张量活跃、什么数据必须贴在一起、哪条链路需要强本地带宽，并把一次推理拆成 prefill、midfill、decode attention、decode experts 四个算力强度与带宽诉求各异的阶段——服务的真正问题不是\"生成 token\"，而是存储、网络、编排与调度如何连接这些阶段、共同决定有效吞吐。",
+      "score": 5.5,
+      "branch": "offload",
+      "matched": [
+        "KV 缓存",
+        "Mooncake"
+      ]
+    },
+    {
+      "article_id": "2026-09-29-9",
+      "date": "2026-09-29",
+      "title": "Semianalysis：GLM-5.3 稀疏注意力如何影响 HBM 内存",
+      "source": "Semianalysis",
+      "url": "internal:semianalysis/2026-09-28__sparse-savings-persistent-demand-inside-glm53__member-visible",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "Semianalysis 详解 GLM-5.3 稀疏注意力的推理代价：稀疏化降低 SDPA 访存，却不降低 HBM 容量瓶颈；真正的效率来自记忆层级（HiSparse 的 HBM↔DRAM 卸载）、引擎优化（vLLM/ATOM/TileRT）与成本/吞吐权衡。",
+      "score": 8.0,
+      "branch": "offload",
+      "matched": [
+        "HiCache",
+        "KV cache",
+        "KV 压缩"
+      ]
+    },
+    {
+      "article_id": "2026-10-12-7",
+      "date": "2026-10-12",
+      "title": "论文：Galahad-KV——把 KV 缓存落盘复用，50M token「长期记忆」比重算快 2.8–4.3 倍、省 8.8–12.3 倍能耗",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2610.10845",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "Corbenic AI 的预印本展示一个公开包 galahad-kv：把模型为每个约 16k token 块算出的 KV 注意力状态写入加密 NVMe，之后可字节级精确恢复、零重算、GPU 内存恒定。在 vLLM 单卡 H100 上对 5000 万 token 语料测试，Gemma 4 12B/31B 的 100/100 个探测块全部免重算恢复，恢复比重算快 2.8–4.3 倍、省 8.8–12.3 倍 GPU 能耗；回答数百万 token 前埋下的事实，12B 答对 82/100、31B 答对 98/100，零幻觉。",
+      "score": 4.5,
+      "branch": "offload",
+      "matched": [
+        "KV 缓存"
+      ]
+    },
+    {
+      "article_id": "2026-10-22-0",
+      "date": "2026-10-22",
+      "title": "观察：华为与 DeepSeek 的共生——昇腾 950PR 深潜与六仓库 Ascend 适配",
+      "source": "Semianalysis",
+      "url": "internal:semianalysis/2026-10-21__huawei-deepseek__member-visible",
+      "category": [
+        "观察"
+      ],
+      "kind": "news",
+      "summary": "DeepSeek 在国庆前为 TileLang、DeepGEMM、DeepEP、FlashMLA 等六个仓库补上昇腾支持，SemiAnalysis 借机深潜昇腾 950PR 架构并拆解\"华为有硬件没有前沿实验室、DeepSeek 有模型买不到算力\"的共生关系。",
+      "score": 6.5,
+      "branch": "compression",
+      "matched": [
+        "FlashMLA",
+        "KV 缓存"
+      ]
+    },
+    {
+      "article_id": "2026-10-22-6",
+      "date": "2026-10-22",
+      "title": "DeepSeek 开源 DeepInfer：单集群日服务 155 万亿 token 的生产级推理引擎",
+      "source": "GitHub",
+      "url": "https://github.com/deepseek-ai/DeepInfer",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "DeepSeek 以 Apache 2.0 许可发布其生产推理框架 DeepInfer——官方披露单集群日服务 155 万亿 token、闲时每 GPU 每小时收入约 38 美元，同时支持 NVIDIA Blackwell SM100 与华为昇腾 950。",
+      "score": 6.5,
+      "branch": "compression",
+      "matched": [
+        "FlashMLA",
+        "KV 缓存",
+        "前缀缓存"
+      ]
+    },
+    {
+      "article_id": "2026-11-17-9",
+      "date": "2026-11-17",
+      "title": "SenseNova 开源 9B 循环解码器多模态模型 SenseNova-Loop-9B",
+      "source": "SenseNova",
+      "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "商汤 SenseNova 于 11 月 17 日正式开源 SenseNova-Loop-9B，以循环复用网络层扩展计算深度，512K 上下文并以 Apache 2.0 发布。",
+      "score": 3.5,
+      "branch": "compression",
+      "matched": [
+        "KV cache"
+      ]
+    },
+    {
+      "article_id": "2026-11-20-1",
+      "date": "2026-11-20",
+      "title": "Google 发布 Gemini API Tool Retrieval（预览）：智能体数百个工具按需加载 schema，削减输入 token",
+      "source": "Google Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval",
+      "category": [
+        "应用/产业"
+      ],
+      "kind": "news",
+      "summary": "Google 在 Gemini Interactions API 推出 Tool Retrieval 预览：智能体先声明完整工具库，只在任务需要的时刻按名加载对应参数 schema，官方称可削减输入 token、控制延迟并保持工具选择准确率。",
+      "score": 3.0,
+      "branch": "reuse",
+      "matched": [
+        "prefix caching",
+        "前缀缓存"
+      ]
+    },
+    {
+      "article_id": "2026-11-24-4",
+      "date": "2026-11-24",
+      "title": "MemOnce：可扩展 LLM 记忆架构，1M 上下文缓存缩减 1313 倍",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2611.27973",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "MemOnce 用记忆编解码器 + 记忆稀疏注意力，把 1M 上下文的 KV 缓存降到约 25MB，预填充延迟降低 6.9 倍、吞吐提升 3.5 倍。",
+      "score": 9.5,
+      "branch": "sparse",
+      "matched": [
+        "KV 缓存",
+        "上下文缓存"
+      ]
+    },
+    {
+      "article_id": "2026-11-29-12",
+      "date": "2026-11-29",
+      "title": "DeepSeek 为华为昇腾 950 推送 FlashMLA 与 DeepEP 内核",
+      "source": "MLQ",
+      "url": "https://mlq.ai/news/deepseek-pushes-new-huawei-ascend-950-kernels-into-flashmla-and-deepep/",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "DeepSeek 发布第二轮昇腾 950 开源代码：FlashMLA 新增融合注意力内核并提升稀疏内核性能，DeepEP-Ascend V1.1 移除对华为 HCCL 运行时的依赖。",
+      "score": 5.0,
+      "branch": "compression",
+      "matched": [
+        "FlashMLA"
+      ]
+    },
+    {
+      "article_id": "2026-12-01-11",
+      "date": "2026-12-01",
+      "title": "DeepSeek 开源 DeepInfer 推理引擎：支持华为昇腾 950",
+      "source": "ExplainX",
+      "url": "https://explainx.ai/blog/deepseek-deepinfer-huawei-ascend-production-code-december-2026",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "DeepSeek 开源推理引擎 DeepInfer，含 FlashMLA、DeepGEMM、自研 TileLang 内核及 regex/JSON schema/EBNF 结构化输出，支持华为昇腾 950；仓库明确不包含 KV 缓存、prefill/decode 解耦与副本负载均衡。",
+      "score": 10.0,
+      "branch": "compression",
+      "matched": [
+        "FlashMLA",
+        "KV 缓存"
+      ]
+    },
+    {
+      "article_id": "2026-12-04-0",
+      "date": "2026-12-04",
+      "title": "SemiAnalysis 拆解 AWS re:Invent 2026：Annapurna 携 Trainium3SR 冲击低延迟推理，芯片走向外部销售",
+      "source": "Semianalysis",
+      "url": "internal:semianalysis/2026-12-04__the-everything-store-now-sells-annapurna__member-visible",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "SemiAnalysis 复盘 AWS re:Invent 2026，详解全新 SRAM 低延迟解码芯片 Trainium3SR、Trainium4 与 Graviton5 架构，并指出 Amazon 正推动 Annapurna 芯片以“商家模式”对外销售。",
+      "score": 3.0,
+      "branch": "sparse",
+      "matched": [
+        "KV cache"
+      ]
+    }
+  ],
+  "summary": null,
+  "summary_problems": []
+}
