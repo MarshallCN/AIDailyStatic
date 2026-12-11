@@ -349,6 +349,79 @@
       ]
     }
   ],
-  "summary": null,
+  "summary": {
+    "text": "脉络由「怎么批请求」转向「怎么拆并拼回推理阶段」。8 月模型路由先成商业入口——Stripe 收购 OpenRouter；9 月 Semianalysis 以「数据搬运」重框 MoE 推理，把瓶颈从算力移到存储、网络与调度，拆出 prefill、midfill、decode 各阶段。随后拆分推理成主流：Cerebras 与 Nvidia 让 GB300 做 prefill、晶圆级 CS-3 做 decode，Dynamo 编排；AWS 用 Trainium3SR 专攻 decode；SiblingAttention 在单 GPU 内并行二者，vLLM 吞吐最高提升 15.4%。趋势走向跨厂商分阶段分工。待验证：prefill/decode 专用化能否靠统一编排收敛。",
+    "branch_notes": {
+      "batching": "Google Cloud 以 GKE Inference Gateway 为 agentic 负载升级批处理与请求调度入口。",
+      "disagg": "9 月起围绕 MoE 把推理拆成 prefill/midfill/decode，瓶颈转向数据搬运，跨厂商分工与单 GPU 内并行并进。",
+      "routing": "8 月路由商业化成型（Stripe 收 OpenRouter、Ramp 推 Router），月末 OpenAI 停供 Cursor 暴露供应依赖风险。",
+      "engines": "DeepSeek 开源 DeepInfer 支持华为昇腾 950，自研内核加结构化输出，重心转向生产推理基础设施与本土硬件。",
+      "_other": "7 月 arXiv 以 Lean 验证语料研究 LLM 在机制选择中的路由失败，早期旁证路由的可靠性边界。"
+    },
+    "milestones": [
+      {
+        "article_id": "2026-09-21-11",
+        "note": "Semianalysis 把瓶颈从算力引向数据搬运，确立 prefill/midfill/decode 拆分与调度为竞争力来源。"
+      },
+      {
+        "article_id": "2026-12-01-6",
+        "note": "Cerebras 与 Nvidia 合作拆分推理：GB300 做 prefill、CS-3 做 decode，Dynamo 统一编排。"
+      },
+      {
+        "article_id": "2026-08-19-0",
+        "note": "Stripe 收购 OpenRouter，模型路由从技术变量升格为支付基础设施入口。"
+      },
+      {
+        "article_id": "2026-12-02-3",
+        "note": "AWS 以 SRAM 的 Trainium3SR 专攻 decode，硬件厂商各自押注 prefill/decode 专用化。"
+      },
+      {
+        "article_id": "2026-12-06-8",
+        "note": "SiblingAttention 在单 GPU 内并行 prefill/decode，接入 vLLM 吞吐最高提升 15.4%。"
+      }
+    ],
+    "evidence": [
+      {
+        "article_id": "2026-04-14-2",
+        "title": "Google Cloud 展示面向 agentic AI 的基础设施升级",
+        "date": "2026-04-14",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-08-19-0",
+        "title": "Stripe 收购 OpenRouter，模型路由成为支付基础设施入口",
+        "date": "2026-08-19",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-09-21-11",
+        "title": "基础设施：Semianalysis 拆解推理\"token 工厂\"——MoE 时代瓶颈在数据搬运而非算力，KV 可移动性与调度成为竞争力来源",
+        "date": "2026-09-21",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-12-01-6",
+        "title": "Cerebras 与 Nvidia 合作拆分 AI 推理：GB300 做 prefill、晶圆级芯片做 decode",
+        "date": "2026-12-01",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-12-02-3",
+        "title": "AWS 发布 SRAM 推理芯片 Trainium3SR 与 Trainium4 更新：Vera Rubin 上云 EC2",
+        "date": "2026-12-02",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-12-06-8",
+        "title": "论文：SiblingAttention 通过张量-向量分工实现 prefill-decode 注意力并行，vLLM 吞吐最高提升 15.4%",
+        "date": "2026-12-06",
+        "kind": "paper"
+      }
+    ],
+    "generated_at": "2026-12-11",
+    "covers_until": "2026-12-06",
+    "new_items_since": 0,
+    "stale": false
+  },
   "summary_problems": []
 }

@@ -645,6 +645,91 @@
       ]
     }
   ],
-  "summary": null,
+  "summary": {
+    "text": "从 3 月论文到 12 月端侧落地，量化从研究前沿走向分发与部署默认。早期瓶颈在训练侧：矩阵算力数十年提升约 80 倍，而归一化等元素级运算只提升数倍，成为低精度训练的新瓶颈，MXNorm 索性把归一化融进 MXFP 块尺度量化；同期 TurboQuant 以 PolarQuant+QJL 做 3-bit KV，无损失最多省 6 倍内存。9–10 月起硬件铺路：Vera Rubin 与 TPUv7 在 FP8 单位美元性能上竞赛，RTX Spark 用 FP4 堆出 petaflop 本地算力；开源界以 DeepSeek 上传生产 FP8 权重为标志，直接拿 FP8/FP4/MXFP4 当分发层——Beam、Kimi K3.1（2.8T 参数以 MXFP4 发放）、GigaChat 4 皆如此，低比特撑起万亿级开源 MoE 的单机运行。另一条主线是把量化用于「搬到本地」：int4+SSD 流式塞 35B MoE 进 24GB 桌面、1-bit 模型上眼镜、MedGemma 2 经 PTQ 离线 4–5GB。瓶颈从训练归约移到部署容量，稀疏化仍消不掉 HBM 配额。接下来值得验证：低比特在医疗类端侧离线能否稳住精度，MXFP4/FP4 能否继续托住开源参数规模的攀升。",
+    "branch_notes": {
+      "ptq": "逐模型 PTQ 落地: SenseNova-Loop-9B 以 4-bit 权重+8-bit KV cache 省内存。",
+      "qat": "Kimi K3.1 Pro、SenseNova U1.6 相继开源，趋向以压缩而非浮点原稿直接交付。",
+      "formats": "FP8/FP4/MXFP4/NVFP4 成 MoE 开源标配；硬件按单位美元低精度推理性能竞争。",
+      "kv-act": "TurboQuant 以 3-bit 无损失压缩 KV（省 6 倍），但稀疏注意力消不掉 HBM 容量瓶颈。",
+      "edge": "int4 SSD 流式、1-bit 眼镜、GGUF/PTQ 齐发力，端侧从桌面延伸到眼镜与医疗离线。"
+    },
+    "milestones": [
+      {
+        "article_id": "2026-03-16-11",
+        "note": "低精度训练新瓶颈转归归一化，MXNorm 将其融入 MXFP 量化。"
+      },
+      {
+        "article_id": "2026-09-21-8",
+        "note": "int4+SSD 流式把 35B MoE 塞进 24GB 桌面，量化开启本地部署。"
+      },
+      {
+        "article_id": "2026-10-21-10",
+        "note": "DeepSeek 直发生产 FP8 权重，低精度成为开源分发默认。"
+      },
+      {
+        "article_id": "2026-11-06-3",
+        "note": "2.8T 参数以 MXFP4 发放，量化撑起万亿级开源 MoE。"
+      },
+      {
+        "article_id": "2026-12-08-5",
+        "note": "MedGemma 2 经 PTQ 离线 4-5GB，量化落地端侧医疗场景。"
+      }
+    ],
+    "evidence": [
+      {
+        "article_id": "2026-03-16-11",
+        "title": "低精度张量运算优化：MXNorm 实现高效标准化操作",
+        "date": "2026-03-16",
+        "kind": "paper"
+      },
+      {
+        "article_id": "2026-03-29-2",
+        "title": "Google TurboQuant 论文提出 PolarQuant + QJL 压缩",
+        "date": "2026-03-29",
+        "kind": "paper"
+      },
+      {
+        "article_id": "2026-09-21-8",
+        "title": "论文：Edge0——35B 稀疏 MoE\"住在 SSD 里\"，用训练好的预路由在普通 24GB 桌面跑出约 20 token/s",
+        "date": "2026-09-21",
+        "kind": "paper"
+      },
+      {
+        "article_id": "2026-09-24-8",
+        "title": "PrismML 把二值化小模型带到骁龙智能眼镜，主打端侧隐私",
+        "date": "2026-09-24",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-10-21-10",
+        "title": "DeepSeek 上传正在运行其 API 的确切 FP8 权重，成为 Hugging Face 当日最热模型",
+        "date": "2026-10-21",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-11-06-3",
+        "title": "月之暗面开放 Kimi K3.1 Pro 权重：2.8T 参数多模态 MoE agent 模型",
+        "date": "2026-11-06",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-11-28-1",
+        "title": "俄罗斯Sber开源708B旗舰GigaChat 4：MIT协议、百万token上下文",
+        "date": "2026-11-28",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-12-08-5",
+        "title": "Google 将 MedGemma 2 医疗模型带到端侧，离线运行仅需 4–5GB 内存",
+        "date": "2026-12-08",
+        "kind": "news"
+      }
+    ],
+    "generated_at": "2026-12-11",
+    "covers_until": "2026-12-08",
+    "new_items_since": 0,
+    "stale": false
+  },
   "summary_problems": []
 }

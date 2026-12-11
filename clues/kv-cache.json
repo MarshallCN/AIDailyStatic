@@ -397,6 +397,94 @@
       ]
     }
   ],
-  "summary": null,
+  "summary": {
+    "text": "从 3 月起，KV cache 的走向很清晰：早期是「压小」与「复用」两路并行。Google 的 TurboQuant 用 PolarQuant+QJL 无损失压缩 KV，最多省 6 倍内存；RelayCaching 则复用上游解码期 KV cache 给下游预填充，首 token 延迟最高降 4.7 倍。到 8–9 月，容量瓶颈被重新审视：OasisKV 借解码注意力的稀疏性只在 HBM 里留固定工作集、把整份 KV 卸到 CPU DRAM 或远程内存；Semianalysis 拆解 GLM-5.3 时点明稀疏化只改善 SDPA 访存比、不消除 HBM 容量瓶颈，真效率来自 HBM↔DRAM 的层级卸载。于是重心从「在 HBM 里把 KV 变小」转向「移出去并让它可复用、可持久」：Galahad-KV 把 KV 落盘后可免重算恢复，对 50M token 比重算快 2.8–4.3 倍、省 8.8–12.3 倍能耗；MemOnce 用记忆稀疏注意力把 1M 上下文缓存削到约 25MB、预填充延迟降 6.9 倍。生产侧 DeepSeek 开源 DeepInfer（单集群日服务 155 万亿 token）并把内核移植到昇腾 950。当前主线是把缓存当作可分页、可迁移、能落盘复用的系统级资产；接下来值得验证的是稀疏工作集在变化前缀前的预取是否仍然准确，以及稀疏化究竟能在多大程度上真正消减 HBM 容量。",
+    "branch_notes": {
+      "compression": "「压小」主线：从 TurboQuant 无损失量化到把 KV 大小当预算对齐，再到 DeepInfer/FlashMLA 内核落地昇腾。",
+      "sparse": "稀疏只改善 SDPA 访存比、不解容量；OasisKV/MemOnce 转向只留稀疏工作集并配预取与记忆编码。",
+      "offload": "把整份 KV 卸出 HBM：卸到 CPU DRAM、加密落盘（galahad-kv 免重算恢复）、拆解 HBM↔DRAM 层级。",
+      "reuse": "复用解码期 KV cache 给下游预填充，工具 schema 按需加载以削减输入 token。"
+    },
+    "milestones": [
+      {
+        "article_id": "2026-03-17-6",
+        "note": "复用解码 KV cache 给下游预填充，开辟「缓存复用」路线。"
+      },
+      {
+        "article_id": "2026-03-29-2",
+        "note": "TurboQuant 证明 KV 可无损失省 6 倍内存，压缩线程的起点。"
+      },
+      {
+        "article_id": "2026-08-15-5",
+        "note": "OasisKV 把整份 KV 卸出 HBM、只留稀疏工作集，重心里「移出去」。"
+      },
+      {
+        "article_id": "2026-09-29-9",
+        "note": "GLM-5.3 揭示稀疏化不消除容量瓶颈，效率在层级卸载。"
+      },
+      {
+        "article_id": "2026-10-12-7",
+        "note": "Galahad-KV 落盘并可免重算恢复，缓存从耗品变可复用资产。"
+      },
+      {
+        "article_id": "2026-11-24-4",
+        "note": "MemOnce 压 1313 倍，把记忆稀疏化落到 1M 上下文的工程兑现。"
+      }
+    ],
+    "evidence": [
+      {
+        "article_id": "2026-03-17-6",
+        "title": "RelayCaching 论文提出复用解码期 KV Cache，加速多代理 LLM 协作",
+        "date": "2026-03-17",
+        "kind": "paper"
+      },
+      {
+        "article_id": "2026-03-29-2",
+        "title": "Google TurboQuant 论文提出 PolarQuant + QJL 压缩",
+        "date": "2026-03-29",
+        "kind": "paper"
+      },
+      {
+        "article_id": "2026-08-15-5",
+        "title": "论文：OasisKV：通过前向稀疏预取将解码中 KV 缓存扩展到 HBM 之外",
+        "date": "2026-08-15",
+        "kind": "paper"
+      },
+      {
+        "article_id": "2026-09-29-9",
+        "title": "Semianalysis：GLM-5.3 稀疏注意力如何影响 HBM 内存",
+        "date": "2026-09-29",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-10-12-7",
+        "title": "论文：Galahad-KV——把 KV 缓存落盘复用，50M token「长期记忆」比重算快 2.8–4.3 倍、省 8.8–12.3 倍能耗",
+        "date": "2026-10-12",
+        "kind": "paper"
+      },
+      {
+        "article_id": "2026-10-22-6",
+        "title": "DeepSeek 开源 DeepInfer：单集群日服务 155 万亿 token 的生产级推理引擎",
+        "date": "2026-10-22",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-11-24-4",
+        "title": "MemOnce：可扩展 LLM 记忆架构，1M 上下文缓存缩减 1313 倍",
+        "date": "2026-11-24",
+        "kind": "paper"
+      },
+      {
+        "article_id": "2026-12-01-11",
+        "title": "DeepSeek 开源 DeepInfer 推理引擎：支持华为昇腾 950",
+        "date": "2026-12-01",
+        "kind": "news"
+      }
+    ],
+    "generated_at": "2026-12-11",
+    "covers_until": "2026-12-04",
+    "new_items_since": 0,
+    "stale": false
+  },
   "summary_problems": []
 }

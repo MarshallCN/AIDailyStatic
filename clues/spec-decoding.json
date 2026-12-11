@@ -276,6 +276,84 @@
       ]
     }
   ],
-  "summary": null,
+  "summary": {
+    "text": "脉络从「固定草稿模型不匹配目标分布」起步：3 月 OnlineSPEC 引在线学习让草稿动态适配目标，SpecForge 用生产级训练框架补高质量 drafter 供应缺口（端到端最高 4.48x 加速），PicoSpec 以异步流水消解边缘-云带宽瓶颈。9 月瓶颈转向通用化：Osprey 证明与目标无关的预训练小模型可复用为 drafter、负载变化不再崩，小米 MiMo-V2.6 把多 token 预测做成标配。随后策略与场景成焦点：AMTP 把推测跨度当作在线控制问题、免重训练自适用（最高 4.1x），AgentSpec 直面智能体大批量下的加速退化。至 11 月集成进生产栈成常态，Reflection Beam 与蚂蚁 Ling-3.2-air 均有投机解码 drafter。趋势：投机解码已由可选技巧变为生产推理标配，待验证「目标无关 drafter + 自适应跨度」能否收敛为通用默认配置。",
+    "branch_notes": {
+      "drafter": "SpecForge 补高质量 drafter 缺口，Osprey 用与目标无关预训练做通用 drafter，转为可复用资产。",
+      "self-spec": "MiMo-V2.6 以五层多 token 预测，把 MTP 规模化铺进开源旗舰模型。",
+      "adaptive": "OnlineSPEC 以在线学习动态适配草稿，AMTP 把推测跨度当作在线控制自适应用（最高 4.1x）。",
+      "system": "PicoSpec/AgentSpec 分别解边缘-云带宽与智能体大批量退化，Beam、Ling-3.2-air 与 DeepInfer 集成进生产栈。"
+    },
+    "milestones": [
+      {
+        "article_id": "2026-03-20-7",
+        "note": "以生产级框架补高质量 drafter 供应缺口，起锚于把技巧做成工程。"
+      },
+      {
+        "article_id": "2026-09-10-7",
+        "note": "证明与目标无关预训练可复用为通用 drafter，打破『每个目标重训』范式。"
+      },
+      {
+        "article_id": "2026-09-27-9",
+        "note": "直面智能体大批量下投机加速退化，把场景化定为新一代焦点。"
+      },
+      {
+        "article_id": "2026-10-21-12",
+        "note": "把推测跨度改为在线控制，免重训练自适应提速（最高 4.1x）。"
+      },
+      {
+        "article_id": "2026-11-12-4",
+        "note": "开源旗舰模型把投机解码 drafter 纳入标配，标志进入生产生态。"
+      }
+    ],
+    "evidence": [
+      {
+        "article_id": "2026-03-16-12",
+        "title": "推测解码与在线学习融合：When Drafts Evolve 提升 LLM 推理效率",
+        "date": "2026-03-16",
+        "kind": "paper"
+      },
+      {
+        "article_id": "2026-03-20-7",
+        "title": "SpecForge 试图把 speculative decoding 从技巧做成生产级训练框架，并同步补上高质量 draft model 缺口",
+        "date": "2026-03-20",
+        "kind": "paper"
+      },
+      {
+        "article_id": "2026-09-10-7",
+        "title": "论文：Osprey——与目标无关的预训练让小模型成为更强的投机解码 drafter",
+        "date": "2026-09-10",
+        "kind": "paper"
+      },
+      {
+        "article_id": "2026-09-22-3",
+        "title": "开源：小米开源 MiMo-V2.6 Pro/Flash（MIT）——OpenAI Weights 指数 46 登顶开源榜，旗舰 Pro 输入仅 $0.435/百万 token",
+        "date": "2026-09-22",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-09-27-9",
+        "title": "AgentSpec：面向 LLM 智能体批量推理的投机解码——按工作流结构切段起草、消除冗余预算",
+        "date": "2026-09-27",
+        "kind": "paper"
+      },
+      {
+        "article_id": "2026-10-21-12",
+        "title": "论文：Adaptive Multi-Token Prediction——把投机解码的“预测跨度”当作在线控制问题",
+        "date": "2026-10-21",
+        "kind": "paper"
+      },
+      {
+        "article_id": "2026-11-12-4",
+        "title": "Reflection 开源 501B 参数编码/推理模型 Beam：1M 上下文、24%B 激活，Apache 2.0 + 40 余家生态伙伴",
+        "date": "2026-11-12",
+        "kind": "news"
+      }
+    ],
+    "generated_at": "2026-12-11",
+    "covers_until": "2026-11-24",
+    "new_items_since": 0,
+    "stale": false
+  },
   "summary_problems": []
 }

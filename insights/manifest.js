@@ -1,5 +1,5 @@
 window.INSIGHT_MANIFEST = {
-  "version": "093ff64a8816",
+  "version": "e2b8ea3fa666",
   "latest_week": "2026-12-06",
   "weeks": [
     {
@@ -68,6 +68,6 @@ window.INSIGHT_MANIFEST = {
     "map_date": "2026-12-06",
     "as_of": "2026-12-10",
     "clusters": 10,
-    "named": 0
+    "named": 10
   }
 };
