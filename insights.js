@@ -22,7 +22,15 @@
     week: '',
     clusterId: '',
     resizeTimer: 0,
-    graphSimulation: null
+    graphSimulation: null,
+    mapSimulation: null,
+    view: {
+      map: { mode: '2d', nodeLabels: true, edgeLabels: true },
+      graph: { mode: '2d', nodeLabels: true, edgeLabels: true }
+    },
+    renderers3d: { map: null, graph: null },
+    viewSeq: { map: 0, graph: 0 },
+    no3d: false
   };
 
   const $map = document.getElementById('km-map');
@@ -40,6 +48,7 @@
   const $overview = document.getElementById('week-overview');
   const $themes = document.getElementById('week-themes');
   const $empty = document.getElementById('insight-empty');
+  const VIEW_HOSTS = { map: $map, graph: $graph };
 
   function escapeHtml(value) {
     return AnalysisUtils.escapeHtml(value);
@@ -94,6 +103,181 @@
     return lines;
   }
 
+  function can3d() {
+    return !state.no3d && typeof Graph3DView === 'object' && Graph3DView.isSupported();
+  }
+
+  function toolbarButton(action, label, active) {
+    return '<button type="button" class="ghost-button ghost-button-compact' + (active ? ' is-active' : '') + '" data-view-action="' + action + '">' + label + '</button>';
+  }
+
+  function renderToolbar(key) {
+    const host = document.querySelector('.graph-view-toolbar[data-view="' + key + '"]');
+    if (!host) return;
+    const view = state.view[key];
+    host.innerHTML = [
+      toolbarButton('nodeLabels', view.nodeLabels ? '隐藏节点标签' : '显示节点标签', false),
+      toolbarButton('edgeLabels', view.edgeLabels ? '隐藏连线标签' : '显示连线标签', false),
+      can3d()
+        ? toolbarButton('mode', view.mode === '3d' ? '切回 2D' : '切到 3D', view.mode === '3d')
+        : '<button type="button" class="ghost-button ghost-button-compact" disabled>3D 不可用</button>'
+    ].join('');
+  }
+
+  function applyLabelClasses(key) {
+    const view = state.view[key];
+    VIEW_HOSTS[key].classList.toggle('is-node-labels-hidden', !view.nodeLabels);
+    VIEW_HOSTS[key].classList.toggle('is-edge-labels-hidden', !view.edgeLabels);
+  }
+
+  function destroyView3d(key) {
+    if (state.renderers3d[key]) {
+      state.renderers3d[key].destroy();
+      state.renderers3d[key] = null;
+    }
+  }
+
+  function renderView3d(key, height, data, options) {
+    const host = VIEW_HOSTS[key];
+    const seq = ++state.viewSeq[key];
+    const existing = state.renderers3d[key];
+    if (existing && existing.isAttached()) {
+      existing.resize(height);
+      existing.render(data);
+      return;
+    }
+    destroyView3d(key);
+    host.innerHTML = '<div class="dynamic-graph-empty" style="height:' + height + 'px">正在加载 3D 图谱...</div>';
+    Graph3DView.load().then(function () {
+      if (seq !== state.viewSeq[key] || state.view[key].mode !== '3d') return;
+      host.innerHTML = '';
+      const stage = document.createElement('div');
+      host.appendChild(stage);
+      const renderer = Graph3DView.create(stage, Object.assign({
+        height: height,
+        showNodeLabels: state.view[key].nodeLabels,
+        showEdgeLabels: state.view[key].edgeLabels
+      }, options));
+      state.renderers3d[key] = renderer;
+      renderer.render(data);
+      if (key === 'map') renderer.setActive(state.clusterId);
+    }).catch(function () {
+      if (seq !== state.viewSeq[key]) return;
+      state.no3d = true;
+      state.view[key].mode = '2d';
+      renderToolbar('map');
+      renderToolbar('graph');
+      if (key === 'map') renderClusterMap();
+      else renderClusterGraph();
+    });
+  }
+
+  function toggleView(key, action) {
+    const view = state.view[key];
+    if (action === 'mode') {
+      view.mode = view.mode === '3d' ? '2d' : '3d';
+      renderToolbar(key);
+      if (key === 'map') renderClusterMap();
+      else renderClusterGraph();
+      return;
+    }
+    view[action] = !view[action];
+    renderToolbar(key);
+    applyLabelClasses(key);
+    const renderer = state.renderers3d[key];
+    if (!renderer) return;
+    if (action === 'nodeLabels') renderer.setNodeLabelsVisible(view.nodeLabels);
+    else renderer.setEdgeLabelsVisible(view.edgeLabels);
+  }
+
+  function mapSize() {
+    const width = Math.max(300, $map.clientWidth || 640);
+    return { width: width, height: Math.max(360, Math.min(560, width * 0.72)) };
+  }
+
+  function graphHeight(graph) {
+    return Math.max(360, Math.min(520, 160 + graph.nodes.length * 16));
+  }
+
+  function clusterMap3dData() {
+    const map = state.map;
+    const ids = new Set(map.clusters.map(function (cluster) { return cluster.cluster_id; }));
+    return {
+      nodes: map.clusters.map(function (cluster) {
+        return {
+          id: cluster.cluster_id,
+          name: cluster.name,
+          articles: cluster.size.articles,
+          val: Math.pow(cluster.size.articles, 1.5),
+          color: CATEGORY_COLORS[cluster.dominant_category] || '#475569'
+        };
+      }),
+      links: (map.links || []).filter(function (link) { return ids.has(link.source) && ids.has(link.target); }).map(function (link) {
+        return {
+          source: link.source,
+          target: link.target,
+          label: (link.shared_entities || [])[0] || '',
+          title: '共同实体：' + (link.shared_entities || []).join('、'),
+          width: 0.6 + Math.min(3, link.weight / 4)
+        };
+      })
+    };
+  }
+
+  function clusterMap3dOptions() {
+    return {
+      nodeRelSize: 5,
+      charge: -180,
+      linkDistance: 80,
+      nodeText: function (node, showNames) { return showNames ? node.articles + ' · ' + node.name : String(node.articles); },
+      nodeTitle: function (node) { return node.name + ' · ' + node.articles + ' 篇'; },
+      linkTitle: function (link) { return link.title; },
+      onNodeClick: function (node) { selectCluster(node.id); }
+    };
+  }
+
+  function clusterGraph3dData(graph) {
+    return {
+      nodes: graph.nodes.map(function (node) {
+        return { id: node.id, label: node.label, type: node.type, val: 1 + Math.min(7, node.degree || 0), color: ENTITY_COLORS[node.type] || '#94a3b8' };
+      }),
+      links: graph.edges.map(function (edge) {
+        return { source: edge.source, target: edge.target, label: edge.label, title: edge.label + (edge.evidence ? '：' + edge.evidence : ''), width: 0.8 };
+      })
+    };
+  }
+
+  function clusterGraph3dOptions() {
+    return {
+      arrows: true,
+      nodeRelSize: 3.6,
+      charge: -90,
+      linkDistance: 50,
+      nodeText: function (node, showNames) {
+        if (!showNames) return '';
+        return node.label.length > 16 ? node.label.slice(0, 16) + '…' : node.label;
+      },
+      nodeTitle: function (node) { return node.label + '（' + node.type + '）'; },
+      linkTitle: function (link) { return link.title; }
+    };
+  }
+
+  function stopMapSimulation() {
+    if (state.mapSimulation) {
+      state.mapSimulation.stop();
+      state.mapSimulation = null;
+    }
+  }
+
+  function reflowGraphs() {
+    if (!state.map) return;
+    if (state.renderers3d.map) state.renderers3d.map.resize(mapSize().height);
+    else renderClusterMap();
+    const cluster = clusterById(state.clusterId);
+    if (state.renderers3d.graph && cluster && cluster.graph) state.renderers3d.graph.resize(graphHeight(cluster.graph));
+    else renderClusterGraph();
+  }
+
   function renderMapMeta() {
     const map = state.map;
     const named = map.clusters.filter(function (cluster) { return cluster.name_source === 'llm'; }).length;
@@ -103,13 +287,22 @@
 
   function renderClusterMap() {
     const map = state.map;
-    $map.innerHTML = '';
+    stopMapSimulation();
+    applyLabelClasses('map');
     if (typeof d3 !== 'object' || !map.clusters.length) {
+      destroyView3d('map');
       $map.innerHTML = '<div class="dynamic-graph-empty">当前窗口内还没有形成知识簇。</div>';
       return;
     }
-    const width = Math.max(300, $map.clientWidth || 640);
-    const height = Math.max(360, Math.min(560, width * 0.72));
+    const size = mapSize();
+    if (state.view.map.mode === '3d') {
+      renderView3d('map', size.height, clusterMap3dData(), clusterMap3dOptions());
+      return;
+    }
+    destroyView3d('map');
+    $map.innerHTML = '';
+    const width = size.width;
+    const height = size.height;
     const maxArticles = d3.max(map.clusters, function (cluster) { return cluster.size.articles; }) || 1;
     const radius = d3.scaleSqrt().domain([1, maxArticles]).range([Math.min(22, width / 28), Math.min(54, width / 12)]);
     const nodes = map.clusters.map(function (cluster) {
@@ -127,31 +320,27 @@
       .force('y', d3.forceY(height / 2).strength(0.09))
       .stop();
     for (let tick = 0; tick < 320; tick += 1) simulation.tick();
-    nodes.forEach(function (node) {
-      const labelHalfWidth = Math.min(66, width / 5);
-      node.x = Math.max(Math.max(node.r, labelHalfWidth) + 6, Math.min(width - Math.max(node.r, labelHalfWidth) - 6, node.x));
+    const labelHalfWidth = Math.min(66, width / 5);
+    function clamp(node) {
+      const halfWidth = Math.max(node.r, labelHalfWidth) + 6;
+      node.x = Math.max(halfWidth, Math.min(width - halfWidth, node.x));
       node.y = Math.max(node.r + 20, Math.min(height - node.r - 36, node.y));
-    });
+    }
 
     const svg = d3.select($map).append('svg').attr('class', 'km-svg').attr('width', width).attr('height', height).attr('viewBox', '0 0 ' + width + ' ' + height);
     const linkGroup = svg.append('g').attr('class', 'km-links');
     const linkLines = linkGroup.selectAll('line').data(links).enter().append('line')
       .attr('class', 'km-link')
-      .attr('stroke-width', function (link) { return 1 + Math.min(5, link.weight / 4); })
-      .attr('x1', function (link) { return link.source.x; }).attr('y1', function (link) { return link.source.y; })
-      .attr('x2', function (link) { return link.target.x; }).attr('y2', function (link) { return link.target.y; });
+      .attr('stroke-width', function (link) { return 1 + Math.min(5, link.weight / 4); });
     linkLines.append('title').text(function (link) {
       return '共同实体：' + (link.shared_entities || []).join('、') + ((link.relations || []).length ? '\n跨簇关系：' + link.relations.join('；') : '');
     });
-    linkGroup.selectAll('text').data(links).enter().append('text')
+    const linkLabels = linkGroup.selectAll('text').data(links).enter().append('text')
       .attr('class', 'km-link-label')
-      .attr('x', function (link) { return (link.source.x + link.target.x) / 2; })
-      .attr('y', function (link) { return (link.source.y + link.target.y) / 2; })
       .text(function (link) { return (link.shared_entities || [])[0] || ''; });
 
     const nodeGroups = svg.append('g').selectAll('g').data(nodes).enter().append('g')
       .attr('class', function (node) { return 'km-node' + (node.id === state.clusterId ? ' is-active' : '') + (node.cluster.name_source === 'llm' ? '' : ' is-fallback'); })
-      .attr('transform', function (node) { return 'translate(' + node.x + ',' + node.y + ')'; })
       .attr('tabindex', 0)
       .attr('role', 'button')
       .attr('aria-label', function (node) { return node.cluster.name; })
@@ -173,6 +362,33 @@
         text.append('tspan').attr('x', 0).attr('dy', index === 0 ? 0 : 14).text(line);
       });
     });
+
+    function draw() {
+      nodes.forEach(clamp);
+      linkLines.attr('x1', function (link) { return link.source.x; }).attr('y1', function (link) { return link.source.y; })
+        .attr('x2', function (link) { return link.target.x; }).attr('y2', function (link) { return link.target.y; });
+      linkLabels.attr('x', function (link) { return (link.source.x + link.target.x) / 2; })
+        .attr('y', function (link) { return (link.source.y + link.target.y) / 2; });
+      nodeGroups.attr('transform', function (node) { return 'translate(' + node.x + ',' + node.y + ')'; });
+    }
+    draw();
+    nodeGroups.call(d3.drag()
+      .on('start', function (event, node) {
+        if (!event.active) simulation.alphaTarget(0.2).restart();
+        node.fx = node.x;
+        node.fy = node.y;
+      })
+      .on('drag', function (event, node) {
+        node.fx = event.x;
+        node.fy = event.y;
+      })
+      .on('end', function (event, node) {
+        if (!event.active) simulation.alphaTarget(0);
+        node.fx = null;
+        node.fy = null;
+      }));
+    simulation.on('tick', draw);
+    state.mapSimulation = simulation;
   }
 
   function renderChips() {
@@ -231,8 +447,10 @@
       state.graphSimulation.stop();
       state.graphSimulation = null;
     }
-    $graph.innerHTML = '';
+    applyLabelClasses('graph');
     if (!cluster) {
+      destroyView3d('graph');
+      $graph.innerHTML = '';
       $graphTitle.textContent = '簇内显式关系';
       $graphMeta.textContent = '';
       return;
@@ -241,11 +459,18 @@
     const graph = cluster.graph || { nodes: [], edges: [] };
     $graphMeta.textContent = graph.nodes.length + ' 个实体 · ' + graph.edges.length + ' 条关系（只含抽取出的显式关系，不含文章/来源/分类节点）';
     if (!graph.nodes.length || typeof d3 !== 'object') {
+      destroyView3d('graph');
       $graph.innerHTML = '<div class="dynamic-graph-empty">这个簇的文章还没有可用的显式关系。</div>';
       return;
     }
+    const height = graphHeight(graph);
+    if (state.view.graph.mode === '3d') {
+      renderView3d('graph', height, clusterGraph3dData(graph), clusterGraph3dOptions());
+      return;
+    }
+    destroyView3d('graph');
+    $graph.innerHTML = '';
     const width = Math.max(300, $graph.clientWidth || 900);
-    const height = Math.max(360, Math.min(520, 160 + graph.nodes.length * 16));
     const nodes = graph.nodes.map(function (node) { return Object.assign({}, node); });
     const edges = graph.edges.map(function (edge) { return Object.assign({}, edge); });
     const simulation = d3.forceSimulation(nodes)
@@ -313,12 +538,15 @@
     state.clusterId = clusterId;
     syncUrl();
     d3.select($map).selectAll('g.km-node').classed('is-active', function (node) { return node.id === clusterId; });
+    if (state.renderers3d.map) state.renderers3d.map.setActive(clusterId);
     renderChips();
     renderClusterDetail();
     renderClusterGraph();
   }
 
   function renderMap() {
+    renderToolbar('map');
+    renderToolbar('graph');
     renderMapMeta();
     renderClusterMap();
     renderChips();
@@ -395,24 +623,20 @@
       selectCluster(target.getAttribute('data-cluster'));
       if (!$mapPanel.contains(target)) $mapPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+    document.addEventListener('click', function (event) {
+      const button = event.target.closest('[data-view-action]');
+      const toolbar = button && button.closest('.graph-view-toolbar');
+      if (!toolbar || !state.map) return;
+      toggleView(toolbar.getAttribute('data-view'), button.getAttribute('data-view-action'));
+    });
     AnalysisUtils.bindFullscreenToggle(document.getElementById('km-fullscreen'), $mapPanel, {
       onChange: function () {
-        window.requestAnimationFrame(function () {
-          if (state.map) {
-            renderClusterMap();
-            renderClusterGraph();
-          }
-        });
+        window.requestAnimationFrame(reflowGraphs);
       }
     });
     window.addEventListener('resize', function () {
       window.clearTimeout(state.resizeTimer);
-      state.resizeTimer = window.setTimeout(function () {
-        if (state.map) {
-          renderClusterMap();
-          renderClusterGraph();
-        }
-      }, 180);
+      state.resizeTimer = window.setTimeout(reflowGraphs, 180);
     });
   }
 

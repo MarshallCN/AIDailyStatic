@@ -2108,8 +2108,30 @@ code {
 }
 
 .km-node {
-  cursor: pointer;
+  cursor: grab;
   outline: none;
+}
+
+.km-node:active {
+  cursor: grabbing;
+}
+
+.graph-view-toolbar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.graph-view-toolbar .ghost-button[disabled] {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.is-node-labels-hidden .km-node-label,
+.is-node-labels-hidden .km-entity-label,
+.is-edge-labels-hidden .km-link-label,
+.is-edge-labels-hidden .km-edge-label {
+  display: none;
 }
 
 .km-node circle {

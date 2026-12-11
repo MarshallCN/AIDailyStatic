@@ -8,7 +8,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <link rel="stylesheet" href="styles.css?v=20261211-1" />
+  <link rel="stylesheet" href="styles.css?v=20261211-3" />
 </head>
 <body>
   <main class="wrap insight-wrap">
@@ -30,6 +30,7 @@
         <h2>知识簇地图</h2>
         <div class="panel-actions">
           <span id="km-meta"></span>
+          <div class="graph-view-toolbar" data-view="map" aria-label="知识簇地图视图"></div>
           <button id="km-fullscreen" class="ghost-button ghost-button-compact" type="button">全屏</button>
         </div>
       </div>
@@ -45,7 +46,10 @@
       <div class="km-graph-block">
         <div class="panel-head">
           <h3 id="km-graph-title">簇内显式关系</h3>
-          <span class="panel-actions" id="km-graph-meta"></span>
+          <div class="panel-actions">
+            <span id="km-graph-meta"></span>
+            <div class="graph-view-toolbar" data-view="graph" aria-label="簇内关系图视图"></div>
+          </div>
         </div>
         <div class="km-graph" id="km-graph"></div>
       </div>
@@ -78,6 +82,7 @@
   <script src="insights/manifest.js?v=20261211"></script>
   <script src="analysis-utils.js?v=20260904-7"></script>
   <script src="vendor/d3.min.js"></script>
-  <script src="insights.js?v=20261211-1"></script>
+  <script src="graph-3d.js?v=20261211-1"></script>
+  <script src="insights.js?v=20261211-2"></script>
 </body>
 </html>
