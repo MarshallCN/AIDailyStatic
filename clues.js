@@ -262,7 +262,12 @@
       $canvas.innerHTML = '<div class="dynamic-graph-empty">缺少 d3，无法绘制时间树。</div>';
       return;
     }
-    const width = Math.max(680, $canvas.clientWidth || 960);
+    const width = Math.max(340, $canvas.clientWidth || 960);
+    const narrow = width < 640;
+    LAYOUT.rootX = narrow ? 12 : 26;
+    LAYOUT.branchX = narrow ? 52 : 132;
+    LAYOUT.itemsX = narrow ? 80 : 176;
+    LAYOUT.rightPad = narrow ? 16 : 28;
     const domain = rangeDomain(payload);
     const x = d3.scaleTime().domain(domain).range([LAYOUT.itemsX, width - LAYOUT.rightPad]);
     const lanes = layoutLanes(payload, x);

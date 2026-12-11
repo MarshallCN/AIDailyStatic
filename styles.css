@@ -2342,6 +2342,11 @@ code {
   margin-top: 12px;
 }
 
+.km-panel .panel-head h2,
+.tree-panel .panel-head h2 {
+  flex-shrink: 0;
+}
+
 @media (max-width: 980px) {
   .km-layout {
     grid-template-columns: 1fr;
@@ -2349,5 +2354,23 @@ code {
 
   .km-detail {
     max-height: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .km-panel .panel-head,
+  .tree-panel .panel-head,
+  .km-graph-block .panel-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .topic-picker {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .branch-list {
+    grid-template-columns: 1fr;
   }
 }

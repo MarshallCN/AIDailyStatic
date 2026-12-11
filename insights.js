@@ -108,10 +108,10 @@
       $map.innerHTML = '<div class="dynamic-graph-empty">当前窗口内还没有形成知识簇。</div>';
       return;
     }
-    const width = Math.max(420, $map.clientWidth || 640);
-    const height = Math.max(380, Math.min(560, width * 0.72));
+    const width = Math.max(300, $map.clientWidth || 640);
+    const height = Math.max(360, Math.min(560, width * 0.72));
     const maxArticles = d3.max(map.clusters, function (cluster) { return cluster.size.articles; }) || 1;
-    const radius = d3.scaleSqrt().domain([1, maxArticles]).range([22, 54]);
+    const radius = d3.scaleSqrt().domain([1, maxArticles]).range([Math.min(22, width / 28), Math.min(54, width / 12)]);
     const nodes = map.clusters.map(function (cluster) {
       return { id: cluster.cluster_id, cluster: cluster, r: radius(cluster.size.articles) };
     });
@@ -122,13 +122,13 @@
     const simulation = d3.forceSimulation(nodes)
       .force('charge', d3.forceManyBody().strength(-520))
       .force('link', d3.forceLink(links).id(function (node) { return node.id; }).distance(function (link) { return 150 - Math.min(60, link.weight * 4); }).strength(0.35))
-      .force('collide', d3.forceCollide().radius(function (node) { return node.r + 34; }))
+      .force('collide', d3.forceCollide().radius(function (node) { return node.r + (width < 640 ? 22 : 34); }))
       .force('x', d3.forceX(width / 2).strength(0.06))
       .force('y', d3.forceY(height / 2).strength(0.09))
       .stop();
     for (let tick = 0; tick < 320; tick += 1) simulation.tick();
     nodes.forEach(function (node) {
-      const labelHalfWidth = 66;
+      const labelHalfWidth = Math.min(66, width / 5);
       node.x = Math.max(Math.max(node.r, labelHalfWidth) + 6, Math.min(width - Math.max(node.r, labelHalfWidth) - 6, node.x));
       node.y = Math.max(node.r + 20, Math.min(height - node.r - 36, node.y));
     });
@@ -244,7 +244,7 @@
       $graph.innerHTML = '<div class="dynamic-graph-empty">这个簇的文章还没有可用的显式关系。</div>';
       return;
     }
-    const width = Math.max(420, $graph.clientWidth || 900);
+    const width = Math.max(300, $graph.clientWidth || 900);
     const height = Math.max(360, Math.min(520, 160 + graph.nodes.length * 16));
     const nodes = graph.nodes.map(function (node) { return Object.assign({}, node); });
     const edges = graph.edges.map(function (edge) { return Object.assign({}, edge); });
