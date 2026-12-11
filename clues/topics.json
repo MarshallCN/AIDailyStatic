@@ -1,0 +1,650 @@
+{
+  "schema_version": 1,
+  "topics": [
+    {
+      "id": "kv-cache",
+      "title": "KV cache 显存管理",
+      "title_en": "KV cache memory management",
+      "description": "推理时 KV cache 的显存占用、复用、压缩、驱逐与分层卸载，以及围绕它的注意力内核与长上下文系统设计。",
+      "added_by": "user",
+      "added_at": "2026-12-11",
+      "reason": "用户预置主题",
+      "keywords": [
+        "KV cache",
+        "KV 缓存",
+        "键值缓存",
+        "PagedAttention",
+        "prefix caching",
+        "prefix cache",
+        "前缀缓存",
+        "前缀复用",
+        "prompt caching",
+        "提示缓存",
+        "提示词缓存",
+        "上下文缓存",
+        "context caching",
+        "LMCache",
+        "Mooncake",
+        "RadixAttention",
+        "HiCache",
+        "KV offload",
+        "KV 卸载",
+        "KV 压缩",
+        "KV compression",
+        "KV 量化",
+        "KV eviction",
+        "SnapKV",
+        "StreamingLLM",
+        "KIVI",
+        "multi-head latent attention",
+        "多头潜在注意力",
+        "FlashMLA"
+      ],
+      "related": [
+        "显存",
+        "HBM",
+        "长上下文",
+        "long context",
+        "驱逐",
+        "eviction",
+        "offload",
+        "稀疏注意力",
+        "sparse attention",
+        "vLLM",
+        "SGLang",
+        "解码",
+        "decode"
+      ],
+      "exclude": [],
+      "branches": [
+        {
+          "id": "paging",
+          "title": "分页与显存池化",
+          "keywords": [
+            "PagedAttention",
+            "分页",
+            "paged",
+            "block manager",
+            "内存池",
+            "显存池"
+          ]
+        },
+        {
+          "id": "compression",
+          "title": "压缩、量化与低秩",
+          "keywords": [
+            "KV 压缩",
+            "KV compression",
+            "KV 量化",
+            "量化",
+            "re:quantiz",
+            "低秩",
+            "low-rank",
+            "multi-head latent attention",
+            "多头潜在注意力",
+            "FlashMLA",
+            "MLA",
+            "压缩"
+          ]
+        },
+        {
+          "id": "sparse",
+          "title": "驱逐与稀疏注意力",
+          "keywords": [
+            "eviction",
+            "驱逐",
+            "SnapKV",
+            "StreamingLLM",
+            "H2O",
+            "稀疏注意力",
+            "sparse attention",
+            "稀疏"
+          ]
+        },
+        {
+          "id": "offload",
+          "title": "分层存储与卸载",
+          "keywords": [
+            "offload",
+            "卸载",
+            "落盘",
+            "SSD",
+            "DRAM",
+            "CPU 内存",
+            "HBM 之外",
+            "LMCache",
+            "Mooncake",
+            "HiCache",
+            "CXL",
+            "分层"
+          ]
+        },
+        {
+          "id": "reuse",
+          "title": "前缀复用与上下文缓存",
+          "keywords": [
+            "prefix caching",
+            "prefix cache",
+            "前缀缓存",
+            "前缀复用",
+            "prompt caching",
+            "提示缓存",
+            "上下文缓存",
+            "context caching",
+            "RadixAttention",
+            "复用"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weight-switch",
+      "title": "模型权重切换",
+      "title_en": "Model weight switching",
+      "description": "推理与训练系统里动态加载、切换、同步和卸载模型权重：多 LoRA 热插拔、冷启动与快速加载、RL 训练-推理权重同步、专家/权重按需换入换出、多模型复用。",
+      "added_by": "user",
+      "added_at": "2026-12-11",
+      "reason": "用户预置主题",
+      "keywords": [
+        "multi-LoRA",
+        "S-LoRA",
+        "Punica",
+        "LoRAX",
+        "LoRA 热插拔",
+        "LoRA serving",
+        "adapter serving",
+        "适配器热插拔",
+        "热切换",
+        "模型热更新",
+        "权重热更新",
+        "model swapping",
+        "hot-swap",
+        "模型冷启动",
+        "模型加载",
+        "权重加载",
+        "加载权重",
+        "model loading",
+        "weight loading",
+        "ServerlessLLM",
+        "sleep mode",
+        "休眠模式",
+        "权重同步",
+        "参数同步",
+        "weight sync",
+        "weight synchronization",
+        "权重广播",
+        "checkpoint-engine",
+        "权重卸载",
+        "专家卸载",
+        "expert offloading",
+        "卸载到 SSD",
+        "卸载到 CPU",
+        "住在 SSD",
+        "按需加载专家",
+        "换入换出",
+        "model multiplexing",
+        "多模型复用",
+        "权重流式",
+        "weight streaming",
+        "参数流式"
+      ],
+      "related": [
+        "LoRA",
+        "serverless",
+        "GPU 共享",
+        "显存",
+        "checkpoint",
+        "rollout",
+        "SSD",
+        "offload",
+        "冷启动",
+        "cold start",
+        "mmap"
+      ],
+      "exclude": [],
+      "branches": [
+        {
+          "id": "lora",
+          "title": "多 LoRA 与适配器热插拔",
+          "keywords": [
+            "LoRA",
+            "adapter",
+            "适配器"
+          ]
+        },
+        {
+          "id": "loading",
+          "title": "冷启动与快速加载",
+          "keywords": [
+            "冷启动",
+            "cold start",
+            "加载",
+            "loading",
+            "snapshot",
+            "快照",
+            "serverless"
+          ]
+        },
+        {
+          "id": "rl-sync",
+          "title": "RL 训练-推理权重同步",
+          "keywords": [
+            "权重同步",
+            "参数同步",
+            "weight sync",
+            "广播",
+            "checkpoint-engine",
+            "rollout"
+          ]
+        },
+        {
+          "id": "offload",
+          "title": "权重卸载与按需换入",
+          "keywords": [
+            "卸载",
+            "offload",
+            "SSD",
+            "mmap",
+            "流式",
+            "streaming",
+            "换入",
+            "专家"
+          ]
+        },
+        {
+          "id": "multiplex",
+          "title": "多模型复用与切换",
+          "keywords": [
+            "切换",
+            "swap",
+            "multiplexing",
+            "复用",
+            "多模型"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quantization",
+      "title": "模型量化",
+      "title_en": "Model quantization",
+      "description": "权重、激活与 KV 的低比特量化：训练后量化、量化感知训练与原生低比特模型、FP8/FP4 等低精度格式的硬件支持，以及量化带来的端侧与本地部署。",
+      "added_by": "user",
+      "added_at": "2026-12-11",
+      "reason": "用户预置主题",
+      "keywords": [
+        "quantization",
+        "quantized",
+        "quantize",
+        "quantizing",
+        "模型量化",
+        "权重量化",
+        "激活量化",
+        "KV 量化",
+        "量化版",
+        "量化模型",
+        "量化后",
+        "量化到",
+        "量化为",
+        "量化感知",
+        "后训练量化",
+        "低比特量化",
+        "比特量化",
+        "位量化",
+        "INT4",
+        "INT8",
+        "cs:FP8",
+        "cs:FP4",
+        "NVFP4",
+        "MXFP4",
+        "MXFP8",
+        "GPTQ",
+        "AWQ",
+        "SmoothQuant",
+        "cs:QAT",
+        "cs:PTQ",
+        "GGUF",
+        "BitNet",
+        "1.58-bit",
+        "1.58 比特",
+        "1-bit",
+        "三值",
+        "ternary",
+        "二值化",
+        "低比特",
+        "low-bit",
+        "W4A16",
+        "W8A8",
+        "W4A8",
+        "低精度"
+      ],
+      "related": [
+        "精度",
+        "precision",
+        "压缩",
+        "compression",
+        "Blackwell",
+        "端侧",
+        "内存占用",
+        "显存"
+      ],
+      "exclude": [
+        "Quant-Arena",
+        "量化交易",
+        "量化基金",
+        "量化投资"
+      ],
+      "branches": [
+        {
+          "id": "ptq",
+          "title": "训练后量化（PTQ / GPTQ / AWQ）",
+          "keywords": [
+            "cs:PTQ",
+            "后训练量化",
+            "GPTQ",
+            "AWQ",
+            "SmoothQuant",
+            "权重量化",
+            "re:quantiz"
+          ]
+        },
+        {
+          "id": "qat",
+          "title": "量化感知训练与原生低比特",
+          "keywords": [
+            "cs:QAT",
+            "量化感知",
+            "BitNet",
+            "1-bit",
+            "1.58",
+            "三值",
+            "ternary",
+            "二值化",
+            "原生"
+          ]
+        },
+        {
+          "id": "formats",
+          "title": "低精度格式与硬件支持",
+          "keywords": [
+            "cs:FP8",
+            "cs:FP4",
+            "NVFP4",
+            "MXFP4",
+            "MXFP8",
+            "低精度",
+            "Blackwell",
+            "Rubin",
+            "TPU",
+            "张量"
+          ]
+        },
+        {
+          "id": "kv-act",
+          "title": "KV 与激活量化",
+          "keywords": [
+            "KV 量化",
+            "激活量化",
+            "KV cache",
+            "KV 缓存",
+            "TurboQuant",
+            "PolarQuant"
+          ]
+        },
+        {
+          "id": "edge",
+          "title": "端侧与本地部署",
+          "keywords": [
+            "GGUF",
+            "端侧",
+            "本地",
+            "Mac",
+            "笔记本",
+            "手机",
+            "眼镜",
+            "量化版",
+            "离线"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spec-decoding",
+      "title": "投机解码",
+      "title_en": "Speculative decoding",
+      "description": "用草稿模型或多 token 预测先猜后验，在不损失输出质量的前提下降低解码延迟：drafter 训练、自投机（Medusa/EAGLE/MTP）、自适应策略与推理系统集成。",
+      "added_by": "user",
+      "added_at": "2026-12-11",
+      "reason": "用户预置主题",
+      "keywords": [
+        "speculative decoding",
+        "speculative sampling",
+        "投机解码",
+        "推测解码",
+        "投机采样",
+        "投机推理",
+        "draft model",
+        "草稿模型",
+        "cs:EAGLE",
+        "Medusa",
+        "lookahead decoding",
+        "multi-token prediction",
+        "多 token 预测",
+        "多词元预测",
+        "cs:MTP",
+        "self-speculative",
+        "自投机",
+        "Jacobi decoding",
+        "draft-and-verify",
+        "drafter"
+      ],
+      "related": [
+        "解码",
+        "decoding",
+        "接受率",
+        "acceptance rate",
+        "延迟",
+        "latency",
+        "吞吐"
+      ],
+      "exclude": [],
+      "branches": [
+        {
+          "id": "drafter",
+          "title": "草稿模型与 drafter 训练",
+          "keywords": [
+            "draft model",
+            "草稿模型",
+            "drafter",
+            "SpecForge",
+            "起草",
+            "预训练"
+          ]
+        },
+        {
+          "id": "self-spec",
+          "title": "自投机与多 token 预测",
+          "keywords": [
+            "Medusa",
+            "cs:EAGLE",
+            "cs:MTP",
+            "multi-token prediction",
+            "多 token 预测",
+            "多词元预测",
+            "自投机",
+            "self-speculative"
+          ]
+        },
+        {
+          "id": "adaptive",
+          "title": "接受率与自适应策略",
+          "keywords": [
+            "接受率",
+            "acceptance",
+            "自适应",
+            "adaptive",
+            "在线",
+            "online",
+            "控制"
+          ]
+        },
+        {
+          "id": "system",
+          "title": "系统集成与场景化",
+          "keywords": [
+            "批量推理",
+            "batch",
+            "边缘",
+            "edge",
+            "云",
+            "vLLM",
+            "SGLang",
+            "推理引擎",
+            "智能体",
+            "agent",
+            "生产"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serving-sched",
+      "title": "LLM 服务调度和路由",
+      "title_en": "LLM serving scheduling and routing",
+      "description": "LLM 推理服务的请求调度与批处理、prefill/decode 拆分与分布式推理、跨模型路由与级联，以及承载这些能力的推理引擎和服务框架。",
+      "added_by": "user",
+      "added_at": "2026-12-11",
+      "reason": "用户预置主题",
+      "keywords": [
+        "continuous batching",
+        "连续批处理",
+        "动态批处理",
+        "chunked prefill",
+        "分块预填充",
+        "prefill-decode",
+        "prefill/decode",
+        "预填充与解码",
+        "预填充-解码",
+        "PD 分离",
+        "disaggregated serving",
+        "disaggregated inference",
+        "分离式推理",
+        "拆分推理",
+        "拆分 AI 推理",
+        "prefill 与 decode",
+        "model router",
+        "模型路由",
+        "LLM router",
+        "LLM 路由",
+        "多模型路由",
+        "路由服务",
+        "请求调度",
+        "推理调度",
+        "inference scheduling",
+        "serving system",
+        "推理服务系统",
+        "推理服务框架",
+        "goodput",
+        "cs:Dynamo",
+        "llm-d",
+        "inference gateway",
+        "推理网关",
+        "token 工厂",
+        "token factory"
+      ],
+      "related": [
+        "调度",
+        "scheduler",
+        "scheduling",
+        "路由",
+        "routing",
+        "吞吐",
+        "throughput",
+        "推理服务",
+        "serving",
+        "autoscaling",
+        "扩缩容",
+        "SLO",
+        "TTFT",
+        "TPOT",
+        "vLLM",
+        "SGLang",
+        "TensorRT-LLM",
+        "OpenRouter",
+        "prefill",
+        "decode",
+        "推理引擎",
+        "负载均衡",
+        "load balancing"
+      ],
+      "exclude": [
+        "专家路由",
+        "expert routing",
+        "MoE 路由"
+      ],
+      "branches": [
+        {
+          "id": "batching",
+          "title": "批处理与请求调度",
+          "keywords": [
+            "continuous batching",
+            "连续批处理",
+            "动态批处理",
+            "chunked prefill",
+            "分块预填充",
+            "请求调度",
+            "调度",
+            "scheduler",
+            "抢占",
+            "SLO",
+            "goodput"
+          ]
+        },
+        {
+          "id": "disagg",
+          "title": "Prefill/Decode 拆分与分布式推理",
+          "keywords": [
+            "prefill",
+            "decode",
+            "预填充",
+            "拆分",
+            "分离",
+            "re:disaggregat",
+            "cs:Dynamo",
+            "llm-d",
+            "token 工厂"
+          ]
+        },
+        {
+          "id": "routing",
+          "title": "模型路由与级联",
+          "keywords": [
+            "模型路由",
+            "router",
+            "路由服务",
+            "多模型路由",
+            "OpenRouter",
+            "级联",
+            "cascade",
+            "Orchestrator"
+          ]
+        },
+        {
+          "id": "engines",
+          "title": "推理引擎与服务框架",
+          "keywords": [
+            "推理引擎",
+            "vLLM",
+            "SGLang",
+            "TensorRT-LLM",
+            "DeepInfer",
+            "serving system",
+            "推理服务",
+            "网关",
+            "gateway"
+          ]
+        }
+      ]
+    }
+  ]
+}

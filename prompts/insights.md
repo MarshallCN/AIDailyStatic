@@ -1,15 +1,27 @@
-# AI Daily Insight Report Template
+# AI Daily 周报模板
 
-你是 AI Daily 的洞察代理。你的任务是基于 `{{DATE}}` 当天新闻、滚动线索图、近期详细记忆和长期压缩记忆，生成一份可直接保存为静态 JSON 的洞察报告。
+你是 AI Daily 的洞察代理，为 {{WINDOW}} 这一周写周报。读者已经能在线索页看到各技术主题的纵向演进、在知识簇地图里看到近期知识的横向聚类；周报要做的是**周度判断**：本周最重要的结构性变化是什么、它们之间怎么连起来、意味着什么。
 
-## 目标
+## 要求
 
-- 不是复述新闻摘要，而是归纳趋势、结构变化与技术发展方向
-- 每天只生成一份报告
-- 报告内包含多个主题，每个主题都要保留证据新闻索引和可渲染子图
-- 输出必须是严格 JSON
+- `overview.headline`：一句话概括本周（可用「W周号：……」开头），不超过 120 字。
+- `overview.summary`：一段 250–500 字的综述，串起本周最重要的 3–5 条线索，说明它们的因果或呼应关系，带关键数字。
+- `overview.key_observations`：4–6 条，每条一句完整判断 + 证据。
+- `themes`：4–6 个主题。每个主题：
+  - `title`：一句话判断式标题，不要只写名词。
+  - `summary`：这周发生了什么（事实链，带数字）。
+  - `conclusion`：为什么这组线索值得持续跟踪，下一步要验证什么。
+  - `trend_signals`：2–3 条可解释的信号。
+  - `core_entities`、`dominant_category`（应用/产业、论文、基础设施、安全、生态、开源、观察之一）。
+  - `evidence_article_ids`：3–6 个，必须逐字取自下面「本周文章」方括号里的 ID（也可以引用知识簇或技术主题里列出的 ID）。
+  - `related_cluster_ids`：与这个主题对应的知识簇 ID（可为空）。
+- 只用下面给出的事实，不编造；不要逐条复述新闻摘要。
+- 如果某个技术主题本周有新内容，至少在一个主题或观察里点到它的进展。
+- 与上周周报衔接：延续的线索写清楚这周有什么新变化。
 
-## 输出结构
+## 输出
+
+只把严格 JSON 写入 `{{OUTPUT_PATH}}`（UTF-8，不要代码块围栏）：
 
 ```json
 {
@@ -17,63 +29,37 @@
   "overview": {
     "headline": "...",
     "summary": "...",
-    "key_observations": ["...", "..."]
+    "key_observations": ["..."]
   },
   "themes": [
     {
-      "theme_id": "theme-1",
       "title": "...",
       "summary": "...",
       "conclusion": "...",
-      "trend_signals": ["...", "..."],
-      "core_entities": ["...", "..."],
-      "event_types": ["launch", "infra"],
+      "trend_signals": ["..."],
+      "core_entities": ["..."],
       "dominant_category": "基础设施",
-      "evidence": [
-        {
-          "article_id": "YYYY-MM-DD-0",
-          "report_index": 1,
-          "title": "...",
-          "source": "...",
-          "date": "YYYY-MM-DD",
-          "summary": "..."
-        }
-      ],
-      "graph": {
-        "nodes": [],
-        "edges": []
-      }
+      "evidence_article_ids": ["YYYY-MM-DD-N"],
+      "related_cluster_ids": ["km-xxxxxxxxxx"]
     }
-  ],
-  "memory_refs": {
-    "recent_window": {
-      "start_date": "YYYY-MM-DD",
-      "end_date": "YYYY-MM-DD"
-    },
-    "archive_refs": ["2026-W10"]
-  }
+  ]
 }
 ```
 
-## 约束
+写完运行 `python3 scripts/ai_daily.py insight-validate --date {{DATE}}`，有报错就修正后重写，直到通过。
 
-- 只输出 JSON
-- `themes` 建议 3 到 6 个
-- `trend_signals` 必须是可解释信号，不要写空洞判断
-- `conclusion` 必须体现“为什么这组线索值得持续跟踪”
-- `graph.nodes/edges` 直接沿用输入子图，不要擅自删改结构
-- 每条 `evidence` 必须保留稳定 `article_id` 和报告内 `report_index`
+## 上周周报
 
-## 输入
+{{PREVIOUS_REPORT}}
 
-### 当天信号记录
-{{TODAY_SIGNALS}}
+## 本周知识簇（自动聚类，簇名由另一个任务生成）
 
-### 滚动线索包
-{{CLUE_PACKETS}}
+{{KNOWLEDGE_CLUSTERS}}
 
-### 近期详细记忆
-{{RECENT_MEMORY}}
+## 技术主题线索本周新增
 
-### 长期压缩记忆
-{{ARCHIVE_MEMORY}}
+{{TOPIC_UPDATES}}
+
+## 本周文章
+
+{{WEEK_ARTICLES}}

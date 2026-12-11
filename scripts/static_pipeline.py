@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+import html
 import json
 import pathlib
 import re
@@ -127,7 +128,6 @@ KG_CANONICAL_MIN_DAYS = 4
 KG_CANONICAL_MIN_TYPE_SHARE = 0.8
 KG_CANONICAL_WINDOW_DAYS = 30
 KG_CANONICAL_TYPES = {"company", "organization", "model", "product", "tool", "hardware", "benchmark", "dataset"}
-INSIGHT_TEMPLATE_NAME = "insights.md"
 
 
 def unescape_news_text(value: str) -> str:
@@ -222,6 +222,21 @@ def write_text_if_changed(path: pathlib.Path, text: str) -> bool:
     path.write_text(text, encoding="utf-8", newline="\n")
     return True
 
+
+def dump_json_if_changed(path: pathlib.Path, payload: Any) -> bool:
+    return write_text_if_changed(path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+
+
+def content_version(*parts: str) -> str:
+    digest = hashlib.sha1()
+    for part in parts:
+        digest.update(part.encode("utf-8"))
+    return digest.hexdigest()[:12]
+
+
+def write_manifest(path: pathlib.Path, var_name: str, payload: dict[str, Any]) -> bool:
+    body = json.dumps(payload, ensure_ascii=False, indent=2)
+    return write_text_if_changed(path, f"window.{var_name} = {body};\n")
 
 
 def read_template(prompts_dir: pathlib.Path, name: str) -> str:
@@ -686,298 +701,8 @@ def build_signal_records(articles: list[dict[str, Any]], llm_payload: Any = None
     return [merge_signal_record_with_llm(build_rule_signal_record(article), llm_lookup.get(article["article_id"])) for article in articles]
 
 
-def ensure_node(node_map: dict[str, dict[str, Any]], nodes: list[dict[str, Any]], node_id: str, data: dict[str, Any]) -> dict[str, Any]:
-    if node_id in node_map:
-        existing = node_map[node_id]
-        existing["article_ids"] = unique(existing.get("article_ids", []) + data.get("article_ids", []))
-        if not existing.get("summary") and data.get("summary"):
-            existing["summary"] = data["summary"]
-        if not existing.get("subtype") and data.get("subtype"):
-            existing["subtype"] = data["subtype"]
-        if data.get("aliases"):
-            existing["aliases"] = unique(existing.get("aliases", []) + data["aliases"])
-        if data.get("metrics"):
-            existing["metrics"] = unique_by(existing.get("metrics", []) + data["metrics"], lambda metric: f"{metric.get('name')}:{metric.get('value')}")
-        existing["weight"] = max(float(existing.get("weight", 1) or 1), float(data.get("weight", 1) or 1))
-        return existing
-    node = {"id": node_id, "article_ids": unique(data.get("article_ids", [])), **data}
-    node_map[node_id] = node
-    nodes.append({"data": node})
-    return node
-
-
-def ensure_edge(edge_map: dict[str, dict[str, Any]], edges: list[dict[str, Any]], edge_id: str, data: dict[str, Any]) -> dict[str, Any]:
-    if edge_id in edge_map:
-        existing = edge_map[edge_id]
-        existing["weight"] = float(existing.get("weight", 1) or 1) + float(data.get("weight", 1) or 1)
-        existing["article_ids"] = unique(existing.get("article_ids", []) + data.get("article_ids", []))
-        return existing
-    edge = {"id": edge_id, "weight": float(data.get("weight", 1) or 1), "article_ids": unique(data.get("article_ids", [])), **data}
-    edge_map[edge_id] = edge
-    edges.append({"data": edge})
-    return edge
-
-
-def build_projection(records: list[dict[str, Any]]) -> tuple[dict[str, dict[str, float]], dict[str, dict[str, Any]]]:
-    adjacency: dict[str, dict[str, float]] = {}
-    node_meta: dict[str, dict[str, Any]] = {}
-
-    def touch_node(node_id: str, meta: dict[str, Any]) -> None:
-        current = node_meta.get(node_id, {"id": node_id, "label": meta["label"], "type": meta["type"], "article_ids": set(), "weight": 0.0})
-        current["weight"] += float(meta.get("weight", 1) or 1)
-        for article_id in meta.get("article_ids", []):
-            current["article_ids"].add(article_id)
-        node_meta[node_id] = current
-        adjacency.setdefault(node_id, {})
-
-    def add_weight(left: str, right: str, weight: float) -> None:
-        if not left or not right or left == right:
-            return
-        adjacency.setdefault(left, {})
-        adjacency.setdefault(right, {})
-        adjacency[left][right] = adjacency[left].get(right, 0.0) + weight
-        adjacency[right][left] = adjacency[right].get(left, 0.0) + weight
-
-    for record in records:
-        community_nodes: list[str] = []
-        for entity in record.get("entities", []):
-            touch_node(entity["entity_id"], {"label": entity["name"], "type": "entity", "article_ids": [record["article_id"]], "weight": entity.get("confidence", 1)})
-            community_nodes.append(entity["entity_id"])
-        for event in record.get("events", []):
-            touch_node(event["event_id"], {"label": event["label"], "type": "event", "article_ids": [record["article_id"]], "weight": 1.6})
-            community_nodes.append(event["event_id"])
-            for participant in event.get("participants", []):
-                touch_node(participant["entity_id"], {"label": participant["name"], "type": "entity", "article_ids": [record["article_id"]], "weight": 1})
-                add_weight(event["event_id"], participant["entity_id"], 3.4)
-        for relation in record.get("relations", []):
-            touch_node(relation["source_entity_id"], {"label": relation["source_name"], "type": "entity", "article_ids": [record["article_id"]], "weight": 1})
-            touch_node(relation["target_entity_id"], {"label": relation["target_name"], "type": "entity", "article_ids": [record["article_id"]], "weight": 1})
-            add_weight(relation["source_entity_id"], relation["target_entity_id"], 4 + float(relation.get("weight", 1) or 1))
-        unique_nodes = unique(community_nodes)
-        for index, left in enumerate(unique_nodes):
-            for right in unique_nodes[index + 1 :]:
-                add_weight(left, right, 0.9)
-
-    for meta in node_meta.values():
-        meta["article_ids"] = sorted(meta["article_ids"])
-    return adjacency, node_meta
-
-
-def detect_communities(records: list[dict[str, Any]]) -> list[list[str]]:
-    adjacency, node_meta = build_projection(records)
-    node_ids = sorted(node_meta, key=lambda node_id: (-float(node_meta[node_id]["weight"]), node_meta[node_id]["label"]))
-    labels = {node_id: node_id for node_id in node_ids}
-    for _ in range(8):
-        changed = False
-        for node_id in node_ids:
-            neighbor_map = adjacency.get(node_id, {})
-            if not neighbor_map:
-                continue
-            label_scores: Counter[str] = Counter()
-            for neighbor_id, weight in neighbor_map.items():
-                label_scores[labels.get(neighbor_id, neighbor_id)] += weight
-            if not label_scores:
-                continue
-            next_label = sorted(label_scores.items(), key=lambda item: (-item[1], item[0]))[0][0]
-            if next_label != labels.get(node_id):
-                labels[node_id] = next_label
-                changed = True
-        if not changed:
-            break
-    groups: defaultdict[str, list[str]] = defaultdict(list)
-    for node_id, label in labels.items():
-        groups[label].append(node_id)
-    communities = [sorted(group) for group in groups.values() if len(group) >= 2]
-    communities.sort(key=lambda group: (-len(group), group[0]))
-    return communities
-
-
-def build_knowledge_graph(records: list[dict[str, Any]], range_label: str = "全部时间", max_clues: int = 6) -> dict[str, Any]:
-    node_map: dict[str, dict[str, Any]] = {}
-    edge_map: dict[str, dict[str, Any]] = {}
-    nodes: list[dict[str, Any]] = []
-    edges: list[dict[str, Any]] = []
-    record_map = {record["article_id"]: record for record in records}
-
-    for record in records:
-        article_node = ensure_node(
-            node_map,
-            nodes,
-            f"article:{record['article_id']}",
-            {
-                "label": record.get("title", ""),
-                "type": "article",
-                "summary": record.get("summary", ""),
-                "article_ids": [record["article_id"]],
-                "subtype": record.get("category", [""])[0] if record.get("category") else "",
-                "weight": 1,
-            },
-        )
-        source_node = ensure_node(
-            node_map,
-            nodes,
-            "source:" + slugify(record.get("source", "")),
-            {
-                "label": record.get("source", ""),
-                "type": "source",
-                "article_ids": [record["article_id"]],
-                "weight": 1,
-            },
-        )
-        ensure_edge(edge_map, edges, f"edge:{article_node['id']}->{source_node['id']}", {"source": article_node["id"], "target": source_node["id"], "type": "article-source", "label": "source", "weight": 1, "article_ids": [record["article_id"]]})
-        for category in record.get("category", []):
-            category_node = ensure_node(node_map, nodes, "category:" + slugify(category), {"label": category, "type": "category", "article_ids": [record["article_id"]], "weight": 1})
-            ensure_edge(edge_map, edges, f"edge:{article_node['id']}->{category_node['id']}", {"source": article_node["id"], "target": category_node["id"], "type": "article-category", "label": category, "weight": 1, "article_ids": [record["article_id"]]})
-        for entity in record.get("entities", []):
-            entity_node = ensure_node(node_map, nodes, entity["entity_id"], {"label": entity["name"], "type": "entity", "subtype": entity.get("type"), "summary": record.get("why_it_matters", ""), "article_ids": [record["article_id"]], "aliases": entity.get("aliases", []), "weight": entity.get("confidence", 1)})
-            ensure_edge(edge_map, edges, f"edge:{article_node['id']}->{entity_node['id']}", {"source": article_node["id"], "target": entity_node["id"], "type": "article-entity", "label": entity.get("type", "entity"), "weight": entity.get("confidence", 1), "article_ids": [record["article_id"]]})
-        for event in record.get("events", []):
-            event_node = ensure_node(node_map, nodes, event["event_id"], {"label": event["label"], "type": "event", "subtype": event.get("event_type"), "summary": event.get("summary", ""), "article_ids": [record["article_id"]], "weight": 1.4})
-            ensure_edge(edge_map, edges, f"edge:{article_node['id']}->{event_node['id']}", {"source": article_node["id"], "target": event_node["id"], "type": "article-event", "label": event.get("event_type", "event"), "weight": 1.2, "article_ids": [record["article_id"]]})
-            for participant in event.get("participants", []):
-                ensure_node(node_map, nodes, participant["entity_id"], {"label": participant["name"], "type": "entity", "subtype": participant.get("type"), "article_ids": [record["article_id"]], "weight": 1})
-                ensure_edge(edge_map, edges, f"edge:{event_node['id']}->{participant['entity_id']}", {"source": event_node["id"], "target": participant["entity_id"], "type": "event-entity", "label": participant.get("role", "participant"), "weight": 2, "article_ids": [record["article_id"]]})
-        for relation in record.get("relations", []):
-            ensure_edge(edge_map, edges, f"edge:{relation['source_entity_id']}->{relation['target_entity_id']}:{relation['relation_type']}", {"source": relation["source_entity_id"], "target": relation["target_entity_id"], "type": "explicit-relation", "label": relation.get("relation_type", "relation"), "weight": 2 + float(relation.get("weight", 1) or 1), "article_ids": [record["article_id"]]})
-
-    communities = detect_communities(records)
-    clues: list[dict[str, Any]] = []
-    for community in communities:
-        community_set = set(community)
-        evidence_records = [
-            record
-            for record in records
-            if any(entity["entity_id"] in community_set for entity in record.get("entities", []))
-            or any(event["event_id"] in community_set for event in record.get("events", []))
-        ]
-        evidence_records.sort(key=lambda record: (record.get("date", ""), record["article_id"]), reverse=True)
-        if len(evidence_records) < 2:
-            continue
-        category_counts: Counter[str] = Counter()
-        event_type_counts: Counter[str] = Counter()
-        core_nodes = []
-        for node_id in community:
-            node = node_map.get(node_id)
-            if node:
-                core_nodes.append({"id": node_id, "label": node["label"], "type": node["type"], "subtype": node.get("subtype"), "weight": float(node.get("weight", 1) or 1)})
-        core_nodes.sort(key=lambda item: (-item["weight"], item["label"]))
-        title_nodes = [node for node in core_nodes if node["type"] == "entity"][:4]
-        if not title_nodes:
-            title_nodes = [node for node in core_nodes if node["type"] == "event"][:3]
-        core_labels = [
-            (node["subtype"] if node["type"] == "event" and node.get("subtype") else node["label"])
-            for node in title_nodes
-        ]
-        for record in evidence_records:
-            category_counts.update(record.get("category", []))
-            for event in record.get("events", []):
-                if event["event_id"] in community_set:
-                    event_type_counts[event.get("event_type", "launch")] += 1
-        dominant_category = sorted(category_counts.items(), key=lambda item: (-item[1], item[0]))[0][0] if category_counts else "多主题"
-        event_types = [event_type for event_type, _ in sorted(event_type_counts.items(), key=lambda item: (-item[1], item[0]))]
-        evidence_ids = [record["article_id"] for record in evidence_records[:6]]
-        focus_node_ids = set(community)
-        focus_edge_ids: set[str] = set()
-        for article_id in evidence_ids:
-            record = record_map.get(article_id)
-            if not record:
-                continue
-            focus_node_ids.add("article:" + article_id)
-            focus_node_ids.add("source:" + slugify(record.get("source", "")))
-            for category in record.get("category", []):
-                focus_node_ids.add("category:" + slugify(category))
-        for edge in edges:
-            data = edge["data"]
-            if data["source"] in focus_node_ids and data["target"] in focus_node_ids:
-                focus_edge_ids.add(data["id"])
-        title = " / ".join(core_labels[:4]) or "未命名线索"
-        current_count = len(evidence_records)
-        clues.append(
-            {
-                "id": "clue:" + stable_hash(f"{title}:{','.join(evidence_ids)}"),
-                "title": title,
-                "summary": f"在 {range_label} 内，{'、'.join(core_labels[:3]) or dominant_category} 围绕重复出现的事件与实体关系形成稳定线索。",
-                "dominant_category": dominant_category,
-                "event_types": event_types,
-                "core_entities": core_labels[:4],
-                "evidence_ids": evidence_ids,
-                "focus_node_ids": sorted(focus_node_ids),
-                "focus_edge_ids": sorted(focus_edge_ids),
-                "trend_signals": [
-                    (f"{event_types[0]} 信号在该主题中最集中。" if event_types else "实体/事件连接度较高。"),
-                    f"证据新闻共 {current_count} 条，主导分类为 {dominant_category}。",
-                ],
-                "score": current_count * 3 + len(core_nodes),
-            }
-        )
-    clues.sort(key=lambda clue: (-clue["score"], clue["title"]))
-    return {"nodes": nodes, "edges": edges, "clues": clues[:max_clues]}
-
-
-def build_subgraph(graph: dict[str, Any], node_ids: set[str], edge_ids: set[str]) -> dict[str, Any]:
-    return {
-        "nodes": [node for node in graph.get("nodes", []) if node.get("data", {}).get("id") in node_ids],
-        "edges": [edge for edge in graph.get("edges", []) if edge.get("data", {}).get("id") in edge_ids],
-    }
-
-
-def record_matches_clue(record: dict[str, Any], clue: dict[str, Any]) -> bool:
-    node_keys = {normalize_compare(name) for name in clue.get("core_entities", [])}
-    event_keys = set(clue.get("event_types", []))
-    entity_hit = any(normalize_compare(entity.get("name", "")) in node_keys for entity in record.get("entities", []))
-    event_hit = any(event.get("event_type") in event_keys for event in record.get("events", []))
-    return entity_hit or event_hit
-
-
-def build_change_summary(current_count: int, previous_count: int) -> tuple[str, str]:
-    if previous_count <= 0 and current_count > 0:
-        return "new", "该主题在当前窗口内新成型，值得继续观察是否会跨天延续。"
-    if current_count > previous_count:
-        return "expanding", f"相关证据由上一窗口的 {previous_count} 条增至 {current_count} 条，主题正在升温。"
-    if current_count < previous_count:
-        return "cooling", f"相关证据由上一窗口的 {previous_count} 条降至 {current_count} 条，主题热度略有回落。"
-    return "stable", f"相关证据与上一窗口持平（{current_count} 条），主题仍保持稳定。"
-
-
-def build_clue_packets(graph: dict[str, Any], previous_records: list[dict[str, Any]], window_start: str, window_end: str) -> list[dict[str, Any]]:
-    packets: list[dict[str, Any]] = []
-    for clue in graph.get("clues", []):
-        current_count = len(clue.get("evidence_ids", []))
-        previous_count = sum(1 for record in previous_records if record_matches_clue(record, clue))
-        direction, change_summary = build_change_summary(current_count, previous_count)
-        packets.append(
-            {
-                "clue_id": clue["id"],
-                "title": clue["title"],
-                "time_window": {"start_date": window_start, "end_date": window_end},
-                "core_entities": clue.get("core_entities", []),
-                "event_types": clue.get("event_types", []),
-                "dominant_category": clue.get("dominant_category", "多主题"),
-                "summary": clue.get("summary", ""),
-                "trend_signals": unique(list(clue.get("trend_signals", [])) + [change_summary]),
-                "change": {
-                    "direction": direction,
-                    "current_article_count": current_count,
-                    "previous_article_count": previous_count,
-                    "summary": change_summary,
-                },
-                "evidence_article_ids": clue.get("evidence_ids", []),
-                "focus_node_ids": clue.get("focus_node_ids", []),
-                "focus_edge_ids": clue.get("focus_edge_ids", []),
-                "graph": build_subgraph(graph, set(clue.get("focus_node_ids", [])), set(clue.get("focus_edge_ids", []))),
-            }
-        )
-    return packets
-
-
 def select_window(days: list[str], end_day: str, window_days: int) -> list[str]:
     end_date = parse_date(end_day)
-    start_date = end_date - dt.timedelta(days=window_days - 1)
-    return [day for day in days if start_date <= parse_date(day) <= end_date]
-
-
-def select_previous_window(days: list[str], end_day: str, window_days: int) -> list[str]:
-    end_date = parse_date(end_day) - dt.timedelta(days=window_days)
     start_date = end_date - dt.timedelta(days=window_days - 1)
     return [day for day in days if start_date <= parse_date(day) <= end_date]
 
@@ -991,22 +716,6 @@ def flatten_records(kg_payloads: dict[str, dict[str, Any]], days: list[str]) -> 
     return records
 
 
-def build_generic_manifest(path: pathlib.Path, var_name: str, files: list[str], version: str, extra: dict[str, Any] | None = None) -> None:
-    extra = extra or {}
-    lines = [f"window.{var_name} = {{", f"  version: '{version}',", "  files: ["]
-    for file_name in files:
-        lines.append(f"    '{file_name}',")
-    lines.append("  ]")
-    for key, value in extra.items():
-        lines[-1] += ","
-        if isinstance(value, str):
-            lines.append(f"  {key}: '{value}'")
-        else:
-            lines.append(f"  {key}: {json.dumps(value, ensure_ascii=False)}")
-    lines.append("};")
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
-
-
 def load_day_override(day: str, override_dir: pathlib.Path | None, override_path: pathlib.Path | None) -> Any:
     if override_path and override_path.exists():
         return safe_read_json(override_path)
@@ -1015,72 +724,6 @@ def load_day_override(day: str, override_dir: pathlib.Path | None, override_path
         if day_path.exists():
             return safe_read_json(day_path)
     return None
-
-
-def build_kg_artifacts(
-    root: pathlib.Path,
-    *,
-    days_filter: set[str] | None = None,
-    window_days: int = 30,
-    kg_llm_dir: pathlib.Path | None = None,
-    kg_llm_input: pathlib.Path | None = None,
-) -> dict[str, dict[str, Any]]:
-    news_dir = root / "news"
-    kg_dir = root / "kg"
-    days, articles_by_day, _ = load_articles(news_dir)
-    all_payloads: dict[str, dict[str, Any]] = {}
-    for day in days:
-        llm_payload = load_day_override(day, kg_llm_dir, kg_llm_input if days_filter and day in days_filter else None)
-        signal_records = build_signal_records(articles_by_day.get(day, []), llm_payload)
-        all_payloads[day] = {
-            "date": day,
-            "articles": [
-                {
-                    "article_id": article["article_id"],
-                    "title": article["title"],
-                    "source": article["source"],
-                    "date": article["date"],
-                    "category": article["category"],
-                    "summary": article["summary"],
-                    "url": article["url"],
-                }
-                for article in articles_by_day.get(day, [])
-            ],
-            "signal_records": signal_records,
-        }
-
-    for day in days:
-        if days_filter and day not in days_filter:
-            continue
-        window_day_list = select_window(days, day, window_days)
-        previous_day_list = select_previous_window(days, day, window_days)
-        window_records = flatten_records(all_payloads, window_day_list)
-        previous_records = flatten_records(all_payloads, previous_day_list)
-        range_label = f"{window_day_list[0]} 至 {window_day_list[-1]}" if window_day_list else day
-        graph = build_knowledge_graph(window_records, range_label=range_label, max_clues=6)
-        clue_packets = build_clue_packets(graph, previous_records, window_day_list[0] if window_day_list else day, window_day_list[-1] if window_day_list else day)
-        all_payloads[day].update(
-            {
-                "generated_at": dt.datetime.utcnow().isoformat(timespec="seconds") + "Z",
-                "analysis_window": {
-                    "start_date": window_day_list[0] if window_day_list else day,
-                    "end_date": window_day_list[-1] if window_day_list else day,
-                    "days": window_days,
-                },
-                "clue_packets": clue_packets,
-                "graph_stats": {
-                    "node_count": len(graph.get("nodes", [])),
-                    "edge_count": len(graph.get("edges", [])),
-                    "clue_count": len(graph.get("clues", [])),
-                },
-            }
-        )
-        dump_json(kg_dir / f"{day}.json", all_payloads[day])
-
-    files = [f"{day}.json" for day in sorted(all_payloads, reverse=True)]
-    version = dt.datetime.utcnow().strftime("%Y%m%d%H%M%S")
-    build_generic_manifest(kg_dir / "manifest.js", "KG_MANIFEST", files, version)
-    return all_payloads
 
 
 def summarize_record_window(records: list[dict[str, Any]]) -> dict[str, Any]:
@@ -1103,51 +746,170 @@ def summarize_record_window(records: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+ARXIV_ID_RE = re.compile(r"(?:arxiv\.org/(?:abs|pdf|html)/|papers\.cool/arxiv/|huggingface\.co/papers/)(\d{4}\.\d{4,5})", re.IGNORECASE)
+_KIMI_CACHE: dict[str, list[tuple[str, str]]] = {}
+
+
+def extract_arxiv_id(url: str) -> str:
+    match = ARXIV_ID_RE.search(str(url or ""))
+    return match.group(1) if match else ""
+
+
+def article_is_paper(article: dict[str, Any]) -> bool:
+    return "论文" in parse_categories(article.get("category", [])) or bool(extract_arxiv_id(article.get("url", "")))
+
+
+def read_kimi_faq(root: pathlib.Path, arxiv_id: str) -> list[tuple[str, str]]:
+    """papers.cool 的 Kimi FAQ 缓存 -> [(问题, 纯文本回答)]，没有缓存时返回空列表。"""
+    if not arxiv_id:
+        return []
+    if arxiv_id in _KIMI_CACHE:
+        return _KIMI_CACHE[arxiv_id]
+    path = root / "kimi" / f"{arxiv_id}.html"
+    pairs: list[tuple[str, str]] = []
+    if path.exists():
+        raw = path.read_text(encoding="utf-8", errors="ignore")
+        for match in re.finditer(r'<p class="faq-q">(.*?)</p>\s*<div class="faq-a">(.*?)</div>', raw, re.DOTALL):
+            question = re.sub(r"<[^>]+>", " ", match.group(1))
+            answer = re.sub(r"<[^>]+>", " ", match.group(2))
+            question = re.sub(r"\s+", " ", html.unescape(question)).strip()
+            answer = re.sub(r"\s+", " ", html.unescape(answer)).strip()
+            if answer:
+                pairs.append((question, answer))
+    _KIMI_CACHE[arxiv_id] = pairs
+    return pairs
+
+
+def kimi_brief(root: pathlib.Path, article: dict[str, Any], limit: int = 260) -> str:
+    """论文要解决的问题 + 方法概要，用于主题匹配和给 LLM 的上下文。"""
+    pairs = read_kimi_faq(root, extract_arxiv_id(article.get("url", "")))
+    picked = [answer for question, answer in pairs if re.search(r"Q1|Q3|试图解决|如何解决", question)][:2]
+    return " ".join(answer[:limit] for answer in picked)
+
+
+def default_override_dir(root: pathlib.Path, explicit: pathlib.Path | None, name: str) -> pathlib.Path | None:
+    if explicit:
+        return explicit
+    candidate = root / name
+    return candidate if candidate.is_dir() else None
+
+
+def build_kg_artifacts(
+    root: pathlib.Path,
+    *,
+    days_filter: set[str] | None = None,
+    window_days: int = 30,
+    kg_llm_dir: pathlib.Path | None = None,
+    kg_llm_input: pathlib.Path | None = None,
+    loaded: tuple[list[str], dict[str, list[dict[str, Any]]], dict[str, dict[str, Any]]] | None = None,
+) -> dict[str, dict[str, Any]]:
+    """每天一份结构化 KG（文章 + 规则/LLM 合并后的信号记录）。线索与知识簇由各自的模块构建。"""
+    kg_dir = root / "kg"
+    days, articles_by_day, _ = loaded or load_articles(root / "news")
+    kg_llm_dir = default_override_dir(root, kg_llm_dir, "kg_llm")
+    all_payloads: dict[str, dict[str, Any]] = {}
+    texts: list[str] = []
+    for day in days:
+        llm_payload = load_day_override(day, kg_llm_dir, kg_llm_input if days_filter and day in days_filter else None)
+        payload = {
+            "date": day,
+            "articles": [
+                {
+                    "article_id": article["article_id"],
+                    "title": article["title"],
+                    "source": article["source"],
+                    "date": article["date"],
+                    "category": article["category"],
+                    "summary": article["summary"],
+                    "url": article["url"],
+                }
+                for article in articles_by_day.get(day, [])
+            ],
+            "signal_records": build_signal_records(articles_by_day.get(day, []), llm_payload),
+        }
+        all_payloads[day] = payload
+        text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+        texts.append(text)
+        if not days_filter or day in days_filter:
+            write_text_if_changed(kg_dir / f"{day}.json", text)
+
+    files = [f"{day}.json" for day in sorted(all_payloads, reverse=True)]
+    write_manifest(kg_dir / "manifest.js", "KG_MANIFEST", {"version": content_version(*texts), "files": files})
+    return all_payloads
+
+
 def build_recent_memory_snapshot(
     kg_payloads: dict[str, dict[str, Any]],
-    insight_reports: dict[str, dict[str, Any]],
+    reports: dict[str, dict[str, Any]],
     end_day: str,
     window_days: int,
+    *,
+    knowledge_map: dict[str, Any] | None = None,
+    topic_payloads: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     days = sorted(kg_payloads)
     window_day_list = select_window(days, end_day, window_days)
-    signals = flatten_records(kg_payloads, window_day_list)
-    clue_packets = []
-    for day in window_day_list:
-        for packet in kg_payloads.get(day, {}).get("clue_packets", []):
-            clue_packets.append({"date": day, **packet})
-    report_refs = []
-    for day in window_day_list:
-        report = insight_reports.get(day)
-        if not report:
-            continue
-        report_refs.append(
+    start_date = window_day_list[0] if window_day_list else ""
+    signals = []
+    for record in flatten_records(kg_payloads, window_day_list):
+        signals.append(
             {
-                "date": day,
-                "headline": report.get("overview", {}).get("headline", ""),
-                "theme_ids": [theme.get("theme_id", "") for theme in report.get("themes", [])],
+                "article_id": record["article_id"],
+                "date": record.get("date", ""),
+                "title": record.get("title", ""),
+                "category": record.get("category", []),
+                "why_it_matters": record.get("why_it_matters", ""),
+                "entities": [entity.get("name", "") for entity in record.get("entities", [])][:8],
+                "events": [event.get("label", "") for event in record.get("events", [])][:4],
             }
         )
+    topic_updates = []
+    for topic_id, payload in (topic_payloads or {}).items():
+        recent_ids = [item["article_id"] for item in payload.get("items", []) if item.get("date", "") >= start_date]
+        if recent_ids:
+            topic_updates.append({"topic_id": topic_id, "title": payload.get("topic", {}).get("title", ""), "article_ids": recent_ids})
+    report_refs = [
+        {
+            "date": day,
+            "headline": report.get("overview", {}).get("headline", ""),
+            "themes": [theme.get("title", "") for theme in report.get("themes", [])],
+        }
+        for day, report in sorted(reports.items())
+        if start_date <= day <= end_day
+    ]
+    clusters = [
+        {"cluster_id": cluster.get("cluster_id"), "name": cluster.get("name"), "article_ids": cluster.get("article_ids", [])}
+        for cluster in (knowledge_map or {}).get("clusters", [])
+    ]
     return {
-        "updated_at": dt.datetime.utcnow().isoformat(timespec="seconds") + "Z",
+        "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "window_days": window_days,
-        "start_date": window_day_list[0] if window_day_list else "",
+        "start_date": start_date,
         "end_date": window_day_list[-1] if window_day_list else "",
         "signals": signals,
-        "clue_packets": clue_packets,
+        "topic_updates": topic_updates,
+        "knowledge_map": {"map_date": (knowledge_map or {}).get("map_date", ""), "clusters": clusters},
         "report_refs": report_refs,
     }
 
 
-def build_archive_memory_snapshot(kg_payloads: dict[str, dict[str, Any]], end_day: str, window_days: int) -> dict[str, Any]:
+def build_archive_memory_snapshot(
+    kg_payloads: dict[str, dict[str, Any]],
+    end_day: str,
+    window_days: int,
+    reports: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     end_date = parse_date(end_day)
     recent_start = end_date - dt.timedelta(days=window_days - 1)
     old_days = [day for day in sorted(kg_payloads) if parse_date(day) < recent_start]
     grouped: defaultdict[str, list[dict[str, Any]]] = defaultdict(list)
     for day in old_days:
-        day_date = parse_date(day)
-        iso_year, iso_week, _ = day_date.isocalendar()
+        iso_year, iso_week, _ = parse_date(day).isocalendar()
         grouped[f"{iso_year}-W{iso_week:02d}"].extend(kg_payloads.get(day, {}).get("signal_records", []))
+    headlines: dict[str, str] = {}
+    for day, report in (reports or {}).items():
+        iso_year, iso_week, _ = parse_date(day).isocalendar()
+        headlines[f"{iso_year}-W{iso_week:02d}"] = report.get("overview", {}).get("headline", "")
     periods = []
     for period_id in sorted(grouped):
         records = grouped[period_id]
@@ -1157,236 +919,19 @@ def build_archive_memory_snapshot(kg_payloads: dict[str, dict[str, Any]], end_da
         summary_stats = summarize_record_window(records)
         core_entities = summary_stats["core_entities"][:4]
         event_types = summary_stats["event_types"][:3]
-        representative_article_ids = unique(summary_stats["article_ids"])[:5]
         periods.append(
             {
                 "period_id": period_id,
                 "period_type": "week",
                 "start_date": dates[0] if dates else "",
                 "end_date": dates[-1] if dates else "",
-                "summary": f"{dates[0]} 至 {dates[-1]} 期间，{'、'.join(core_entities[:3]) or '多个主体'} 主要围绕 {'、'.join(event_types[:2]) or '产品发布'} 持续出现，形成可沿时间延续的周级趋势。",
+                "summary": headlines.get(period_id) or f"{dates[0]} 至 {dates[-1]} 共 {len(records)} 条新闻；高频主体：{'、'.join(core_entities) or '暂无'}。",
                 "core_entities": core_entities,
                 "event_types": event_types,
-                "trend_signals": [
-                    f"核心实体：{'、'.join(core_entities[:3])}" if core_entities else "核心实体仍需继续积累。",
-                    f"主事件类型：{'、'.join(event_types[:2])}" if event_types else "事件结构较分散。",
-                ],
-                "representative_article_ids": representative_article_ids,
+                "representative_article_ids": unique(summary_stats["article_ids"])[:5],
             }
         )
-    return {
-        "updated_at": dt.datetime.utcnow().isoformat(timespec="seconds") + "Z",
-        "periods": periods,
-    }
-
-
-def build_evidence_index(themes: list[dict[str, Any]], article_lookup: dict[str, dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    flat: list[str] = []
-    for theme in themes:
-        flat.extend(theme.get("evidence_article_ids", []))
-    ordered_ids = unique(flat)
-    evidence_index = []
-    article_to_index: dict[str, int] = {}
-    for index, article_id in enumerate(ordered_ids, start=1):
-        article = article_lookup.get(article_id, {})
-        article_to_index[article_id] = index
-        evidence_index.append(
-            {
-                "report_index": index,
-                "article_id": article_id,
-                "title": article.get("title", article_id),
-                "source": article.get("source", ""),
-                "date": article.get("date", ""),
-                "summary": article.get("summary", ""),
-            }
-        )
-    themed = []
-    for theme in themes:
-        themed.append(
-            {
-                **theme,
-                "evidence": [
-                    {
-                        "report_index": article_to_index[article_id],
-                        "article_id": article_id,
-                        "title": article_lookup.get(article_id, {}).get("title", article_id),
-                        "source": article_lookup.get(article_id, {}).get("source", ""),
-                        "date": article_lookup.get(article_id, {}).get("date", ""),
-                        "summary": article_lookup.get(article_id, {}).get("summary", ""),
-                    }
-                    for article_id in theme.get("evidence_article_ids", [])
-                    if article_id in article_to_index
-                ],
-            }
-        )
-    return evidence_index, themed
-
-
-def build_theme_conclusion(packet: dict[str, Any]) -> str:
-    direction = packet.get("change", {}).get("direction", "stable")
-    focus = "、".join(packet.get("core_entities", [])[:2]) or packet.get("dominant_category", "该主题")
-    if direction == "new":
-        return f"{focus} 在最近窗口内刚形成可重复验证的连接，后续最值得看它是否会继续跨源、跨天扩张。"
-    if direction == "expanding":
-        return f"{focus} 的证据面正在扩张，这通常意味着技术或产品路线开始进入更明确的放大阶段。"
-    if direction == "cooling":
-        return f"{focus} 仍在近期新闻中出现，但热度开始回落，接下来要观察它是暂时降温还是进入下一轮验证。"
-    return f"{focus} 仍保持稳定重复出现，说明它已经具备持续跟踪的价值，而不只是单篇新闻噪声。"
-
-
-def build_heuristic_report(
-    day: str,
-    kg_payload: dict[str, Any],
-    article_lookup: dict[str, dict[str, Any]],
-    recent_memory: dict[str, Any],
-    archive_memory: dict[str, Any],
-) -> dict[str, Any]:
-    clue_packets = kg_payload.get("clue_packets", [])[:6]
-    themes = []
-    for packet in clue_packets:
-        themes.append(
-            {
-                "theme_id": packet["clue_id"],
-                "title": packet["title"],
-                "summary": packet["summary"],
-                "conclusion": build_theme_conclusion(packet),
-                "trend_signals": packet.get("trend_signals", []),
-                "core_entities": packet.get("core_entities", []),
-                "event_types": packet.get("event_types", []),
-                "dominant_category": packet.get("dominant_category", "多主题"),
-                "evidence_article_ids": packet.get("evidence_article_ids", []),
-                "graph": packet.get("graph", {"nodes": [], "edges": []}),
-            }
-        )
-    if not themes:
-        return {
-            "date": day,
-            "analysis_window": kg_payload.get("analysis_window", {}),
-            "overview": {
-                "headline": f"{day} 暂无足够稳定的主题簇",
-                "summary": "当前窗口内还没有形成足够稳定的跨文章知识图谱簇，建议继续积累更多新闻再做趋势判断。",
-                "key_observations": ["当前图谱以单篇弱连接为主。"],
-            },
-            "themes": [],
-            "evidence_index": [],
-            "memory_refs": {
-                "recent_window": {"start_date": recent_memory.get("start_date", ""), "end_date": recent_memory.get("end_date", "")},
-                "archive_refs": [period["period_id"] for period in archive_memory.get("periods", [])[:6]],
-            },
-        }
-
-    evidence_index, themed = build_evidence_index(themes, article_lookup)
-    archive_refs = [period["period_id"] for period in archive_memory.get("periods", [])[:6]]
-    lead_titles = "；".join(theme["title"] for theme in themed[:2])
-    return {
-        "date": day,
-        "analysis_window": kg_payload.get("analysis_window", {}),
-        "overview": {
-            "headline": f"{day} 的线索图显示 {len(themed)} 条可追踪主题：{lead_titles}",
-            "summary": f"最近窗口中最稳定的结构不再是随机共现，而是围绕 {'、'.join(themed[0]['core_entities'][:3]) or themed[0]['dominant_category']} 形成的重复事件链条。",
-            "key_observations": unique(
-                [theme["trend_signals"][0] for theme in themed if theme.get("trend_signals")]
-                + ([f"长期压缩记忆参考：{archive_refs[0]}"] if archive_refs else [])
-            )[:4],
-        },
-        "themes": themed,
-        "evidence_index": evidence_index,
-        "memory_refs": {
-            "recent_window": {"start_date": recent_memory.get("start_date", ""), "end_date": recent_memory.get("end_date", "")},
-            "archive_refs": archive_refs,
-        },
-    }
-
-
-def merge_insight_report(base_report: dict[str, Any], llm_payload: Any) -> dict[str, Any]:
-    if not isinstance(llm_payload, dict):
-        return base_report
-    merged = json.loads(json.dumps(base_report))
-    if isinstance(llm_payload.get("overview"), dict):
-        overview = llm_payload["overview"]
-        merged["overview"]["headline"] = overview.get("headline") or merged["overview"].get("headline", "")
-        merged["overview"]["summary"] = overview.get("summary") or merged["overview"].get("summary", "")
-        if isinstance(overview.get("key_observations"), list) and overview["key_observations"]:
-            merged["overview"]["key_observations"] = overview["key_observations"][:6]
-
-    llm_themes = llm_payload.get("themes")
-    if isinstance(llm_themes, list) and merged.get("themes"):
-        next_themes = []
-        for index, base_theme in enumerate(merged["themes"]):
-            llm_theme = llm_themes[index] if index < len(llm_themes) and isinstance(llm_themes[index], dict) else {}
-            next_theme = dict(base_theme)
-            for key in ("theme_id", "title", "summary", "conclusion", "dominant_category"):
-                if llm_theme.get(key):
-                    next_theme[key] = llm_theme[key]
-            for key in ("trend_signals", "core_entities", "event_types"):
-                if isinstance(llm_theme.get(key), list) and llm_theme[key]:
-                    next_theme[key] = llm_theme[key]
-            if isinstance(llm_theme.get("graph"), dict) and llm_theme["graph"].get("nodes"):
-                next_theme["graph"] = llm_theme["graph"]
-            if isinstance(llm_theme.get("evidence"), list) and llm_theme["evidence"]:
-                existing_ids = {entry["article_id"]: entry for entry in base_theme.get("evidence", [])}
-                rebuilt = []
-                for entry in llm_theme["evidence"]:
-                    article_id = entry.get("article_id")
-                    if article_id and article_id in existing_ids:
-                        merged_entry = dict(existing_ids[article_id])
-                        for subkey in ("title", "source", "date", "summary"):
-                            if entry.get(subkey):
-                                merged_entry[subkey] = entry[subkey]
-                        rebuilt.append(merged_entry)
-                if rebuilt:
-                    next_theme["evidence"] = rebuilt
-            next_themes.append(next_theme)
-        merged["themes"] = next_themes
-
-    if isinstance(llm_payload.get("memory_refs"), dict):
-        memory_refs = llm_payload["memory_refs"]
-        if isinstance(memory_refs.get("recent_window"), dict):
-            merged["memory_refs"]["recent_window"].update({k: v for k, v in memory_refs["recent_window"].items() if v})
-        if isinstance(memory_refs.get("archive_refs"), list) and memory_refs["archive_refs"]:
-            merged["memory_refs"]["archive_refs"] = memory_refs["archive_refs"]
-
-    evidence_index = []
-    for theme in merged.get("themes", []):
-        evidence_index.extend(theme.get("evidence", []))
-    merged["evidence_index"] = unique_by(evidence_index, lambda entry: entry["article_id"])
-    return merged
-
-
-def build_insight_artifacts(
-    root: pathlib.Path,
-    kg_payloads: dict[str, dict[str, Any]] | None = None,
-    *,
-    days_filter: set[str] | None = None,
-    window_days: int = 30,
-    insight_input_dir: pathlib.Path | None = None,
-    insight_input: pathlib.Path | None = None,
-) -> dict[str, dict[str, Any]]:
-    news_dir = root / "news"
-    insights_dir = root / "insights"
-    days, _, article_lookup = load_articles(news_dir)
-    if kg_payloads is None:
-        kg_payloads = build_kg_artifacts(root, window_days=window_days)
-    insight_reports: dict[str, dict[str, Any]] = {}
-    for day in days:
-        if days_filter and day not in days_filter:
-            existing = safe_read_json(insights_dir / f"{day}.json")
-            if existing:
-                insight_reports[day] = existing
-            continue
-        recent_memory = build_recent_memory_snapshot(kg_payloads, insight_reports, day, window_days)
-        archive_memory = build_archive_memory_snapshot(kg_payloads, day, window_days)
-        base_report = build_heuristic_report(day, kg_payloads[day], article_lookup, recent_memory, archive_memory)
-        llm_payload = load_day_override(day, insight_input_dir, insight_input if days_filter and day in days_filter else None)
-        report = merge_insight_report(base_report, llm_payload)
-        dump_json(insights_dir / f"{day}.json", report)
-        insight_reports[day] = report
-
-    files = [f"{day}.json" for day in sorted(insight_reports, reverse=True)]
-    latest = max(insight_reports) if insight_reports else ""
-    version = dt.datetime.utcnow().strftime("%Y%m%d%H%M%S")
-    build_generic_manifest(insights_dir / "manifest.js", "INSIGHT_MANIFEST", files, version, extra={"latest": latest})
-    return insight_reports
+    return {"periods": periods}
 
 
 def refresh_memory(
@@ -1394,25 +939,33 @@ def refresh_memory(
     *,
     end_day: str | None = None,
     kg_payloads: dict[str, dict[str, Any]] | None = None,
-    insight_reports: dict[str, dict[str, Any]] | None = None,
+    reports: dict[str, dict[str, Any]] | None = None,
+    knowledge_map: dict[str, Any] | None = None,
+    topic_payloads: dict[str, dict[str, Any]] | None = None,
     window_days: int = 30,
 ) -> dict[str, Any]:
     memory_dir = root / "memory"
     if kg_payloads is None:
-        kg_payloads = {path.stem: safe_read_json(path) for path in (root / "kg").glob("*.json") if path.name != "manifest.js"}
+        kg_payloads = {path.stem: safe_read_json(path) for path in (root / "kg").glob("*.json")}
+    if reports is None:
+        reports = {path.stem: safe_read_json(path) for path in (root / "insights" / "weekly").glob("*.json")}
+    if knowledge_map is None:
+        knowledge_map = safe_read_json(root / "insights" / "knowledge-map.json") or {}
+    if topic_payloads is None:
+        topic_payloads = {}
+        for path in (root / "clues").glob("*.json"):
+            payload = safe_read_json(path)
+            if isinstance(payload, dict) and payload.get("topic"):
+                topic_payloads[path.stem] = payload
     if not kg_payloads:
-        recent = {"updated_at": "", "window_days": window_days, "start_date": "", "end_date": "", "signals": [], "clue_packets": [], "report_refs": []}
-        archive = {"updated_at": "", "periods": []}
-        dump_json(memory_dir / "recent.json", recent)
-        dump_json(memory_dir / "archive.json", archive)
-        return {"recent": recent, "archive": archive}
-    if insight_reports is None:
-        insight_reports = {path.stem: safe_read_json(path) for path in (root / "insights").glob("*.json") if path.name != "manifest.js"}
-    target_day = end_day or max(kg_payloads)
-    recent = build_recent_memory_snapshot(kg_payloads, insight_reports, target_day, window_days)
-    archive = build_archive_memory_snapshot(kg_payloads, target_day, window_days)
+        recent = {"updated_at": "", "window_days": window_days, "start_date": "", "end_date": "", "signals": [], "topic_updates": [], "knowledge_map": {}, "report_refs": []}
+        archive: dict[str, Any] = {"periods": []}
+    else:
+        target_day = end_day or max(kg_payloads)
+        recent = build_recent_memory_snapshot(kg_payloads, reports, target_day, window_days, knowledge_map=knowledge_map, topic_payloads=topic_payloads)
+        archive = build_archive_memory_snapshot(kg_payloads, target_day, window_days, reports)
     dump_json(memory_dir / "recent.json", recent)
-    dump_json(memory_dir / "archive.json", archive)
+    dump_json_if_changed(memory_dir / "archive.json", archive)
     return {"recent": recent, "archive": archive}
 
 
@@ -1423,10 +976,46 @@ def rebuild_static_outputs(
     kg_llm_dir: pathlib.Path | None = None,
     insight_input_dir: pathlib.Path | None = None,
 ) -> dict[str, Any]:
-    kg_payloads = build_kg_artifacts(root, window_days=window_days, kg_llm_dir=kg_llm_dir)
-    insight_reports = build_insight_artifacts(root, kg_payloads, window_days=window_days, insight_input_dir=insight_input_dir)
-    memory_payloads = refresh_memory(root, kg_payloads=kg_payloads, insight_reports=insight_reports, window_days=window_days)
-    return {"kg_payloads": kg_payloads, "insight_reports": insight_reports, "memory": memory_payloads}
+    """全站静态产物：日 KG → 技术主题线索树 → 知识簇地图 → 周报 → 记忆。全部确定性，不调用 LLM。"""
+    import clue_topics
+    import knowledge_map as knowledge_map_module
+    import weekly_insights
+
+    loaded = load_articles(root / "news")
+    _, articles_by_day, article_lookup = loaded
+    kg_llm_dir = default_override_dir(root, kg_llm_dir, "kg_llm")
+    insight_input_dir = default_override_dir(root, insight_input_dir, "insight_llm")
+    kg_payloads = build_kg_artifacts(root, window_days=window_days, kg_llm_dir=kg_llm_dir, loaded=loaded)
+    topic_payloads = clue_topics.build_clue_artifacts(root, article_lookup=article_lookup)
+    knowledge_map = knowledge_map_module.build_knowledge_map(
+        root,
+        articles_by_day=articles_by_day,
+        article_lookup=article_lookup,
+        kg_llm_dir=kg_llm_dir,
+        insight_dir=insight_input_dir,
+        topic_payloads=topic_payloads,
+    )
+    reports = weekly_insights.build_insight_artifacts(
+        root,
+        article_lookup=article_lookup,
+        insight_dir=insight_input_dir,
+        map_payload=knowledge_map,
+    )
+    memory_payloads = refresh_memory(
+        root,
+        kg_payloads=kg_payloads,
+        reports=reports,
+        knowledge_map=knowledge_map,
+        topic_payloads=topic_payloads,
+        window_days=window_days,
+    )
+    return {
+        "kg_payloads": kg_payloads,
+        "clue_topics": topic_payloads,
+        "knowledge_map": knowledge_map,
+        "insight_reports": reports,
+        "memory": memory_payloads,
+    }
 
 
 def prompt_article_block(articles: list[dict[str, Any]]) -> str:
@@ -1777,36 +1366,6 @@ def update_canonical_table(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Pat
     new_text = head + "\n".join(rebuilt + ([""] + rest if rest else [])).rstrip() + "\n"
     write_text_if_changed(path, new_text)
     return {"added": added, "total": len(rows)}
-
-
-def render_insight_prompt(
-    root: pathlib.Path,
-    day: str,
-    *,
-    window_days: int = 30,
-    kg_payloads: dict[str, dict[str, Any]] | None = None,
-    insight_reports: dict[str, dict[str, Any]] | None = None,
-) -> str:
-    template = read_template(root / "prompts", INSIGHT_TEMPLATE_NAME) or "{{TODAY_SIGNALS}}\n{{CLUE_PACKETS}}\n{{RECENT_MEMORY}}\n{{ARCHIVE_MEMORY}}"
-    if kg_payloads is None:
-        kg_payloads = {path.stem: safe_read_json(path) for path in (root / "kg").glob("*.json") if path.name != "manifest.js"}
-        if day not in kg_payloads:
-            kg_payloads = build_kg_artifacts(root, window_days=window_days)
-    if insight_reports is None:
-        insight_reports = {path.stem: safe_read_json(path) for path in (root / "insights").glob("*.json") if path.name != "manifest.js"}
-    recent_memory = build_recent_memory_snapshot(kg_payloads, insight_reports, day, window_days)
-    archive_memory = build_archive_memory_snapshot(kg_payloads, day, window_days)
-    day_payload = kg_payloads[day]
-    return render_template(
-        template,
-        {
-            "DATE": day,
-            "TODAY_SIGNALS": json.dumps(day_payload.get("signal_records", []), ensure_ascii=False, indent=2),
-            "CLUE_PACKETS": json.dumps(day_payload.get("clue_packets", []), ensure_ascii=False, indent=2),
-            "RECENT_MEMORY": json.dumps(recent_memory, ensure_ascii=False, indent=2),
-            "ARCHIVE_MEMORY": json.dumps(archive_memory, ensure_ascii=False, indent=2),
-        },
-    )
 
 
 def write_text_output(text: str, output: pathlib.Path | None) -> None:

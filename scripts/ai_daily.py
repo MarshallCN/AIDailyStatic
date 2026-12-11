@@ -19,8 +19,11 @@ from zoneinfo import ZoneInfo
 
 DEFAULT_TZ = ZoneInfo("Europe/London")
 
+import clue_topics
 import kg_audit
+import knowledge_map
 import static_pipeline
+import weekly_insights
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -1408,13 +1411,7 @@ def cmd_publish(args: argparse.Namespace) -> int:
 
     print(f"已写入 {news_path}")
     print(f"已更新 {(NEWS_DIR / 'manifest.js')}")
-    print(f"已生成 {(ROOT / 'kg')}")
-    print(f"已生成 {(ROOT / 'insights')}")
-    print(f"已更新 {(ROOT / 'memory')}")
-    if rebuild_result.get("kg_payloads"):
-        print(f"KG 日产物数量：{len(rebuild_result['kg_payloads'])}")
-    if rebuild_result.get("insight_reports"):
-        print(f"洞察报告数量：{len(rebuild_result['insight_reports'])}")
+    print_rebuild_summary(rebuild_result)
     kimi_stats = cache_kimi_for_arxiv_ids(arxiv_ids_from_news_items(items))
     print(
         "已缓存 Kimi 总结："
@@ -1425,6 +1422,32 @@ def cmd_publish(args: argparse.Namespace) -> int:
         print("注意：已使用 --force 发布，以下校验问题仍然存在：")
         for error in errors:
             print(f"- {error}")
+    return 0
+
+
+def print_rebuild_summary(result: dict) -> None:
+    topics = result.get("clue_topics", {})
+    km = result.get("knowledge_map", {})
+    print(f"KG 日产物数：{len(result.get('kg_payloads', {}))}")
+    print(
+        "线索主题：" + "，".join(f"{payload['topic']['title']} {payload['stats']['items']} 条" for payload in topics.values())
+        if topics
+        else "线索主题：0"
+    )
+    print(f"知识簇：{len(km.get('clusters', []))} 个（锚定 {km.get('map_date', '-')}，数据截至 {km.get('as_of', '-')}）")
+    print(f"周报数：{len(result.get('insight_reports', {}))}")
+
+
+def optional_path(value: str | None) -> pathlib.Path | None:
+    return pathlib.Path(value) if value else None
+
+
+def print_errors_and_exit(errors: list[str], ok_message: str) -> int:
+    if errors:
+        for error in errors:
+            print(f"- {error}")
+        return 1
+    print(ok_message)
     return 0
 
 
@@ -1557,8 +1580,8 @@ def cmd_kg_build(args: argparse.Namespace) -> int:
         ROOT,
         days_filter=days_filter,
         window_days=args.window_days,
-        kg_llm_dir=pathlib.Path(args.kg_llm_dir) if args.kg_llm_dir else None,
-        kg_llm_input=pathlib.Path(args.input) if args.input else None,
+        kg_llm_dir=optional_path(args.kg_llm_dir),
+        kg_llm_input=optional_path(args.input),
     )
     print(f"已更新 KG 产物目录：{ROOT / 'kg'}")
     if date_str:
@@ -1569,31 +1592,98 @@ def cmd_kg_build(args: argparse.Namespace) -> int:
 
 def cmd_insight_prompt(args: argparse.Namespace) -> int:
     date_str = parse_target_date(args.date)
-    text = static_pipeline.render_insight_prompt(ROOT, date_str, window_days=args.window_days)
+    text = weekly_insights.render_insight_prompt(ROOT, date_str, window_days=args.window_days)
     return write_text_command_result(text, args.output)
 
 
-def cmd_insight_build(args: argparse.Namespace) -> int:
-    date_str, days_filter = require_date_or_all(args)
-    kg_payloads = static_pipeline.build_kg_artifacts(
-        ROOT,
-        window_days=args.window_days,
-        kg_llm_dir=pathlib.Path(args.kg_llm_dir) if args.kg_llm_dir else None,
-    )
-    reports = static_pipeline.build_insight_artifacts(
-        ROOT,
-        kg_payloads,
-        days_filter=days_filter,
-        window_days=args.window_days,
-        insight_input_dir=pathlib.Path(args.input_dir) if args.input_dir else None,
-        insight_input=pathlib.Path(args.input) if args.input else None,
-    )
-    static_pipeline.refresh_memory(ROOT, end_day=date_str, kg_payloads=kg_payloads, insight_reports=reports, window_days=args.window_days)
-    print(f"已更新洞察目录：{ROOT / 'insights'}")
-    if date_str:
-        print(f"目标日期：{date_str}")
-    print(f"当前已生成 {len(reports)} 份洞察报告")
+def cmd_insight_validate(args: argparse.Namespace) -> int:
+    date_str = parse_target_date(args.date)
+    return print_errors_and_exit(weekly_insights.validate_insight(ROOT, date_str), f"周报校验通过：insight_llm/{date_str}.json")
+
+
+def cmd_cluster_prompt(args: argparse.Namespace) -> int:
+    date_str = parse_target_date(args.date)
+    return write_text_command_result(knowledge_map.render_cluster_prompt(ROOT, date_str), args.output)
+
+
+def cmd_cluster_validate(args: argparse.Namespace) -> int:
+    date_str = parse_target_date(args.date)
+    return print_errors_and_exit(knowledge_map.validate_labels(ROOT, date_str), f"知识簇命名校验通过：{knowledge_map.LABELS_DIR / (date_str + '.json')}")
+
+
+def cmd_clue_build(args: argparse.Namespace) -> int:
+    payloads = clue_topics.build_clue_artifacts(ROOT)
+    for topic_id, payload in payloads.items():
+        stats = payload["stats"]
+        summary = payload.get("summary") or {}
+        print(f"- {topic_id}：{stats['items']} 条（新闻 {stats['news']} / 论文 {stats['papers']}），{payload['status']}，总结 {summary.get('generated_at') or '无'}")
     return 0
+
+
+def cmd_clue_validate(args: argparse.Namespace) -> int:
+    topics, errors = clue_topics.validate_topics(clue_topics.load_topic_config(ROOT))
+    for topic_id, payload in clue_topics.load_topic_payloads(ROOT).items():
+        errors.extend(f"{topic_id}: 总结证据问题：{problem}" for problem in payload.get("summary_problems", []))
+    return print_errors_and_exit(errors, f"主题配置校验通过：{len(topics)} 个主题")
+
+
+def cmd_clue_summary_plan(args: argparse.Namespace) -> int:
+    plan = clue_topics.summary_plan(ROOT, force=args.force)
+    if args.format == "json":
+        print(json.dumps(plan, ensure_ascii=False))
+    else:
+        for entry in plan:
+            print(f"{entry['topic_id']}\t{entry['items']}\t{entry['reason']}")
+    return 0
+
+
+def cmd_clue_summary_prompt(args: argparse.Namespace) -> int:
+    today = parse_target_date(args.date)
+    return write_text_command_result(clue_topics.render_summary_prompt(ROOT, args.topic, today=today), args.output)
+
+
+def cmd_clue_summary_validate(args: argparse.Namespace) -> int:
+    return print_errors_and_exit(clue_topics.validate_summary_file(ROOT, args.topic), f"主题总结校验通过：clue_llm/{args.topic}.json")
+
+
+def cmd_clue_topic_candidates(args: argparse.Namespace) -> int:
+    date_str = parse_target_date(args.date)
+    payload = clue_topics.topic_candidates(ROOT, date_str) if not args.status_only else {"status": clue_topics.month_status(ROOT, date_str)}
+    print(json.dumps(payload, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_clue_topic_prompt(args: argparse.Namespace) -> int:
+    date_str = parse_target_date(args.date)
+    return write_text_command_result(clue_topics.render_proposal_prompt(ROOT, date_str), args.output)
+
+
+def cmd_clue_topic_add(args: argparse.Namespace) -> int:
+    date_str = parse_target_date(args.date)
+    try:
+        proposal = json.loads(pathlib.Path(args.proposal).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise CliError(f"无法读取主题提案：{error}") from error
+    result = clue_topics.add_topic(ROOT, proposal, added_by=args.added_by, date_str=date_str, dry_run=args.dry_run)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if result["errors"]:
+        return 2
+    if result["added"]:
+        clue_topics.build_clue_artifacts(ROOT)
+        print(f"已添加主题 {result['topic_id']} 并重建线索树")
+    return 0
+
+
+def cmd_clue_topic_log(args: argparse.Namespace) -> int:
+    date_str = parse_target_date(args.date)
+    considered = [part.strip() for part in (args.considered or "").split(",") if part.strip()]
+    result = clue_topics.log_no_topic(ROOT, date_str, args.reason, considered)
+    print(json.dumps(result, ensure_ascii=False))
+    return 0 if result.get("logged") else 2
+
+
+def cmd_insight_build(args: argparse.Namespace) -> int:
+    return cmd_repair_static(args)
 
 
 def cmd_memory_refresh(args: argparse.Namespace) -> int:
@@ -1610,12 +1700,11 @@ def cmd_repair_static(args: argparse.Namespace) -> int:
     result = static_pipeline.rebuild_static_outputs(
         ROOT,
         window_days=args.window_days,
-        kg_llm_dir=pathlib.Path(args.kg_llm_dir) if args.kg_llm_dir else None,
-        insight_input_dir=pathlib.Path(args.insight_input_dir) if args.insight_input_dir else None,
+        kg_llm_dir=optional_path(getattr(args, "kg_llm_dir", None)),
+        insight_input_dir=optional_path(getattr(args, "insight_input_dir", None) or getattr(args, "input_dir", None)),
     )
-    print(f"已重建静态产物：{ROOT / 'kg'}、{ROOT / 'insights'}、{ROOT / 'memory'}")
-    print(f"KG 产物数：{len(result.get('kg_payloads', {}))}")
-    print(f"洞察报告数：{len(result.get('insight_reports', {}))}")
+    print(f"已重建静态产物：{ROOT / 'kg'}、{ROOT / 'clues'}、{ROOT / 'insights'}、{ROOT / 'memory'}")
+    print_rebuild_summary(result)
     return 0
 
 
@@ -1764,6 +1853,59 @@ def build_parser() -> argparse.ArgumentParser:
     kg_gate_parser.add_argument("--review", required=True, help="审查报告 JSON 路径")
     kg_gate_parser.set_defaults(func=cmd_kg_review_gate)
 
+    clue_build_parser = subparsers.add_parser("clue-build", help="按 clues/topics.json 重建技术主题线索树")
+    clue_build_parser.set_defaults(func=cmd_clue_build)
+
+    clue_validate_parser = subparsers.add_parser("clue-validate", help="校验主题配置（含 Hermes 每月最多 1 个）与总结证据")
+    clue_validate_parser.set_defaults(func=cmd_clue_validate)
+
+    clue_plan_parser = subparsers.add_parser("clue-summary-plan", help="列出需要（重新）生成趋势总结的主题")
+    clue_plan_parser.add_argument("--force", action="store_true", help="内容够数的主题全部列出")
+    clue_plan_parser.add_argument("--format", choices=["text", "json"], default="text", help="输出格式")
+    clue_plan_parser.set_defaults(func=cmd_clue_summary_plan)
+
+    clue_prompt_parser = subparsers.add_parser("clue-summary-prompt", help="生成某个主题的趋势总结 prompt")
+    clue_prompt_parser.add_argument("--topic", required=True, help="主题 id")
+    clue_prompt_parser.add_argument("--date", help="今天的日期（写进 generated_at），默认 Europe/London 今天")
+    clue_prompt_parser.add_argument("--output", help="可选：写入 prompt 文件")
+    clue_prompt_parser.set_defaults(func=cmd_clue_summary_prompt)
+
+    clue_summary_validate_parser = subparsers.add_parser("clue-summary-validate", help="校验 clue_llm/<topic>.json")
+    clue_summary_validate_parser.add_argument("--topic", required=True, help="主题 id")
+    clue_summary_validate_parser.set_defaults(func=cmd_clue_summary_validate)
+
+    clue_candidates_parser = subparsers.add_parser("clue-topic-candidates", help="本月是否该评估自动加主题，以及近 90 天未被覆盖的高频线索")
+    clue_candidates_parser.add_argument("--date", help="目标日期，默认 Europe/London 今天")
+    clue_candidates_parser.add_argument("--status-only", action="store_true", help="只输出本月评估状态")
+    clue_candidates_parser.set_defaults(func=cmd_clue_topic_candidates)
+
+    clue_topic_prompt_parser = subparsers.add_parser("clue-topic-prompt", help="生成给 Hermes 的月度主题评估 prompt")
+    clue_topic_prompt_parser.add_argument("--date", help="目标日期，默认 Europe/London 今天")
+    clue_topic_prompt_parser.add_argument("--output", help="可选：写入 prompt 文件")
+    clue_topic_prompt_parser.set_defaults(func=cmd_clue_topic_prompt)
+
+    clue_add_parser = subparsers.add_parser("clue-topic-add", help="添加主题；Hermes 添加时强制每月最多 1 个并检查显著门槛")
+    clue_add_parser.add_argument("--proposal", required=True, help="主题提案 JSON 路径")
+    clue_add_parser.add_argument("--added-by", choices=sorted(clue_topics.ADDED_BY), default="user", help="user 或 hermes")
+    clue_add_parser.add_argument("--date", help="添加日期，默认 Europe/London 今天")
+    clue_add_parser.add_argument("--dry-run", action="store_true", help="只检查门槛，不写入")
+    clue_add_parser.set_defaults(func=cmd_clue_topic_add)
+
+    clue_log_parser = subparsers.add_parser("clue-topic-log", help="记录本月评估结论为「不新增主题」")
+    clue_log_parser.add_argument("--date", help="评估日期，默认 Europe/London 今天")
+    clue_log_parser.add_argument("--reason", required=True, help="为什么本月不加")
+    clue_log_parser.add_argument("--considered", help="考虑过的候选，逗号分隔")
+    clue_log_parser.set_defaults(func=cmd_clue_topic_log)
+
+    cluster_prompt_parser = subparsers.add_parser("cluster-prompt", help="生成知识簇命名与综合结论的 prompt")
+    cluster_prompt_parser.add_argument("--date", required=True, help="知识簇地图的锚定日期（周报日期）")
+    cluster_prompt_parser.add_argument("--output", help="可选：写入 prompt 文件")
+    cluster_prompt_parser.set_defaults(func=cmd_cluster_prompt)
+
+    cluster_validate_parser = subparsers.add_parser("cluster-validate", help="校验 insight_llm/clusters/<date>.json")
+    cluster_validate_parser.add_argument("--date", required=True, help="锚定日期")
+    cluster_validate_parser.set_defaults(func=cmd_cluster_validate)
+
     kg_build_parser = subparsers.add_parser("kg-build", help="生成静态 KG 日产物")
     kg_build_parser.add_argument("--date", help="目标日期，格式 YYYY-MM-DD")
     kg_build_parser.add_argument("--all", action="store_true", help="重建全部 KG 日产物")
@@ -1772,19 +1914,22 @@ def build_parser() -> argparse.ArgumentParser:
     kg_build_parser.add_argument("--kg-llm-dir", help="可选：按天存放 KG LLM 抽取 JSON 的目录")
     kg_build_parser.set_defaults(func=cmd_kg_build)
 
-    insight_prompt_parser = subparsers.add_parser("insight-prompt", help="生成洞察报告 prompt")
-    insight_prompt_parser.add_argument("--date", required=True, help="目标日期，格式 YYYY-MM-DD")
-    insight_prompt_parser.add_argument("--window-days", type=int, default=30, help="滚动窗口天数，默认 30")
+    insight_prompt_parser = subparsers.add_parser("insight-prompt", help="生成周报 prompt（本周文章 + 知识簇 + 主题新增）")
+    insight_prompt_parser.add_argument("--date", required=True, help="周报日期（通常是最新一天的新闻日期）")
+    insight_prompt_parser.add_argument("--window-days", type=int, default=7, help="周报覆盖天数，默认 7")
     insight_prompt_parser.add_argument("--output", help="可选：写入 prompt 文件")
     insight_prompt_parser.set_defaults(func=cmd_insight_prompt)
 
-    insight_build_parser = subparsers.add_parser("insight-build", help="生成静态洞察报告")
-    insight_build_parser.add_argument("--date", help="目标日期，格式 YYYY-MM-DD")
-    insight_build_parser.add_argument("--all", action="store_true", help="重建全部洞察报告")
-    insight_build_parser.add_argument("--window-days", type=int, default=30, help="滚动窗口天数，默认 30")
-    insight_build_parser.add_argument("--input", help="可选：单日洞察 Agent JSON 输出")
-    insight_build_parser.add_argument("--input-dir", help="可选：按天存放洞察 Agent JSON 输出的目录")
-    insight_build_parser.add_argument("--kg-llm-dir", help="可选：按天存放 KG LLM 抽取 JSON 的目录")
+    insight_validate_parser = subparsers.add_parser("insight-validate", help="校验 insight_llm/<date>.json 周报")
+    insight_validate_parser.add_argument("--date", required=True, help="周报日期")
+    insight_validate_parser.set_defaults(func=cmd_insight_validate)
+
+    insight_build_parser = subparsers.add_parser("insight-build", help="同 repair-static（保留旧命令名）")
+    insight_build_parser.add_argument("--date", help="兼容旧参数，已忽略")
+    insight_build_parser.add_argument("--all", action="store_true", help="兼容旧参数，已忽略")
+    insight_build_parser.add_argument("--window-days", type=int, default=30, help="记忆窗口天数，默认 30")
+    insight_build_parser.add_argument("--input-dir", help="可选：周报 LLM 输出目录，默认 insight_llm")
+    insight_build_parser.add_argument("--kg-llm-dir", help="可选：KG LLM 抽取目录，默认 kg_llm")
     insight_build_parser.set_defaults(func=cmd_insight_build)
 
     memory_refresh_parser = subparsers.add_parser("memory-refresh", help="刷新近期/长期记忆静态文件")
@@ -1792,10 +1937,10 @@ def build_parser() -> argparse.ArgumentParser:
     memory_refresh_parser.add_argument("--window-days", type=int, default=30, help="近期详细记忆窗口天数，默认 30")
     memory_refresh_parser.set_defaults(func=cmd_memory_refresh)
 
-    repair_parser = subparsers.add_parser("repair-static", help="重建全部静态 KG / 洞察 / 记忆产物")
-    repair_parser.add_argument("--window-days", type=int, default=30, help="滚动窗口天数，默认 30")
-    repair_parser.add_argument("--kg-llm-dir", help="可选：按天存放 KG LLM 抽取 JSON 的目录")
-    repair_parser.add_argument("--insight-input-dir", help="可选：按天存放洞察 Agent JSON 输出的目录")
+    repair_parser = subparsers.add_parser("repair-static", help="重建全部静态产物：日 KG、线索主题树、知识簇地图、周报、记忆")
+    repair_parser.add_argument("--window-days", type=int, default=30, help="记忆窗口天数，默认 30")
+    repair_parser.add_argument("--kg-llm-dir", help="可选：KG LLM 抽取目录，默认 kg_llm")
+    repair_parser.add_argument("--insight-input-dir", help="可选：周报 LLM 输出目录，默认 insight_llm")
     repair_parser.set_defaults(func=cmd_repair_static)
 
     return parser
