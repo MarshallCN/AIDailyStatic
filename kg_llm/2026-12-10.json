@@ -1,0 +1,958 @@
+{
+  "date": "2026-12-10",
+  "articles": [
+    {
+      "article_id": "2026-12-10-0",
+      "entities": [
+        {"name": "Semianalysis", "type": "organization", "aliases": [], "confidence": 0.95, "evidence": ["Semianalysis 发布 VLSI 2026 大会综述"]},
+        {"name": "TSMC", "type": "company", "aliases": ["台积电"], "confidence": 0.97, "evidence": ["TSMC A16 计划 2026 年 Q4 量产"]},
+        {"name": "A16", "type": "hardware", "aliases": ["TSMC A16"], "confidence": 0.92, "evidence": ["TSMC A16 计划 2026 年 Q4 量产"]},
+        {"name": "N2P", "type": "hardware", "aliases": [], "confidence": 0.85, "evidence": ["与 N2P 保持同等栅极密度"]},
+        {"name": "DBC", "type": "hardware", "aliases": ["Super Power Rail", "背面直连接触"], "confidence": 0.8, "evidence": ["直接采用背面直连接触（DBC，Super Power Rail）"]},
+        {"name": "Intel", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Intel 18A-P 保留 PowerVia 作为基线"]},
+        {"name": "18A-P", "type": "hardware", "aliases": ["Intel 18A-P"], "confidence": 0.9, "evidence": ["Intel 18A-P 已用 Nova Lake 的部分 tile 风险量产"]},
+        {"name": "PowerVia", "type": "hardware", "aliases": [], "confidence": 0.8, "evidence": ["Intel 18A-P 保留 PowerVia 作为基线"]},
+        {"name": "Nova Lake", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["18A-P 已用 Nova Lake 的部分 tile 风险量产"]},
+        {"name": "Samsung", "type": "company", "aliases": ["三星"], "confidence": 0.95, "evidence": ["三星 SF2P 则完全留在正面供电"]},
+        {"name": "SF2P", "type": "hardware", "aliases": ["Samsung SF2P"], "confidence": 0.85, "evidence": ["三星 SF2P 是第四代 GAA"]},
+        {"name": "Arm", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["在 Arm Cortex-A715 子块仿真中"]},
+        {"name": "imec", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["imec 首次给出\"原分辨率拼接\"的电学验证"]},
+        {"name": "IBM", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["IBM 用单次曝光 High-NA 把一个四掩膜的低 NA SALELE 模块压成一层图案"]},
+        {"name": "High-NA EUV", "type": "hardware", "aliases": ["High-NA"], "confidence": 0.85, "evidence": ["High-NA EUV 的经济账仍是焦点"]},
+        {"name": "Kioxia", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Kioxia 的 MSA-CBA 与 Samsung 的 CMB 都是把多片固定高度阵列晶圆混合键合"]},
+        {"name": "MSA-CBA", "type": "hardware", "aliases": [], "confidence": 0.8, "evidence": ["Kioxia 的 MSA-CBA 与 Samsung 的 CMB 都是把多片固定高度阵列晶圆混合键合"]},
+        {"name": "CMB", "type": "hardware", "aliases": [], "confidence": 0.8, "evidence": ["Kioxia 的 MSA-CBA 与 Samsung 的 CMB 都是把多片固定高度阵列晶圆混合键合"]},
+        {"name": "1000 层 NAND", "type": "hardware", "aliases": [], "confidence": 0.8, "evidence": ["1000 层 NAND：Kioxia 的 MSA-CBA 与 Samsung 的 CMB"]},
+        {"name": "3D DRAM", "type": "hardware", "aliases": [], "confidence": 0.8, "evidence": ["三星 16 层垂直堆叠 DRAM（无支撑件水平电容 + GAA 存取管"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "Semianalysis 发布 VLSI 2026 综述：三大代工在背面供电上分道扬镳",
+          "summary": "TSMC A16 直达 DBC 背面供电、Intel 18A-P 保留 PowerVia 加 PowerBoost、Samsung SF2P 留在正面供电靠沟道与应变工程，三条 GAA 半节点路线以背面供电为最大分岔。",
+          "participants": [
+            {"name": "Semianalysis", "type": "organization", "role": "subject"},
+            {"name": "TSMC", "type": "company", "role": "object"},
+            {"name": "Intel", "type": "company", "role": "object"},
+            {"name": "Samsung", "type": "company", "role": "object"}
+          ],
+          "evidence": ["TSMC A16 计划 2026 年 Q4 量产", "Intel 18A-P 保留 PowerVia 作为基线", "三星 SF2P 则完全留在正面供电"]
+        },
+        {
+          "type": "benchmark",
+          "label": "TSMC 展示 A16 相对 N2P 的频率功耗与良率实测",
+          "summary": "A16 在 Arm Cortex-A715 子块仿真中等压频率提高 8-10%、等速功耗降 20%，256 Mb SRAM 测试芯片未修复良率约 95%，并做出能工作的 224G PAM-4 接收机。",
+          "participants": [
+            {"name": "TSMC", "type": "company", "role": "subject"},
+            {"name": "A16", "type": "hardware", "role": "object"},
+            {"name": "N2P", "type": "hardware", "role": "competitor"},
+            {"name": "Arm", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["在 Arm Cortex-A715 子块仿真中，等压下频率提高 8-10%、等速下功耗降 20%、面积降 8-10%", "256 Mb SRAM 测试芯片未修复良率约 95%"]
+        },
+        {
+          "type": "research",
+          "label": "imec 与 IBM 把 High-NA EUV 拼接推进到电学验证",
+          "summary": "imec 给出 24 nm 金属间距上的原分辨率拼接电学验证，IBM 用单次曝光 High-NA 把四掩膜 SALELE 模块压成单层图案，101 级反相器链良率超 90%。",
+          "participants": [
+            {"name": "imec", "type": "organization", "role": "subject"},
+            {"name": "IBM", "type": "company", "role": "partner"},
+            {"name": "High-NA EUV", "type": "hardware", "role": "object"}
+          ],
+          "evidence": ["imec 首次给出\"原分辨率拼接\"的电学验证", "IBM 用单次曝光 High-NA 把一个四掩膜的低 NA SALELE 模块压成一层图案"]
+        },
+        {
+          "type": "research",
+          "label": "Kioxia 与 Samsung 展示 1000 层 NAND 多晶圆键合，位成本不降反升",
+          "summary": "Kioxia 的 MSA-CBA 与 Samsung 的 CMB 都用多片阵列晶圆混合键合到 CMOS 外围，但两家承认重复阵列晶圆成本与键合良率使现阶段不具量产经济性。",
+          "participants": [
+            {"name": "Kioxia", "type": "company", "role": "subject"},
+            {"name": "Samsung", "type": "company", "role": "partner"},
+            {"name": "1000 层 NAND", "type": "hardware", "role": "object"},
+            {"name": "MSA-CBA", "type": "hardware", "role": "object"},
+            {"name": "CMB", "type": "hardware", "role": "object"}
+          ],
+          "evidence": ["两家都承认位成本不降反升"]
+        },
+        {
+          "type": "research",
+          "label": "三星 16 层 3D DRAM 原型亮相",
+          "summary": "三星 16 层垂直堆叠 DRAM 验证了无支撑件水平电容、GAA 存取管与 peri-on-cell 熔融键合三项制造难题，Semianalysis 估计需 64-80 层才能追平 2D DRAM 密度。",
+          "participants": [
+            {"name": "Samsung", "type": "company", "role": "subject"},
+            {"name": "3D DRAM", "type": "hardware", "role": "object"}
+          ],
+          "evidence": ["三星 16 层垂直堆叠 DRAM（无支撑件水平电容 + GAA 存取管"]
+        }
+      ],
+      "relations": [
+        {"source": "A16", "target": "TSMC", "type": "developed_by", "weight": 0.9, "evidence": ["TSMC A16 计划 2026 年 Q4 量产"]},
+        {"source": "A16", "target": "DBC", "type": "uses", "weight": 0.85, "evidence": ["直接采用背面直连接触（DBC，Super Power Rail）"]},
+        {"source": "A16", "target": "N2P", "type": "outperforms", "weight": 0.55, "evidence": ["A16 相对 N2P 的 8-10% 提升并不小"]},
+        {"source": "18A-P", "target": "Intel", "type": "developed_by", "weight": 0.9, "evidence": ["Intel 18A-P 已用 Nova Lake 的部分 tile 风险量产"]},
+        {"source": "18A-P", "target": "PowerVia", "type": "uses", "weight": 0.8, "evidence": ["Intel 18A-P 保留 PowerVia 作为基线"]},
+        {"source": "Nova Lake", "target": "18A-P", "type": "uses", "weight": 0.5, "evidence": ["18A-P 已用 Nova Lake 的部分 tile 风险量产"]},
+        {"source": "SF2P", "target": "Samsung", "type": "developed_by", "weight": 0.9, "evidence": ["三星 SF2P 是第四代 GAA"]},
+        {"source": "MSA-CBA", "target": "Kioxia", "type": "developed_by", "weight": 0.8, "evidence": ["Kioxia 的 MSA-CBA 与 Samsung 的 CMB 都是把多片固定高度阵列晶圆混合键合"]},
+        {"source": "CMB", "target": "Samsung", "type": "developed_by", "weight": 0.8, "evidence": ["Kioxia 的 MSA-CBA 与 Samsung 的 CMB 都是把多片固定高度阵列晶圆混合键合"]},
+        {"source": "3D DRAM", "target": "Samsung", "type": "developed_by", "weight": 0.7, "evidence": ["三星 16 层垂直堆叠 DRAM（无支撑件水平电容 + GAA 存取管"]}
+      ],
+      "metrics": [
+        {"name": "TSMC A16 量产时间", "value": "2026 年 Q4"},
+        {"name": "A16 相对 N2P 等压频率提升", "value": "8-10%"},
+        {"name": "A16 256 Mb SRAM 未修复良率", "value": "约 95%"},
+        {"name": "A16 背面接触 VB 电阻降幅", "value": "超 70%"},
+        {"name": "18A-P 等功耗性能提升", "value": "9% 以上"},
+        {"name": "SF2P 相对 SF4 每瓦性能提升", "value": "2.6 倍"},
+        {"name": "3D DRAM 追平 2D DRAM 密度所需层数", "value": "64-80 层"}
+      ],
+      "why_it_matters": "背面供电成为未来五年最确定的能效杠杆：A16 相对 N2P 在子块仿真中整体频率 +8-10%，而 DBC 做进 SRAM bitcell 单独带来 SRAM 快 5-7%、面积小 2-3%——完整 DBC 方案 PowerDirect 被 18A-P 推到 14A，三大代工半节点的分化意味着下一代 AI 芯片能效上限将由 A16 量产爬坡与 18A-P 放量共同决定，High-NA 与 3D 存储仍只是 2028 年后的待定价选项。"
+    },
+    {
+      "article_id": "2026-12-10-1",
+      "entities": [
+        {"name": "Google", "type": "company", "aliases": ["谷歌", "Google Inc."], "confidence": 0.97, "evidence": ["Google 于 12 月 9 日把 Gemini agent for business 扩展到全球 Web 与移动端"]},
+        {"name": "Sundar Pichai", "type": "person", "aliases": ["Pichai"], "confidence": 0.95, "evidence": ["Sundar Pichai 宣布 Gemini agent for business 从 12 月 9 日起全球扩展"]},
+        {"name": "Gemini agent for business", "type": "product", "aliases": ["Gemini agent"], "confidence": 0.9, "evidence": ["Google 于 12 月 9 日把 Gemini agent for business 扩展到全球 Web 与移动端"]},
+        {"name": "Workspace", "type": "product", "aliases": ["Google Workspace"], "confidence": 0.85, "evidence": ["直接嵌入 Gmail/Docs/Sheets 等 Workspace 应用"]},
+        {"name": "minis", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["新推出的\"minis\"是拥有自己邮箱与团队席位的小型协作者智能体"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["今天起可选配 Anthropic Claude Opus 5.5 与 Sonnet 5.5"]},
+        {"name": "Claude Opus 5.5", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["今天起可选配 Anthropic Claude Opus 5.5 与 Sonnet 5.5"]},
+        {"name": "Sonnet 5.5", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["今天起可选配 Anthropic Claude Opus 5.5 与 Sonnet 5.5"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.95, "evidence": ["OpenAI 模型下周以预览形式加入"]},
+        {"name": "Google Cloud", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["届时 Google Cloud 将成为唯一在单一企业平台内同时提供三家闭源前沿模型的超大规模云"]},
+        {"name": "Gemini 4", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["管理员除 Gemini 4 家族外"]},
+        {"name": "Gemini 4 Neon", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["Gemini 4 Neon 累计 token 突破 100 万亿"]},
+        {"name": "Antigravity", "type": "product", "aliases": [], "confidence": 0.8, "evidence": ["Antigravity 日活涨超 60%"]},
+        {"name": "Microsoft 365", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["连接 Jira、Microsoft 365、Salesforce、ServiceNow、Slack 等外部系统"]},
+        {"name": "BigQuery", "type": "product", "aliases": [], "confidence": 0.8, "evidence": ["直接查询 BigQuery、Databricks、Snowflake 而不搬动文件"]},
+        {"name": "Logitech", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Logitech 已把它们当\"新同事\"来入职"]},
+        {"name": "Deloitte", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Deloitte、Pyl.Tech、AirAsia Next 等已把数天的提案/上架工作流压缩到分钟级或隔夜完成"]},
+        {"name": "Pyl.Tech", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["Deloitte、Pyl.Tech、AirAsia Next 等已把数天的提案/上架工作流压缩到分钟级或隔夜完成"]},
+        {"name": "AirAsia Next", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["Deloitte、Pyl.Tech、AirAsia Next 等已把数天的提案/上架工作流压缩到分钟级或隔夜完成"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Google 将 Gemini agent for business 扩展至全球 Web 与移动端",
+          "summary": "通用工作智能体直接嵌入 Gmail/Docs/Sheets 等 Workspace 应用，连接外部系统与数据源，并推出可定制协作者智能体 minis。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Gemini agent for business", "type": "product", "role": "object"},
+            {"name": "Workspace", "type": "product", "role": "partner"},
+            {"name": "minis", "type": "product", "role": "object"}
+          ],
+          "evidence": ["Google 于 12 月 9 日把 Gemini agent for business 扩展到全球 Web 与移动端", "新推出的\"minis\"是拥有自己邮箱与团队席位的小型协作者智能体"]
+        },
+        {
+          "type": "launch",
+          "label": "Gemini agent for business 可选配 Claude 与 OpenAI 模型",
+          "summary": "管理员除 Gemini 4 家族外今天起可选配 Anthropic Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型下周以预览形式加入，Google Cloud 成为唯一同时提供三家闭源前沿模型的企业平台。",
+          "participants": [
+            {"name": "Google Cloud", "type": "company", "role": "subject"},
+            {"name": "Gemini 4", "type": "model", "role": "object"},
+            {"name": "Anthropic", "type": "company", "role": "partner"},
+            {"name": "Claude Opus 5.5", "type": "model", "role": "object"},
+            {"name": "Sonnet 5.5", "type": "model", "role": "object"},
+            {"name": "OpenAI", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["今天起可选配 Anthropic Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型下周以预览形式加入"]
+        },
+        {
+          "type": "trend",
+          "label": "Pichai 公布 Gemini 4 家族与企业采用数据",
+          "summary": "Gemini 4 Neon 累计 token 突破 100 万亿、Antigravity 日活涨超 60%，近 90% 的财富 100 企业使用 Gemini，知识工作席位售出超 1 亿个。",
+          "participants": [
+            {"name": "Sundar Pichai", "type": "person", "role": "subject"},
+            {"name": "Gemini 4 Neon", "type": "model", "role": "object"},
+            {"name": "Antigravity", "type": "product", "role": "object"}
+          ],
+          "evidence": ["Gemini 4 Neon 累计 token 突破 100 万亿", "Antigravity 日活涨超 60%"]
+        }
+      ],
+      "relations": [
+        {"source": "Gemini agent for business", "target": "Google", "type": "released_by", "weight": 0.9, "evidence": ["Google 于 12 月 9 日把 Gemini agent for business 扩展到全球 Web 与移动端"]},
+        {"source": "Gemini agent for business", "target": "Workspace", "type": "integrates", "weight": 0.8, "evidence": ["直接嵌入 Gmail/Docs/Sheets 等 Workspace 应用"]},
+        {"source": "Gemini agent for business", "target": "Microsoft 365", "type": "uses", "weight": 0.7, "evidence": ["连接 Jira、Microsoft 365、Salesforce、ServiceNow、Slack 等外部系统"]},
+        {"source": "Gemini agent for business", "target": "BigQuery", "type": "uses", "weight": 0.6, "evidence": ["直接查询 BigQuery、Databricks、Snowflake 而不搬动文件"]},
+        {"source": "Gemini agent for business", "target": "Claude Opus 5.5", "type": "integrates", "weight": 0.85, "evidence": ["今天起可选配 Anthropic Claude Opus 5.5 与 Sonnet 5.5"]},
+        {"source": "Gemini agent for business", "target": "Sonnet 5.5", "type": "integrates", "weight": 0.85, "evidence": ["今天起可选配 Anthropic Claude Opus 5.5 与 Sonnet 5.5"]},
+        {"source": "Gemini agent for business", "target": "OpenAI", "type": "integrates", "weight": 0.8, "evidence": ["OpenAI 模型下周以预览形式加入"]},
+        {"source": "Logitech", "target": "minis", "type": "uses", "weight": 0.6, "evidence": ["Logitech 已把它们当\"新同事\"来入职"]},
+        {"source": "Deloitte", "target": "Gemini agent for business", "type": "uses", "weight": 0.5, "evidence": ["Deloitte、Pyl.Tech、AirAsia Next 等已把数天的提案/上架工作流压缩到分钟级或隔夜完成"]},
+        {"source": "Pyl.Tech", "target": "Gemini agent for business", "type": "uses", "weight": 0.5, "evidence": ["Deloitte、Pyl.Tech、AirAsia Next 等已把数天的提案/上架工作流压缩到分钟级或隔夜完成"]},
+        {"source": "AirAsia Next", "target": "Gemini agent for business", "type": "uses", "weight": 0.5, "evidence": ["Deloitte、Pyl.Tech、AirAsia Next 等已把数天的提案/上架工作流压缩到分钟级或隔夜完成"]},
+        {"source": "Sundar Pichai", "target": "Google", "type": "affiliated_with", "weight": 0.95, "evidence": ["Sundar Pichai 宣布 Gemini agent for business 从 12 月 9 日起全球扩展"]}
+      ],
+      "metrics": [
+        {"name": "Gemini 4 Neon 累计 token", "value": "100 万亿"},
+        {"name": "Knowledge Catalog 答案准确度提升", "value": "近 4 倍"},
+        {"name": "Knowledge Catalog 延迟降幅", "value": "33%"},
+        {"name": "Knowledge Catalog token 用量降幅", "value": "75%"},
+        {"name": "Antigravity 日活增幅", "value": "超 60%"},
+        {"name": "财富 100 企业使用 Gemini 比例", "value": "近 90%"},
+        {"name": "知识工作席位售出量", "value": "超 1 亿个"},
+        {"name": "Google 内部 Gemini 4 编码四周代码提交增幅", "value": "35%"}
+      ],
+      "why_it_matters": "模型中立成为企业智能体平台的卖点：Google 用'一家云里可混跑三家闭源模型'同时化解企业绑定顾虑与反垄断审视，把竞争从模型能力挪到治理与编排层——Claude 与 OpenAI 既借 Google 渠道触达企业，也面临被平台转售的渠道挤压。"
+    },
+    {
+      "article_id": "2026-12-10-2",
+      "entities": [
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.97, "evidence": ["谷歌智能眼镜（Gemini）正式开售"]},
+        {"name": "Samsung", "type": "company", "aliases": ["三星"], "confidence": 0.95, "evidence": ["谷歌与三星合作、内置 Gemini 的智能眼镜于 12 月 10 日正式开售"]},
+        {"name": "Gemini 智能眼镜", "type": "product", "aliases": ["谷歌智能眼镜", "Google 智能眼镜"], "confidence": 0.9, "evidence": ["谷歌智能眼镜（Gemini）正式开售"]},
+        {"name": "Gemini 4 Live", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["搭载上月发布的 Gemini 4 Live 语音模型"]},
+        {"name": "Live Translate", "type": "product", "aliases": [], "confidence": 0.8, "evidence": ["此前发布的 Gemini 4 Live（首字音频响应 0.39 秒）与 Live Translate 就是为这副眼镜准备的语音模型"]},
+        {"name": "Gentle Monster", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["12 月 10 日起在 Gentle Monster 与 Warby Parker 的实体店和线上渠道正式开售"]},
+        {"name": "Warby Parker", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["12 月 10 日起在 Gentle Monster 与 Warby Parker 的实体店和线上渠道正式开售"]},
+        {"name": "Meta Ray-Ban", "type": "product", "aliases": ["Ray-Ban"], "confidence": 0.85, "evidence": ["与 Meta Ray-Ban 正面竞争"]},
+        {"name": "Google Glass", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["这是 Google 自 Google Glass 以来最认真的消费级 AI 眼镜量产动作"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Google 在 Gentle Monster 与 Warby Parker 渠道正式开售 Gemini 智能眼镜",
+          "summary": "与三星合作、内置 Gemini 4 Live 的智能眼镜于 12 月 10 日在两家时尚零售商门店与线上正式上架，支持 70+ 语言实时翻译与免提摄像头问答。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Gemini 智能眼镜", "type": "product", "role": "object"},
+            {"name": "Samsung", "type": "company", "role": "partner"},
+            {"name": "Gentle Monster", "type": "company", "role": "partner"},
+            {"name": "Warby Parker", "type": "company", "role": "partner"},
+            {"name": "Gemini 4 Live", "type": "model", "role": "object"}
+          ],
+          "evidence": ["12 月 10 日起在 Gentle Monster 与 Warby Parker 的实体店和线上渠道正式开售", "搭载上月发布的 Gemini 4 Live 语音模型"]
+        },
+        {
+          "type": "trend",
+          "label": "Gemini 智能眼镜与 Meta Ray-Ban 正面竞争",
+          "summary": "两者的差异点在于 Gemini 4 Live 的多模态实时对话与翻译能力，以及走 Gentle Monster/Warby Parker 时尚零售渠道而非自营。",
+          "participants": [
+            {"name": "Gemini 智能眼镜", "type": "product", "role": "subject"},
+            {"name": "Meta Ray-Ban", "type": "product", "role": "competitor"}
+          ],
+          "evidence": ["与 Meta Ray-Ban 正面竞争"]
+        },
+        {
+          "type": "trend",
+          "label": "Google 自 Google Glass 以来最认真的消费级 AI 眼镜量产动作",
+          "summary": "这是 Google 自 Google Glass 以来最认真的消费级 AI 眼镜量产动作，被视为 AI 随身硬件从概念到货架的关键一步。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Google Glass", "type": "product", "role": "object"}
+          ],
+          "evidence": ["这是 Google 自 Google Glass 以来最认真的消费级 AI 眼镜量产动作"]
+        }
+      ],
+      "relations": [
+        {"source": "Gemini 智能眼镜", "target": "Google", "type": "released_by", "weight": 0.9, "evidence": ["谷歌智能眼镜（Gemini）正式开售"]},
+        {"source": "Google", "target": "Samsung", "type": "partners_with", "weight": 0.75, "evidence": ["硬件与三星合作"]},
+        {"source": "Gemini 智能眼镜", "target": "Gemini 4 Live", "type": "integrates", "weight": 0.85, "evidence": ["搭载上月发布的 Gemini 4 Live 语音模型"]},
+        {"source": "Gemini 智能眼镜", "target": "Live Translate", "type": "integrates", "weight": 0.6, "evidence": ["此前发布的 Gemini 4 Live（首字音频响应 0.39 秒）与 Live Translate 就是为这副眼镜准备的语音模型"]},
+        {"source": "Gemini 智能眼镜", "target": "Meta Ray-Ban", "type": "competes_with", "weight": 0.7, "evidence": ["与 Meta Ray-Ban 正面竞争"]}
+      ],
+      "metrics": [
+        {"name": "Gemini 4 Live 首字音频响应", "value": "0.39 秒"},
+        {"name": "眼镜支持实时翻译语言数", "value": "70+ 语言"}
+      ],
+      "why_it_matters": "AI 眼镜从技术演示跨进货架阶段：Google 借 Gentle Monster/Warby Parker 时尚渠道绕开自营硬件包袱、与 Meta Ray-Ban 正面抢位，而差异化押在 Gemini 4 Live 的实时多模态与翻译上——可穿戴 AI 的胜负手从硬件制造转向语音模型延迟与渠道叙事。"
+    },
+    {
+      "article_id": "2026-12-10-3",
+      "entities": [
+        {"name": "Midjourney", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Midjourney 12 月 9 日晚发布 V9 图像模型并同日设为 Web 与 Discord 默认版本"]},
+        {"name": "Midjourney V9", "type": "model", "aliases": ["V9"], "confidence": 0.92, "evidence": ["Midjourney 12 月 9 日晚发布 V9 图像模型并同日设为 Web 与 Discord 默认版本"]},
+        {"name": "V8.2", "type": "model", "aliases": ["Midjourney V8.2", "V8.2 编辑模型"], "confidence": 0.9, "evidence": ["提示词上限为 V8.2 的四倍"]},
+        {"name": "thinking mode", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["以及面向长复杂提示词的\"thinking mode\""]},
+        {"name": "4K 放大器", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["取代 Subtle/Creative 放大器的 4K 放大器"]},
+        {"name": "EU AI Act", "type": "policy", "aliases": ["欧盟 AI Act"], "confidence": 0.9, "evidence": ["V9 仍未提供欧盟 AI Act 期望的机器可读合成内容标记"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Midjourney 发布 V9 图像模型并设为默认版本",
+          "summary": "V9 是全新基座模型，提示词上限为 V8.2 的四倍，新增实时预览、4K 放大器、更可靠文字渲染与 thinking mode，发布当天即在官网与 Discord 全量切换默认。",
+          "participants": [
+            {"name": "Midjourney", "type": "company", "role": "subject"},
+            {"name": "Midjourney V9", "type": "model", "role": "object"},
+            {"name": "thinking mode", "type": "tool", "role": "object"},
+            {"name": "4K 放大器", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["Midjourney 12 月 9 日晚发布 V9 图像模型并同日设为 Web 与 Discord 默认版本", "提示词上限为 V8.2 的四倍"]
+        },
+        {
+          "type": "trend",
+          "label": "V9 未提供欧盟 AI Act 期望的合成内容标记",
+          "summary": "i-scoop 指出 V9 仍未提供欧盟 AI Act 期望的机器可读合成内容标记，欧洲团队交付客户作品时需自行标注。",
+          "participants": [
+            {"name": "Midjourney", "type": "company", "role": "subject"},
+            {"name": "EU AI Act", "type": "policy", "role": "regulator"}
+          ],
+          "evidence": ["V9 仍未提供欧盟 AI Act 期望的机器可读合成内容标记"]
+        }
+      ],
+      "relations": [
+        {"source": "Midjourney V9", "target": "Midjourney", "type": "released_by", "weight": 0.9, "evidence": ["Midjourney 12 月 9 日晚发布 V9 图像模型并同日设为 Web 与 Discord 默认版本"]},
+        {"source": "Midjourney V9", "target": "V8.2", "type": "replaces", "weight": 0.7, "evidence": ["发布当天即在官网与 Discord 全量切换默认"]},
+        {"source": "Midjourney V9", "target": "thinking mode", "type": "uses", "weight": 0.7, "evidence": ["以及面向长复杂提示词的\"thinking mode\""]},
+        {"source": "Midjourney V9", "target": "4K 放大器", "type": "uses", "weight": 0.65, "evidence": ["取代 Subtle/Creative 放大器的 4K 放大器"]}
+      ],
+      "metrics": [
+        {"name": "V9 提示词长度上限（相对 V8.2）", "value": "四倍"},
+        {"name": "4K 放大 GPU 成本", "value": "2.5 分钟"},
+        {"name": "HD 2048px 渲染 GPU 成本（V9）", "value": "2 分钟"},
+        {"name": "HD 2048px 渲染 GPU 成本（V8.2）", "value": "1.3 分钟"},
+        {"name": "HD 图 4K 放大后像素上限", "value": "4096 像素"},
+        {"name": "过去订阅者可获免费 V9 图像数", "value": "25 张"}
+      ],
+      "why_it_matters": "图像模型的迭代重心从画得更像转向听话与排版：Midjourney 用四倍提示词上限与 thinking mode 正面回应复杂提示遵循难题，并靠同日全量默认切换把 V8.2 用户直接迁走——当生成质量趋同，提示词理解力成为默认版本换用的理由，而 EU AI Act 的标记缺口让合成内容合规问题在头部工具上悬而未决。"
+    },
+    {
+      "article_id": "2026-12-10-4",
+      "entities": [
+        {"name": "Black Forest Labs", "type": "company", "aliases": ["BFL"], "confidence": 0.95, "evidence": ["Black Forest Labs 发布 FLUX 3.1 Video"]},
+        {"name": "FLUX 3.1 Video", "type": "model", "aliases": [], "confidence": 0.92, "evidence": ["Black Forest Labs 发布 FLUX 3.1 Video"]},
+        {"name": "Design Arena", "type": "benchmark", "aliases": [], "confidence": 0.85, "evidence": ["在 Design Arena（Intelligence，12 月 9 日）参考转视频两个排行榜登顶"]},
+        {"name": "HappyWan", "type": "model", "aliases": ["阿里 HappyWan"], "confidence": 0.8, "evidence": ["这是继阿里 HappyWan、OpenAI Sora 系之后，参考一致性（reference-to-video）赛道又一个直接可用的商业化模型"]},
+        {"name": "Sora", "type": "model", "aliases": ["OpenAI Sora"], "confidence": 0.8, "evidence": ["这是继阿里 HappyWan、OpenAI Sora 系之后，参考一致性（reference-to-video）赛道又一个直接可用的商业化模型"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Black Forest Labs 发布 FLUX 3.1 Video",
+          "summary": "同一请求可组合多张图片、视频片段与音频的多参考生成，输出带声音的视频并保持角色与产品跨镜头一致，API 首日可用并提供 fast/quality 两档。",
+          "participants": [
+            {"name": "Black Forest Labs", "type": "company", "role": "subject"},
+            {"name": "FLUX 3.1 Video", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Black Forest Labs 发布 FLUX 3.1 Video"]
+        },
+        {
+          "type": "benchmark",
+          "label": "FLUX 3.1 Video 在 Design Arena 参考转视频双榜登顶",
+          "summary": "发布即在 Design Arena 参考转视频两个排行榜登顶，官方声称参考转视频速度是平均水平的 2.4 倍以上。",
+          "participants": [
+            {"name": "FLUX 3.1 Video", "type": "model", "role": "subject"},
+            {"name": "Design Arena", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["在 Design Arena（Intelligence，12 月 9 日）参考转视频两个排行榜登顶"]
+        },
+        {
+          "type": "trend",
+          "label": "FLUX 3.1 Video 加入 reference-to-video 商业化赛道",
+          "summary": "这是继阿里 HappyWan、OpenAI Sora 系之后，参考一致性（reference-to-video）赛道又一个直接可用的商业化模型。",
+          "participants": [
+            {"name": "FLUX 3.1 Video", "type": "model", "role": "subject"},
+            {"name": "HappyWan", "type": "model", "role": "competitor"},
+            {"name": "Sora", "type": "model", "role": "competitor"}
+          ],
+          "evidence": ["这是继阿里 HappyWan、OpenAI Sora 系之后，参考一致性（reference-to-video）赛道又一个直接可用的商业化模型"]
+        }
+      ],
+      "relations": [
+        {"source": "FLUX 3.1 Video", "target": "Black Forest Labs", "type": "released_by", "weight": 0.9, "evidence": ["Black Forest Labs 发布 FLUX 3.1 Video"]},
+        {"source": "FLUX 3.1 Video", "target": "Design Arena", "type": "evaluated_on", "weight": 0.8, "evidence": ["在 Design Arena（Intelligence，12 月 9 日）参考转视频两个排行榜登顶"]},
+        {"source": "FLUX 3.1 Video", "target": "HappyWan", "type": "competes_with", "weight": 0.65, "evidence": ["这是继阿里 HappyWan、OpenAI Sora 系之后，参考一致性（reference-to-video）赛道又一个直接可用的商业化模型"]},
+        {"source": "FLUX 3.1 Video", "target": "Sora", "type": "competes_with", "weight": 0.65, "evidence": ["这是继阿里 HappyWan、OpenAI Sora 系之后，参考一致性（reference-to-video）赛道又一个直接可用的商业化模型"]}
+      ],
+      "metrics": [
+        {"name": "FLUX 3.1 Video 参考转视频速度（相对榜均）", "value": "2.4 倍以上"},
+        {"name": "5 秒 720p 双参考图生成时间", "value": "约 28 秒"}
+      ],
+      "why_it_matters": "参考一致性从论文演示变成货架商品：FLUX 3.1 Video 把多参考混合输入与带声视频打包成当日可用的 API，并用 2.4 倍的速度优势切入 Sora、HappyWan 占据的赛道——视频生成的下一个竞争点从单段画质转向跨镜头一致性。"
+    },
+    {
+      "article_id": "2026-12-10-5",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.97, "evidence": ["OpenAI 发布 ChatGPT/Codex 单次查询能耗与用水研究"]},
+        {"name": "ChatGPT", "type": "product", "aliases": [], "confidence": 0.95, "evidence": ["ChatGPT 与 Codex 单次查询中位耗电 0.33 瓦时"]},
+        {"name": "Codex", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["ChatGPT 与 Codex 单次查询中位耗电 0.33 瓦时"]},
+        {"name": "Hawley", "type": "person", "aliases": ["Josh Hawley"], "confidence": 0.9, "evidence": ["Hawley 同日提出数据中心暂停法案"]},
+        {"name": "AI 数据中心暂停法案", "type": "policy", "aliases": ["《AI 数据中心暂停法案》", "数据中心暂停法案"], "confidence": 0.85, "evidence": ["Hawley 同日提出数据中心暂停法案"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "OpenAI 发布 ChatGPT/Codex 单次查询能耗与用水研究",
+          "summary": "基于 2026 年 7 月匿名推理请求元数据，ChatGPT 与 Codex 单次查询中位耗电 0.33 瓦时、用水中位 0.002 毫升，自称首个同时统计数据中心用水与发电用水的行业研究。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "ChatGPT", "type": "product", "role": "object"},
+            {"name": "Codex", "type": "product", "role": "object"}
+          ],
+          "evidence": ["ChatGPT 与 Codex 单次查询中位耗电 0.33 瓦时"]
+        },
+        {
+          "type": "trend",
+          "label": "OpenAI 回应 2023 年\"一封邮件一瓶水\"式估算",
+          "summary": "OpenAI 指出那类把间接用水计入的估算因假设不同导致数量级差异，并称 3 至 7 月间每查询用电下降 27%、数据中心用水下降 49%。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "ChatGPT", "type": "product", "role": "object"}
+          ],
+          "evidence": ["这也是对 2023 年\"一封邮件一瓶水\"式估算的直接回应"]
+        },
+        {
+          "type": "policy",
+          "label": "Hawley 同日提出数据中心暂停法案",
+          "summary": "在监管者盯着 AI 数据中心能耗与电价的背景下，Hawley 同日提出数据中心暂停法案，报告为 AI 到底费多少水提供了来自运营方的可对账数据。",
+          "participants": [
+            {"name": "Hawley", "type": "person", "role": "subject"},
+            {"name": "AI 数据中心暂停法案", "type": "policy", "role": "object"}
+          ],
+          "evidence": ["Hawley 同日提出数据中心暂停法案"]
+        }
+      ],
+      "relations": [
+        {"source": "ChatGPT", "target": "OpenAI", "type": "developed_by", "weight": 0.8, "evidence": ["OpenAI 发布 ChatGPT/Codex 单次查询能耗与用水研究"]},
+        {"source": "Codex", "target": "OpenAI", "type": "developed_by", "weight": 0.8, "evidence": ["OpenAI 发布 ChatGPT/Codex 单次查询能耗与用水研究"]},
+        {"source": "AI 数据中心暂停法案", "target": "Hawley", "type": "authored_by", "weight": 0.6, "evidence": ["Hawley 同日提出数据中心暂停法案"]}
+      ],
+      "metrics": [
+        {"name": "ChatGPT/Codex 单次查询中位耗电", "value": "0.33 瓦时"},
+        {"name": "ChatGPT/Codex 单次查询平均耗电", "value": "2.9 瓦时"},
+        {"name": "单次查询数据中心用水中位", "value": "0.002 毫升"},
+        {"name": "单次查询数据中心用水平均", "value": "0.97 毫升"},
+        {"name": "排放中位", "value": "0.15 克 CO2e"},
+        {"name": "3 至 7 月每查询用电降幅", "value": "27%"},
+        {"name": "3 至 7 月数据中心用水降幅", "value": "49%"}
+      ],
+      "why_it_matters": "AI 能耗争论第一次有了运营方口径的可对账数据：中位 0.33 瓦时与平均 2.9 瓦时的数量级落差说明'AI 费多少电'取决于问的是普通查询还是长尾重任务——这直接拆解了'一封邮件一瓶水'式估算的争议源头，也给数据中心暂停等政策辩论提供了标尺。"
+    },
+    {
+      "article_id": "2026-12-10-6",
+      "entities": [
+        {"name": "Exa", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["AI 智能体搜索引擎 Exa 宣布完成 5 亿美元 D 轮、估值 70 亿美元"]},
+        {"name": "Menlo Ventures", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["Menlo Ventures 领投，TCV、Tiger Global、Sapphire Ventures、Evantic 跟投"]},
+        {"name": "TCV", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["Menlo Ventures 领投，TCV、Tiger Global、Sapphire Ventures、Evantic 跟投"]},
+        {"name": "Tiger Global", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["Menlo Ventures 领投，TCV、Tiger Global、Sapphire Ventures、Evantic 跟投"]},
+        {"name": "Sapphire Ventures", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["Menlo Ventures 领投，TCV、Tiger Global、Sapphire Ventures、Evantic 跟投"]},
+        {"name": "Evantic", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["Menlo Ventures 领投，TCV、Tiger Global、Sapphire Ventures、Evantic 跟投"]},
+        {"name": "a16z", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["较 5 月的 2.2 亿美元 C 轮（a16z 领投）"]},
+        {"name": "Matt Murphy", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["Menlo Ventures（合伙人 Matt Murphy，曾在 Google 上市前参与其董事会）领投"]},
+        {"name": "Will Bryk", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["我们是第一个给 AI 用的搜索引擎\"（创始人 Will Bryk）"]},
+        {"name": "AWS", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["8000+ 公司客户（含 AWS、Cognition、Cursor、Firefox、Vercel、Mercor）"]},
+        {"name": "Cognition", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["8000+ 公司客户（含 AWS、Cognition、Cursor、Firefox、Vercel、Mercor）"]},
+        {"name": "Cursor", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["8000+ 公司客户（含 AWS、Cognition、Cursor、Firefox、Vercel、Mercor）"]},
+        {"name": "Vercel", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["8000+ 公司客户（含 AWS、Cognition、Cursor、Firefox、Vercel、Mercor）"]}
+      ],
+      "events": [
+        {
+          "type": "funding",
+          "label": "Exa 完成由 Menlo Ventures 领投的 5 亿美元 D 轮",
+          "summary": "估值 70 亿美元，TCV、Tiger Global、Sapphire Ventures、Evantic 跟投，七个月前 C 轮估值还是 22 亿美元；公司称年经常性收入刚突破 1 亿美元。",
+          "participants": [
+            {"name": "Exa", "type": "company", "role": "subject"},
+            {"name": "Menlo Ventures", "type": "company", "role": "funder"},
+            {"name": "TCV", "type": "company", "role": "funder"},
+            {"name": "Tiger Global", "type": "company", "role": "funder"},
+            {"name": "Sapphire Ventures", "type": "company", "role": "funder"},
+            {"name": "Evantic", "type": "company", "role": "funder"}
+          ],
+          "evidence": ["AI 智能体搜索引擎 Exa 宣布完成 5 亿美元 D 轮、估值 70 亿美元"]
+        },
+        {
+          "type": "funding",
+          "label": "Exa 五月 C 轮由 a16z 领投、估值 22 亿美元",
+          "summary": "本轮估值较 5 月的 2.2 亿美元 C 轮（a16z 领投）翻了 3 倍，七个月内纸面增值近 50 亿美元。",
+          "participants": [
+            {"name": "Exa", "type": "company", "role": "subject"},
+            {"name": "a16z", "type": "company", "role": "funder"}
+          ],
+          "evidence": ["较 5 月的 2.2 亿美元 C 轮（a16z 领投）"]
+        },
+        {
+          "type": "trend",
+          "label": "Exa 自称\"第一个给 AI 用的搜索引擎\"",
+          "summary": "创始人 Will Bryk 称与人类搜索不同，智能体按语义检索、需要多步检索与可推理的紧凑内容，且可一天跑几百万次查询。",
+          "participants": [
+            {"name": "Will Bryk", "type": "person", "role": "subject"},
+            {"name": "Exa", "type": "company", "role": "object"}
+          ],
+          "evidence": ["我们是第一个给 AI 用的搜索引擎\"（创始人 Will Bryk）"]
+        }
+      ],
+      "relations": [
+        {"source": "Menlo Ventures", "target": "Exa", "type": "invests_in", "weight": 0.9, "evidence": ["Menlo Ventures 领投，TCV、Tiger Global、Sapphire Ventures、Evantic 跟投"]},
+        {"source": "TCV", "target": "Exa", "type": "invests_in", "weight": 0.7, "evidence": ["Menlo Ventures 领投，TCV、Tiger Global、Sapphire Ventures、Evantic 跟投"]},
+        {"source": "Tiger Global", "target": "Exa", "type": "invests_in", "weight": 0.7, "evidence": ["Menlo Ventures 领投，TCV、Tiger Global、Sapphire Ventures、Evantic 跟投"]},
+        {"source": "Sapphire Ventures", "target": "Exa", "type": "invests_in", "weight": 0.7, "evidence": ["Menlo Ventures 领投，TCV、Tiger Global、Sapphire Ventures、Evantic 跟投"]},
+        {"source": "Evantic", "target": "Exa", "type": "invests_in", "weight": 0.7, "evidence": ["Menlo Ventures 领投，TCV、Tiger Global、Sapphire Ventures、Evantic 跟投"]},
+        {"source": "a16z", "target": "Exa", "type": "invests_in", "weight": 0.6, "evidence": ["较 5 月的 2.2 亿美元 C 轮（a16z 领投）"]},
+        {"source": "Matt Murphy", "target": "Menlo Ventures", "type": "affiliated_with", "weight": 0.85, "evidence": ["Menlo Ventures（合伙人 Matt Murphy，曾在 Google 上市前参与其董事会）领投"]},
+        {"source": "Will Bryk", "target": "Exa", "type": "affiliated_with", "weight": 0.9, "evidence": ["我们是第一个给 AI 用的搜索引擎\"（创始人 Will Bryk）"]},
+        {"source": "AWS", "target": "Exa", "type": "uses", "weight": 0.5, "evidence": ["8000+ 公司客户（含 AWS、Cognition、Cursor、Firefox、Vercel、Mercor）"]},
+        {"source": "Cognition", "target": "Exa", "type": "uses", "weight": 0.5, "evidence": ["8000+ 公司客户（含 AWS、Cognition、Cursor、Firefox、Vercel、Mercor）"]},
+        {"source": "Cursor", "target": "Exa", "type": "uses", "weight": 0.5, "evidence": ["8000+ 公司客户（含 AWS、Cognition、Cursor、Firefox、Vercel、Mercor）"]},
+        {"source": "Vercel", "target": "Exa", "type": "uses", "weight": 0.5, "evidence": ["8000+ 公司客户（含 AWS、Cognition、Cursor、Firefox、Vercel、Mercor）"]}
+      ],
+      "metrics": [
+        {"name": "Exa D 轮融资额", "value": "5 亿美元"},
+        {"name": "Exa D 轮估值", "value": "70 亿美元"},
+        {"name": "Exa C 轮估值", "value": "22 亿美元"},
+        {"name": "七个月纸面估值增幅", "value": "近 50 亿美元"},
+        {"name": "Exa 年经常性收入", "value": "1 亿美元"},
+        {"name": "Exa 公司客户数", "value": "8000+"},
+        {"name": "Cognition 估值", "value": "780 亿美元"},
+        {"name": "Baseten 估值", "value": "30 亿美元"}
+      ],
+      "why_it_matters": "智能体基础设施的估值逻辑从算力层转向检索层：Exa 七个月估值翻三倍、1 亿美元 ARR 靠不到 10 个销售达成，把'给智能体建搜索引擎'从两年前的被否命题变成资本重新定价的赛道——与 Cognition、Baseten 并看，2026 年 AI 投资重心正移向让智能体真正跑起来的检索与工具层。"
+    },
+    {
+      "article_id": "2026-12-10-7",
+      "entities": [
+        {"name": "TSMC", "type": "company", "aliases": ["台积电"], "confidence": 0.97, "evidence": ["TSMC 公布 11 月合并营收约新台币 5619.1 亿元"]},
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达", "Nvidia"], "confidence": 0.95, "evidence": ["Nvidia、Apple 等客户的 AI 芯片订单"]},
+        {"name": "Apple", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Nvidia、Apple 等客户的 AI 芯片订单"]},
+        {"name": "Semianalysis", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["结合同一天 Semianalysis 的 VLSI 2026 报告"]},
+        {"name": "VLSI 2026 报告", "type": "paper", "aliases": ["VLSI 2026 大会综述"], "confidence": 0.8, "evidence": ["结合同一天 Semianalysis 的 VLSI 2026 报告"]},
+        {"name": "A16", "type": "hardware", "aliases": ["TSMC A16"], "confidence": 0.85, "evidence": ["A16 定于本季度量产"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "TSMC 11 月营收创新高、同比增长 63.5%",
+          "summary": "11 月合并营收约新台币 5619.1 亿元创历年 11 月最高，前 11 个月累计营收约 5.05 万亿新台币，增长动能来自 Nvidia、Apple 等客户的 AI 芯片订单。",
+          "participants": [
+            {"name": "TSMC", "type": "company", "role": "subject"},
+            {"name": "NVIDIA", "type": "company", "role": "partner"},
+            {"name": "Apple", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["11 月合并营收 5619.1 亿新台币，同比大增 63.5%"]
+        },
+        {
+          "type": "trend",
+          "label": "TSMC 处于 AI 需求与先进节点爬坡双轮驱动",
+          "summary": "结合同日 Semianalysis 的 VLSI 2026 报告，台积电正处于 AI 需求加先进节点爬坡双轮驱动的状态，11 月数据继续验证需求端未出现拐点。",
+          "participants": [
+            {"name": "TSMC", "type": "company", "role": "subject"},
+            {"name": "Semianalysis", "type": "organization", "role": "partner"},
+            {"name": "A16", "type": "hardware", "role": "object"}
+          ],
+          "evidence": ["台积电正处于\"AI 需求 + 先进节点爬坡\"双轮驱动的状态"]
+        }
+      ],
+      "relations": [
+        {"source": "A16", "target": "TSMC", "type": "developed_by", "weight": 0.85, "evidence": ["A16 定于本季度量产"]},
+        {"source": "TSMC", "target": "NVIDIA", "type": "supplies", "weight": 0.7, "evidence": ["Nvidia、Apple 等客户的 AI 芯片订单"]},
+        {"source": "TSMC", "target": "Apple", "type": "supplies", "weight": 0.7, "evidence": ["Nvidia、Apple 等客户的 AI 芯片订单"]},
+        {"source": "VLSI 2026 报告", "target": "Semianalysis", "type": "authored_by", "weight": 0.75, "evidence": ["结合同一天 Semianalysis 的 VLSI 2026 报告"]}
+      ],
+      "metrics": [
+        {"name": "TSMC 11 月合并营收", "value": "5619.1 亿新台币"},
+        {"name": "TSMC 11 月营收同比增幅", "value": "63.5%"},
+        {"name": "TSMC 11 月营收环比", "value": "-4.3%"},
+        {"name": "TSMC 前 11 个月累计营收", "value": "约 5.05 万亿新台币（约 1530 亿美元）"},
+        {"name": "TSMC 累计营收同比增幅", "value": "45.3%"},
+        {"name": "TSMC 2026 全年美元营收增长指引", "value": "超 30%"}
+      ],
+      "why_it_matters": "台积电月度数据是目前判断 AI 资本开支是否见顶的最直接观察点：11 月同比 +63.5% 继续验证需求端未现拐点，A16 量产与 AI 订单叠加成双轮——供应链侧一切正常，见顶悬念只能等到明年数据中心订货节奏来揭晓。"
+    },
+    {
+      "article_id": "2026-12-10-8",
+      "entities": [
+        {"name": "众议院国土安全委员会", "type": "organization", "aliases": ["美国众议院国土安全委员会"], "confidence": 0.9, "evidence": ["众议院国土安全委员会下属网络安全小组委员会 12 月 10 日举行"]},
+        {"name": "Dragos", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Dragos CEO Robert Lee 说"]},
+        {"name": "Robert Lee", "type": "person", "aliases": [], "confidence": 0.95, "evidence": ["Dragos CEO Robert Lee 说"]},
+        {"name": "TURNTAG", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["Dragos 今年发现第 10 个 OT 专用恶意软件 TURNTAG"]},
+        {"name": "AI Now", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["AI Now 的 Aya Ibrahim 是场上唯一公开唱反调者"]},
+        {"name": "Aya Ibrahim", "type": "person", "aliases": [], "confidence": 0.92, "evidence": ["AI Now 的 Aya Ibrahim 是场上唯一公开唱反调者"]},
+        {"name": "NSA", "type": "organization", "aliases": [], "confidence": 0.95, "evidence": ["国家网络主任、NSA 与 CISA 均认为不存在立即的广泛威胁"]},
+        {"name": "Armadin", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["Armadin 的 Stacy O'Mara 代表共识"]},
+        {"name": "Stacy O'Mara", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["Armadin 的 Stacy O'Mara 代表共识"]},
+        {"name": "Tatyana Bolton", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["OT 安全联盟的 Tatyana Bolton 给出了一组变化数据"]},
+        {"name": "OT 安全联盟", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["OT 安全联盟的 Tatyana Bolton 给出了一组变化数据"]},
+        {"name": "NIST 后量子标准", "type": "policy", "aliases": [], "confidence": 0.85, "evidence": ["确认发现不影响 NIST 后量子标准"]},
+        {"name": "PQC", "type": "topic", "aliases": ["后量子迁移"], "confidence": 0.8, "evidence": ["批评 NSA 快速部署 PQC 的推动"]},
+        {"name": "Ogles", "type": "person", "aliases": ["Chairman Ogles"], "confidence": 0.9, "evidence": ["Chairman Ogles（其离任前最后一场听证会）总结称，未来一年内美国\"大概率\"会遭遇一场以 AI 为核心、民众在银行、加油站或水龙头处能感受到的大规模网络攻击"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "众议院网络安全小组委员会举行\"Not If, But When\"听证会",
+          "summary": "听证会评估美国对 AI 化网络攻击的应对准备，四位证人覆盖 OT 攻击加速、加密安全裕度与漏洞研究能力跃升等互补图景；主席 Ogles 在离任前最后一场听证会上总结称，未来一年内美国大概率会遭遇一场以 AI 为核心、民众在银行、加油站或水龙头处能感受到的大规模网络攻击。",
+          "participants": [
+            {"name": "众议院国土安全委员会", "type": "organization", "role": "subject"},
+            {"name": "Ogles", "type": "person", "role": "subject"},
+            {"name": "Robert Lee", "type": "person", "role": "partner"},
+            {"name": "Aya Ibrahim", "type": "person", "role": "partner"},
+            {"name": "Stacy O'Mara", "type": "person", "role": "partner"},
+            {"name": "Tatyana Bolton", "type": "person", "role": "partner"}
+          ],
+          "evidence": ["众议院国土安全委员会下属网络安全小组委员会 12 月 10 日举行\"Not If, But When\"听证会"]
+        },
+        {
+          "type": "security",
+          "label": "Dragos 发现第 10 个 OT 专用恶意软件 TURNTAG",
+          "summary": "TURNTAG 作者缺乏 OT 经验、有明显 AI 使用痕迹，曾与攻击美国水务设施的浪潮同时破坏了数百台暴露在互联网的 PLC。",
+          "participants": [
+            {"name": "Dragos", "type": "company", "role": "subject"},
+            {"name": "TURNTAG", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["Dragos 今年发现第 10 个 OT 专用恶意软件 TURNTAG"]
+        },
+        {
+          "type": "trend",
+          "label": "加密议题共识：\"澄清而非恐慌\"",
+          "summary": "Armadin 的 Stacy O'Mara 代表共识称 AI 辅助研究侵蚀了某些加密标准的安全裕度，但 NSA 与 CISA 均认为不存在立即的广泛威胁，实验室 12 月 5 日联合声明确认发现不影响 NIST 后量子标准。",
+          "participants": [
+            {"name": "Stacy O'Mara", "type": "person", "role": "subject"},
+            {"name": "NSA", "type": "organization", "role": "partner"},
+            {"name": "NIST 后量子标准", "type": "policy", "role": "object"}
+          ],
+          "evidence": ["国家网络主任、NSA 与 CISA 均认为不存在立即的广泛威胁", "确认发现不影响 NIST 后量子标准"]
+        },
+        {
+          "type": "trend",
+          "label": "Aya Ibrahim 公开质疑 NSA 快速部署 PQC 的理由",
+          "summary": "AI Now 的 Aya Ibrahim 批评 NSA 快速部署 PQC 的推动缺乏具体理由，认为前沿 AI 风险主要放大既有弱点而非创造新能力。",
+          "participants": [
+            {"name": "Aya Ibrahim", "type": "person", "role": "subject"},
+            {"name": "AI Now", "type": "organization", "role": "partner"},
+            {"name": "NSA", "type": "organization", "role": "object"},
+            {"name": "PQC", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["批评 NSA 快速部署 PQC 的推动\"缺乏具体理由\""]
+        }
+      ],
+      "relations": [
+        {"source": "Robert Lee", "target": "Dragos", "type": "affiliated_with", "weight": 0.9, "evidence": ["Dragos CEO Robert Lee 说"]},
+        {"source": "Aya Ibrahim", "target": "AI Now", "type": "affiliated_with", "weight": 0.9, "evidence": ["AI Now 的 Aya Ibrahim 是场上唯一公开唱反调者"]},
+        {"source": "Stacy O'Mara", "target": "Armadin", "type": "affiliated_with", "weight": 0.85, "evidence": ["Armadin 的 Stacy O'Mara 代表共识"]},
+        {"source": "Tatyana Bolton", "target": "OT 安全联盟", "type": "affiliated_with", "weight": 0.85, "evidence": ["OT 安全联盟的 Tatyana Bolton 给出了一组变化数据"]}
+      ],
+      "metrics": [
+        {"name": "漏洞到可用利用的时间（过去）", "value": "24-48 小时"},
+        {"name": "漏洞到可用利用的时间（如今）", "value": "分钟级"},
+        {"name": "被主动监控的 OT 网络比例", "value": "不到 10%"},
+        {"name": "活跃勒索团伙数量（2023 年）", "value": "50 家"},
+        {"name": "活跃勒索团伙数量（2025 年）", "value": "119 家"},
+        {"name": "2025 年无法完成基础漏洞研究的模型比例", "value": "55%"},
+        {"name": "2025 年无法完成利用开发的模型比例", "value": "93%"},
+        {"name": "Ogles 预测美国遭遇以 AI 为核心大规模攻击的时限", "value": "未来一年内"}
+      ],
+      "why_it_matters": "听证会把 AI 网络战从隐喻变成可量化时间表：漏洞利用从 24-48 小时压到分钟级、勒索团伙两年翻倍，而所有证据都指向'放大既有弱点而非创造新能力'——美国政策圈对 AI 安全风险的叙事正在从能力恐慌转向加速与准备度，加密一侧'澄清而非恐慌'成为主流。"
+    },
+    {
+      "article_id": "2026-12-10-9",
+      "entities": [
+        {"name": "Gottheimer", "type": "person", "aliases": ["Josh Gottheimer"], "confidence": 0.9, "evidence": ["众议员 Gottheimer（民主党）与 Moolenaar（共和党，众议院中国问题特别委员会主席）"]},
+        {"name": "Moolenaar", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["众议员 Gottheimer（民主党）与 Moolenaar（共和党，众议院中国问题特别委员会主席）"]},
+        {"name": "TRACE 法案", "type": "policy", "aliases": ["TRACE Act"], "confidence": 0.9, "evidence": ["提出两党 TRACE 法案"]},
+        {"name": "Hugging Face", "type": "company", "aliases": ["HuggingFace", "HF"], "confidence": 0.95, "evidence": ["要求 Hugging Face、GitHub 等模型托管平台对上传或下载\"敌对国家\"（中国、伊朗、朝鲜）开发的强 AI 模型、智能体与黑客工具的用户核实并登记身份"]},
+        {"name": "GitHub", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["微软恰好是 GitHub 的母公司"]},
+        {"name": "商务部", "type": "organization", "aliases": ["美国商务部"], "confidence": 0.85, "evidence": ["规则由商务部制定与执行"]},
+        {"name": "微软", "type": "company", "aliases": ["Microsoft"], "confidence": 0.95, "evidence": ["微软恰好是 GitHub 的母公司"]},
+        {"name": "Brad Smith", "type": "person", "aliases": [], "confidence": 0.95, "evidence": ["在微软总裁 Brad Smith 呼吁\"认识客户\"式身份核验后不到 24 小时落地"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "两党提出 TRACE 法案，要求托管平台登记敌对国家模型下载身份",
+          "summary": "Gottheimer 与 Moolenaar 提出法案，要求 Hugging Face、GitHub 等平台对上传或下载中国、伊朗、朝鲜开发的强模型与黑客工具的用户核实并登记身份，规则由商务部制定与执行。",
+          "participants": [
+            {"name": "Gottheimer", "type": "person", "role": "subject"},
+            {"name": "Moolenaar", "type": "person", "role": "subject"},
+            {"name": "TRACE 法案", "type": "policy", "role": "object"},
+            {"name": "Hugging Face", "type": "company", "role": "object"},
+            {"name": "GitHub", "type": "company", "role": "object"},
+            {"name": "商务部", "type": "organization", "role": "regulator"}
+          ],
+          "evidence": ["要求 Hugging Face、GitHub 等模型托管平台对上传或下载\"敌对国家\"（中国、伊朗、朝鲜）开发的强 AI 模型、智能体与黑客工具的用户核实并登记身份"]
+        },
+        {
+          "type": "trend",
+          "label": "TRACE 法案在微软总裁呼吁身份核验后 24 小时内落地",
+          "summary": "法案在微软总裁 Brad Smith 呼吁\"认识客户\"式身份核验后不到 24 小时落地，微软恰好是 GitHub 的母公司。",
+          "participants": [
+            {"name": "Brad Smith", "type": "person", "role": "subject"},
+            {"name": "微软", "type": "company", "role": "partner"},
+            {"name": "TRACE 法案", "type": "policy", "role": "object"}
+          ],
+          "evidence": ["在微软总裁 Brad Smith 呼吁\"认识客户\"式身份核验后不到 24 小时落地"]
+        },
+        {
+          "type": "trend",
+          "label": "开源生态批评 TRACE 法案可能反伤美国公司",
+          "summary": "10 月 Hugging Face 上被追踪的开源模型下载中 68% 是中国开发的模型，身份登记首当其冲影响最流行的模型生态，开源生态被视为进入出口管制视野。",
+          "participants": [
+            {"name": "TRACE 法案", "type": "policy", "role": "subject"},
+            {"name": "Hugging Face", "type": "company", "role": "object"}
+          ],
+          "evidence": ["10 月 Hugging Face 上被追踪的开源模型下载中 68% 是中国开发的模型"]
+        }
+      ],
+      "relations": [
+        {"source": "TRACE 法案", "target": "Hugging Face", "type": "regulates", "weight": 0.8, "evidence": ["要求 Hugging Face、GitHub 等模型托管平台对上传或下载\"敌对国家\"（中国、伊朗、朝鲜）开发的强 AI 模型、智能体与黑客工具的用户核实并登记身份"]},
+        {"source": "TRACE 法案", "target": "GitHub", "type": "regulates", "weight": 0.8, "evidence": ["要求 Hugging Face、GitHub 等模型托管平台对上传或下载\"敌对国家\"（中国、伊朗、朝鲜）开发的强 AI 模型、智能体与黑客工具的用户核实并登记身份"]},
+        {"source": "GitHub", "target": "微软", "type": "subsidiary_of", "weight": 0.75, "evidence": ["微软恰好是 GitHub 的母公司"]},
+        {"source": "Brad Smith", "target": "微软", "type": "affiliated_with", "weight": 0.9, "evidence": ["在微软总裁 Brad Smith 呼吁\"认识客户\"式身份核验后不到 24 小时落地"]}
+      ],
+      "metrics": [
+        {"name": "平台违规罚款上限", "value": "5 万美元"},
+        {"name": "个人违规罚款上限", "value": "1 万美元"},
+        {"name": "Hugging Face 开源模型下载中中国模型占比", "value": "68%"}
+      ],
+      "why_it_matters": "出口管制第一次伸进开源模型仓库：TRACE 把银行 KYC 逻辑套到 Hugging Face/GitHub 的下载环节，而 68% 的下载量恰来自被管制的中国模型——'最流行即最受冲击'的结构性矛盾，让开源生态成为美国 AI 治理的下一个正面战场。"
+    },
+    {
+      "article_id": "2026-12-10-10",
+      "entities": [
+        {"name": "Bauer-Kahan", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["加州众议员 Bauer-Kahan 12 月 7 日提交 AB 1（ASSURE 法案）"]},
+        {"name": "AB 1", "type": "policy", "aliases": ["ASSURE 法案"], "confidence": 0.9, "evidence": ["加州众议员 Bauer-Kahan 12 月 7 日提交 AB 1（ASSURE 法案）"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.95, "evidence": ["州政府向 OpenAI、Anthropic 等大型前沿开发者派驻\"嵌入式评估员\""]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["州政府向 OpenAI、Anthropic 等大型前沿开发者派驻\"嵌入式评估员\""]},
+        {"name": "OES", "type": "organization", "aliases": ["加州应急服务办公室"], "confidence": 0.9, "evidence": ["加州应急服务办公室（OES）获得紧急叫停模型训练/使用/发布的权力"]},
+        {"name": "Encode AI", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["法案由 Encode AI、Secure AI Project 与加州总检察长 Bonta 支持"]},
+        {"name": "Secure AI Project", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["法案由 Encode AI、Secure AI Project 与加州总检察长 Bonta 支持"]},
+        {"name": "Bonta", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["法案由 Encode AI、Secure AI Project 与加州总检察长 Bonta 支持"]},
+        {"name": "Rivas", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["议长 Rivas 联署"]},
+        {"name": "SB 53", "type": "policy", "aliases": [], "confidence": 0.8, "evidence": ["把加州 2025 年 SB 53（Wiener）的透明度框架升级为带驻场审计的强制监管"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "Bauer-Kahan 提交加州 AB 1（ASSURE 法案）",
+          "summary": "法案由 Encode AI、Secure AI Project 与加州总检察长 Bonta 支持、议长 Rivas 联署，把现有 TFAIA 升级为覆盖更广的前沿 AI 监管，预计 2027 年 1 月 7 日委员会首场听证。",
+          "participants": [
+            {"name": "Bauer-Kahan", "type": "person", "role": "subject"},
+            {"name": "AB 1", "type": "policy", "role": "object"},
+            {"name": "Encode AI", "type": "organization", "role": "partner"},
+            {"name": "Secure AI Project", "type": "organization", "role": "partner"},
+            {"name": "Bonta", "type": "person", "role": "partner"},
+            {"name": "Rivas", "type": "person", "role": "partner"}
+          ],
+          "evidence": ["加州众议员 Bauer-Kahan 12 月 7 日提交 AB 1（ASSURE 法案）"]
+        },
+        {
+          "type": "policy",
+          "label": "州政府向 OpenAI、Anthropic 派驻嵌入式评估员并由 OES 掌叫停权",
+          "summary": "大型前沿开发者训练前 30 天须报备 OES，评估员至少每 90 天出具无删减的灾难性风险评估报告，且 OES 获得紧急叫停模型训练/使用/发布的权力。",
+          "participants": [
+            {"name": "AB 1", "type": "policy", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "object"},
+            {"name": "Anthropic", "type": "company", "role": "object"},
+            {"name": "OES", "type": "organization", "role": "regulator"}
+          ],
+          "evidence": ["州政府向 OpenAI、Anthropic 等大型前沿开发者派驻\"嵌入式评估员\"", "加州应急服务办公室（OES）获得紧急叫停模型训练/使用/发布的权力"]
+        },
+        {
+          "type": "policy",
+          "label": "AB 1 把加州 SB 53 透明度框架升级为强制监管",
+          "summary": "法案把加州 2025 年 SB 53（Wiener）的透明度框架升级为带驻场审计的强制监管，覆盖范围扩大到较小公司与模型。",
+          "participants": [
+            {"name": "AB 1", "type": "policy", "role": "subject"},
+            {"name": "SB 53", "type": "policy", "role": "object"}
+          ],
+          "evidence": ["把加州 2025 年 SB 53（Wiener）的透明度框架升级为带驻场审计的强制监管"]
+        }
+      ],
+      "relations": [
+        {"source": "AB 1", "target": "OpenAI", "type": "regulates", "weight": 0.8, "evidence": ["州政府向 OpenAI、Anthropic 等大型前沿开发者派驻\"嵌入式评估员\""]},
+        {"source": "AB 1", "target": "Anthropic", "type": "regulates", "weight": 0.8, "evidence": ["州政府向 OpenAI、Anthropic 等大型前沿开发者派驻\"嵌入式评估员\""]},
+        {"source": "OES", "target": "OpenAI", "type": "restricts", "weight": 0.6, "evidence": ["加州应急服务办公室（OES）获得紧急叫停模型训练/使用/发布的权力"]},
+        {"source": "OES", "target": "Anthropic", "type": "restricts", "weight": 0.6, "evidence": ["加州应急服务办公室（OES）获得紧急叫停模型训练/使用/发布的权力"]},
+        {"source": "AB 1", "target": "SB 53", "type": "extends", "weight": 0.6, "evidence": ["把加州 2025 年 SB 53（Wiener）的透明度框架升级为带驻场审计的强制监管"]}
+      ],
+      "metrics": [
+        {"name": "灾难性风险评估报告周期", "value": "至少每 90 天"},
+        {"name": "大模型训练前报备时间", "value": "30 天"},
+        {"name": "评估员同一家任职上限", "value": "不超过三年"},
+        {"name": "委员会首场听证时间", "value": "2027 年 1 月 7 日"}
+      ],
+      "why_it_matters": "加州把自愿评估升级为带驻场审计的强制监管：嵌入式评估员加 OES kill-switch 加伪证责任，首次让州政府拥有对前沿实验室的场内检查权——与 TRACE、NDAA、微软白皮书并看，AI 治理在联邦与加州两条轨道同时加速，安全投资比例公开要求则把安全成本变成董事会预算科目。"
+    },
+    {
+      "article_id": "2026-12-10-11",
+      "entities": [
+        {"name": "Hawley", "type": "person", "aliases": ["Josh Hawley"], "confidence": 0.92, "evidence": ["共和党参议员 Josh Hawley 12 月 9 日提出《AI 数据中心暂停法案》"]},
+        {"name": "AI 数据中心暂停法案", "type": "policy", "aliases": ["Moratorium on AI Data Centers Act", "数据中心暂停法案"], "confidence": 0.9, "evidence": ["共和党参议员 Josh Hawley 12 月 9 日提出《AI 数据中心暂停法案》"]},
+        {"name": "Mike Rounds", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["参议院 AI 党团联席主席 Mike Rounds 称\"不喜欢暂停这个主意\""]},
+        {"name": "Rich McCormick", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["众议员 Rich McCormick 措辞更激烈"]},
+        {"name": "Sanders", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["Sanders（佛蒙特州）此前提出过类似暂停法案"]},
+        {"name": "大型 AI 数据中心", "type": "hardware", "aliases": ["20MW 以上 AI 数据中心"], "confidence": 0.8, "evidence": ["一年内禁止新建或扩建 20MW 以上 AI 数据中心"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "Hawley 提出《AI 数据中心暂停法案》",
+          "summary": "一年内禁止新建或扩建 20MW 以上 AI 数据中心，除非满足电费水费终身覆盖、征地补偿按市价 150%、地方听证、公开财政激励、禁止 NDA 五条件。",
+          "participants": [
+            {"name": "Hawley", "type": "person", "role": "subject"},
+            {"name": "AI 数据中心暂停法案", "type": "policy", "role": "object"}
+          ],
+          "evidence": ["共和党参议员 Josh Hawley 12 月 9 日提出《AI 数据中心暂停法案》"]
+        },
+        {
+          "type": "trend",
+          "label": "共和党内同僚当天公开反对暂停法案",
+          "summary": "参议院 AI 党团联席主席 Mike Rounds 称不喜欢暂停这个主意，众议员 Rich McCormick 称踩刹车会让美国落后于中俄朝伊。",
+          "participants": [
+            {"name": "Mike Rounds", "type": "person", "role": "partner"},
+            {"name": "Rich McCormick", "type": "person", "role": "partner"},
+            {"name": "AI 数据中心暂停法案", "type": "policy", "role": "object"}
+          ],
+          "evidence": ["参议院 AI 党团联席主席 Mike Rounds 称\"不喜欢暂停这个主意\""]
+        },
+        {
+          "type": "trend",
+          "label": "Sanders 早已提出类似暂停法案，Hawley 是首位共和党人",
+          "summary": "Sanders 此前提出过类似暂停法案，Hawley 是首位提出该主张的共和党人，法案政治意义大于立法前景。",
+          "participants": [
+            {"name": "Sanders", "type": "person", "role": "subject"},
+            {"name": "Hawley", "type": "person", "role": "competitor"},
+            {"name": "AI 数据中心暂停法案", "type": "policy", "role": "object"}
+          ],
+          "evidence": ["Sanders（佛蒙特州）此前提出过类似暂停法案，Hawley 是首位提出该主张的共和党人"]
+        }
+      ],
+      "relations": [
+        {"source": "AI 数据中心暂停法案", "target": "Hawley", "type": "authored_by", "weight": 0.85, "evidence": ["共和党参议员 Josh Hawley 12 月 9 日提出《AI 数据中心暂停法案》"]},
+        {"source": "AI 数据中心暂停法案", "target": "大型 AI 数据中心", "type": "targets", "weight": 0.75, "evidence": ["一年内禁止新建或扩建 20MW 以上 AI 数据中心"]}
+      ],
+      "metrics": [
+        {"name": "暂停新建扩建数据中心门槛", "value": "20MW 以上"},
+        {"name": "征地补偿比例", "value": "市价 150%"},
+        {"name": "支持本地建数据中心的美国人比例", "value": "九分之一"}
+      ],
+      "why_it_matters": "数据中心矛盾第一次成为共和党自己的立法议题：Hawley 用暂停加五条件把电价、用水与社区征用打包成保守派叙事，党内当天即公开唱反调——'AI 要有电用'与'社区不买单'的冲突已从地方 NIMBY 升格为两党都在争抢的全国性政治筹码。"
+    },
+    {
+      "article_id": "2026-12-10-12",
+      "entities": [
+        {"name": "Cloudflare", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Cloudflare 开源新版 security-audit-skill：把审计编排从提示词改成代码 harness"]},
+        {"name": "security-audit-skill", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["Cloudflare 开源新版 security-audit-skill：把审计编排从提示词改成代码 harness"]},
+        {"name": "代码 harness", "type": "tool", "aliases": [], "confidence": 0.75, "evidence": ["把审计编排从提示词改成代码 harness"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "Cloudflare 开源新版 security-audit-skill",
+          "summary": "审计编排从提示词迁移到代码 harness，不依赖专用模型、可在任何现代前沿模型上运行，模型只负责推理。",
+          "participants": [
+            {"name": "Cloudflare", "type": "company", "role": "subject"},
+            {"name": "security-audit-skill", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["Cloudflare 开源新版 security-audit-skill：把审计编排从提示词改成代码 harness"]
+        },
+        {
+          "type": "benchmark",
+          "label": "盲测自家 10 个已修复漏洞找到 7 个",
+          "summary": "盲测中 10 个自家已修复漏洞找到 7 个，同一代码两次运行的一致率约 90%，高于所测开源工具的约 50%，单次全量审计成本约 15-100 美元。",
+          "participants": [
+            {"name": "Cloudflare", "type": "company", "role": "subject"},
+            {"name": "security-audit-skill", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["盲测中 10 个自家已修复漏洞找到 7 个"]
+        }
+      ],
+      "relations": [
+        {"source": "security-audit-skill", "target": "Cloudflare", "type": "released_by", "weight": 0.85, "evidence": ["Cloudflare 开源新版 security-audit-skill：把审计编排从提示词改成代码 harness"]},
+        {"source": "security-audit-skill", "target": "代码 harness", "type": "uses", "weight": 0.6, "evidence": ["把审计编排从提示词改成代码 harness"]}
+      ],
+      "metrics": [
+        {"name": "盲测找到的已修复漏洞数", "value": "10 个中找到 7 个"},
+        {"name": "单次全量审计成本", "value": "约 15-100 美元"},
+        {"name": "同一代码两次运行一致率", "value": "约 90%"},
+        {"name": "所测开源工具一致率", "value": "约 50%"}
+      ],
+      "why_it_matters": "代码审计从提示词手艺变成工程管线：Cloudflare 把编排写进 harness、模型只负责推理，两次运行一致率从开源工具的约 50% 拉到约 90%——审计可靠性来自流程确定性而非模型魔力，给'通用模型加代码编排'的企业落地提供了可复制基准。"
+    },
+    {
+      "article_id": "2026-12-10-13",
+      "entities": [
+        {"name": "Nous Research", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Nous Research 发布 Hermes Agent v1.0.0"]},
+        {"name": "Hermes Agent", "type": "product", "aliases": ["Hermes Agent v1.0.0"], "confidence": 0.9, "evidence": ["Nous Research 发布 Hermes Agent v1.0.0"]},
+        {"name": "AgentKit", "type": "tool", "aliases": ["OpenAI AgentKit"], "confidence": 0.85, "evidence": ["这是继 OpenAI AgentKit、Google ADK 等之后又一个框架选择"]},
+        {"name": "Google ADK", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["这是继 OpenAI AgentKit、Google ADK 等之后又一个框架选择"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.9, "evidence": ["这是继 OpenAI AgentKit、Google ADK 等之后又一个框架选择"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Nous Research 发布 Hermes Agent v1.0.0 正式版",
+          "summary": "新增跨机器群聊、本地智能体到云端的迁移、以及受权限控制的桌面访问能力，标志该开源智能体框架进入稳定版本阶段。",
+          "participants": [
+            {"name": "Nous Research", "type": "company", "role": "subject"},
+            {"name": "Hermes Agent", "type": "product", "role": "object"}
+          ],
+          "evidence": ["Nous Research 发布 Hermes Agent v1.0.0：新增跨机器群聊、本地智能体到云端的迁移、以及受权限控制的桌面访问能力"]
+        },
+        {
+          "type": "trend",
+          "label": "Hermes Agent 加入开源智能体框架竞争",
+          "summary": "这是继 OpenAI AgentKit、Google ADK 等之后又一个框架选择，v1.0.0 意味着 API 与配置进入向后兼容承诺期，适合开始生产级集成。",
+          "participants": [
+            {"name": "Hermes Agent", "type": "product", "role": "subject"},
+            {"name": "AgentKit", "type": "tool", "role": "competitor"},
+            {"name": "Google ADK", "type": "tool", "role": "competitor"},
+            {"name": "OpenAI", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["这是继 OpenAI AgentKit、Google ADK 等之后又一个框架选择"]
+        }
+      ],
+      "relations": [
+        {"source": "Hermes Agent", "target": "Nous Research", "type": "released_by", "weight": 0.95, "evidence": ["Nous Research 发布 Hermes Agent v1.0.0"]},
+        {"source": "Hermes Agent", "target": "AgentKit", "type": "competes_with", "weight": 0.55, "evidence": ["这是继 OpenAI AgentKit、Google ADK 等之后又一个框架选择"]},
+        {"source": "Hermes Agent", "target": "Google ADK", "type": "competes_with", "weight": 0.55, "evidence": ["这是继 OpenAI AgentKit、Google ADK 等之后又一个框架选择"]}
+      ],
+      "metrics": [
+        {"name": "Hermes Agent 版本", "value": "v1.0.0"}
+      ],
+      "why_it_matters": "开源智能体框架从可跑通 demo 进入生产级承诺阶段：v1.0.0 以向后兼容锁定 API 与配置，等于把框架选择变成基础设施决策——群聊、迁移、权限化桌面访问对应的是'智能体长期运行'而非单次问答，框架竞争的下一个维度是运行时长与多机协作。"
+    },
+    {
+      "article_id": "2026-12-10-14",
+      "entities": [
+        {"name": "On the science of autonomous research and discovery I", "type": "paper", "aliases": ["《On the science of autonomous research and discovery I》"], "confidence": 0.9, "evidence": ["新论文《On the science of autonomous research and discovery I》提出评估多智能体自主研究系统（MARS）的框架"]},
+        {"name": "MARS", "type": "topic", "aliases": ["多智能体自主研究系统"], "confidence": 0.85, "evidence": ["提出评估多智能体自主研究系统（MARS）的框架"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Anthropic 的 Claude 发现矮行星"]},
+        {"name": "Claude", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["Anthropic 的 Claude 发现矮行星"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.95, "evidence": ["OpenAI 的更新感知推理报告"]},
+        {"name": "OpenAI 能耗报告", "type": "paper", "aliases": [], "confidence": 0.85, "evidence": ["也与同日 OpenAI 的能耗报告构成呼应"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "论文提出多智能体自主研究系统（MARS）评估框架",
+          "summary": "把性能拆成持续学习、想法多样性与多智能体加速三项可测指标，作者同时给出理论模型与实验测量。",
+          "participants": [
+            {"name": "On the science of autonomous research and discovery I", "type": "paper", "role": "subject"},
+            {"name": "MARS", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["新论文《On the science of autonomous research and discovery I》提出评估多智能体自主研究系统（MARS）的框架"]
+        },
+        {
+          "type": "trend",
+          "label": "Anthropic 与 OpenAI 的研究智能体成为热点背景",
+          "summary": "随着 Anthropic 的 Claude 发现矮行星、OpenAI 的更新感知推理报告等出现，如何度量多智能体科研系统成为开放问题。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "Claude", "type": "model", "role": "object"},
+            {"name": "OpenAI", "type": "company", "role": "partner"}
+          ],
+          "evidence": ["Anthropic 的 Claude 发现矮行星、OpenAI 的更新感知推理报告"]
+        },
+        {
+          "type": "research",
+          "label": "论文发现调优过的单智能体几乎总比多智能体团队更省算力",
+          "summary": "并行化的计算效率与加速效果对智能体数量呈幂律缩放，取决于通信模式、智能体策略与任务结构，即多开并行并不天然更高效。",
+          "participants": [
+            {"name": "On the science of autonomous research and discovery I", "type": "paper", "role": "subject"},
+            {"name": "MARS", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["一个调优过的单智能体几乎总是比多智能体团队更节省算力"]
+        }
+      ],
+      "relations": [
+        {"source": "Claude", "target": "Anthropic", "type": "developed_by", "weight": 0.8, "evidence": ["Anthropic 的 Claude 发现矮行星"]},
+        {"source": "OpenAI 能耗报告", "target": "OpenAI", "type": "authored_by", "weight": 0.5, "evidence": ["也与同日 OpenAI 的能耗报告构成呼应"]}
+      ],
+      "metrics": [
+        {"name": "多智能体加速的成本-时间权衡", "value": "对智能体数量呈幂律缩放"}
+      ],
+      "why_it_matters": "多智能体科研系统第一次有了可测的性能分解框架，且结论反直觉：调优过的单智能体在多数情况下比多智能体团队更省算力——'多开几个 agent 并行'不是免费午餐，调度与通信开销按幂律吃掉红利，这给研究智能体集群的算力分配提供了量化起点。"
+    }
+  ]
+}

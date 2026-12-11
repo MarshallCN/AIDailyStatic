@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-10",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 84,
+  "summary": "整体事实准确、实体与事件丰富、跨文章连通良好（Hawley/法案、TSMC/A16、Google 等规范名一致），未发现幻觉数字或虚构实体；主要问题集中在关系方向与类型错标（18A-P 与 Nova Lake 的 uses 方向反了、NSA 被写成 PQC 的 targets、眼镜联合开发被记成三星单方 developed_by）、听证会主持人 Ogles 遗漏，以及若干低 severity 的实体冗余与关系过稀。",
+  "findings": [
+    {
+      "article_id": "2026-12-10-0",
+      "severity": "medium",
+      "problem": "关系 \"18A-P --uses--> Nova Lake\" 方向反了：原文 \"Intel 18A-P 已用 Nova Lake 的部分 tile 风险量产\" 的意思是 Nova Lake（CPU 产品）的部分 tile 在 18A-P（工艺）上风险量产，读作 \"18A-P 工艺使用 Nova Lake 产品\" 与事实相反；且 evidence 恰是支持反向的引文。",
+      "fix": "改为 \"Nova Lake --uses--> 18A-P\"（产品 -> 工艺），evidence 保留 \"18A-P 已用 Nova Lake 的部分 tile 风险量产\" 原引文。"
+    },
+    {
+      "article_id": "2026-12-10-2",
+      "severity": "medium",
+      "problem": "关系 \"Gemini 智能眼镜 --developed_by--> Samsung\" 把联合开发记成三星单方研发：原文只说 \"硬件与三星合作\"，证据本身是合作表述而非三星独立研发来源，Google 也是开发方（产品发布方）。",
+      "fix": "删除或改写这条 developed_by 边：以 Google --partners_with--> Samsung 承载硬件合作（如类型表有 partners_with），不要把单方 developed_by 建立在 \"与 X 合作\" 的证据上。"
+    },
+    {
+      "article_id": "2026-12-10-8",
+      "severity": "medium",
+      "problem": "关系 \"NSA --targets--> PQC\" 类型用错、语义反了：证据 \"批评 NSA 快速部署 PQC 的推动\" 里 NSA 是 PQC 迁移的推动者/加速者，targets（针对）读成 \"NSA 针对 PQC\" 与事实相反。",
+      "fix": "删除该边，或改用表达推动语义的关系（如 NSA --promotes--> PQC）；\"Aya Ibrahim 批评 NSA 快速部署 PQC 缺乏具体理由\" 的事实由事件 summary 承载即可，不必落成 targets 边。"
+    },
+    {
+      "article_id": "2026-12-10-8",
+      "severity": "medium",
+      "problem": "遗漏核心角色 Chairman Ogles：听证会主席 Ogles 的离任前总结（\"未来一年内美国大概率会遭遇一场以 AI 为核心、民众在银行/加油站/水龙头处能感受到的大规模网络攻击\"）是本文最具新闻性的结论之一，未抽为实体。",
+      "fix": "补充实体 Ogles（person，众议院网络安全小组委员会主席），加入 \"Not If, But When\" 听证会事件的 participants，并把其离任前总结写入事件 summary 或 metrics。"
+    },
+    {
+      "article_id": "2026-12-10-0",
+      "severity": "low",
+      "problem": "why_it_matters 把两个不同测量混为一谈：\"A16 把 DBC 做进 SRAM bitcell 换来 8-10% 频率优势\"——原文中 8-10% 等压频率提升来自 Arm Cortex-A715 子块仿真，DBC 做进 SRAM bitcell 的收益是 SRAM 快 5-7%、面积小 2-3%，两者测量对象不同。",
+      "fix": "改为分开表述：A16 整体（子块仿真）相对 N2P 等压频率 +8-10%，而 DBC 进 SRAM bitcell 相对仅外围背面供电的方案 SRAM 快 5-7%。"
+    },
+    {
+      "article_id": "2026-12-10-1",
+      "severity": "low",
+      "problem": "实体冗余：\"Claude\" 与 \"Claude Opus 5.5\"、\"Sonnet 5.5\" 并存且证据完全相同（\"今天起可选配 Anthropic Claude Opus 5.5 与 Sonnet 5.5\"），Claude 是模型家族名而非文中单独出现的模型，事件 2 participants 还把 Claude 与两个具体型号三重列出。",
+      "fix": "删除独立的 \"Claude\" 实体（或并入 Claude Opus 5.5/Sonnet 5.5 的 aliases），事件 2 participants 只保留 Claude Opus 5.5 与 Sonnet 5.5。"
+    },
+    {
+      "article_id": "2026-12-10-4",
+      "severity": "low",
+      "problem": "关系过稀、竞争定位未建边：5 个实体仅 2 条关系（低于每篇 2.5 的目标），HappyWan 与 Sora 作为 reference-to-video 赛道同场主体只出现在事件 participants 里，没有任何关系边。",
+      "fix": "原文明确把 FLUX 3.1 Video 定位为该赛道\"又一个直接可用的商业化模型\"，可补 FLUX 3.1 Video --competes_with--> HappyWan 与 --competes_with--> Sora（证据用该定位句），或至少给两个实体各建一条有证据的边避免孤立。"
+    },
+    {
+      "article_id": "2026-12-10-6",
+      "severity": "low",
+      "problem": "遗漏具名客户实体：原文点名 \"8000+ 公司客户（含 AWS、Cognition、Cursor、Firefox、Vercel、Mercor）\"，这些被点名的客户一个都没进实体列表（Cognition 仅作为估值数字出现在 metrics）。",
+      "fix": "把原文点名的主要客户（至少 AWS、Cognition、Cursor、Vercel）补为 company 实体，并为客户主体与 Exa 建 uses 类关系（evidence 用客户列举句），避免漏抽同句并列实体。"
+    }
+  ],
+  "lessons": [
+    "工艺节点与产品之间用 uses 时方向固定为 产品 -> 工艺（Nova Lake --uses--> 18A-P）：原文\"X 工艺已用 Y 产品风险量产\"表示 Y 产品在 X 工艺上制造，不要写工艺 -> 产品的反向边。",
+    "targets 只用于被针对/被管制的对象（如法案 target 数据中心）；\"X 推动/加速 Y 的迁移部署\"（NSA 推 PQC）应改用 promotes/fast-tracks 类关系或由事件 summary 承载，绝不能用 targets 反写推动关系。",
+    "引用指标数字必须保持原文的测量对象与条件：同一实体的不同测量（子块仿真 vs bitcell、等压 vs 等速）不得互换混用，why_it_matters 里使用数字时也要回查原文归属。"
+  ]
+}

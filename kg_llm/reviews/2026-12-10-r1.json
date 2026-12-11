@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-10",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 78,
+  "summary": "事实与主体抽取总体可信，未见明显幻觉，但存在若干规范名/关系类型的语义偏误：同一部数据中心暂停法案在两篇文章里用了不同的规范名导致跨文章连通断裂，多个（source,target）对同时产出 released_by 与 developed_by 冗余边，多处关系类型与原文动词不匹配（replaces/compared_with 等）。",
+  "findings": [
+    {
+      "article_id": "2026-12-10-5",
+      "severity": "medium",
+      "problem": "2026-12-10-5 中同一部法案的实体规范名为\"数据中心暂停法案\"（evidence: Hawley 同日提出数据中心暂停法案），而 2026-12-10-11 中同一法案的规范名为\"AI 数据中心暂停法案\"（别名含\"数据中心暂停法案\"）。该政策主体在两篇文章里 canonical name 不一致，图谱无法把这两篇文章通过同一政策实体连通。",
+      "fix": "统一两篇文章对同一部法案的规范名，统一采用正式全称\"AI 数据中心暂停法案\"（Moratorium on AI Data Centers Act），并把 2026-12-10-5 的实体名从\"数据中心暂停法案\"改为\"AI 数据中心暂停法案\"。"
+    },
+    {
+      "article_id": "2026-12-10-10",
+      "severity": "medium",
+      "problem": "关系 \"AB 1 --replaces--> SB 53\" 的类型与原文不符：detail 明确说 AB 1\"把加州 2025 年 SB 53（Wiener）的透明度框架升级为带驻场审计的强制监管\"，是增强/扩展而非取代，replaces 语义过头。",
+      "fix": "将该关系类型改为 extends（或 enhances），使边能读成\"AB 1 扩展了 SB 53 的透明度框架\"。"
+    },
+    {
+      "article_id": "2026-12-10-12",
+      "severity": "medium",
+      "problem": "2026-12-10-12 与 2026-12-10-13 两篇都出现同一（source,target）对上并列 released_by 与 developed_by 两条冗余关系（security-audit-skill--Cloudflare、Hermes Agent--Nous Research）。同一对主体重复产出同类关系会稀释 precision，也找不出更强的语义区分。",
+      "fix": "对同一（source,target）对只保留语义最强的一条边：保留 released_by（明确\"开源发布\"事件），删除 redundant 的 developed_by。"
+    },
+    {
+      "article_id": "2026-12-10-14",
+      "severity": "medium",
+      "problem": "关系 \"On the science... --compared_with--> OpenAI 能耗报告\" 证据只写了\"也与同日 OpenAI 的能耗报告构成呼应\"，原文 detail 仅称两者构成\"呼应\"（关口背景呼应），并非把这篇论文与被比较对象做实质对比，compared_with 类型定义过强、证据不支撑。",
+      "fix": "删除该 compared_with 关系，或改用更弱的关系类型（如 relates_to）并补充能证明对比的引用；若仅是同日背景callout，直接去掉这条边。"
+    },
+    {
+      "article_id": "2026-12-10-9",
+      "severity": "low",
+      "problem": "事件\"开源生态批评 TRACE 法案\"的 participants 把 Anthropic 标为 role partner、NSA 标为 role partner，但原文对 Anthropic 仅提到\"有分析翻出 Anthropic 员工向两位提案人的政治捐款\"、对 NSA 仅说\"与 NSA 的 PQC 催促并列\"，它们是旁证/背景提及，并非该事件的参与方。",
+      "fix": "从该事件的 participants 中移除 Anthropic 与 NSA（或改为 role 为 context/related 的非参与方属性），避免\"被提及=参与事件\"的过度关联。"
+    },
+    {
+      "article_id": "2026-12-10-3",
+      "severity": "low",
+      "problem": "关系 \"EU AI Act --regulates--> Midjourney\" 的证据是\"V9 仍未提供欧盟 AI Act 期望的机器可读合成内容标记\"，原文仅指 AI Act 有\"期望\"、Midjourney 未满足，并未给出欧盟确实对 Midjourney 实施监管的陈述，regulates 属于把\"提及\"当\"关系\"的过度推断。",
+      "fix": "保留该信息的上下文即可：删除这条 regulates 关系，或将其改为表示\"fail to comply with 期望\"的更弱语义边；不要把单条期望刻画成已生效的监管关系。"
+    }
+  ],
+  "lessons": [
+    "同一主体或法案出现在多篇文章时，所有文章必须使用同一个正式规范名（取正式全称），不要一篇用简称、一篇用全称，否则破坏跨文章连通。",
+    "同一（source,target）对不要同时产出 released_by 和 developed_by 两条冗余关系，只保留语义最强的一条边。",
+    "关系类型必须匹配原文动词：原文是\"升级/增强\"用 extends/enhances 而不是 replaces；原文只说\"呼应/并列/提及\"时不要编码成 compared_with 或 regulates 这类强关系。"
+  ]
+}

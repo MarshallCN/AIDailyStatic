@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-10",
+  "round": 3,
+  "verdict": "revise",
+  "quality_score": 85,
+  "summary": "r1/r2 提出的关系方向、冗余边、规范名统一等问题均已修复，整体事实准确、无幻觉实体，实体/事件/关系密度与跨文章连通良好；本轮新发现集中在五个 medium：3D DRAM 的证据引用在实体/事件/关系三处半句截断、Exa C 轮估值在同一事件内出现 22 亿与 2.2 亿自相矛盾、两份跨文章报告（VLSI 2026、OpenAI 能耗）在主体文章里缺 paper 实体导致引用链断裂、数据中心设施被误标 hardware，另有若干 low 级关系类型与关键数字遗漏。",
+  "findings": [
+    {
+      "article_id": "2026-12-10-0",
+      "severity": "medium",
+      "problem": "3D DRAM 的证据引用被半句截断：实体 evidence、事件 5 evidence、关系 \"3D DRAM --developed_by--> Samsung\" evidence 三处都是 \"三星 16 层垂直堆叠 DRAM（无支撑件水平电容 + GAA 存取管\"——括号未闭合，丢失后半句 \"+ 1 µm 减薄的 peri-on-cell 熔融键合）\"。截断引文无法验证，且恰巧丢掉了三难点的第三个（peri-on-cell 熔融键合），与事件 summary 内容也对不上。",
+      "fix": "把这三处 evidence 补全为完整的原文引文：\"三星 16 层垂直堆叠 DRAM（无支撑件水平电容 + GAA 存取管 + 1 µm 减薄的 peri-on-cell 熔融键合）\"。"
+    },
+    {
+      "article_id": "2026-12-10-6",
+      "severity": "medium",
+      "problem": "同一事件内部 C 轮估值自相矛盾：事件 2 标签与 metrics 写 \"Exa C 轮估值 22 亿美元\"，但事件 2 summary 与 evidence 写 \"较 5 月的 2.2 亿美元 C 轮（a16z 领投）翻了 3 倍\"——2.2 亿×3 与 70 亿估值、与\"七个月纸面增值近 50 亿美元\"（70-22≈48）都不自洽。原文 detail 处有 2.2 亿/2.2 亿疑似笔误，抽取不能把冲突数字原样照搬进图谱。",
+      "fix": "统一为 22 亿美元：事件 2 summary 改为 \"较 5 月的 22 亿美元 C 轮（a16z 领投）翻了 3 倍\"，evidence 同步改为 \"较 5 月的 22 亿美元 C 轮（a16z 领投）\"，与标签、metrics 保持一致。"
+    },
+    {
+      "article_id": "2026-12-10-0",
+      "severity": "medium",
+      "problem": "跨文章报告实体缺失导致连通断裂：2026-12-10-7 把同一份 Semianalysis VLSI 2026 报告抽为 paper 实体 \"VLSI 2026 报告\"（别名 VLSI 2026 大会综述），而本文（2026-12-10-0）就是该报告的发布篇（Semianalysis 实体 evidence 即 \"Semianalysis 发布 VLSI 2026 大会综述\"），却没有对应的 paper 实体，两篇都提到同一报告却无法在图上经同一实体连通。",
+      "fix": "在 2026-12-10-0 补抽 \"VLSI 2026 报告\" 实体（type paper，aliases 含 VLSI 2026 大会综述、VLSI 2026 综述），并建 \"VLSI 2026 报告 --authored_by--> Semianalysis\" 关系，与 2026-12-10-7 的实体规范名完全一致。"
+    },
+    {
+      "article_id": "2026-12-10-5",
+      "severity": "medium",
+      "problem": "OpenAI 能耗研究未抽为 paper 实体，跨文章引用链断裂：本文是 OpenAI 单次查询能耗研究的正文篇，但实体里只有 OpenAI/ChatGPT/Codex，研究本身没有 paper 实体；而 2026-12-10-14 事件 summary 明确\"也与同日 OpenAI 的能耗报告构成呼应\"并抽了 \"OpenAI 能耗报告\" 实体——同一份研究在两篇里一个有一个无，图谱无法把呼应关系连到本文。",
+      "fix": "在本文补抽研究实体（规范名与 2026-12-10-14 保持一致，如 \"OpenAI 能耗报告\"，type paper，可加别名\"ChatGPT/Codex 能耗研究\"），并建 \"OpenAI 能耗报告 --authored_by--> OpenAI\" 关系，使两篇经同一实体连通。"
+    },
+    {
+      "article_id": "2026-12-10-11",
+      "severity": "medium",
+      "problem": "实体类型错配：\"大型 AI 数据中心\" 被标为 hardware——数据中心是设施/项目（法案限制的是新建扩建的设施），不是芯片、制程那类 hardware；作为法案 targets 的对象，类型错误会让图上把政策目标读成硬件。",
+      "fix": "把 \"大型 AI 数据中心\" 的类型改为 facility/infrastructure（按本体体系建这类设施类型），或删除该实体、仅以 metric\"20MW 以上\"承载法案约束对象，不要把设施归入 hardware。"
+    },
+    {
+      "article_id": "2026-12-10-1",
+      "severity": "low",
+      "problem": "关系类型与抽取完整性：\"Gemini agent for business --uses--> Microsoft 365 / BigQuery\" 原文是\"连接 Jira、Microsoft 365、Salesforce、ServiceNow、Slack 等外部系统，直接查询 BigQuery、Databricks、Snowflake\"——语义是集成/连接而非泛化的 use；且同一枚举句里只抽了 Microsoft 365 和 BigQuery 两个，Jira/Salesforce/ServiceNow/Slack/Databricks/Snowflake 六个被点名主体全部漏掉，同类并列实体抽取不一致。",
+      "fix": "将该两条关系类型改为 integrates（证据为\"连接…外部系统/直接查询…\"句）；要么把枚举句中的主体一致地补全（至少 Jira、Salesforce、Slack、Databricks、Snowflake），要么统一都不建边，避免同句选择性子集。"
+    },
+    {
+      "article_id": "2026-12-10-13",
+      "severity": "low",
+      "problem": "事件 participants 过度关联：事件 2（Hermes Agent 加入开源智能体框架竞争）的 participants 把 OpenAI 列为 role partner——原文只提到 AgentKit 是 OpenAI 的产品，OpenAI 公司本体并未参与该竞争事件，属于\"被提及=参与事件\"。",
+      "fix": "从该事件 participants 中移除 OpenAI（或改为 context/related 类非参与角色），只保留 Hermes Agent、AgentKit、Google ADK 三个真正的主体。"
+    },
+    {
+      "article_id": "2026-12-10-0",
+      "severity": "low",
+      "problem": "信息贫乏：原文点到名的 Z-Angle 3D 存储替代路线（\"SAIMEMORY/Intel/PSMC 的 Z-Angle 9 层堆叠（8 片 3 µm 减薄 DRAM + 逻辑底座，键合后再打穿 TSV，9 GB/片）是 HBM 之外的另一条 3D 存储路线\"）未被抽取，9 GB/片 等关键数字未进 metrics；ASML/Lam 的 High-NA 干法 MOR/Ru 直刻工作也未抽。",
+      "fix": "补抽 Z-Angle（hardware）实体或至少在 3D DRAM 事件 summary 中提及该替代路线，并把 \"9 GB/片\" 加入 metrics；High-NA 事件可选择性补 ASML/Lam 实体或在其 summary 中带过。"
+    },
+    {
+      "article_id": "2026-12-10-5",
+      "severity": "low",
+      "problem": "metrics 遗漏支撑\"重尾\"结论的关键数字：原文给出\"电力中位 0.33 瓦时、平均 2.9 瓦时、90 分位 2.7 瓦时\"——平均值超过 90 分位正是本文\"少数重尾长任务拉高均值\"的核心论据，但 metrics 只收了中位和均值、漏了 90 分位 2.7 瓦时；美国站点发电侧用水 0.91 毫升（均值 11 毫升）也未入 metrics。",
+      "fix": "在 metrics 补 \"ChatGPT/Codex 单次查询 90 分位耗电 2.7 瓦时\" 与 \"美国站点发电侧用水（中位）0.91 毫升\"（可加均值 11 毫升），让\"重尾\"判断有数据支撑。"
+    }
+  ],
+  "lessons": [
+    "evidence 必须引用完整成句的原文片段，禁止半句截断（如括号未闭合、断言中途断开）；截断引用无法验证且常丢失关键限定，抽取时补全整句或换用完整引文。",
+    "同一份报告/研究在多篇文章出现时，必须在每篇文章里抽同一个规范的 paper 实体并带统一别名（如\"VLSI 2026 报告/大会综述\"、\"OpenAI 能耗报告\"），即使某篇只是引用它；只在一篇抽实体会让引用链在图上断裂。",
+    "实体类型按本体含义分配：数据中心、园区等设施类主体标 facility/infrastructure，不要因\"与科技相关\"就归入 hardware；同一事件内的数值（估值、金额）必须自洽，发现原文数字冲突时以标题/摘要/多数一致值为准统一。"
+  ]
+}
