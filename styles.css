@@ -1522,3 +1522,832 @@ code {
     min-height: 300px;
   }
 }
+
+/* ---------- 线索：技术主题时间树 ---------- */
+
+.topic-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.topic-card:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+
+.topic-card.is-active {
+  border-color: var(--primary);
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%);
+}
+
+.topic-card-title {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.topic-card-sub,
+.topic-card-span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.topic-card-meta {
+  font-size: 0.86rem;
+  color: #334155;
+}
+
+.topic-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.topic-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  background: var(--primary-soft);
+  color: #1d4ed8;
+}
+
+.topic-badge-wait {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.topic-badge-hermes {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.topic-head {
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.topic-head-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.topic-head h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.topic-head-en {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.topic-desc {
+  margin: 6px 0 0;
+  color: #475569;
+  max-width: 760px;
+}
+
+.topic-head-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+}
+
+.topic-summary {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+}
+
+.topic-summary p {
+  margin: 6px 0;
+  line-height: 1.8;
+}
+
+.topic-summary-wait {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #78350f;
+}
+
+.topic-summary-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+}
+
+.topic-summary-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.topic-summary-evidence {
+  margin-top: 8px;
+  font-size: 0.88rem;
+}
+
+.topic-summary-evidence ol {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+.topic-summary-evidence a,
+.branch-items a,
+.km-evidence a,
+.km-units a {
+  color: #1e40af;
+  text-decoration: none;
+}
+
+.topic-summary-evidence a:hover,
+.branch-items a:hover,
+.km-evidence a:hover,
+.km-units a:hover {
+  text-decoration: underline;
+}
+
+.topic-reason {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f5f3ff;
+  font-size: 0.9rem;
+}
+
+.topic-reason-gate {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: #6d28d9;
+}
+
+.topic-milestones {
+  margin-top: 12px;
+}
+
+.topic-milestones ul {
+  margin: 6px 0 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.milestone-mark {
+  display: inline-block;
+  min-width: 1.4em;
+  color: #b45309;
+  font-weight: 700;
+}
+
+.link-button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.85em;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
+
+.tree-panel {
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.tree-panel:fullscreen {
+  overflow: auto;
+  border-radius: 0;
+}
+
+.tree-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  font-size: 0.82rem;
+  color: #475569;
+  margin: 4px 0 8px;
+}
+
+.tree-legend-hint {
+  color: var(--muted);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 5px;
+  vertical-align: -1px;
+  border-radius: 50%;
+}
+
+.legend-news {
+  background: #3b82f6;
+}
+
+.legend-paper {
+  background: #8b5cf6;
+  border-radius: 3px;
+}
+
+.legend-milestone {
+  background: #fff;
+  border: 2px solid #f59e0b;
+}
+
+.tree-canvas {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fbfdff 0%, #f8fafc 100%);
+}
+
+.tree-svg {
+  display: block;
+  cursor: grab;
+}
+
+.tree-svg:active {
+  cursor: grabbing;
+}
+
+.tree-link {
+  fill: none;
+  stroke: #cbd5e1;
+  stroke-width: 1.6;
+}
+
+.tree-root-node {
+  fill: var(--primary);
+}
+
+.tree-branch-node {
+  fill: #fff;
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.tree-branch-label {
+  font-size: 12px;
+  fill: #334155;
+  font-weight: 600;
+}
+
+.tree-stem {
+  stroke: #94a3b8;
+  stroke-width: 1.4;
+}
+
+.tree-connector {
+  stroke: #cbd5e1;
+  stroke-width: 1;
+}
+
+.tree-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.tree-node-shape {
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.tree-node-news .tree-node-shape {
+  fill: #3b82f6;
+}
+
+.tree-node-paper .tree-node-shape {
+  fill: #8b5cf6;
+}
+
+.tree-node-halo {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-width: 2;
+}
+
+.tree-node:hover .tree-node-shape,
+.tree-node:focus .tree-node-shape {
+  stroke: #0f172a;
+}
+
+.tree-node.is-selected .tree-node-shape {
+  stroke: #0f172a;
+  stroke-width: 2.5;
+}
+
+.tree-node-label {
+  font-size: 13px;
+  font-weight: 700;
+  fill: #b45309;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+.tree-axis text {
+  font-size: 11px;
+  fill: #64748b;
+}
+
+.tree-axis path,
+.tree-axis line {
+  stroke: #cbd5e1;
+}
+
+.tree-tooltip {
+  position: absolute;
+  max-width: 250px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  z-index: 5;
+}
+
+.tree-tooltip.is-visible {
+  opacity: 1;
+}
+
+.tree-detail {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px dashed var(--border);
+  background: #fff;
+}
+
+.tree-detail h3 {
+  margin: 8px 0 6px;
+  font-size: 1.05rem;
+}
+
+.tree-detail h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.tree-detail h3 a:hover {
+  color: var(--primary);
+}
+
+.tree-detail p {
+  margin: 6px 0;
+}
+
+.tree-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.tree-detail-note {
+  color: #92400e;
+  font-size: 0.9rem;
+}
+
+.tree-detail-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.tree-detail-links a {
+  text-decoration: none;
+}
+
+.kind-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kind-news {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.kind-paper {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.branch-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+.branch-block {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.branch-block h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.branch-count {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.branch-note {
+  margin: 4px 0 8px;
+  font-size: 0.86rem;
+  color: #475569;
+}
+
+.branch-items {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.branch-items li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.branch-date {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-right: 4px;
+}
+
+/* ---------- 洞察：知识簇地图 ---------- */
+
+.km-panel {
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.km-panel:fullscreen {
+  overflow: auto;
+  border-radius: 0;
+}
+
+.km-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.km-map {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: radial-gradient(circle at 30% 20%, #f8fbff 0%, #f1f5f9 100%);
+  overflow: hidden;
+}
+
+.km-svg {
+  display: block;
+}
+
+.km-link {
+  stroke: #94a3b8;
+  stroke-opacity: 0.55;
+}
+
+.km-link-label {
+  font-size: 10px;
+  fill: #64748b;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #f8fafc;
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+.km-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.km-node circle {
+  fill-opacity: 0.86;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.km-node.is-fallback circle {
+  stroke-dasharray: 4 3;
+  stroke: #64748b;
+}
+
+.km-node:hover circle,
+.km-node:focus circle {
+  fill-opacity: 1;
+}
+
+.km-node.is-active circle {
+  stroke: #0f172a;
+  stroke-width: 3;
+  fill-opacity: 1;
+}
+
+.km-node-count {
+  fill: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.km-node-label {
+  font-size: 12px;
+  font-weight: 600;
+  fill: #0f172a;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #f8fafc;
+  stroke-width: 4px;
+  pointer-events: none;
+}
+
+.km-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.km-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  padding: 6px 10px;
+}
+
+.km-chip-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.km-detail {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  max-height: 640px;
+  overflow: auto;
+}
+
+.km-detail h3 {
+  margin: 8px 0 4px;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.km-detail-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.km-cat {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.76rem;
+}
+
+.km-detail-stats {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.km-conclusion {
+  margin: 10px 0;
+  line-height: 1.8;
+}
+
+.km-watch {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f0f9ff;
+  font-size: 0.9rem;
+}
+
+.km-section {
+  margin-top: 12px;
+}
+
+.km-section h4 {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.km-evidence {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+
+.km-evidence-meta {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.km-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.km-links-row .chip {
+  font-size: 0.82rem;
+  padding: 5px 10px;
+  text-decoration: none;
+}
+
+.km-theme-refs {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+}
+
+.km-units summary,
+.km-unassigned summary,
+.theme-evidence summary {
+  cursor: pointer;
+  color: #334155;
+  font-size: 0.88rem;
+}
+
+.km-units ul {
+  margin: 6px 0 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 0.86rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.km-graph-block {
+  margin-top: 16px;
+}
+
+.km-graph-block h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.km-graph {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fbfdff;
+  overflow: hidden;
+}
+
+.km-graph-svg {
+  display: block;
+  cursor: grab;
+}
+
+.km-edge {
+  stroke: #94a3b8;
+  stroke-width: 1.3;
+}
+
+.km-arrow {
+  fill: #94a3b8;
+}
+
+.km-edge-label {
+  font-size: 10px;
+  fill: #475569;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #fbfdff;
+  stroke-width: 3px;
+}
+
+.km-entity circle {
+  stroke: #fff;
+  stroke-width: 1.5;
+  cursor: move;
+}
+
+.km-entity-label {
+  font-size: 11px;
+  fill: #0f172a;
+  paint-order: stroke;
+  stroke: #fbfdff;
+  stroke-width: 3px;
+  pointer-events: none;
+}
+
+.km-unassigned {
+  margin-top: 12px;
+}
+
+.report-observations {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.theme-clusters {
+  margin-top: 10px;
+}
+
+.theme-evidence {
+  margin-top: 12px;
+}
+
+@media (max-width: 980px) {
+  .km-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .km-detail {
+    max-height: none;
+  }
+}

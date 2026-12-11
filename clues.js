@@ -1,1094 +1,525 @@
 (function () {
-  const PRESETS = [
-    { id: '3d', label: '最近 3 天', days: 3 },
-    { id: '7d', label: '最近 7 天', days: 7 },
-    { id: '14d', label: '最近 14 天', days: 14 },
-    { id: '30d', label: '最近 30 天', days: 30 },
-    { id: 'all', label: '全部', days: 0 }
+  const RANGE_PRESETS = [
+    { id: 'all', label: '全部', months: 0 },
+    { id: '6m', label: '近 6 个月', months: 6 },
+    { id: '3m', label: '近 3 个月', months: 3 }
   ];
-
-  const state = {
-    allItems: [],
-    signalRecordMap: new Map(),
-    days: [],
-    preset: '14d',
-    startDate: '',
-    endDate: '',
-    category: '全部分类',
-    graphMode: 'dynamic',
-    graphView: 'clue',
-    activeClueIds: {
-      dynamic: '',
-      static: ''
-    },
-    graphDatasets: {
-      dynamic: null,
-      static: null
-    },
-    graphRenderer: null,
-    staticRenderer: null,
-    graph3dRenderer: null,
-    staticDatasetRef: null,
-    graphStage: null,
-    dynamicHost: null,
-    staticHost: null,
-    graph3dHost: null,
-    graphToolbar: null,
-    edgeLabelsVisible: false,
-    nodeLabelsVisible: true,
-    resizeTimer: 0,
-    loadSeq: 0
+  const KIND_LABEL = { news: '新闻', paper: '论文' };
+  const MILESTONE_MARKS = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫';
+  const LAYOUT = {
+    rootX: 26,
+    branchX: 132,
+    itemsX: 176,
+    rightPad: 28,
+    laneTop: 26,
+    rowGap: 22,
+    laneGap: 16,
+    minGap: 16,
+    maxRows: 4,
+    axisHeight: 34
   };
 
-  const $summary = document.getElementById('clue-summary');
+  const state = {
+    manifest: window.CLUE_MANIFEST || { topics: [] },
+    activeId: '',
+    payload: null,
+    range: 'all',
+    selectedId: '',
+    loadSeq: 0,
+    resizeTimer: 0,
+    zoom: null
+  };
+
+  const $picker = document.getElementById('topic-picker');
+  const $head = document.getElementById('topic-head');
+  const $range = document.getElementById('tree-range');
+  const $canvas = document.getElementById('tree-canvas');
+  const $detail = document.getElementById('tree-detail');
+  const $branches = document.getElementById('branch-list');
+  const $branchMeta = document.getElementById('branch-meta');
+  const $treePanel = document.getElementById('tree-panel');
   const $empty = document.getElementById('clue-empty');
-  const $graphMeta = document.getElementById('clue-graph-meta');
-  const $graph = document.getElementById('clue-graph');
-  const $list = document.getElementById('clue-list');
-  const $evidence = document.getElementById('clue-evidence');
-  const $notes = document.getElementById('clue-notes');
-  const $startDate = document.getElementById('clue-start-date');
-  const $endDate = document.getElementById('clue-end-date');
-  const $presets = document.getElementById('clue-presets');
-  const $categories = document.getElementById('clue-categories');
-  const $showAllButton = document.getElementById('clue-show-all');
-  const $fullscreenToggle = document.getElementById('clue-fullscreen-toggle');
 
   function escapeHtml(value) {
     return AnalysisUtils.escapeHtml(value);
   }
 
-  function getCurrentPage() {
-    const search = window.location.search || '';
-    return 'clues.html' + search;
+  function currentPage() {
+    return 'clues.html?topic=' + encodeURIComponent(state.activeId);
   }
 
-  function getPresetRange(presetId) {
-    const preset = PRESETS.find(function (entry) {
-      return entry.id === presetId;
-    }) || PRESETS[2];
-
-    if (!state.days.length) {
-      return { startDate: '', endDate: '' };
-    }
-
-    if (!preset.days) {
-      return {
-        startDate: state.days[state.days.length - 1],
-        endDate: state.days[0]
-      };
-    }
-
-    const endDate = state.days[0];
-    const startIndex = Math.min(state.days.length - 1, preset.days - 1);
-    return {
-      startDate: state.days[startIndex],
-      endDate: endDate
-    };
+  function detailLink(articleId) {
+    return AnalysisUtils.buildDetailLink({ id: articleId }, currentPage());
   }
 
-  function renderPresetButtons() {
-    $presets.innerHTML = PRESETS.map(function (preset) {
-      return '<button class="chip ' + (preset.id === state.preset ? 'active' : '') + '" data-preset="' + preset.id + '" type="button">' + preset.label + '</button>';
-    }).join('');
+  function externalUrl(url) {
+    return /^https?:\/\//i.test(url || '') ? url : '';
   }
 
-  function renderCategoryChips() {
-    const categories = ['全部分类'].concat(AnalysisUtils.FIXED_CATEGORIES);
-    $categories.innerHTML = categories.map(function (category) {
-      return '<button class="chip ' + (category === state.category ? 'active' : '') + '" data-category="' + category + '" type="button">' + category + '</button>';
-    }).join('');
+  function parseDay(value) {
+    const parts = String(value || '').split('-').map(Number);
+    return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
   }
 
-  function populateDateOptions() {
-    const options = state.days.map(function (day) {
-      return '<option value="' + day + '">' + day + '</option>';
-    }).join('');
-    $startDate.innerHTML = options;
-    $endDate.innerHTML = options;
+  function shiftDays(date, days) {
+    const next = new Date(date.getTime());
+    next.setDate(next.getDate() + days);
+    return next;
   }
 
-  function syncControls() {
-    $startDate.value = state.startDate;
-    $endDate.value = state.endDate;
+  function topicsInManifest() {
+    return Array.isArray(state.manifest.topics) ? state.manifest.topics : [];
   }
 
-  function setPreset(presetId) {
-    state.preset = presetId;
-    const range = getPresetRange(presetId);
-    state.startDate = range.startDate;
-    state.endDate = range.endDate;
-    syncControls();
-    renderPresetButtons();
+  function requestedTopic() {
+    return new URLSearchParams(window.location.search).get('topic') || '';
   }
 
-  function normalizeDateRange() {
-    if (state.startDate && state.endDate && state.startDate > state.endDate) {
-      const nextStart = state.endDate;
-      state.endDate = state.startDate;
-      state.startDate = nextStart;
-    }
+  function syncUrl() {
+    const url = new URL(window.location.href);
+    url.searchParams.set('topic', state.activeId);
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
   }
 
-  function mergeItems(existing, incoming) {
-    const merged = new Map();
-    (existing || []).forEach(function (item) {
-      if (item && item.id) {
-        merged.set(item.id, item);
+  function loadTopic(topicId) {
+    const version = encodeURIComponent(state.manifest.version || String(Date.now()));
+    return fetch('clues/' + encodeURIComponent(topicId) + '.json?v=' + version, { cache: 'no-store' }).then(function (response) {
+      if (!response.ok) {
+        throw new Error('HTTP ' + response.status);
       }
+      return response.json();
     });
-    (incoming || []).forEach(function (item) {
-      if (item && item.id) {
-        merged.set(item.id, item);
+  }
+
+  function renderPicker() {
+    const topics = topicsInManifest();
+    $picker.innerHTML = topics.map(function (topic) {
+      const badges = [];
+      if (topic.status !== 'ok') {
+        badges.push('<span class="topic-badge topic-badge-wait">内容积累中</span>');
       }
-    });
-    return Array.from(merged.values());
-  }
-
-  function getFilteredItems() {
-    return AnalysisUtils.filterItems(state.allItems, {
-      startDate: state.startDate,
-      endDate: state.endDate,
-      category: state.category
-    });
-  }
-
-  function getSignalRecordsForItems(items) {
-    return (items || []).map(function (item) {
-      return state.signalRecordMap.get(item.id) || KGUtils.buildRuleSignalRecord(item);
-    });
-  }
-
-  function getDatasetKey() {
-    return state.graphMode === 'static' ? 'static' : 'dynamic';
-  }
-
-  function getCurrentDataset() {
-    return state.graphDatasets[getDatasetKey()] || { nodes: [], edges: [], clues: [] };
-  }
-
-  function getActiveClueId() {
-    return state.activeClueIds[getDatasetKey()] || '';
-  }
-
-  function setActiveClueId(value) {
-    state.activeClueIds[getDatasetKey()] = value || '';
-  }
-
-  function getActiveClue(dataset) {
-    if (!dataset || !Array.isArray(dataset.clues) || !dataset.clues.length) {
-      return null;
-    }
-    const activeClueId = getActiveClueId();
-    return dataset.clues.find(function (clue) {
-      return clue.id === activeClueId;
-    }) || dataset.clues[0];
-  }
-
-  function buildGraphSubset(dataset, activeClue) {
-    const source = dataset || { nodes: [], edges: [], clues: [] };
-    if (!activeClue) {
-      return source;
-    }
-
-    const focusNodeIds = new Set(activeClue.focusNodeIds || []);
-    const focusEdgeIds = new Set(activeClue.focusEdgeIds || []);
-    const nodes = (source.nodes || []).filter(function (entry) {
-      const data = entry.data || entry;
-      return focusNodeIds.has(data.id);
-    });
-    const visibleNodeIds = new Set(nodes.map(function (entry) {
-      const data = entry.data || entry;
-      return data.id;
-    }));
-    const edges = (source.edges || []).filter(function (entry) {
-      const data = entry.data || entry;
-      if (focusEdgeIds.size) {
-        return focusEdgeIds.has(data.id);
+      if (topic.added_by === 'hermes') {
+        badges.push('<span class="topic-badge topic-badge-hermes">Hermes ' + escapeHtml(topic.added_at.slice(0, 7)) + ' 添加</span>');
       }
-      return visibleNodeIds.has(data.source) && visibleNodeIds.has(data.target);
-    });
-
-    return {
-      nodes: nodes,
-      edges: edges,
-      clues: [activeClue]
-    };
-  }
-
-  function countStaticStrongEdges(dataset) {
-    return (dataset && dataset.edges ? dataset.edges : []).filter(function (entry) {
-      const data = entry.data || entry;
-      return data.type === 'entity-entity';
-    }).length;
-  }
-
-  function ensureGraphShell() {
-    if (
-      state.graphStage &&
-      state.dynamicHost &&
-      state.staticHost &&
-      state.graph3dHost &&
-      state.graphToolbar &&
-      $graph.contains(state.graphStage) &&
-      $graph.contains(state.graphToolbar)
-    ) {
-      return;
-    }
-
-    $graph.innerHTML = '';
-
-    const stage = document.createElement('div');
-    stage.className = 'clue-graph-stage';
-    const dynamicHost = document.createElement('div');
-    dynamicHost.className = 'clue-graph-host clue-graph-host-dynamic';
-    const staticHost = document.createElement('div');
-    staticHost.className = 'clue-graph-host clue-graph-host-static hidden';
-    const graph3dHost = document.createElement('div');
-    graph3dHost.className = 'clue-graph-host clue-graph-host-3d hidden';
-    stage.appendChild(dynamicHost);
-    stage.appendChild(staticHost);
-    stage.appendChild(graph3dHost);
-
-    const toolbar = document.createElement('div');
-    toolbar.className = 'dynamic-graph-controls clue-graph-toolbar';
-    toolbar.innerHTML = typeof StaticGraphRenderer === 'object' && typeof StaticGraphRenderer.buildToolbarHtml === 'function'
-      ? StaticGraphRenderer.buildToolbarHtml({ includeStaticMode: true })
-      : [
-        '<button type="button" class="ghost-button ghost-button-compact" data-graph-action="fit">重置视图</button>',
-        '<button type="button" class="ghost-button ghost-button-compact" data-graph-action="labels">显示边标签</button>',
-        '<button type="button" class="ghost-button ghost-button-compact hidden" data-graph-action="nodelabels">隐藏节点标签</button>',
-        '<button type="button" class="ghost-button ghost-button-compact" data-graph-action="mode" aria-pressed="false">切到静态KG</button>',
-        '<button type="button" class="ghost-button ghost-button-compact" data-graph-action="view3d" aria-pressed="false">切到3D</button>'
-      ].join('');
-    toolbar.addEventListener('click', handleGraphToolbarClick);
-
-    $graph.appendChild(stage);
-    $graph.appendChild(toolbar);
-
-    state.graphStage = stage;
-    state.dynamicHost = dynamicHost;
-    state.staticHost = staticHost;
-    state.graph3dHost = graph3dHost;
-    state.graphToolbar = toolbar;
-  }
-
-  function setVisibleGraphHost(mode) {
-    ensureGraphShell();
-    if (!state.dynamicHost || !state.staticHost || !state.graph3dHost) {
-      return;
-    }
-    state.dynamicHost.classList.toggle('hidden', mode !== 'dynamic');
-    state.staticHost.classList.toggle('hidden', mode !== 'static');
-    state.graph3dHost.classList.toggle('hidden', mode !== 'force3d');
-  }
-
-  function updateGraphToolbar() {
-    ensureGraphShell();
-    const fitButton = state.graphToolbar.querySelector('[data-graph-action="fit"]');
-    const labelsButton = state.graphToolbar.querySelector('[data-graph-action="labels"]');
-    const nodeLabelsButton = state.graphToolbar.querySelector('[data-graph-action="nodelabels"]');
-    const modeButton = state.graphToolbar.querySelector('[data-graph-action="mode"]');
-    const view3dButton = state.graphToolbar.querySelector('[data-graph-action="view3d"]');
-    state.graphToolbar.classList.toggle('is-3d', state.graphMode === 'force3d');
-
-    if (fitButton) {
-      fitButton.textContent = state.graphMode === 'static' ? '重置静态图' : '重置视图';
-    }
-
-    if (labelsButton) {
-      if (state.graphMode === 'static') {
-        labelsButton.disabled = true;
-        labelsButton.textContent = '静态图无边标签';
-      } else {
-        labelsButton.disabled = false;
-        labelsButton.textContent = state.edgeLabelsVisible ? '隐藏边标签' : '显示边标签';
-      }
-    }
-
-    if (modeButton) {
-      const staticMode = state.graphMode === 'static';
-      modeButton.textContent = staticMode ? '切到动态KG' : '切到静态KG';
-      modeButton.classList.toggle('is-active', staticMode);
-      modeButton.setAttribute('aria-pressed', staticMode ? 'true' : 'false');
-    }
-
-    if (nodeLabelsButton) {
-      const mode3d = state.graphMode === 'force3d';
-      nodeLabelsButton.classList.toggle('hidden', !mode3d);
-      nodeLabelsButton.textContent = state.nodeLabelsVisible ? '隐藏节点标签' : '显示节点标签';
-    }
-
-    if (view3dButton) {
-      const mode3d = state.graphMode === 'force3d';
-      const available = typeof StaticGraph3DRenderer === 'object' && StaticGraph3DRenderer.isAvailable();
-      view3dButton.disabled = !available;
-      view3dButton.textContent = !available ? '3D不可用' : (mode3d ? '切回平面' : '切到3D');
-      view3dButton.classList.toggle('is-active', mode3d);
-      view3dButton.setAttribute('aria-pressed', mode3d ? 'true' : 'false');
-    }
-  }
-
-  function destroyDynamicRenderer() {
-    if (!state.graphRenderer) {
-      return;
-    }
-    state.graphRenderer.destroy();
-    state.graphRenderer = null;
-    if (state.dynamicHost) {
-      state.dynamicHost.innerHTML = '';
-    }
-  }
-
-  function destroyStaticRenderer() {
-    if (!state.staticRenderer) {
-      return;
-    }
-    state.staticRenderer.destroy();
-    state.staticRenderer = null;
-    state.staticDatasetRef = null;
-    if (state.staticHost) {
-      state.staticHost.innerHTML = '';
-    }
-  }
-
-  function destroyGraph3dRenderer() {
-    if (!state.graph3dRenderer) {
-      return;
-    }
-    state.graph3dRenderer.destroy();
-    state.graph3dRenderer = null;
-    if (state.graph3dHost) {
-      state.graph3dHost.innerHTML = '';
-    }
-  }
-
-  function ensureDynamicRenderer() {
-    ensureGraphShell();
-    if (state.graphRenderer || typeof StaticGraphRenderer !== 'object') {
-      return;
-    }
-    state.graphRenderer = StaticGraphRenderer.create(state.dynamicHost, {
-      compact: false,
-      enableDetail: true,
-      showEdgeLabels: state.edgeLabelsVisible,
-      showControls: false
-    });
-  }
-
-  function ensureStaticRenderer() {
-    ensureGraphShell();
-    if (state.staticRenderer || typeof cytoscape !== 'function') {
-      return;
-    }
-
-    state.staticHost.innerHTML = '';
-    state.staticRenderer = cytoscape({
-      container: state.staticHost,
-      layout: { name: 'grid' },
-      style: [
-        {
-          selector: 'node',
-          style: {
-            'font-family': 'inherit',
-            'font-size': 11,
-            'text-wrap': 'wrap',
-            'text-max-width': 120,
-            'label': 'data(label)',
-            'text-valign': 'center',
-            'text-halign': 'center',
-            'color': '#111827',
-            'border-width': 1,
-            'border-color': '#d1d5db'
-          }
-        },
-        {
-          selector: 'node[type = "article"]',
-          style: {
-            'shape': 'round-rectangle',
-            'width': 90,
-            'height': 42,
-            'background-color': '#eff6ff'
-          }
-        },
-        {
-          selector: 'node[type = "source"]',
-          style: {
-            'shape': 'diamond',
-            'width': 52,
-            'height': 52,
-            'background-color': '#dbeafe'
-          }
-        },
-        {
-          selector: 'node[type = "category"]',
-          style: {
-            'shape': 'round-rectangle',
-            'width': 64,
-            'height': 34,
-            'background-color': '#ecfeff'
-          }
-        },
-        {
-          selector: 'node[type = "entity"]',
-          style: {
-            'shape': 'ellipse',
-            'width': 58,
-            'height': 58,
-            'background-color': '#eef2ff'
-          }
-        },
-        {
-          selector: 'edge',
-          style: {
-            'curve-style': 'bezier',
-            'line-color': '#cbd5e1',
-            'target-arrow-color': '#cbd5e1',
-            'target-arrow-shape': 'triangle',
-            'width': 1.5,
-            'opacity': 0.85
-          }
-        },
-        {
-          selector: 'edge[type = "entity-entity"]',
-          style: {
-            'line-color': '#8b5cf6',
-            'target-arrow-shape': 'none',
-            'width': 'mapData(weight, 2, 6, 2, 7)'
-          }
-        },
-        {
-          selector: '.is-dim',
-          style: {
-            'opacity': 0.12
-          }
-        },
-        {
-          selector: '.is-focus',
-          style: {
-            'opacity': 1,
-            'border-width': 2,
-            'border-color': '#2563eb',
-            'line-color': '#2563eb',
-            'target-arrow-color': '#2563eb',
-            'z-index': 999
-          }
-        }
-      ]
-    });
-  }
-
-  function fitStaticGraph(activeClue) {
-    if (!state.staticRenderer) {
-      return;
-    }
-
-    const elements = state.staticRenderer.elements();
-    if (!elements.length) {
-      return;
-    }
-
-    if (!activeClue || state.graphView === 'all') {
-      state.staticRenderer.fit(elements, 56);
-      return;
-    }
-
-    const nodeIds = new Set(activeClue.focusNodeIds || []);
-    const edgeIds = new Set(activeClue.focusEdgeIds || []);
-    const focusCollection = elements.filter(function (element) {
-      return element.isNode() ? nodeIds.has(element.id()) : edgeIds.has(element.id());
-    });
-
-    if (focusCollection.length) {
-      state.staticRenderer.fit(focusCollection, 56);
-      return;
-    }
-
-    state.staticRenderer.fit(elements, 56);
-  }
-
-  function applyStaticFocus(activeClue) {
-    if (!state.staticRenderer) {
-      return;
-    }
-
-    const elements = state.staticRenderer.elements();
-    elements.removeClass('is-dim is-focus');
-
-    if (!elements.length) {
-      return;
-    }
-
-    if (!activeClue || state.graphView === 'all') {
-      fitStaticGraph(null);
-      return;
-    }
-
-    const nodeIds = new Set(activeClue.focusNodeIds || []);
-    const edgeIds = new Set(activeClue.focusEdgeIds || []);
-
-    elements.addClass('is-dim');
-
-    state.staticRenderer.nodes().forEach(function (node) {
-      if (nodeIds.has(node.id())) {
-        node.removeClass('is-dim');
-        node.addClass('is-focus');
-      }
-    });
-
-    state.staticRenderer.edges().forEach(function (edge) {
-      if (edgeIds.has(edge.id())) {
-        edge.removeClass('is-dim');
-        edge.addClass('is-focus');
-      }
-    });
-
-    fitStaticGraph(activeClue);
-  }
-
-  function renderDynamicGraph(dataset, activeClue) {
-    destroyStaticRenderer();
-    destroyGraph3dRenderer();
-    setVisibleGraphHost('dynamic');
-    ensureDynamicRenderer();
-    updateGraphToolbar();
-
-    if (!state.graphRenderer) {
-      return;
-    }
-
-    const fullDataset = dataset || { nodes: [], edges: [], clues: [] };
-    const renderedDataset = state.graphView === 'all' || !activeClue
-      ? fullDataset
-      : buildGraphSubset(fullDataset, activeClue);
-
-    state.graphRenderer.options.showEdgeLabels = state.edgeLabelsVisible;
-    state.graphRenderer.render(renderedDataset);
-    state.graphRenderer.syncEdgeLabelVisibility();
-    state.graphRenderer.setFocus(null);
-    $graphMeta.textContent = renderedDataset.nodes.length + ' 个节点 · ' + renderedDataset.edges.length + ' 条边';
-  }
-
-  function renderStaticGraph(dataset, activeClue) {
-    destroyDynamicRenderer();
-    destroyGraph3dRenderer();
-    setVisibleGraphHost('static');
-    ensureStaticRenderer();
-    updateGraphToolbar();
-
-    if (!state.staticRenderer) {
-      if (state.staticHost) {
-        state.staticHost.innerHTML = '<div class="dynamic-graph-empty">缺少静态图谱依赖。</div>';
-      }
-      $graphMeta.textContent = '静态图不可用';
-      return;
-    }
-
-    const source = dataset || { nodes: [], edges: [], clues: [] };
-    if (state.staticDatasetRef !== source) {
-      state.staticRenderer.elements().remove();
-      state.staticRenderer.add((source.nodes || []).concat(source.edges || []));
-      state.staticDatasetRef = source;
-      state.staticRenderer.layout({
-        name: 'cose',
-        animate: false,
-        fit: true,
-        padding: 28,
-        nodeRepulsion: 4500,
-        idealEdgeLength: function (edge) {
-          return edge.data('type') === 'entity-entity' ? 160 : 100;
-        }
-      }).run();
-    }
-
-    state.staticRenderer.resize();
-    applyStaticFocus(activeClue);
-    window.requestAnimationFrame(function () {
-      if (!state.staticRenderer || state.graphMode !== 'static') {
-        return;
-      }
-      state.staticRenderer.resize();
-      fitStaticGraph(activeClue);
-    });
-    $graphMeta.textContent = source.nodes.length + ' 个节点 · ' + countStaticStrongEdges(source) + ' 条强共现边';
-  }
-
-  function ensureGraph3dRenderer() {
-    ensureGraphShell();
-    if (state.graph3dRenderer || typeof StaticGraph3DRenderer !== 'object') {
-      return;
-    }
-    state.graph3dRenderer = StaticGraph3DRenderer.create(state.graph3dHost, {
-      compact: false,
-      showEdgeLabels: state.edgeLabelsVisible,
-      showNodeLabels: state.nodeLabelsVisible
-    });
-  }
-
-  function renderGraph3d(dataset, activeClue) {
-    destroyDynamicRenderer();
-    destroyStaticRenderer();
-    setVisibleGraphHost('force3d');
-    ensureGraph3dRenderer();
-    updateGraphToolbar();
-
-    if (!state.graph3dRenderer) {
-      if (state.graph3dHost) {
-        state.graph3dHost.innerHTML = '<div class="dynamic-graph-empty">缺少 3D 图谱依赖。</div>';
-      }
-      $graphMeta.textContent = '3D 图不可用';
-      return;
-    }
-
-    const fullDataset = dataset || { nodes: [], edges: [], clues: [] };
-    const renderedDataset = state.graphView === 'all' || !activeClue
-      ? fullDataset
-      : buildGraphSubset(fullDataset, activeClue);
-
-    state.graph3dRenderer.options.showEdgeLabels = state.edgeLabelsVisible;
-    state.graph3dRenderer.options.showNodeLabels = state.nodeLabelsVisible;
-    state.graph3dRenderer.render(renderedDataset);
-    if (typeof state.graph3dRenderer.setNodeLabelsVisible === 'function') {
-      state.graph3dRenderer.setNodeLabelsVisible(state.nodeLabelsVisible);
-    }
-    $graphMeta.textContent = renderedDataset.nodes.length + ' 个节点 · ' + renderedDataset.edges.length + ' 条边 · 3D';
-  }
-
-  function renderGraph(dataset, activeClue) {
-    ensureGraphShell();
-    if (state.graphMode === 'static') {
-      renderStaticGraph(dataset, activeClue);
-      return;
-    }
-    if (state.graphMode === 'force3d') {
-      renderGraph3d(dataset, activeClue);
-      return;
-    }
-    renderDynamicGraph(dataset, activeClue);
-  }
-
-  function renderGraphButton(activeClue) {
-    if (!activeClue) {
-      $showAllButton.classList.add('hidden');
-      $showAllButton.disabled = true;
-      $showAllButton.textContent = '浏览全部图';
-      return;
-    }
-
-    $showAllButton.classList.remove('hidden');
-    $showAllButton.disabled = false;
-    const isAllView = state.graphView === 'all';
-    $showAllButton.textContent = isAllView ? '返回线索子图' : '浏览全部图';
-    $showAllButton.classList.toggle('is-active', isAllView);
-  }
-
-  function renderEvidence(activeClue, itemMap) {
-    if (!activeClue) {
-      $evidence.innerHTML = '<div class="term-placeholder">当前范围内还没有形成足够稳定的线索证据，请尝试扩大时间范围。</div>';
-      return;
-    }
-
-    const items = (activeClue.evidenceIds || [])
-      .map(function (articleId) { return itemMap.get(articleId); })
-      .filter(Boolean)
-      .sort(function (a, b) { return b.date.localeCompare(a.date); });
-
-    $evidence.innerHTML = items.map(function (item, index) {
+      const span = topic.first_date ? topic.first_date.slice(0, 7) + ' → ' + topic.last_date.slice(0, 7) : '暂无内容';
       return [
-        '<article class="mini-card">',
-        '<h4><a href="', AnalysisUtils.buildDetailLink(item, getCurrentPage()), '">#', String(index + 1), ' · ', escapeHtml(item.title), '</a></h4>',
-        '<div class="meta">',
-        '<span>', escapeHtml(item.id), '</span>',
-        '<span>', escapeHtml(item.date), '</span>',
-        NewsParser.sourceMetaHtml(item),
-        AnalysisUtils.parseCategories(item.category).map(function (category) {
-          return '<span class="tag">' + escapeHtml(category) + '</span>';
-        }).join(''),
-        '</div>',
-        '<p>', escapeHtml(item.summary || ''), '</p>',
-        '</article>'
+        '<button type="button" class="topic-card', topic.id === state.activeId ? ' is-active' : '', '" data-topic="', escapeHtml(topic.id), '">',
+        '<span class="topic-card-title">', escapeHtml(topic.title), '</span>',
+        '<span class="topic-card-sub">', escapeHtml(topic.title_en || ''), '</span>',
+        '<span class="topic-card-meta">', String(topic.items), ' 条 · 新闻 ', String(topic.news), ' · 论文 ', String(topic.papers), '</span>',
+        '<span class="topic-card-span">', escapeHtml(span), '</span>',
+        badges.length ? '<span class="topic-card-badges">' + badges.join('') + '</span>' : '',
+        '</button>'
       ].join('');
     }).join('');
   }
 
-  function renderNotes(dataset, filteredItems, activeClue, rangeLabel) {
-    const modeLabel = state.graphMode === 'force3d'
-      ? '3D 知识图谱（3d-force-graph）'
-      : (state.graphMode === 'dynamic'
-        ? '动态图 KG（结构化实体 / 事件）'
-        : '静态 KG（上一版实体共现图）');
-    const graphScale = state.graphMode === 'static'
-      ? dataset.nodes.length + ' 个节点，' + countStaticStrongEdges(dataset) + ' 条强共现边'
-      : dataset.nodes.length + ' 个节点，' + dataset.edges.length + ' 条边';
+  function renderRange() {
+    $range.innerHTML = RANGE_PRESETS.map(function (preset) {
+      return '<button type="button" class="chip' + (preset.id === state.range ? ' active' : '') + '" data-range="' + preset.id + '">' + preset.label + '</button>';
+    }).join('');
+  }
 
-    const lines = [
-      '<p><strong>当前范围</strong>：' + escapeHtml(rangeLabel) + ' · ' + escapeHtml(state.category) + ' · ' + filteredItems.length + ' 条新闻</p>',
-      '<p><strong>图谱模式</strong>：' + modeLabel + '</p>',
-      '<p><strong>图谱规模</strong>：' + graphScale + '</p>',
-      '<p><strong>线索数量</strong>：' + dataset.clues.length + ' 条</p>'
-    ];
+  function itemMap(payload) {
+    const map = new Map();
+    (payload.items || []).forEach(function (item) {
+      map.set(item.article_id, item);
+    });
+    return map;
+  }
 
-    if (activeClue) {
-      lines.push('<p><strong>当前线索</strong>：' + escapeHtml(activeClue.title) + '。</p>');
-      if (state.graphMode === 'dynamic' || state.graphMode === 'force3d') {
-        lines.push('<p><strong>判断</strong>：' + escapeHtml(activeClue.summary) + '</p>');
-        lines.push(state.graphMode === 'force3d'
-          ? '<p>3D 图可拖转、滚轮缩放；子图里是这条判断背后的公司、产品与知识节点。</p>'
-          : '<p>子图里是这条判断背后的公司、产品与知识节点，不是标题原句。</p>');
-      } else if (state.graphView === 'all') {
-        lines.push('<p>当前展示的是上一版静态共现图的全图视图，方便和新的动态图直接对照。</p>');
-      } else {
-        lines.push('<p>当前展示的是上一版静态共现图中的高亮子图，保留原有的实体共现视角。</p>');
-      }
-    } else if (state.graphMode === 'dynamic') {
-      lines.push('<p><strong>说明</strong>：当前范围内还没有形成足够稳定的主题簇，因此仅展示动态图全图。</p>');
+  function milestoneList(payload) {
+    const items = itemMap(payload);
+    return ((payload.summary && payload.summary.milestones) || [])
+      .filter(function (entry) { return items.has(entry.article_id); })
+      .map(function (entry) { return { article_id: entry.article_id, note: entry.note, date: items.get(entry.article_id).date }; })
+      .sort(function (a, b) { return a.date.localeCompare(b.date) || a.article_id.localeCompare(b.article_id); })
+      .map(function (entry, index) { return Object.assign(entry, { mark: MILESTONE_MARKS.charAt(index) || String(index + 1) }); });
+  }
+
+  function milestoneMap(payload) {
+    const map = new Map();
+    milestoneList(payload).forEach(function (entry) {
+      map.set(entry.article_id, entry);
+    });
+    return map;
+  }
+
+  function branchTitle(payload, branchId) {
+    const branch = (payload.branches || []).find(function (entry) { return entry.id === branchId; });
+    return branch ? branch.title : branchId;
+  }
+
+  function renderHead(payload) {
+    const topic = payload.topic || {};
+    const stats = payload.stats || {};
+    const summary = payload.summary;
+    const minItems = state.manifest.min_items || 4;
+    const badges = [
+      '<span class="match-badge">' + String(stats.items || 0) + ' 条</span>',
+      '<span class="match-badge">新闻 ' + String(stats.news || 0) + ' · 论文 ' + String(stats.papers || 0) + '</span>',
+      stats.first_date ? '<span class="match-badge">' + escapeHtml(stats.first_date) + ' → ' + escapeHtml(stats.last_date) + '</span>' : '',
+      topic.added_by === 'hermes'
+        ? '<span class="topic-badge topic-badge-hermes">Hermes 于 ' + escapeHtml(topic.added_at) + ' 自动添加</span>'
+        : '<span class="topic-badge">用户预置 · ' + escapeHtml(topic.added_at || '') + '</span>'
+    ].join('');
+
+    let summaryHtml;
+    if (payload.status !== 'ok') {
+      summaryHtml = '<div class="topic-summary topic-summary-wait"><strong>内容积累中</strong>：目前只匹配到 ' + String(stats.items || 0) +
+        ' 条相关新闻或论文（满 ' + String(minItems) + ' 条后生成趋势总结）。已有内容仍会挂在下面的时间树上，新内容每天自动加入。</div>';
+    } else if (!summary) {
+      summaryHtml = '<div class="topic-summary topic-summary-wait">趋势总结将在下一次周一任务中由 LLM 生成；时间树和分支已按每天的新内容更新。</div>';
     } else {
-      lines.push('<p><strong>说明</strong>：当前范围内尚未形成足够强的共现社区，因此仅展示静态图全图。</p>');
-    }
-
-    $notes.innerHTML = lines.join('');
-  }
-
-  function renderClues(dataset, filteredItems) {
-    const source = dataset || { nodes: [], edges: [], clues: [] };
-    const itemMap = new Map(filteredItems.map(function (item) {
-      return [item.id, item];
-    }));
-    const rangeLabel = AnalysisUtils.formatDateRangeLabel(state.startDate, state.endDate);
-
-    if (!source.clues.length) {
-      setActiveClueId('');
-      state.graphView = 'all';
-      $list.innerHTML = state.graphMode === 'dynamic'
-        ? '<div class="term-placeholder">当前范围内还没有足够稳定的主题簇，图中仍可查看实体、事件与证据文章。</div>'
-        : '<div class="term-placeholder">当前范围内的强共现社区不足，暂时没有可归纳的线索卡片。</div>';
-      renderGraphButton(null);
-      renderEvidence(null, itemMap);
-      renderNotes(source, filteredItems, null, rangeLabel);
-      renderGraph(source, null);
-      return;
-    }
-
-    if (!source.clues.some(function (clue) { return clue.id === getActiveClueId(); })) {
-      setActiveClueId(source.clues[0].id);
-      state.graphView = 'clue';
-    }
-
-    const activeClue = getActiveClue(source);
-    renderGraphButton(activeClue);
-
-    $list.innerHTML = source.clues.map(function (clue) {
-      const eventTypeMarkup = clue.eventTypes && clue.eventTypes.length
-        ? '<div class="term-day-list">' + clue.eventTypes.map(function (eventType) {
-          const label = AnalysisUtils.eventTypeLabel ? AnalysisUtils.eventTypeLabel(eventType) : eventType;
-          return '<span class="mini-tag">' + escapeHtml(label) + '</span>';
-        }).join('') + '</div>'
+      const evidence = (summary.evidence || []).map(function (entry) {
+        return '<li><a href="' + detailLink(entry.article_id) + '">' + escapeHtml(entry.date) + ' · ' + escapeHtml(KIND_LABEL[entry.kind] || '') + ' · ' + escapeHtml(entry.title) + '</a></li>';
+      }).join('');
+      const staleNote = summary.new_items_since
+        ? '；之后又挂上 ' + String(summary.new_items_since) + ' 条新内容，下次周一刷新'
         : '';
-
-      return [
-        '<article class="clue-card ', clue.id === activeClue.id ? 'is-active' : '', '" data-clue-id="', clue.id, '">',
-        '<div class="clue-card-head">',
-        '<div>',
-        '<h3>', escapeHtml(clue.title), '</h3>',
-        eventTypeMarkup,
-        '</div>',
-        '<button class="ghost-button ghost-button-compact" data-clue-id="', clue.id, '" type="button">查看子图</button>',
-        '</div>',
-        '<p class="clue-judgment">', escapeHtml(clue.summary), '</p>',
-        '</article>'
+      summaryHtml = [
+        '<div class="topic-summary">',
+        '<div class="topic-summary-label">技术线索</div>',
+        '<p>', escapeHtml(summary.text), '</p>',
+        '<div class="topic-summary-meta">LLM 总结于 ', escapeHtml(summary.generated_at || '-'), '，覆盖至 ', escapeHtml(summary.covers_until || '-'), escapeHtml(staleNote), '</div>',
+        evidence ? '<details class="topic-summary-evidence"><summary>依据的 ' + String((summary.evidence || []).length) + ' 条新闻与论文</summary><ol>' + evidence + '</ol></details>' : '',
+        '</div>'
       ].join('');
+    }
+
+    let reasonHtml = '';
+    if (topic.added_by === 'hermes' && topic.reason) {
+      const gate = topic.evidence || {};
+      reasonHtml = '<div class="topic-reason"><strong>为什么加这个主题</strong>：' + escapeHtml(topic.reason) +
+        (gate.items ? '<span class="topic-reason-gate">门槛统计：近 90 天 ' + String(gate.items) + ' 条（论文 ' + String(gate.papers) + '），' + String(gate.weeks) + ' 个自然周，' + String(gate.sources) + ' 个来源</span>' : '') +
+        '</div>';
+    }
+
+    const milestones = milestoneList(payload).map(function (entry) {
+      return '<li><span class="milestone-mark">' + escapeHtml(entry.mark) + '</span><button type="button" class="link-button" data-select="' +
+        escapeHtml(entry.article_id) + '">' + escapeHtml(entry.date) + '</button> ' + escapeHtml(entry.note) + '</li>';
     }).join('');
 
-    renderEvidence(activeClue, itemMap);
-    renderNotes(source, filteredItems, activeClue, rangeLabel);
-    renderGraph(source, activeClue);
+    $head.innerHTML = [
+      '<div class="topic-head-top">',
+      '<div>',
+      '<h2>', escapeHtml(topic.title || ''), ' <span class="topic-head-en">', escapeHtml(topic.title_en || ''), '</span></h2>',
+      '<p class="topic-desc">', escapeHtml(topic.description || ''), '</p>',
+      '</div>',
+      '<div class="topic-head-badges">', badges, '</div>',
+      '</div>',
+      reasonHtml,
+      summaryHtml,
+      milestones ? '<div class="topic-milestones"><div class="topic-summary-label">脉络节点</div><ul>' + milestones + '</ul></div>' : ''
+    ].join('');
   }
 
-  function renderCurrentView() {
-    renderClues(getCurrentDataset(), getFilteredItems());
+  function rangeDomain(payload) {
+    const stats = payload.stats || {};
+    const latest = parseDay(state.manifest.latest_date || stats.last_date);
+    let start = parseDay(stats.first_date || state.manifest.latest_date);
+    let end = parseDay(stats.last_date || state.manifest.latest_date);
+    const preset = RANGE_PRESETS.find(function (entry) { return entry.id === state.range; }) || RANGE_PRESETS[0];
+    if (preset.months) {
+      start = new Date(latest.getFullYear(), latest.getMonth() - preset.months, latest.getDate());
+      end = latest;
+    }
+    if (end - start < 1000 * 60 * 60 * 24 * 30) {
+      start = shiftDays(start, -20);
+      end = shiftDays(end, 20);
+    }
+    return [shiftDays(start, -7), shiftDays(end, 7)];
   }
 
-  function fitCurrentGraph() {
-    const dataset = getCurrentDataset();
-    const activeClue = getActiveClue(dataset);
-
-    if (state.graphMode === 'dynamic') {
-      if (state.graphRenderer) {
-        state.graphRenderer.fitToAll();
-      }
-      return;
-    }
-
-    if (state.graphMode === 'force3d') {
-      if (state.graph3dRenderer) {
-        state.graph3dRenderer.fitToAll();
-      }
-      return;
-    }
-
-    fitStaticGraph(activeClue);
-  }
-
-  function handleGraphToolbarClick(event) {
-    const button = event.target.closest('button[data-graph-action]');
-    if (!button) {
-      return;
-    }
-
-    const action = button.getAttribute('data-graph-action');
-    if (action === 'fit') {
-      fitCurrentGraph();
-      return;
-    }
-
-    if (action === 'labels') {
-      if (state.graphMode === 'static') {
-        return;
-      }
-      state.edgeLabelsVisible = !state.edgeLabelsVisible;
-      if (state.graphMode === 'force3d' && state.graph3dRenderer) {
-        state.graph3dRenderer.setEdgeLabelsVisible(state.edgeLabelsVisible);
-      } else if (state.graphRenderer) {
-        state.graphRenderer.options.showEdgeLabels = state.edgeLabelsVisible;
-        state.graphRenderer.syncEdgeLabelVisibility();
-      }
-      updateGraphToolbar();
-      return;
-    }
-
-    if (action === 'nodelabels') {
-      if (state.graphMode !== 'force3d') {
-        return;
-      }
-      state.nodeLabelsVisible = !state.nodeLabelsVisible;
-      if (state.graph3dRenderer && typeof state.graph3dRenderer.setNodeLabelsVisible === 'function') {
-        state.graph3dRenderer.setNodeLabelsVisible(state.nodeLabelsVisible);
-      }
-      updateGraphToolbar();
-      return;
-    }
-
-    if (action === 'view3d') {
-      if (typeof StaticGraph3DRenderer !== 'object' || !StaticGraph3DRenderer.isAvailable()) {
-        return;
-      }
-      state.graphMode = state.graphMode === 'force3d' ? 'dynamic' : 'force3d';
-      renderCurrentView();
-      return;
-    }
-
-    if (action === 'mode') {
-      state.graphMode = state.graphMode === 'static' ? 'dynamic' : 'static';
-      renderCurrentView();
-    }
-  }
-
-  function render() {
-    const filteredItems = getFilteredItems();
-    const rangeLabel = AnalysisUtils.formatDateRangeLabel(state.startDate, state.endDate);
-
-    renderPresetButtons();
-    renderCategoryChips();
-    syncControls();
-    updateGraphToolbar();
-
-    $summary.textContent = rangeLabel + ' · ' + state.category + ' · ' + filteredItems.length + ' 条新闻';
-
-    if (!filteredItems.length) {
-      state.graphDatasets.dynamic = { nodes: [], edges: [], clues: [] };
-      state.graphDatasets.static = { nodes: [], edges: [], clues: [] };
-      $empty.classList.remove('hidden');
-      $empty.textContent = '当前范围内没有可用新闻，请调整日期或分类。';
-      $list.innerHTML = '';
-      $evidence.innerHTML = '<div class="term-placeholder">暂无证据新闻。</div>';
-      $notes.innerHTML = '<p>请先调整筛选条件以生成线索图谱。</p>';
-      renderGraph(getCurrentDataset(), null);
-      return;
-    }
-
-    $empty.classList.add('hidden');
-
-    const signalRecords = getSignalRecordsForItems(filteredItems);
-    function decorateClues(dataset) {
-      const itemMap = new Map(filteredItems.map(function (item) {
-        return [item.id, item];
-      }));
-      const enriched = AnalysisUtils.enrichGraphWithKnowledge(dataset, filteredItems, { maxTopics: 10 });
-      enriched.clues = (enriched.clues || []).map(function (clue) {
-        const evidenceItems = (clue.evidenceIds || []).map(function (articleId) {
-          return itemMap.get(articleId);
-        }).filter(Boolean);
-        return Object.assign({}, clue, {
-          title: AnalysisUtils.cleanClueTitle(clue.title),
-          summary: AnalysisUtils.buildClueJudgment(clue, evidenceItems),
-          coreEntities: (clue.coreEntities || []).slice(0, 3),
-          eventTypes: (clue.eventTypes || []).slice(0, 2),
-          trendSignals: []
-        });
-      }).filter(function (clue) {
-        return clue.title && clue.summary;
-      });
-      return enriched;
-    }
-
-    state.graphDatasets.dynamic = decorateClues(AnalysisUtils.sanitizeGraphDataset(
-      KGUtils.buildKnowledgeGraphFromRecords(signalRecords, {
-        rangeLabel: rangeLabel,
-        maxClues: 5
-      }),
-      { keepTypes: ['entity', 'topic'], maxNodes: 52 }
-    ));
-    state.graphDatasets.static = decorateClues(AnalysisUtils.sanitizeGraphDataset(
-      AnalysisUtils.buildClueGraph(filteredItems, {
-        rangeLabel: rangeLabel,
-        maxEntities: 40,
-        minEntityEdgeWeight: 2,
-        maxClues: 4
-      }),
-      { keepTypes: ['entity', 'topic'], maxNodes: 40 }
-    ));
-
-    renderCurrentView();
-  }
-
-  function handleManualDateChange() {
-    state.preset = 'custom';
-    state.startDate = $startDate.value;
-    state.endDate = $endDate.value;
-    normalizeDateRange();
-    loadAndRender();
-  }
-
-  function initSignalRecordMap(items, kgPayloads) {
-    const signalRecordMap = new Map();
-
-    (kgPayloads || []).forEach(function (payload) {
-      if (!payload || !Array.isArray(payload.signal_records)) {
-        return;
-      }
-      payload.signal_records.forEach(function (record) {
-        if (record.article_id) {
-          signalRecordMap.set(record.article_id, record);
+  function layoutLanes(payload, x) {
+    const items = itemMap(payload);
+    let top = LAYOUT.laneTop;
+    return (payload.branches || []).map(function (branch) {
+      const rowsLastX = [];
+      const placed = (branch.item_ids || []).map(function (articleId) { return items.get(articleId); }).filter(Boolean).map(function (item) {
+        const px = x(parseDay(item.date));
+        let row = rowsLastX.findIndex(function (lastX) { return px - lastX >= LAYOUT.minGap; });
+        if (row === -1) {
+          if (rowsLastX.length < LAYOUT.maxRows) {
+            row = rowsLastX.length;
+          } else {
+            row = rowsLastX.indexOf(Math.min.apply(null, rowsLastX));
+          }
         }
+        rowsLastX[row] = px;
+        return { item: item, row: row };
+      });
+      const rows = Math.max(1, rowsLastX.length);
+      const lane = { branch: branch, top: top, stemY: top + 32, placed: placed, height: 32 + rows * LAYOUT.rowGap };
+      top += lane.height + LAYOUT.laneGap;
+      return lane;
+    });
+  }
+
+  function renderTree(payload) {
+    $canvas.innerHTML = '';
+    if (typeof d3 !== 'object') {
+      $canvas.innerHTML = '<div class="dynamic-graph-empty">缺少 d3，无法绘制时间树。</div>';
+      return;
+    }
+    const width = Math.max(680, $canvas.clientWidth || 960);
+    const domain = rangeDomain(payload);
+    const x = d3.scaleTime().domain(domain).range([LAYOUT.itemsX, width - LAYOUT.rightPad]);
+    const lanes = layoutLanes(payload, x);
+    const lanesBottom = lanes.length ? lanes[lanes.length - 1].top + lanes[lanes.length - 1].height : LAYOUT.laneTop + 40;
+    const height = lanesBottom + LAYOUT.axisHeight;
+    const milestones = milestoneMap(payload);
+    const rootY = (LAYOUT.laneTop + lanesBottom) / 2;
+
+    const svg = d3.select($canvas).append('svg')
+      .attr('class', 'tree-svg')
+      .attr('width', width)
+      .attr('height', height)
+      .attr('viewBox', '0 0 ' + width + ' ' + height);
+
+    svg.append('defs').append('clipPath').attr('id', 'tree-clip')
+      .append('rect').attr('x', LAYOUT.itemsX - 12).attr('y', 0).attr('width', width - LAYOUT.itemsX - LAYOUT.rightPad + 24).attr('height', height);
+
+    const linkGen = d3.linkHorizontal().x(function (d) { return d[0]; }).y(function (d) { return d[1]; });
+    const skeleton = svg.append('g').attr('class', 'tree-skeleton');
+    lanes.forEach(function (lane) {
+      skeleton.append('path').attr('class', 'tree-link').attr('d', linkGen({ source: [LAYOUT.rootX, rootY], target: [LAYOUT.branchX, lane.stemY] }));
+      skeleton.append('text').attr('class', 'tree-branch-label').attr('x', LAYOUT.branchX + 10).attr('y', lane.top + 6)
+        .text(lane.branch.title + '（' + lane.placed.length + '）');
+      skeleton.append('circle').attr('class', 'tree-branch-node').attr('cx', LAYOUT.branchX).attr('cy', lane.stemY).attr('r', 5);
+    });
+    skeleton.append('circle').attr('class', 'tree-root-node').attr('cx', LAYOUT.rootX).attr('cy', rootY).attr('r', 9);
+
+    const body = svg.append('g').attr('clip-path', 'url(#tree-clip)');
+    const stems = body.append('g').attr('class', 'tree-stems');
+    const nodesLayer = body.append('g').attr('class', 'tree-nodes');
+    const axisLayer = svg.append('g').attr('class', 'tree-axis').attr('transform', 'translate(0,' + (lanesBottom + 6) + ')');
+
+    const nodeData = [];
+    lanes.forEach(function (lane) {
+      lane.placed.forEach(function (entry) {
+        nodeData.push({
+          item: entry.item,
+          lane: lane,
+          y: lane.stemY + entry.row * LAYOUT.rowGap,
+          milestone: milestones.has(entry.item.article_id)
+        });
       });
     });
 
-    items.forEach(function (item) {
-      if (!signalRecordMap.has(item.id)) {
-        signalRecordMap.set(item.id, KGUtils.buildRuleSignalRecord(item));
+    const stemLines = stems.selectAll('line.tree-stem').data(lanes).enter().append('line').attr('class', 'tree-stem');
+    const connectors = stems.selectAll('line.tree-connector').data(nodeData.filter(function (d) { return d.y !== d.lane.stemY; })).enter()
+      .append('line').attr('class', 'tree-connector');
+    const nodes = nodesLayer.selectAll('g.tree-node').data(nodeData).enter().append('g')
+      .attr('class', function (d) {
+        return 'tree-node tree-node-' + d.item.kind + (d.milestone ? ' is-milestone' : '') + (d.item.article_id === state.selectedId ? ' is-selected' : '');
+      })
+      .attr('tabindex', 0)
+      .attr('role', 'button')
+      .attr('aria-label', function (d) { return d.item.date + ' ' + d.item.title; })
+      .on('click', function (event, d) { selectItem(d.item.article_id); })
+      .on('keydown', function (event, d) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          selectItem(d.item.article_id);
+        }
+      })
+      .on('mouseenter', function (event, d) { showTooltip(event, d.item); })
+      .on('mouseleave', hideTooltip);
+
+    nodes.append('circle').attr('class', 'tree-node-halo').attr('r', function (d) { return d.milestone ? 12 : 0; });
+    nodes.each(function (d) {
+      const group = d3.select(this);
+      const size = Math.min(9, 5 + (d.item.score || 0) / 4);
+      if (d.item.kind === 'paper') {
+        group.append('rect').attr('class', 'tree-node-shape').attr('x', -size).attr('y', -size).attr('width', size * 2).attr('height', size * 2).attr('rx', 3);
+      } else {
+        group.append('circle').attr('class', 'tree-node-shape').attr('r', size);
       }
     });
+    nodes.filter(function (d) { return d.milestone; }).append('text').attr('class', 'tree-node-label').attr('y', -15)
+      .text(function (d) { return milestones.get(d.item.article_id).mark; });
 
-    state.signalRecordMap = signalRecordMap;
+    function place(scale) {
+      stemLines
+        .attr('x1', LAYOUT.branchX).attr('x2', function (lane) {
+          const last = lane.placed.length ? scale(parseDay(lane.placed[lane.placed.length - 1].item.date)) : LAYOUT.itemsX + 40;
+          return Math.max(last, LAYOUT.itemsX + 40);
+        })
+        .attr('y1', function (lane) { return lane.stemY; }).attr('y2', function (lane) { return lane.stemY; });
+      connectors
+        .attr('x1', function (d) { return scale(parseDay(d.item.date)); }).attr('x2', function (d) { return scale(parseDay(d.item.date)); })
+        .attr('y1', function (d) { return d.lane.stemY; }).attr('y2', function (d) { return d.y; });
+      nodes.attr('transform', function (d) { return 'translate(' + scale(parseDay(d.item.date)) + ',' + d.y + ')'; });
+      axisLayer.call(d3.axisBottom(scale).ticks(Math.max(3, Math.floor((width - LAYOUT.itemsX) / 90))).tickFormat(function (date) {
+        return date.getDate() === 1 ? d3.timeFormat('%Y-%m')(date) : d3.timeFormat('%m-%d')(date);
+      }));
+    }
+    place(x);
+
+    state.zoom = d3.zoom()
+      .scaleExtent([1, 24])
+      .translateExtent([[LAYOUT.itemsX, 0], [width - LAYOUT.rightPad, height]])
+      .extent([[LAYOUT.itemsX, 0], [width - LAYOUT.rightPad, height]])
+      .on('zoom', function (event) {
+        place(event.transform.rescaleX(x));
+      });
+    svg.call(state.zoom).on('dblclick.zoom', null);
+  }
+
+  let tooltip = null;
+  function showTooltip(event, item) {
+    if (!tooltip) {
+      tooltip = document.createElement('div');
+      tooltip.className = 'tree-tooltip';
+      $canvas.appendChild(tooltip);
+    }
+    if (tooltip.parentNode !== $canvas) {
+      $canvas.appendChild(tooltip);
+    }
+    tooltip.innerHTML = '<strong>' + escapeHtml(item.date) + ' · ' + escapeHtml(KIND_LABEL[item.kind] || '') + '</strong><br>' + escapeHtml(item.title);
+    const rect = $canvas.getBoundingClientRect();
+    tooltip.style.left = Math.min(rect.width - 260, Math.max(8, event.clientX - rect.left + 12)) + 'px';
+    tooltip.style.top = Math.max(8, event.clientY - rect.top + 14) + 'px';
+    tooltip.classList.add('is-visible');
+  }
+
+  function hideTooltip() {
+    if (tooltip) {
+      tooltip.classList.remove('is-visible');
+    }
+  }
+
+  function renderDetail() {
+    const payload = state.payload;
+    const item = payload && itemMap(payload).get(state.selectedId);
+    if (!item) {
+      $detail.innerHTML = '<div class="term-placeholder">点击树上的节点查看这条新闻或论文的摘要。</div>';
+      return;
+    }
+    const milestone = milestoneMap(payload).get(item.article_id);
+    const url = externalUrl(item.url);
+    $detail.innerHTML = [
+      '<div class="tree-detail-meta">',
+      '<span class="kind-badge kind-', escapeHtml(item.kind), '">', escapeHtml(KIND_LABEL[item.kind] || item.kind), '</span>',
+      '<span>', escapeHtml(item.date), '</span>',
+      '<span>', escapeHtml(item.source), '</span>',
+      '<span class="tag">', escapeHtml(branchTitle(payload, item.branch)), '</span>',
+      '</div>',
+      '<h3><a href="', detailLink(item.article_id), '">', escapeHtml(item.title), '</a></h3>',
+      milestone ? '<p class="tree-detail-note">脉络节点 ' + escapeHtml(milestone.mark) + '：' + escapeHtml(milestone.note) + '</p>' : '',
+      '<p>', escapeHtml(item.summary), '</p>',
+      '<div class="tree-detail-foot">',
+      '<span class="tree-detail-matched">命中关键词：', escapeHtml((item.matched || []).map(function (term) { return term.replace(/^(cs:|re:)/, ''); }).join('、')), '</span>',
+      '<span class="tree-detail-links"><a class="ghost-button ghost-button-compact" href="', detailLink(item.article_id), '">站内详情</a>',
+      url ? ' <a class="ghost-button ghost-button-compact" href="' + escapeHtml(url) + '" target="_blank" rel="noopener">原文</a>' : '',
+      '</span></div>'
+    ].join('');
+  }
+
+  function renderBranches(payload) {
+    const items = itemMap(payload);
+    const notes = (payload.summary && payload.summary.branch_notes) || {};
+    $branchMeta.textContent = (payload.branches || []).length + ' 个分支';
+    $branches.innerHTML = (payload.branches || []).map(function (branch) {
+      const entries = (branch.item_ids || []).map(function (articleId) { return items.get(articleId); }).filter(Boolean);
+      return [
+        '<section class="branch-block">',
+        '<h3>', escapeHtml(branch.title), ' <span class="branch-count">', String(entries.length), '</span></h3>',
+        notes[branch.id] ? '<p class="branch-note">' + escapeHtml(notes[branch.id]) + '</p>' : '',
+        entries.length ? '<ol class="branch-items">' + entries.map(function (item) {
+          return '<li><span class="branch-date">' + escapeHtml(item.date) + '</span><span class="kind-badge kind-' + escapeHtml(item.kind) + '">' +
+            escapeHtml(KIND_LABEL[item.kind] || '') + '</span><a href="' + detailLink(item.article_id) + '">' + escapeHtml(item.title) + '</a>' +
+            ' <button type="button" class="link-button" data-select="' + escapeHtml(item.article_id) + '">在树上定位</button></li>';
+        }).join('') + '</ol>' : '<p class="term-placeholder">暂无内容，匹配到后会自动挂到这里。</p>',
+        '</section>'
+      ].join('');
+    }).join('');
+  }
+
+  function selectItem(articleId) {
+    state.selectedId = articleId;
+    d3.select($canvas).selectAll('g.tree-node').classed('is-selected', function (d) { return d.item.article_id === articleId; });
+    renderDetail();
+  }
+
+  function renderTopic() {
+    const payload = state.payload;
+    renderPicker();
+    renderRange();
+    renderHead(payload);
+    renderTree(payload);
+    renderDetail();
+    renderBranches(payload);
+  }
+
+  function activate(topicId) {
+    const seq = ++state.loadSeq;
+    state.activeId = topicId;
+    state.selectedId = '';
+    syncUrl();
+    renderPicker();
+    loadTopic(topicId).then(function (payload) {
+      if (seq !== state.loadSeq) return;
+      state.payload = payload;
+      renderTopic();
+    }).catch(function () {
+      if (seq !== state.loadSeq) return;
+      $head.innerHTML = '<div class="term-placeholder">主题数据加载失败，请检查 clues/ 静态产物。</div>';
+    });
   }
 
   function initEvents() {
-    $presets.addEventListener('click', function (event) {
-      const button = event.target.closest('button[data-preset]');
-      if (!button) {
-        return;
+    $picker.addEventListener('click', function (event) {
+      const card = event.target.closest('[data-topic]');
+      if (card && card.getAttribute('data-topic') !== state.activeId) {
+        activate(card.getAttribute('data-topic'));
       }
-      setPreset(button.getAttribute('data-preset'));
-      loadAndRender();
     });
-
-    $categories.addEventListener('click', function (event) {
-      const button = event.target.closest('button[data-category]');
-      if (!button) {
-        return;
+    $range.addEventListener('click', function (event) {
+      const button = event.target.closest('[data-range]');
+      if (!button || !state.payload) return;
+      state.range = button.getAttribute('data-range');
+      renderRange();
+      renderTree(state.payload);
+    });
+    document.getElementById('tree-fit').addEventListener('click', function () {
+      if (state.payload) renderTree(state.payload);
+    });
+    document.addEventListener('click', function (event) {
+      const target = event.target.closest('[data-select]');
+      if (!target || !state.payload) return;
+      selectItem(target.getAttribute('data-select'));
+      $treePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    AnalysisUtils.bindFullscreenToggle(document.getElementById('tree-fullscreen'), $treePanel, {
+      onChange: function () {
+        window.requestAnimationFrame(function () {
+          if (state.payload) renderTree(state.payload);
+        });
       }
-      state.category = button.getAttribute('data-category') || '全部分类';
-      render();
     });
-
-    $startDate.addEventListener('change', handleManualDateChange);
-    $endDate.addEventListener('change', handleManualDateChange);
-
-    $list.addEventListener('click', function (event) {
-      const target = event.target.closest('[data-clue-id]');
-      if (!target || !getCurrentDataset()) {
-        return;
-      }
-      setActiveClueId(target.getAttribute('data-clue-id') || '');
-      state.graphView = 'clue';
-      renderCurrentView();
-    });
-
-    $showAllButton.addEventListener('click', function () {
-      if ($showAllButton.disabled) {
-        return;
-      }
-      state.graphView = state.graphView === 'all' ? 'clue' : 'all';
-      renderCurrentView();
-    });
-
     window.addEventListener('resize', function () {
       window.clearTimeout(state.resizeTimer);
       state.resizeTimer = window.setTimeout(function () {
-        if (state.graphMode === 'static' && state.staticRenderer) {
-          state.staticRenderer.resize();
-          fitStaticGraph(getActiveClue(getCurrentDataset()));
-        }
-        if (state.graphMode === 'force3d' && state.graph3dRenderer) {
-          state.graph3dRenderer.syncSize();
-        }
-      }, 160);
+        if (state.payload) renderTree(state.payload);
+      }, 180);
     });
   }
 
   function init() {
-    ensureGraphShell();
-    state.days = NewsStore.getAvailableDays();
-    populateDateOptions();
-    setPreset(state.preset);
+    const topics = topicsInManifest();
+    if (!topics.length) {
+      $head.innerHTML = '';
+      $empty.classList.remove('hidden');
+      $empty.textContent = '还没有配置技术主题（clues/topics.json）。';
+      return;
+    }
     initEvents();
-
-    AnalysisUtils.bindFullscreenToggle($fullscreenToggle, $graph, {
-      onChange: function () {
-        window.requestAnimationFrame(function () {
-          renderGraph(getCurrentDataset(), getActiveClue(getCurrentDataset()));
-        });
-      }
-    });
-
-    loadAndRender();
-  }
-
-  function loadAndRender() {
-    const seq = ++state.loadSeq;
-    const rangeLabel = AnalysisUtils.formatDateRangeLabel(state.startDate, state.endDate);
-    $summary.textContent = '正在加载 ' + rangeLabel + ' 的新闻与知识图谱...';
-
-    NewsStore.loadRange(state.startDate, state.endDate)
-      .then(function (items) {
-        if (seq !== state.loadSeq) {
-          return null;
-        }
-        state.allItems = mergeItems(state.allItems, items || []);
-        initSignalRecordMap(state.allItems, KGStore.getCachedDayData());
-        render();
-        return KGStore.loadRange(state.startDate, state.endDate);
-      })
-      .then(function (payloads) {
-        if (seq !== state.loadSeq || payloads == null) {
-          return;
-        }
-        initSignalRecordMap(state.allItems, KGStore.getCachedDayData());
-        render();
-      })
-      .catch(function () {
-        if (seq !== state.loadSeq) {
-          return;
-        }
-        if (state.allItems.length) {
-          initSignalRecordMap(state.allItems, KGStore.getCachedDayData());
-          render();
-          return;
-        }
-        $summary.textContent = '历史新闻加载失败。';
-        $empty.classList.remove('hidden');
-        $list.innerHTML = '<div class="term-placeholder">无法生成线索图谱，请检查本地服务或静态产物目录。</div>';
-      });
+    const requested = requestedTopic();
+    const fallback = topics.find(function (topic) { return topic.status === 'ok'; }) || topics[0];
+    const initial = topics.some(function (topic) { return topic.id === requested; }) ? requested : fallback.id;
+    activate(initial);
   }
 
   document.addEventListener('DOMContentLoaded', init);

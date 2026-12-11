@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Daily 线索</title>
-  <meta name="description" content="从近期 AI 新闻中抽取可解释的实体共现图，归纳成可视化线索并提供子图证据。" />
+  <meta name="description" content="按技术主题把新闻和论文串成带时间轴的树，展示技术发展脉络与一段话的趋势总结。" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <link rel="stylesheet" href="styles.css?v=20260916-2" />
+  <link rel="stylesheet" href="styles.css?v=20261211-1" />
 </head>
 <body>
   <main class="wrap insight-wrap">
     <header class="site-header">
       <div>
         <h1>AI Daily 线索</h1>
-        <div class="sub">从新闻里抽出有层级的知识实体，把每条线索收成一句可验证的商业或技术判断。</div>
+        <div class="sub">按技术主题把新闻和论文串成带时间轴的树：看一个方向从哪里来、正往哪里走。新内容每天自动挂上去，趋势总结每周一刷新。</div>
       </div>
       <nav class="site-nav" aria-label="主导航">
         <a class="nav-link" href="index.html">首页</a>
@@ -25,74 +25,47 @@
       </nav>
     </header>
 
-    <section class="insight-toolbar">
-      <div class="preset-row" id="clue-presets"></div>
-      <div class="control-grid">
-        <label class="field">
-          <span>开始日期</span>
-          <select id="clue-start-date"></select>
-        </label>
-        <label class="field">
-          <span>结束日期</span>
-          <select id="clue-end-date"></select>
-        </label>
-      </div>
-      <section class="toolbar" id="clue-categories"></section>
-      <div class="insight-summary" id="clue-summary">正在加载历史新闻...</div>
+    <section class="topic-picker" id="topic-picker" aria-label="技术主题"></section>
+
+    <section class="panel topic-head" id="topic-head">
+      <div class="term-placeholder">正在加载技术主题...</div>
     </section>
 
-    <div class="insight-layout insight-layout-clues">
-      <section class="panel graph-panel">
-        <div class="panel-head">
-          <h2>知识图谱</h2>
-          <div class="panel-actions">
-            <span id="clue-graph-meta"></span>
-            <button id="clue-fullscreen-toggle" class="ghost-button ghost-button-compact" type="button">全屏</button>
-          </div>
+    <section class="panel tree-panel" id="tree-panel">
+      <div class="panel-head">
+        <h2>时间树</h2>
+        <div class="panel-actions">
+          <div class="preset-row" id="tree-range" aria-label="时间范围"></div>
+          <button id="tree-fit" class="ghost-button ghost-button-compact" type="button">重置视图</button>
+          <button id="tree-fullscreen" class="ghost-button ghost-button-compact" type="button">全屏</button>
         </div>
-        <div class="graph-canvas" id="clue-graph"></div>
-      </section>
+      </div>
+      <div class="tree-legend">
+        <span><i class="legend-dot legend-news"></i>新闻</span>
+        <span><i class="legend-dot legend-paper"></i>论文</span>
+        <span><i class="legend-dot legend-milestone"></i>脉络节点（LLM 标注）</span>
+        <span class="tree-legend-hint">滚轮缩放时间轴，拖动平移，点击节点看摘要</span>
+      </div>
+      <div class="tree-canvas" id="tree-canvas"></div>
+      <div class="tree-detail" id="tree-detail">
+        <div class="term-placeholder">点击树上的节点查看这条新闻或论文的摘要。</div>
+      </div>
+    </section>
 
-      <aside class="panel clue-panel">
-        <div class="panel-head">
-          <h2>线索卡片</h2>
-          <button class="ghost-button hidden" id="clue-show-all" type="button">浏览全部图</button>
-        </div>
-        <div class="clue-list" id="clue-list"></div>
-      </aside>
-    </div>
+    <section class="panel">
+      <div class="panel-head">
+        <h2>按分支浏览</h2>
+        <span class="panel-actions" id="branch-meta"></span>
+      </div>
+      <div class="branch-list" id="branch-list"></div>
+    </section>
 
-    <div class="evidence-grid">
-      <section class="panel">
-        <div class="panel-head">
-          <h2>证据新闻</h2>
-        </div>
-        <div class="evidence-list" id="clue-evidence"></div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-head">
-          <h2>视图说明</h2>
-        </div>
-        <div class="insight-notes" id="clue-notes"></div>
-      </section>
-    </div>
-
-    <div class="empty hidden" id="clue-empty">当前范围内没有可展示的线索。</div>
+    <div class="empty hidden" id="clue-empty"></div>
   </main>
 
-  <script src="news/manifest.js?v=20260903"></script>
-  <script src="kg/manifest.js?v=20260904145925"></script>
-  <script src="parse-news.js?v=20260924-1"></script>
-  <script src="news-store.js?v=20260904-1"></script>
-  <script src="kg-store.js?v=20260904-1"></script>
+  <script src="clues/manifest.js?v=20261211"></script>
   <script src="analysis-utils.js?v=20260904-7"></script>
-  <script src="kg-utils.js?v=20260904-6"></script>
   <script src="vendor/d3.min.js"></script>
-  <script src="vendor/cytoscape.min.js"></script>
-  <script src="vendor/3d-force-graph.min.js"></script>
-  <script src="graph-view.js?v=20260904-10"></script>
-  <script src="graph-3d.js?v=20260904-10"></script>
-  <script src="clues.js?v=20260916-2"></script>
+  <script src="clues.js?v=20261211-1"></script>
 </body>
 </html>
