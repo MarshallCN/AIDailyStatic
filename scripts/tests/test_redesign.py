@@ -91,6 +91,11 @@ class MatchingTests(unittest.TestCase):
         self.assertIsNotNone(matcher.match(self.doc("新模型发布", "支持 speculative decoding 与 draft model")))
         self.assertIsNone(matcher.match(self.doc("观察：8 月 19 日 投机解码与路由", title="观察：8 月 19 日 投机解码与路由")))
 
+    def test_regex_keywords_report_matched_text(self):
+        matcher = clue_topics.TopicMatcher(topic("rx", keywords=["re:(?:专家|权重)[^。]{0,12}住在", "SSD 卸载", "expert offloading"]))
+        result = matcher.match(self.doc("Edge0 让专家权重住在 SSD 上"))
+        self.assertEqual(result["matched"], ["专家权重住在"])
+
     def test_summary_evidence_must_exist_on_tree(self):
         items = [{"article_id": "2026-12-01-0", "title": "t", "date": "2026-12-01", "kind": "paper"}]
         merged, problems = clue_topics.merge_summary({"summary": "x" * 80, "evidence_article_ids": ["2026-12-01-0", "2026-12-09-9"], "covers_until": "2026-12-01"}, items)

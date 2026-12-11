@@ -1,5 +1,5 @@
 window.CLUE_MANIFEST = {
-  "version": "b6df7015c827",
+  "version": "f67d89c977ad",
   "latest_date": "2026-12-10",
   "min_items": 4,
   "topics": [
@@ -25,10 +25,10 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "accumulating",
-      "items": 1,
-      "news": 0,
+      "items": 2,
+      "news": 1,
       "papers": 1,
-      "first_date": "2026-09-21",
+      "first_date": "2026-09-19",
       "last_date": "2026-09-21",
       "summary_excerpt": "",
       "summary_date": ""

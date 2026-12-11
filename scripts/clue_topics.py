@@ -207,8 +207,19 @@ class TopicMatcher:
         return {
             "score": round(score, 1),
             "branch": best_branch,
-            "matched": sorted(head_hits | body_hits | faq_hits)[:8],
+            "matched": sorted({self.label(term, (head, body, faq)) for term in head_hits | body_hits | faq_hits})[:8],
         }
+
+    def label(self, term: str, texts: tuple[str, ...]) -> str:
+        """正则关键词展示实际命中的原文，而不是正则本身。"""
+        if not re.sub(r"^cs:", "", term).startswith("re:"):
+            return term
+        pattern = dict(self.strong)[term]
+        for text in texts:
+            match = pattern.search(text)
+            if match:
+                return re.sub(r"\s+", " ", match.group(0)).strip()[:24]
+        return term
 
 
 def build_corpus(root: pathlib.Path, article_lookup: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
