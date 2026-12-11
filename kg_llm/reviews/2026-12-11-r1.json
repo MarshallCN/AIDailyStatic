@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-11",
+  "round": 1,
+  "verdict": "accept",
+  "quality_score": 80,
+  "summary": "未发现会误导读者的 high 级错误，实体与数字基本都能在原文找到依据。主要问题是若干关系类型超出证据（从属、开发、投资、替代、构建于），以及一处跨文章的 Model 7 同名消歧缺失。Anthropic 的投资对象被写成开发对象，AISI 草案的参与角色与事件切分也不准确。",
+  "findings": [
+    {
+      "article_id": "2026-12-11-0",
+      "severity": "medium",
+      "problem": "关系 Dario Amodei --affiliated_with--> Anthropic 的证据只是「Dario Amodei 同期在 60 Minutes 片段中警告」，不支持隶属关系。",
+      "fix": "删除该关系；如要保留，证据必须是原文中明确说明 Dario Amodei 与 Anthropic 关系的句子。"
+    },
+    {
+      "article_id": "2026-12-11-0",
+      "severity": "low",
+      "problem": "why_it_matters 写「与 Google、Meta 本月同步把 agent 推向主流」，Meta 的动向并不在本篇原文中，属于把其他文章的信息混入本篇。",
+      "fix": "改为只引用本篇有的内容，如「与本周 Google 面向企业全球上线 Gemini agent 的动向同向」。"
+    },
+    {
+      "article_id": "2026-12-11-1",
+      "severity": "medium",
+      "problem": "关系 Google DeepMind --subsidiary_of--> Google 的证据只是「Google 发布 Gemini Transcribe 1 与 Transcribe Live 1」，证据里没有从属信息。",
+      "fix": "删除该关系。Google 与 Google DeepMind 作为两个节点保留即可，发布动作已分别归到两者名下。"
+    },
+    {
+      "article_id": "2026-12-11-3",
+      "severity": "medium",
+      "problem": "GPT-6.2 Astra --replaces--> RELION 与 GPT-6.2 Astra --replaces--> Coot 把实验设定（评测环境中不使用这两款软件）写成了一般性的替代关系。原文并没有说 Astra 取代这两款工具。",
+      "fix": "删除这两条 replaces 关系。把「实验在无 RELION/Coot 的 Codex 隔离环境中进行」写进 GPT-6.2 Astra 的 benchmark 事件 summary 或 metrics，作为实验条件。"
+    },
+    {
+      "article_id": "2026-12-11-4",
+      "severity": "medium",
+      "problem": "关系 Anthropic --develops--> 高隔离计算集群 的类型错误。原文是「同时投资高隔离计算集群保护模型权重」，是投资而不是开发。",
+      "fix": "把关系类型改为 invests_in，即 Anthropic --invests_in--> 高隔离计算集群，证据使用原句「同时投资高隔离计算集群保护模型权重」。"
+    },
+    {
+      "article_id": "2026-12-11-5",
+      "severity": "medium",
+      "problem": "事件 英国 AISI 发布首批三份前沿 AI 开发技术最佳实践草案 的 participants 把 Anthropic 与 OpenAI 标为 partner。原文只说二者「对早期草稿提供了意见（不代表背书）」，且 Google DeepMind、Meta、METR、Guidelight 未列为参与方，前后不一致。",
+      "fix": "把 Anthropic 与 OpenAI 的角色改为 contributor（或 reviewer），并补全其余提供意见的主体 Google DeepMind、Meta、METR、Guidelight AI Standards；注意 partner 只用于明确的合作关系。"
+    },
+    {
+      "article_id": "2026-12-11-5",
+      "severity": "medium",
+      "problem": "事件切分不当：原文是三份独立的草案（监控实践、AI 研发透明化、风险文档化），这里被压成一个事件。三份文件各自的核心要求（九项支撑性声明、三组可分享指标、事前评审与具名负责人）都没有成为事件。",
+      "fix": "拆成三个 policy 事件，分别对应三份草案，每个事件的 summary 写清该草案的核心要求；共同原则（可证伪的安全声明、可独立核实的证据、自愿性质不创设法律义务）放在其中一个事件或 why_it_matters 中。"
+    },
+    {
+      "article_id": "2026-12-11-5",
+      "severity": "low",
+      "problem": "why_it_matters 中「把草案前置到 G20 峰会推动国际共识」与原文「赶在迈阿密 G20 峰会前发布以推动国际讨论」意思有出入：原文说的是发布时间点与讨论目的，并未说草案已形成国际共识。",
+      "fix": "改为「赶在迈阿密 G20 峰会前发布，以推动国际讨论」。"
+    },
+    {
+      "article_id": "2026-12-11-6",
+      "severity": "low",
+      "problem": "原文「仍落后于 Gemini 4 Neon、Claude Fable 5.2 与 Claude Opus 5.5」中的 Claude Fable 5.2 没有被抽为实体，也没有 compared_with 关系，丢失了一个被比较的主体。",
+      "fix": "新增实体 Claude Fable 5.2（type: model），并添加 MAI Code 2.1 --compared_with--> Claude Fable 5.2 的关系，证据使用原句。"
+    },
+    {
+      "article_id": "2026-12-11-7",
+      "severity": "medium",
+      "problem": "事实歪曲：summary、metrics 与 why_it_matters 中「把 256 个路由专家中的 8 个按领域分组的 EMO 专精实验放进公开预训练」混淆了两件事。原文中的 8 是每个 token 的 top-8 路由，EMO 是按领域分组专精的训练实验，两者并非同一件事。why_it_matters 中「首次搬进公开预训练」的「首次」原文也没有。",
+      "fix": "改写为：每层把 token 路由到 256 个经路由专家中的 8 个（外加一个共享专家）；另外开展 EMO 专家分组训练实验（按领域分组专精），以研究用更少专家能保住多少领域能力。删除「首次」。"
+    },
+    {
+      "article_id": "2026-12-11-7",
+      "severity": "low",
+      "problem": "关系 TPU v4 --developed_by--> Google Cloud 的证据只说「用单一 3,072 片 Cloud TPU v4」，并没有说明设计方。TPU 的开发者应为 Google 而不是 Google Cloud 这一服务品牌。",
+      "fix": "把 target 改为 Google，或删除该关系；如果保留，证据需要给出原文中能支持开发方的句子。"
+    },
+    {
+      "article_id": "2026-12-11-11",
+      "severity": "medium",
+      "problem": "关系 ACP --built_on--> MCP 与 ACP --built_on--> A2A 把论文的建议写成了既成事实。原文是「ACP 式会话层可作为 MCP/A2A 之上的薄代理增量落地」，描述的是一种可以这样部署的设计方向，并不是 ACP 实际构建于 MCP/A2A 之上的实现。",
+      "fix": "删除两条 built_on 关系；如需保留架构信息，改为 proposed_on 之类表达建议的关系，并使用原句「可作为 MCP/A2A 之上的薄代理增量落地」作为证据。"
+    },
+    {
+      "article_id": "2026-12-11-12",
+      "severity": "medium",
+      "problem": "同名消歧缺失：事件 对齐团队在 OpenAI Model 7 与自家模型中发现... 把 OpenAI 作为对象，却没有为 OpenAI 的 Model 7 建立独立模型实体。与此同时，2026-12-11-4 中的 Model 7 是 Anthropic 的内部模型。两篇文章的 Model 7 会在全图中合并或混淆。",
+      "fix": "在本篇新增实体 OpenAI Model 7（type: model），并添加 OpenAI Model 7 --developed_by--> OpenAI 关系，把事件 participants 中的裸 OpenAI 对象改为 OpenAI Model 7。同时在 2026-12-11-4 中把 Model 7 改名为 Anthropic Model 7 并在 aliases 保留 Model 7。"
+    },
+    {
+      "article_id": "2026-12-11-12",
+      "severity": "low",
+      "problem": "why_it_matters 写「与 Anthropic 同日把预训练推迟到 1 月的减速决定互为印证」。本篇研究的发布日期是 12 月 9 日，风险报告更新是 12 月 10 日，二者不是同日，与本篇自身的 evidence 不一致。",
+      "fix": "改为「与 12 月 10 日 Anthropic 风险报告更新中把预训练推迟到 1 月的决定互为印证」。"
+    },
+    {
+      "article_id": "2026-12-11-8",
+      "severity": "low",
+      "problem": "关系 TranscribePsy2-0.6B --released_by--> Tether 的证据是「覆盖与 Parakeet-TDT-0.6B-v3 相同的 25 种欧洲语言」，这句话没有给出发布方信息，证据不支持该关系。",
+      "fix": "把证据替换为原文「Tether 旗下 AI 研究部门 12 月 10 日发布第二代开源语音识别模型 TranscribePsy2」。"
+    }
+  ],
+  "lessons": [
+    "关系类型必须能被证据动词直接支持：只有原文明确写出投资、收购、隶属、开发时才使用 invests_in、acquires、subsidiary_of、developed_by；仅有共同提及、提供意见、提供算力或建议性描述时，不得升格为上述关系或 partners_with。",
+    "同一名称在不同公司出现时（如 Anthropic 与 OpenAI 各有一个 Model 7），实体名必须加公司前缀并各自建节点，不得共用裸名，也不得把两者的 aliases 合并。",
+    "并列发布多份文件或多项成果时（如一次发布三份草案、一篇论文中的协议与实验），每份单独建事件；原文只给出建议或设计方向的，不得写成已实现的构建或运行关系。"
+  ]
+}

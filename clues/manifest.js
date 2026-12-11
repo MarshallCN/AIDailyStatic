@@ -1,6 +1,6 @@
 window.CLUE_MANIFEST = {
-  "version": "f67d89c977ad",
-  "latest_date": "2026-12-10",
+  "version": "5d9073d4ff19",
+  "latest_date": "2026-12-11",
   "min_items": 4,
   "topics": [
     {
@@ -40,11 +40,11 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "ok",
-      "items": 31,
-      "news": 25,
+      "items": 32,
+      "news": 26,
       "papers": 6,
       "first_date": "2026-03-16",
-      "last_date": "2026-12-08",
+      "last_date": "2026-12-11",
       "summary_excerpt": "从 3 月论文到 12 月端侧落地，量化从研究前沿走向分发与部署默认。早期瓶颈在训练侧：矩阵算力数十年提升约 80 倍，而归一化等元素级运算只提升数倍，成为低精度训练的新瓶颈，MX",
       "summary_date": "2026-12-11"
     },
