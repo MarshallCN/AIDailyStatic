@@ -31,6 +31,18 @@ ENTITY_TYPES = [
     "benchmark",
     "policy",
     "topic",
+    "dataset",
+    "facility",
+]
+
+# 与 prompts/kg-extract.md 的关系词表保持一致；kg_audit 用它判定词表外类型。
+RELATION_TYPES = [
+    "developed_by", "released_by", "authored_by", "subsidiary_of", "affiliated_with", "founded_by", "part_of",
+    "built_on", "fine_tuned_from", "uses", "runs_on", "integrates", "replaces", "deprecates", "extends",
+    "evaluated_on", "outperforms", "compared_with",
+    "partners_with", "invests_in", "funds", "develops", "acquires", "competes_with", "supplies", "licenses_to",
+    "contributes_to", "settles_with",
+    "regulates", "complies_with", "restricts", "targets",
 ]
 
 EVENT_TYPES = [
@@ -103,8 +115,18 @@ EVENT_PATTERNS = {
 KG_TEMPLATE_NAME = "kg-extract.md"
 KG_REVIEW_TEMPLATE_NAME = "kg-review.md"
 KG_LESSONS_NAME = "kg-lessons.md"
+KG_LESSONS_ARCHIVE_NAME = "kg-lessons-archive.md"
 KG_LESSONS_SECTION = "## 通用经验"
-KG_LESSONS_LIMIT = 25
+KG_CANONICAL_SECTION = "## 实体规范名对照"
+# 近期经验层：只保留最近 N 天、最多 M 条；更早的移进归档文件，长期规则写在 kg-extract.md 正文。
+KG_LESSONS_LIMIT = 15
+KG_LESSONS_MAX_AGE_DAYS = 21
+KG_CANONICAL_MAX_ROWS = 80
+KG_CANONICAL_MAX_NEW_PER_RUN = 8
+KG_CANONICAL_MIN_DAYS = 4
+KG_CANONICAL_MIN_TYPE_SHARE = 0.8
+KG_CANONICAL_WINDOW_DAYS = 30
+KG_CANONICAL_TYPES = {"company", "organization", "model", "product", "tool", "hardware", "benchmark", "dataset"}
 INSIGHT_TEMPLATE_NAME = "insights.md"
 
 
@@ -190,6 +212,16 @@ def safe_read_json(path: pathlib.Path | None) -> Any:
 def dump_json(path: pathlib.Path, payload: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+def write_text_if_changed(path: pathlib.Path, text: str) -> bool:
+    """内容不变就不落盘，避免每天的重建把几百个历史文件重写一遍、撑大 git 历史。"""
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+    return True
+
 
 
 def read_template(prompts_dir: pathlib.Path, name: str) -> str:
@@ -504,6 +536,12 @@ def normalize_type(value: str, allowed: list[str], fallback: str) -> str:
     return candidate if candidate in allowed else fallback
 
 
+def normalize_relation_type(value: str) -> str:
+    """词表外但形如 snake_case 的类型原样保留（审计会扣分），乱码才归为 related_to。"""
+    candidate = normalize_compare(value).replace(" ", "_")
+    return candidate if re.fullmatch(r"[a-z][a-z_]{1,39}", candidate) else "related_to"
+
+
 def build_entity_lookup(entities: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     lookup: dict[str, dict[str, Any]] = {}
     for entity in entities:
@@ -608,7 +646,7 @@ def merge_signal_record_with_llm(rule_record: dict[str, Any], llm_article: dict[
                 "target_entity_id": target_entity["entity_id"],
                 "source_name": source_entity["name"],
                 "target_name": target_entity["name"],
-                "relation_type": normalize_type(relation.get("type") or relation.get("relation_type"), EVENT_TYPES, "trend"),
+                "relation_type": normalize_relation_type(relation.get("type") or relation.get("relation_type")),
                 "weight": float(relation.get("weight", 1) or 1),
                 "evidence": unique(relation.get("evidence", [])),
             }
@@ -1498,54 +1536,247 @@ def render_kg_review_prompt(
     )
 
 
-def merge_kg_lessons(root: pathlib.Path, lessons: list[str], day: str) -> dict[str, Any]:
-    """把审稿代理提炼的规则并入经验库，去重并控制条数上限。"""
-    path = root / "prompts" / KG_LESSONS_NAME
-    if not path.exists():
-        raise FileNotFoundError(f"lessons file not found: {path}")
+LESSON_DATE_RE = re.compile(r"^-\s*\[(\d{4}-\d{2}-\d{2})\]")
 
-    text = path.read_text(encoding="utf-8")
-    if KG_LESSONS_SECTION not in text:
-        raise ValueError(f"lessons file missing section: {KG_LESSONS_SECTION}")
 
-    head, _, tail = text.partition(KG_LESSONS_SECTION)
+def split_markdown_section(text: str, heading: str) -> tuple[str, list[str], list[str]]:
+    """把文档拆成 heading 之前、该小节正文行、之后的其余行。"""
+    if heading not in text:
+        raise ValueError(f"lessons file missing section: {heading}")
+    head, _, tail = text.partition(heading)
     lines = tail.split("\n")
     body_end = len(lines)
     for index, line in enumerate(lines):
         if index > 0 and line.startswith("## "):
             body_end = index
             break
-    body, rest = lines[:body_end], lines[body_end:]
+    return head, lines[1:body_end], lines[body_end:]
 
+
+def lesson_fingerprint(entry: str) -> str:
+    stripped = re.sub(r"^-\s*(\[\d{4}-\d{2}-\d{2}\])?\s*", "", entry)
+    stripped = re.sub(r"（触发原因：.*?）", "", stripped)
+    return re.sub(r"[^0-9a-z\u4e00-\u9fff]+", "", stripped.lower())
+
+
+def archive_kg_lessons(root: pathlib.Path, entries: list[str], day: str) -> None:
+    if not entries:
+        return
+    path = root / "prompts" / KG_LESSONS_ARCHIVE_NAME
+    if path.exists():
+        text = path.read_text(encoding="utf-8").rstrip() + "\n"
+    else:
+        text = (
+            "# KG 抽取经验归档\n\n"
+            "从 kg-lessons.md 移出的旧经验（超过保留天数或超出条数上限）。不会注入抽取 prompt。\n"
+            "反复出现、长期有效的条目应归并进 kg-extract.md 的「长期规则」小节。\n"
+        )
+    known = {lesson_fingerprint(line) for line in text.split("\n") if line.startswith("- ")}
+    fresh = [entry for entry in entries if lesson_fingerprint(entry) not in known]
+    if not fresh:
+        return
+    text += f"\n## 归档于 {day}\n\n" + "\n".join(fresh) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def merge_kg_lessons(root: pathlib.Path, lessons: list[str], day: str) -> dict[str, Any]:
+    """把审稿代理提炼的规则并入近期经验层：去重、只留最近 KG_LESSONS_MAX_AGE_DAYS 天且不超过上限，其余归档。"""
+    path = root / "prompts" / KG_LESSONS_NAME
+    if not path.exists():
+        raise FileNotFoundError(f"lessons file not found: {path}")
+    head, body, rest = split_markdown_section(path.read_text(encoding="utf-8"), KG_LESSONS_SECTION)
     existing = [line.strip() for line in body if line.strip().startswith("- ")]
 
-    def fingerprint(entry: str) -> str:
-        stripped = re.sub(r"^-\s*(\[\d{4}-\d{2}-\d{2}\])?\s*", "", entry)
-        stripped = re.sub(r"（触发原因：.*?）", "", stripped)
-        return re.sub(r"[^0-9a-z\u4e00-\u9fff]+", "", stripped.lower())
-
-    seen = {fingerprint(entry) for entry in existing}
+    seen = {lesson_fingerprint(entry) for entry in existing}
     added: list[str] = []
     for lesson in lessons:
         cleaned = " ".join(str(lesson or "").split()).lstrip("- ").strip()
         if not cleaned:
             continue
         entry = f"- [{day}] {cleaned}"
-        key = fingerprint(entry)
+        key = lesson_fingerprint(entry)
         if not key or key in seen:
             continue
         seen.add(key)
         added.append(entry)
 
-    merged = existing + added
-    dropped = max(0, len(merged) - KG_LESSONS_LIMIT)
-    merged = merged[dropped:]
+    cutoff = (parse_date(day) - dt.timedelta(days=KG_LESSONS_MAX_AGE_DAYS)).isoformat()
+    kept: list[str] = []
+    archived: list[str] = []
+    for entry in existing + added:
+        match = LESSON_DATE_RE.match(entry)
+        (archived if match and match.group(1) < cutoff else kept).append(entry)
+    if len(kept) > KG_LESSONS_LIMIT:
+        archived.extend(kept[: len(kept) - KG_LESSONS_LIMIT])
+        kept = kept[len(kept) - KG_LESSONS_LIMIT :]
+    archive_kg_lessons(root, archived, day)
 
     while rest and not rest[0].strip():
         rest.pop(0)
-    rebuilt = [KG_LESSONS_SECTION, "", *merged, "", *rest]
+    rebuilt = [KG_LESSONS_SECTION, "", *kept, "", *rest]
     path.write_text(head + "\n".join(rebuilt).rstrip() + "\n", encoding="utf-8", newline="\n")
-    return {"added": len(added), "dropped": dropped, "total": len(merged)}
+    return {"added": len(added), "dropped": len(archived), "total": len(kept)}
+
+
+def parse_alias_cell(cell: str) -> list[str]:
+    cell = cell.strip()
+    if not cell or cell in {"—", "-", "无"}:
+        return []
+    return [part.strip() for part in re.split(r"[、,，/]", cell) if part.strip()]
+
+
+def read_canonical_table(root: pathlib.Path) -> list[dict[str, Any]]:
+    path = root / "prompts" / KG_LESSONS_NAME
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8")
+    if KG_CANONICAL_SECTION not in text:
+        return []
+    _, body, _ = split_markdown_section(text, KG_CANONICAL_SECTION)
+    rows: list[dict[str, Any]] = []
+    for line in body:
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if not line.strip().startswith("|") or len(cells) < 3 or cells[0] in {"规范名", ""} or set(cells[0]) <= {"-", " "}:
+            continue
+        rows.append({"name": cells[0], "type": cells[1], "aliases": parse_alias_cell(cells[2])})
+    return rows
+
+
+def render_canonical_section(rows: list[dict[str, Any]]) -> list[str]:
+    lines = [
+        KG_CANONICAL_SECTION,
+        "",
+        "跨文章连通依赖拼写完全一致。遇到下列主体一律使用左侧规范名，变体写进 aliases。",
+        "本表由 `kg-lessons-update` 根据近 30 天高频实体自动扩充，也可以手工增删。",
+        "",
+        "| 规范名 | type | 常见变体（写进 aliases） |",
+        "| --- | --- | --- |",
+    ]
+    for row in rows:
+        lines.append(f"| {row['name']} | {row['type']} | {'、'.join(row['aliases']) or '—'} |")
+    return lines
+
+
+def safe_canonical_alias(alias: str, name: str) -> bool:
+    """只收跨文字的译名（中文 ↔ 拉丁）且不引入新的版本号；同文字的缩写（Opus、Astra、GB200）不收，免得把不同产物并成一个。"""
+    alias_cjk = bool(re.search(r"[\u4e00-\u9fff]", alias))
+    name_cjk = bool(re.search(r"[\u4e00-\u9fff]", name))
+    if alias_cjk == name_cjk and not (alias_cjk and re.search(r"[A-Za-z]", alias)):
+        return False
+    return set(re.findall(r"\d+(?:\.\d+)?", alias)) <= set(re.findall(r"\d+(?:\.\d+)?", name))
+
+
+def versioned_variant_of(name: str, rows: list[dict[str, Any]]) -> int | None:
+    """「Opus 5.5」与已有的「Claude Opus 5.5」只差一个品牌前缀、版本号一致时视为同一实体（Trainium3 与 Trainium3SR 不算）。"""
+    digits = set(re.findall(r"\d+(?:\.\d+)?", name))
+    if not digits:
+        return None
+    lowered = name.lower()
+    for index, row in enumerate(rows):
+        other = row["name"].lower()
+        shorter, longer = sorted((lowered, other), key=len)
+        if shorter != longer and longer.endswith(" " + shorter) and digits == set(re.findall(r"\d+(?:\.\d+)?", row["name"])):
+            return index
+    return None
+
+
+def update_canonical_table(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = None) -> dict[str, Any]:
+    """按近 30 天 kg_llm 中出现天数最多的实体扩充规范名对照表。只增不删、每次最多新增几行，已有行只补安全的译名别名。"""
+    kg_llm_dir = kg_llm_dir or (root / "kg_llm")
+    path = root / "prompts" / KG_LESSONS_NAME
+    rows = read_canonical_table(root)
+    if not path.exists():
+        return {"added": [], "total": len(rows)}
+
+    def key_of(value: str) -> str:
+        return re.sub(r"[\s\-_·.]+", "", str(value or "").strip().lower())
+
+    end_date = parse_date(day)
+    start_date = end_date - dt.timedelta(days=KG_CANONICAL_WINDOW_DAYS - 1)
+    names: defaultdict[str, Counter[str]] = defaultdict(Counter)
+    types: defaultdict[str, Counter[str]] = defaultdict(Counter)
+    days_seen: defaultdict[str, set[str]] = defaultdict(set)
+    alias_seen: defaultdict[str, Counter[str]] = defaultdict(Counter)
+    for file in sorted(kg_llm_dir.glob("*.json")):
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", file.stem) or not (start_date <= parse_date(file.stem) <= end_date):
+            continue
+        for article in normalize_llm_kg_payload(safe_read_json(file)).values():
+            for entity in article.get("entities", []):
+                name = trim_token(entity.get("name"))
+                key = key_of(name)
+                if not key:
+                    continue
+                names[key][name] += 1
+                types[key][str(entity.get("type") or "")] += 1
+                days_seen[key].add(file.stem)
+                for alias in entity.get("aliases", []):
+                    alias = trim_token(alias)
+                    if alias and key_of(alias) != key:
+                        alias_seen[key][alias] += 1
+
+    claimed: dict[str, int] = {}
+    for index, row in enumerate(rows):
+        claimed[key_of(row["name"])] = index
+        for alias in row["aliases"]:
+            claimed.setdefault(key_of(alias), index)
+
+    for key, index in list(claimed.items()):
+        if key not in names or key != key_of(rows[index]["name"]):
+            continue
+        row = rows[index]
+        for alias, count in alias_seen[key].most_common():
+            if len(row["aliases"]) >= 5:
+                break
+            alias_key = key_of(alias)
+            if count >= 2 and alias_key not in claimed and alias_key not in names and safe_canonical_alias(alias, row["name"]):
+                row["aliases"].append(alias)
+                claimed[alias_key] = index
+
+    generic = {"ai", "人工智能", "模型", "大模型", "平台", "产品", "技术", "公司", "llm", "agent", "api", "开源"}
+    candidates = []
+    for key, display in names.items():
+        if key in claimed or key in generic or len(days_seen[key]) < KG_CANONICAL_MIN_DAYS:
+            continue
+        entity_type, type_count = types[key].most_common(1)[0]
+        if entity_type not in KG_CANONICAL_TYPES or type_count / sum(types[key].values()) < KG_CANONICAL_MIN_TYPE_SHARE:
+            continue
+        candidates.append((len(days_seen[key]), sum(display.values()), key, entity_type))
+    candidates.sort(key=lambda item: (-item[0], -item[1], item[2]))
+
+    added: list[str] = []
+    for _, _, key, entity_type in candidates:
+        if len(rows) >= KG_CANONICAL_MAX_ROWS or len(added) >= KG_CANONICAL_MAX_NEW_PER_RUN:
+            break
+        if key in claimed:
+            continue
+        name = names[key].most_common(1)[0][0]
+        variant_of = versioned_variant_of(name, rows)
+        if variant_of is not None:
+            if len(rows[variant_of]["aliases"]) < 5:
+                rows[variant_of]["aliases"].append(name)
+            claimed[key] = variant_of
+            continue
+        aliases = []
+        for alias, _ in (names[key] + alias_seen[key]).most_common():
+            alias_key = key_of(alias)
+            if alias != name and alias_key not in claimed and alias not in aliases and safe_canonical_alias(alias, name):
+                aliases.append(alias)
+            if len(aliases) >= 4:
+                break
+        rows.append({"name": name, "type": entity_type, "aliases": aliases})
+        claimed[key] = len(rows) - 1
+        for alias in aliases:
+            claimed.setdefault(key_of(alias), len(rows) - 1)
+        added.append(name)
+
+    text = path.read_text(encoding="utf-8")
+    head, _, rest = split_markdown_section(text, KG_CANONICAL_SECTION)
+    rebuilt = render_canonical_section(rows)
+    while rest and not rest[0].strip():
+        rest.pop(0)
+    new_text = head + "\n".join(rebuilt + ([""] + rest if rest else [])).rstrip() + "\n"
+    write_text_if_changed(path, new_text)
+    return {"added": added, "total": len(rows)}
 
 
 def render_insight_prompt(

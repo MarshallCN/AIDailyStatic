@@ -1511,11 +1511,43 @@ def cmd_kg_lessons_update(args: argparse.Namespace) -> int:
         return 1
     payload = json.loads(review_path.read_text(encoding="utf-8"))
     lessons = [str(item) for item in payload.get("lessons", []) if str(item).strip()]
-    if not lessons:
-        print("本轮审查没有提炼出新规则，经验库保持不变")
-        return 0
-    stats = static_pipeline.merge_kg_lessons(ROOT, lessons, date_str)
-    print(f"经验库已更新：新增 {stats['added']} 条，淘汰 {stats['dropped']} 条，当前 {stats['total']} 条")
+    if lessons:
+        stats = static_pipeline.merge_kg_lessons(ROOT, lessons, date_str)
+        print(f"近期经验已更新：新增 {stats['added']} 条，归档 {stats['dropped']} 条，当前 {stats['total']} 条")
+    else:
+        print("本轮审查没有提炼出新规则，近期经验保持不变")
+    canonical = static_pipeline.update_canonical_table(ROOT, date_str)
+    print(f"规范名对照表：新增 {len(canonical['added'])} 行{('（' + '、'.join(canonical['added']) + '）') if canonical['added'] else ''}，共 {canonical['total']} 行")
+    return 0
+
+
+def cmd_kg_canonical_update(args: argparse.Namespace) -> int:
+    date_str = parse_target_date(args.date)
+    canonical = static_pipeline.update_canonical_table(ROOT, date_str)
+    print(f"规范名对照表：新增 {len(canonical['added'])} 行{('（' + '、'.join(canonical['added']) + '）') if canonical['added'] else ''}，共 {canonical['total']} 行")
+    return 0
+
+
+def cmd_kg_review_gate(args: argparse.Namespace) -> int:
+    """审稿通过标准：没有 high 级问题。medium/low 进经验库和次日反馈，不再触发下一轮。"""
+    review_path = pathlib.Path(args.review)
+    result = {"accept": False, "verdict": "", "high": 0, "medium": 0, "low": 0, "quality_score": None, "reason": ""}
+    try:
+        payload = json.loads(review_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        result["reason"] = f"审查报告不可读：{error}"
+    else:
+        severities = [str((finding or {}).get("severity") or "").lower() for finding in payload.get("findings", []) if isinstance(finding, dict)]
+        result.update(
+            verdict=str(payload.get("verdict") or ""),
+            high=severities.count("high"),
+            medium=severities.count("medium"),
+            low=severities.count("low"),
+            quality_score=payload.get("quality_score"),
+        )
+        result["accept"] = result["high"] == 0
+        result["reason"] = "无 high 级问题" if result["accept"] else f"{result['high']} 个 high 级问题"
+    print(json.dumps(result, ensure_ascii=False))
     return 0
 
 
@@ -1719,10 +1751,18 @@ def build_parser() -> argparse.ArgumentParser:
     kg_review_parser.add_argument("--output", help="可选：写入 prompt 文件")
     kg_review_parser.set_defaults(func=cmd_kg_review_prompt)
 
-    kg_lessons_parser = subparsers.add_parser("kg-lessons-update", help="把审查报告里的规则并入抽取经验库")
+    kg_lessons_parser = subparsers.add_parser("kg-lessons-update", help="把审查报告里的规则并入近期经验层，并按高频实体扩充规范名对照表")
     kg_lessons_parser.add_argument("--date", required=True, help="目标日期，格式 YYYY-MM-DD")
     kg_lessons_parser.add_argument("--review", required=True, help="审稿代理产出的审查报告 JSON 路径")
     kg_lessons_parser.set_defaults(func=cmd_kg_lessons_update)
+
+    kg_canonical_parser = subparsers.add_parser("kg-canonical-update", help="只按近 30 天高频实体扩充规范名对照表")
+    kg_canonical_parser.add_argument("--date", required=True, help="目标日期，格式 YYYY-MM-DD")
+    kg_canonical_parser.set_defaults(func=cmd_kg_canonical_update)
+
+    kg_gate_parser = subparsers.add_parser("kg-review-gate", help="按「无 high 级问题」判定审稿是否通过，输出 JSON")
+    kg_gate_parser.add_argument("--review", required=True, help="审查报告 JSON 路径")
+    kg_gate_parser.set_defaults(func=cmd_kg_review_gate)
 
     kg_build_parser = subparsers.add_parser("kg-build", help="生成静态 KG 日产物")
     kg_build_parser.add_argument("--date", help="目标日期，格式 YYYY-MM-DD")

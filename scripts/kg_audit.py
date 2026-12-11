@@ -2,6 +2,9 @@
 
 对 `kg_llm/YYYY-MM-DD.json` 打分，给出可执行的改进项，
 让每天的抽取质量可度量、可对比、可逐步提升。
+
+`rules` 分项把经验库里能机械判定的教训固化成检查（关系方向、invests_in 对象、
+参与者必须是实体、关系词表、规范名等），只扣分不阻断：硬性阻断项仍只有结构崩盘类问题。
 """
 
 from __future__ import annotations
@@ -20,7 +23,7 @@ TARGET_RELATIONS_PER_ARTICLE = 2.5
 TARGET_EVENTS_PER_ARTICLE = 1.4
 MAX_ORPHAN_RATIO = 0.25
 EVIDENCE_MATCH_THRESHOLD = 0.55
-PASS_SCORE = 80
+PASS_SCORE = 85
 
 GENERIC_NAMES = {
     "ai", "a i", "人工智能", "模型", "大模型", "平台", "产品", "技术", "行业", "公司",
@@ -36,6 +39,47 @@ GENERIC_WHY_PATTERNS = [
     r"引发广泛关注",
     r"是一个重要信号",
 ]
+
+RELATION_VOCAB = set(static_pipeline.RELATION_TYPES)
+# 产出类关系：方向必须是「被产出物 -> 产出者」。
+PRODUCER_RELATIONS = {"developed_by", "released_by", "authored_by"}
+AGENT_TYPES = {"company", "organization", "person"}
+ARTIFACT_TYPES = {"model", "product", "paper", "tool", "hardware", "benchmark", "dataset"}
+INVESTEE_TYPES = {"company", "organization"}
+BRACKET_PAIRS = [("（", "）"), ("(", ")"), ("「", "」"), ("《", "》"), ("“", "”"), ("[", "]"), ("【", "】")]
+
+RULE_PENALTIES = {
+    "direction_errors": 2.0,
+    "invests_in_errors": 1.5,
+    "event_type_relations": 1.5,
+    "self_loops": 1.0,
+    "participant_missing": 0.75,
+    "redundant_producer_pairs": 0.75,
+    "duplicate_relations": 0.5,
+    "canonical_violations": 0.75,
+    "type_conflicts": 0.75,
+    "unknown_relation_types": 0.5,
+    "unknown_entity_types": 0.5,
+    "truncated_evidence": 0.3,
+    "unanchored_relation_evidence": 0.3,
+}
+RULES_MAX = 15.0
+
+RULE_FIXES = {
+    "direction_errors": ("产出/归属类关系方向反了", "developed_by/released_by/authored_by 一律写成「被产出物 -> 产出者」（如 `Gemini 3 --developed_by--> Google`）；affiliated_with 写成「人 -> 机构」；founded_by 写成「机构 -> 创始人」。"),
+    "invests_in_errors": ("invests_in 指向了非公司对象", "invests_in 只用于出资方 -> 被投公司/机构；向项目、园区、数据中心出资用 funds 或 develops。"),
+    "event_type_relations": ("把事件类型当成了关系类型", "launch/research/funding 等是事件类型；发布关系写 released_by，研究产出写 authored_by。"),
+    "self_loops": ("关系首尾是同一个实体", "删除自环关系，或把其中一端改成真正的对象。"),
+    "participant_missing": ("事件参与者不在本篇实体表中", "事件 participants 里出现的每个主体都必须先进 entities（逐字同名），缺的先补实体。"),
+    "redundant_producer_pairs": ("同一对实体同时有 developed_by 和 released_by", "同一产物与产出者之间只保留一条：本次发布用 released_by，否则用 developed_by。"),
+    "duplicate_relations": ("重复关系", "同一 source/target/type 只保留一条，证据合并。"),
+    "canonical_violations": ("没用规范名", "按 kg-lessons.md「实体规范名对照」使用左侧规范名，变体放进 aliases。"),
+    "type_conflicts": ("同名实体在不同文章里类型不一致", "同一主体在当天所有文章里使用同一个 type，否则跨文章无法连通。"),
+    "unknown_relation_types": ("关系类型不在词表中", "只用 kg-extract.md 关系词表里的类型；近义词归并到词表（如 supports→uses，evaluates→evaluated_on 反向）。"),
+    "unknown_entity_types": ("实体类型不在允许列表中", "实体类型只用 kg-extract.md 列出的类型。"),
+    "truncated_evidence": ("证据疑似半句截断（括号/引号不成对）", "evidence 摘完整成句的原文片段，括号与引号要成对。"),
+    "unanchored_relation_evidence": ("关系证据没提到关系两端的任何一个实体", "关系 evidence 必须直接支撑这条关系：引用同时（至少）点名关系一端的原文句子。"),
+}
 
 
 def normalize_name(value: str) -> str:
@@ -100,6 +144,23 @@ def collect_llm_articles(payload: Any) -> dict[str, dict[str, Any]]:
     return lookup
 
 
+def unbalanced_brackets(text: str) -> bool:
+    return any(text.count(left) != text.count(right) for left, right in BRACKET_PAIRS)
+
+
+def load_canonical_aliases(root: pathlib.Path) -> dict[str, str]:
+    """规范名对照表里的变体 -> 规范名。变体与规范名本身归一化后相同的不算。"""
+    rows = static_pipeline.read_canonical_table(root)
+    aliases: dict[str, str] = {}
+    for row in rows:
+        canonical_key = normalize_name(row["name"])
+        for alias in row.get("aliases", []):
+            key = normalize_name(alias)
+            if key and key != canonical_key:
+                aliases.setdefault(key, row["name"])
+    return aliases
+
+
 def audit_day(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = None) -> dict[str, Any]:
     kg_llm_dir = kg_llm_dir or (root / "kg_llm")
     payload_path = kg_llm_dir / f"{day}.json"
@@ -112,6 +173,9 @@ def audit_day(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = No
         raise FileNotFoundError(f"kg_llm payload not found: {payload_path}")
 
     llm_articles = collect_llm_articles(json.loads(payload_path.read_text(encoding="utf-8")))
+    canonical_aliases = load_canonical_aliases(root)
+    entity_types = set(static_pipeline.ENTITY_TYPES)
+    event_types = set(static_pipeline.EVENT_TYPES)
 
     issues: list[str] = []
     fixes: list[str] = []
@@ -127,6 +191,7 @@ def audit_day(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = No
     duplicate_entities: list[str] = []
     dangling_relations: list[str] = []
     missing_metrics: list[str] = []
+    rule_hits: dict[str, list[str]] = {key: [] for key in RULE_PENALTIES}
 
     entity_total = 0
     event_total = 0
@@ -136,6 +201,8 @@ def audit_day(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = No
     orphan_total = 0
     relation_types: Counter[str] = Counter()
     entity_day_index: defaultdict[str, set[str]] = defaultdict(set)
+    entity_day_types: defaultdict[str, Counter[str]] = defaultdict(Counter)
+    entity_display: dict[str, str] = {}
     why_texts: list[str] = []
 
     for article in articles:
@@ -164,14 +231,25 @@ def audit_day(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = No
             thin_relation_articles.append(f"{article_id}({len(relations)})")
 
         entity_keys: dict[str, str] = {}
+        entity_type_by_key: dict[str, str] = {}
+        alias_keys: dict[str, set[str]] = {}
         seen_norm: dict[str, str] = {}
         for entity in entities:
             name = str(entity.get("name") or "").strip()
             key = normalize_name(name)
             if not key:
                 continue
+            entity_type = str(entity.get("type") or "").strip()
             entity_keys[key] = name
+            entity_type_by_key[key] = entity_type
+            alias_keys[key] = {key} | {normalize_name(alias) for alias in entity.get("aliases", []) if normalize_name(alias)}
             entity_day_index[key].add(article_id)
+            entity_day_types[key][entity_type] += 1
+            entity_display.setdefault(key, name)
+            if entity_type and entity_type not in entity_types:
+                rule_hits["unknown_entity_types"].append(f"{article_id}:{name}({entity_type})")
+            if key in canonical_aliases:
+                rule_hits["canonical_violations"].append(f"{article_id}:{name}→{canonical_aliases[key]}")
             if key in GENERIC_NAMES or normalize_for_match(name) in GENERIC_NAMES:
                 generic_entities.append(f"{article_id}:{name}")
             squashed = re.sub(r"\d+(\.\d+)?", "#", key)
@@ -188,26 +266,75 @@ def audit_day(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = No
                     evidence_ok += 1
                 else:
                     unverified_evidence.append(f"{article_id}:{name}:{snippet[:40]}")
+                if unbalanced_brackets(snippet):
+                    rule_hits["truncated_evidence"].append(f"{article_id}:{snippet[:40]}")
+
+        known_keys = set()
+        for keys in alias_keys.values():
+            known_keys |= keys
 
         linked_keys: set[str] = set()
         for event in events:
             for participant in event.get("participants", []):
-                if isinstance(participant, dict):
-                    linked_keys.add(normalize_name(participant.get("name", "")))
+                if not isinstance(participant, dict):
+                    continue
+                participant_name = str(participant.get("name") or "").strip()
+                participant_key = normalize_name(participant_name)
+                linked_keys.add(participant_key)
+                if participant_key and participant_key not in known_keys:
+                    rule_hits["participant_missing"].append(f"{article_id}:{participant_name}")
             for snippet in [str(x) for x in event.get("evidence", []) if str(x).strip()]:
                 evidence_total += 1
                 if evidence_match_ratio(snippet, haystack_norm, haystack_tokens) >= EVIDENCE_MATCH_THRESHOLD:
                     evidence_ok += 1
                 else:
                     unverified_evidence.append(f"{article_id}:event:{snippet[:40]}")
+                if unbalanced_brackets(snippet):
+                    rule_hits["truncated_evidence"].append(f"{article_id}:{snippet[:40]}")
 
+        pair_types: defaultdict[tuple[str, str], Counter[str]] = defaultdict(Counter)
         for relation in relations:
             source, target = relation_endpoints(relation)
-            relation_types[str(relation.get("type") or relation.get("relation_type") or "")] += 1
+            relation_type = str(relation.get("type") or relation.get("relation_type") or "").strip()
+            relation_types[relation_type] += 1
             source_key, target_key = normalize_name(source), normalize_name(target)
             linked_keys.update({source_key, target_key})
+            label = f"{article_id}:{source} --{relation_type}--> {target}"
             if source_key not in entity_keys or target_key not in entity_keys:
                 dangling_relations.append(f"{article_id}:{source}->{target}")
+            if source_key and source_key == target_key:
+                rule_hits["self_loops"].append(label)
+            pair_types[(source_key, target_key)][relation_type] += 1
+
+            if relation_type in event_types:
+                rule_hits["event_type_relations"].append(label)
+            elif relation_type and relation_type not in RELATION_VOCAB:
+                rule_hits["unknown_relation_types"].append(label)
+
+            source_type = entity_type_by_key.get(source_key, "")
+            target_type = entity_type_by_key.get(target_key, "")
+            if relation_type in PRODUCER_RELATIONS and source_type in AGENT_TYPES and target_type in ARTIFACT_TYPES:
+                rule_hits["direction_errors"].append(label)
+            elif relation_type == "affiliated_with" and source_type in {"company", "organization"} and target_type == "person":
+                rule_hits["direction_errors"].append(label)
+            elif relation_type == "founded_by" and source_type == "person" and target_type in {"company", "organization"}:
+                rule_hits["direction_errors"].append(label)
+            if relation_type == "invests_in" and target_type and target_type not in INVESTEE_TYPES:
+                rule_hits["invests_in_errors"].append(f"{label}（{target_type}）")
+
+            snippets = [str(x) for x in relation.get("evidence", []) if str(x).strip()]
+            if snippets:
+                endpoint_keys = alias_keys.get(source_key, {source_key}) | alias_keys.get(target_key, {target_key})
+                joined = normalize_name(" ".join(snippets))
+                if not any(key and key in joined for key in endpoint_keys):
+                    rule_hits["unanchored_relation_evidence"].append(label)
+
+        for (source_key, target_key), counts in pair_types.items():
+            if counts.get("developed_by") and counts.get("released_by"):
+                rule_hits["redundant_producer_pairs"].append(f"{article_id}:{entity_keys.get(source_key, source_key)} -> {entity_keys.get(target_key, target_key)}")
+            for relation_type, count in counts.items():
+                if count > 1:
+                    rule_hits["duplicate_relations"].append(f"{article_id}:{entity_keys.get(source_key, source_key)} --{relation_type}--> {entity_keys.get(target_key, target_key)} ×{count}")
 
         orphan_total += sum(1 for key in entity_keys if key not in linked_keys)
 
@@ -222,6 +349,10 @@ def audit_day(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = No
         if not metrics and re.search(r"\d+(?:\.\d+)?\s*(?:%|亿|万|倍|美元|billion|million|ms|B\b)", raw_text):
             missing_metrics.append(article_id)
 
+    for key, type_counts in entity_day_types.items():
+        if len([entity_type for entity_type in type_counts if entity_type]) > 1:
+            rule_hits["type_conflicts"].append(f"{entity_display.get(key, key)}({'/'.join(sorted(type_counts))})")
+
     covered = max(1, len(articles) - len(missing_articles))
     relations_per_article = relation_total / covered
     events_per_article = event_total / covered
@@ -231,16 +362,16 @@ def audit_day(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = No
     duplicate_why = len(why_texts) - len(set(why_texts))
 
     # --- 打分 ---
-    coverage_score = 15.0
+    coverage_score = 10.0
     if missing_articles:
-        coverage_score -= min(15.0, 15.0 * len(missing_articles) / len(articles))
+        coverage_score -= min(10.0, 10.0 * len(missing_articles) / len(articles))
     if missing_why:
-        coverage_score -= min(5.0, len(missing_why))
+        coverage_score -= min(4.0, len(missing_why))
     coverage_score = max(0.0, coverage_score)
 
-    relation_score = 20.0 * min(1.0, relations_per_article / TARGET_RELATIONS_PER_ARTICLE)
+    relation_score = 15.0 * min(1.0, relations_per_article / TARGET_RELATIONS_PER_ARTICLE)
     if len(relation_types) >= 4:
-        relation_score = min(20.0, relation_score + 2.0)
+        relation_score = min(15.0, relation_score + 1.5)
     relation_score -= min(5.0, len(dangling_relations) * 1.0)
     relation_score = max(0.0, relation_score)
 
@@ -253,8 +384,8 @@ def audit_day(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = No
         connectivity_score -= min(10.0, (orphan_ratio - MAX_ORPHAN_RATIO) * 40)
     connectivity_score = max(0.0, connectivity_score * (0.7 + 0.3 * min(1.0, cross_article_entities / 3)))
 
-    evidence_score = 20.0 * evidence_ratio
-    evidence_score -= min(6.0, len(missing_evidence) * 0.5)
+    evidence_score = 15.0 * evidence_ratio
+    evidence_score -= min(5.0, len(missing_evidence) * 0.5)
     evidence_score = max(0.0, evidence_score)
 
     precision_score = 10.0
@@ -268,6 +399,9 @@ def audit_day(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = No
     substance_score -= min(2.0, duplicate_why * 1.0)
     substance_score = max(0.0, substance_score)
 
+    rules_score = RULES_MAX - sum(len(rule_hits[key]) * penalty for key, penalty in RULE_PENALTIES.items())
+    rules_score = max(0.0, rules_score)
+
     score = round(
         coverage_score
         + relation_score
@@ -275,7 +409,8 @@ def audit_day(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = No
         + connectivity_score
         + evidence_score
         + precision_score
-        + substance_score,
+        + substance_score
+        + rules_score,
         1,
     )
 
@@ -349,6 +484,11 @@ def audit_day(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = No
         f"{len(generic_why)} 条 why_it_matters 空洞、{duplicate_why} 条重复",
         "why_it_matters 要写出这条信息改变了什么判断，不要写“值得关注”。",
     )
+    for key in RULE_PENALTIES:
+        hits = rule_hits[key]
+        if hits:
+            title, fix = RULE_FIXES[key]
+            add_issue(True, f"[规则] {title} ×{len(hits)}：{'；'.join(hits[:3])}", fix)
 
     # 单项崩盘不能被其他项的满分掩盖：这些是图谱可用性的下限。
     blockers: list[str] = []
@@ -380,6 +520,7 @@ def audit_day(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = No
             "evidence": round(evidence_score, 1),
             "precision": round(precision_score, 1),
             "substance": round(substance_score, 1),
+            "rules": round(rules_score, 1),
         },
         "stats": {
             "articles": len(articles),
@@ -393,7 +534,9 @@ def audit_day(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Path | None = No
             "evidence_verified_ratio": round(evidence_ratio, 3),
             "cross_article_entities": cross_article_entities,
             "relation_types": dict(relation_types),
+            "rule_violations": {key: len(hits) for key, hits in rule_hits.items() if hits},
         },
+        "rule_examples": {key: hits[:5] for key, hits in rule_hits.items() if hits},
         "issues": issues,
         "fixes": fixes,
     }
@@ -469,6 +612,9 @@ def format_report(report: dict[str, Any], root: pathlib.Path | None = None) -> s
             f"- 孤立实体比例 {stats['orphan_entity_ratio']:.0%}，证据可验证率 {stats['evidence_verified_ratio']:.0%}，跨文章共享实体 {stats['cross_article_entities']}",
         ]
     )
+    violations = stats.get("rule_violations") or {}
+    if violations:
+        lines.append("- 规则违例：" + "、".join(f"{key} {count}" for key, count in violations.items()))
     if report["blockers"]:
         lines.append("")
         lines.append("硬性阻断项（任一存在即判不通过）：")
