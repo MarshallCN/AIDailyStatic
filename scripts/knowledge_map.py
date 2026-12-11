@@ -361,7 +361,7 @@ def build_cluster_graph(cluster_units: list[dict[str, Any]], records: dict[str, 
 
 
 def load_labels(root: pathlib.Path, date_str: str) -> dict[str, Any] | None:
-    payload = sp.safe_read_json(root / LABELS_DIR / f"{date_str}.json")
+    payload = sp.read_json_lenient(root / LABELS_DIR / f"{date_str}.json")
     return payload if isinstance(payload, dict) else None
 
 

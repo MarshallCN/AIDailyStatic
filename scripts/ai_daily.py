@@ -1513,7 +1513,7 @@ def cmd_kg_review_prompt(args: argparse.Namespace) -> int:
     try:
         report = kg_audit.audit_day(ROOT, date_str, kg_llm_dir=kg_llm_dir)
         audit_report = kg_audit.format_report(report, ROOT)
-    except FileNotFoundError as error:
+    except (FileNotFoundError, ValueError) as error:
         audit_report = f"（审计未能运行：{error}）"
     text = static_pipeline.render_kg_review_prompt(
         ROOT,
@@ -1532,7 +1532,11 @@ def cmd_kg_lessons_update(args: argparse.Namespace) -> int:
     if not review_path.exists():
         print(f"审查报告不存在：{review_path}", file=sys.stderr)
         return 1
-    payload = json.loads(review_path.read_text(encoding="utf-8"))
+    try:
+        payload = json.loads(review_path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        print(f"审查报告不是合法 JSON，跳过经验沉淀：{error}", file=sys.stderr)
+        payload = {}
     lessons = [str(item) for item in payload.get("lessons", []) if str(item).strip()]
     if lessons:
         stats = static_pipeline.merge_kg_lessons(ROOT, lessons, date_str)
@@ -1621,7 +1625,11 @@ def cmd_clue_build(args: argparse.Namespace) -> int:
 
 
 def cmd_clue_validate(args: argparse.Namespace) -> int:
-    topics, errors = clue_topics.validate_topics(clue_topics.load_topic_config(ROOT))
+    try:
+        config = clue_topics.load_topic_config(ROOT)
+    except ValueError as error:
+        return print_errors_and_exit([f"clues/topics.json 不是合法 JSON：{error}"], "")
+    topics, errors = clue_topics.validate_topics(config)
     for topic_id, payload in clue_topics.load_topic_payloads(ROOT).items():
         errors.extend(f"{topic_id}: 总结证据问题：{problem}" for problem in payload.get("summary_problems", []))
     return print_errors_and_exit(errors, f"主题配置校验通过：{len(topics)} 个主题")

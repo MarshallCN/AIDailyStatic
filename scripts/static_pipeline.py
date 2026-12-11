@@ -6,6 +6,7 @@ import html
 import json
 import pathlib
 import re
+import sys
 from collections import Counter, defaultdict
 from typing import Any, Iterable
 
@@ -207,6 +208,15 @@ def safe_read_json(path: pathlib.Path | None) -> Any:
     if not path or not path.exists():
         return None
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def read_json_lenient(path: pathlib.Path | None) -> Any:
+    """LLM 写的覆盖文件坏了也不能拖垮每天的重建：告警后当作不存在。"""
+    try:
+        return safe_read_json(path)
+    except (OSError, ValueError) as error:
+        print(f"WARN: 跳过无法解析的 {path}：{error}", file=sys.stderr)
+        return None
 
 
 def dump_json(path: pathlib.Path, payload: Any) -> None:
@@ -718,11 +728,11 @@ def flatten_records(kg_payloads: dict[str, dict[str, Any]], days: list[str]) -> 
 
 def load_day_override(day: str, override_dir: pathlib.Path | None, override_path: pathlib.Path | None) -> Any:
     if override_path and override_path.exists():
-        return safe_read_json(override_path)
+        return read_json_lenient(override_path)
     if override_dir:
         day_path = override_dir / f"{day}.json"
         if day_path.exists():
-            return safe_read_json(day_path)
+            return read_json_lenient(day_path)
     return None
 
 
@@ -954,7 +964,7 @@ def refresh_memory(
     if topic_payloads is None:
         topic_payloads = {}
         for path in (root / "clues").glob("*.json"):
-            payload = safe_read_json(path)
+            payload = read_json_lenient(path)
             if isinstance(payload, dict) and payload.get("topic"):
                 topic_payloads[path.stem] = payload
     if not kg_payloads:
@@ -1289,7 +1299,7 @@ def update_canonical_table(root: pathlib.Path, day: str, kg_llm_dir: pathlib.Pat
     for file in sorted(kg_llm_dir.glob("*.json")):
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", file.stem) or not (start_date <= parse_date(file.stem) <= end_date):
             continue
-        for article in normalize_llm_kg_payload(safe_read_json(file)).values():
+        for article in normalize_llm_kg_payload(read_json_lenient(file)).values():
             for entity in article.get("entities", []):
                 name = trim_token(entity.get("name"))
                 key = key_of(name)

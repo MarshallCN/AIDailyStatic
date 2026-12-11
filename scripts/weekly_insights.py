@@ -27,7 +27,7 @@ def load_llm_reports(insight_dir: pathlib.Path | None) -> dict[str, dict[str, An
         return reports
     for path in sorted(insight_dir.glob("*.json")):
         if DATE_FILE_RE.fullmatch(path.stem):
-            payload = sp.safe_read_json(path)
+            payload = sp.read_json_lenient(path)
             if isinstance(payload, dict):
                 reports[path.stem] = payload
     return reports

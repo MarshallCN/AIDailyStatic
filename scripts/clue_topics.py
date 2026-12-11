@@ -264,7 +264,7 @@ def match_topic(topic: dict[str, Any], docs: list[dict[str, Any]]) -> list[dict[
 
 
 def load_summary(root: pathlib.Path, topic_id: str) -> dict[str, Any] | None:
-    payload = sp.safe_read_json(root / CLUE_LLM_DIR / f"{topic_id}.json")
+    payload = sp.read_json_lenient(root / CLUE_LLM_DIR / f"{topic_id}.json")
     return payload if isinstance(payload, dict) else None
 
 
@@ -350,7 +350,12 @@ def build_clue_artifacts(
 ) -> dict[str, dict[str, Any]]:
     if article_lookup is None:
         _, _, article_lookup = sp.load_articles(root / "news")
-    topics, errors = validate_topics(load_topic_config(root))
+    try:
+        config = load_topic_config(root)
+    except ValueError as error:
+        print(f"[clues] clues/topics.json 无法解析，保留现有主题树不动：{error}")
+        return load_topic_payloads(root)
+    topics, errors = validate_topics(config)
     for error in errors:
         print(f"[clues] 跳过无效主题：{error}")
     docs = build_corpus(root, article_lookup)
@@ -396,7 +401,9 @@ def build_clue_artifacts(
 def load_topic_payloads(root: pathlib.Path) -> dict[str, dict[str, Any]]:
     payloads = {}
     for path in sorted((root / CLUES_DIR).glob("*.json")):
-        payload = sp.safe_read_json(path)
+        if path.stem in RESERVED_FILES:
+            continue
+        payload = sp.read_json_lenient(path)
         if isinstance(payload, dict) and payload.get("topic"):
             payloads[path.stem] = payload
     return payloads
