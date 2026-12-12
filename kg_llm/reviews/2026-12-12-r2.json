@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-12",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 70,
+  "summary": "结构已达标，但有两处把计划写成既成事实的 high 级错误：Gemini agent 「integrates」OpenAI（原文只说下周进入预览），Monarch 数据中心 「supplies」Anthropic（原文是计划且施工已暂停）。另有多处中等问题：Character.AI App 的归属证据不支撑、Chrome/Edge 的归属来自常识而非原文、「outperforms」未限定到具体基准、「已在客户名单中」被写成 supplies/partners_with，以及 2026-12-12-4 与 2026-12-12-6 两篇关系仍偏少。",
+  "findings": [
+    {
+      "article_id": "2026-12-12-1",
+      "severity": "high",
+      "problem": "关系 「Gemini agent --integrates--> OpenAI」（weight 0.5）把计划写成既成事实。原文只写「下周 OpenAI 模型进入同一 agent 预览」，当前并未接入。",
+      "fix": "删除该 integrates 关系。若保留，改为带状态的表述：在 metrics 中加入 {name: 'OpenAI 模型接入 Gemini agent 预览', value: '计划下周'}，并在 why_it_matters 中注明「下周预览」，不要作为当前已成立的关系。"
+    },
+    {
+      "article_id": "2026-12-12-1",
+      "severity": "medium",
+      "problem": "关系 「Google --partners_with--> Anthropic」（weight 0.7）。原文只说管理员可以启用 Claude 模型、模型在 Google Cloud 上运行，是模型分发/接入，没有写出合作关系；partners_with 属于 2026-12-11 规则禁止的升格。",
+      "fix": "把 Google --partners_with--> Anthropic 改为 Gemini agent --integrates--> Claude Opus 5.5（已有），并删除 partners_with；如需表达 Google 与 Anthropic 的关系，证据必须是原文的「在 Google Cloud 上运行」，关系类型用 hosts 或 provides_access_to，而不是 partners_with。"
+    },
+    {
+      "article_id": "2026-12-12-2",
+      "severity": "high",
+      "problem": "关系 「Monarch 数据中心 --supplies--> Anthropic」（weight 0.8）把计划写成现状。原文是「该项目计划为 Anthropic 提供算力」，且施工已暂停、很可能延续到 2027 年。",
+      "fix": "改为 Monarch 数据中心 --planned_to_supply--> Anthropic（或在 evidence 中保留「计划」字样并把 weight 降到 0.5 以下），并在 summary 或 metrics 中注明「施工暂停，供算力为计划」。不要使用 supplies 表示尚未交付的算力。"
+    },
+    {
+      "article_id": "2026-12-12-2",
+      "severity": "medium",
+      "problem": "关系 「Anthropic --funds--> Monarch 数据中心」（weight 0.75）的证据是「Anthropic 已表示最多投入约 450 亿美元」，「最多」是上限表述，且是表态而非已拨付资金。",
+      "fix": "把 weight 降到 0.5 左右，并把 evidence 改为原文完整句，或改用 planned_to_fund；在 metrics 中写明「最多约 450 亿美元（计划上限）」。"
+    },
+    {
+      "article_id": "2026-12-12-2",
+      "severity": "medium",
+      "problem": "metrics 「以色列算力扩容 GPU 数 20 万 GPU」与「AWS 算力扩容 GPU 数 200 万 GPU」是 Nvidia 的计划，原文写「仍处推进中」，但 metrics 中无计划标记，且与 Monarch 事件无关，读者会当作既成规模。",
+      "fix": "删除这两条 metrics，或改名为「Nvidia 计划中的以色列扩容 GPU 数（计划）」「Nvidia 计划中的 AWS 扩容 GPU 数（计划）」，并标明未完成。"
+    },
+    {
+      "article_id": "2026-12-12-0",
+      "severity": "medium",
+      "problem": "关系 「GPT-6.3 Astra --outperforms--> Gemini 4 Neon」「GPT-6.3 Astra --outperforms--> Claude Fable 5.2」「GPT-6.3 Astra --outperforms--> Claude Opus 5.5」是通用的超越关系，但原文的比较仅限于 Terminal-Bench 4.1（前两者）与 Vals Code Migration v1.1（Opus 5.5）。读者会理解为全面领先。",
+      "fix": "把三条 outperforms 的 evidence 保留，并在 summary 或 relation 上注明基准：例如 「GPT-6.3 Astra --outperforms_on--> Gemini 4 Neon」，对应 Terminal-Bench 4.1；Opus 5.5 那条对应 Vals Code Migration v1.1。若保留 outperforms，必须在 event 中说明 benchmark 名称。"
+    },
+    {
+      "article_id": "2026-12-12-0",
+      "severity": "medium",
+      "problem": "关系 「persistent mode --part_of--> GPT-6.3 Astra」（weight 0.8）。原文说 persistent mode 是本次最大新能力，并在 Codex 与 Responses API（beta）中提供，没有说它是 Astra 模型的组成部分；part_of 是推断。",
+      "fix": "改为 「Codex 与 Responses API 提供 persistent mode」的 runs_on/provides 关系，并删除 part_of；如要表达与 Astra 的联系，用 released_with，证据为「即日起通过 ChatGPT、Codex 与 API 推出」这一句。"
+    },
+    {
+      "article_id": "2026-12-12-7",
+      "severity": "medium",
+      "problem": "关系 「Character.AI App --developed_by--> Character.AI」的证据是「破产的 Character.AI（2021 年运营以来累计 1.9 亿用户）」，该句没有提到 App 或开发关系，证据不支撑断言。",
+      "fix": "把 evidence 改为「计划以 2,470 万美元现金出售 App 与在营业务」（原文中 App 与公司的从属关系只能由此推出），或把关系降为 operates 并在 summary 中注明；若找不到原文支撑，删除该关系。"
+    },
+    {
+      "article_id": "2026-12-12-7",
+      "severity": "medium",
+      "problem": "事件「Character.AI 破产清算计划以 2,470 万美元出售 App 并暂停出售未成年人数据」中的「暂停出售未成年人数据」是过度表述。原文说出售条款「明确排除 18 岁以下用户的账户数据」，并由监察员建议在年龄核实完成前不要敲定出售，没有写出「暂停」。",
+      "fix": "把事件 label 改为「Character.AI 破产清算计划以 2,470 万美元出售 App，出售条款排除未成年人账户数据」；summary 中删除「未点名买家」这一原文没有的修饰（若要保留，写「原文未点名买家」）。"
+    },
+    {
+      "article_id": "2026-12-12-12",
+      "severity": "medium",
+      "problem": "关系 「Chrome --developed_by--> Google」与 「Edge --developed_by--> Microsoft」（weight 0.6）的证据只写了「Chrome 与 Edge 自 2027 年 3 月起将对…站点显示警告」，原文并未说明开发归属。这是用常识补全的关系，不是来自本篇证据。",
+      "fix": "删除这两条 developed_by 关系；若要保留浏览器与公司的联系，证据必须是原文中的一句：Google 在其 Chrome 上做出的动作，即「Google 加速告别 P-256」（用 Google --deprecates--> P-256 表示）。"
+    },
+    {
+      "article_id": "2026-12-12-12",
+      "severity": "medium",
+      "problem": "关系 「Microsoft --deprecates--> P-256」（weight 0.75）把计划写成现状。原文是「Microsoft 计划在 2027 年 2 月从 Windows Trusted Root Program 移除 P-256 根证书信任」，日期在未来。",
+      "fix": "改为 「Microsoft --plans_to_deprecate--> P-256」，并在 metrics 的「Microsoft 移除 P-256 根信任时间」旁注明「计划」。"
+    },
+    {
+      "article_id": "2026-12-12-12",
+      "severity": "low",
+      "problem": "关系 「OpenAI --partners_with--> Anthropic」（weight 0.7）。原文是两家在联合声明中共同确认发现，这是一次共同发声，不是合作关系；partners_with 偏重。",
+      "fix": "改为 「OpenAI --co_announces_with--> Anthropic」或 co_signs，或直接把两家都作为同一事件的 participant，不单独连边。"
+    },
+    {
+      "article_id": "2026-12-12-11",
+      "severity": "medium",
+      "problem": "关系 「Valkai --supplies--> AbbVie」「Valkai --supplies--> Bausch + Lomb」使用了 supplies（供货），原文只写「已在客户名单中」，且这是公司自己的说法（「公司也称…」），并非独立核实。",
+      "fix": "改为 「Valkai --serves--> AbbVie」「Valkai --serves--> Bausch + Lomb」，并在 evidence 中写明「公司称 AbbVie 与 Bausch + Lomb 已在客户名单中」，标注为公司声明。"
+    },
+    {
+      "article_id": "2026-12-12-6",
+      "severity": "medium",
+      "problem": "论文与方法的关系错位：关系 「CARTER --part_of--> 《CARTER》」把方法 part_of 论文；并且「《CARTER》」的 aliases 含 CARTER，与方法实体「CARTER」的规范名完全相同，两个不同类型的节点会在跨文章查询时混淆。",
+      "fix": "关系改为 「《CARTER》 --proposes--> CARTER」（或 introduced_in），把 《CARTER》 的 aliases 清空，只保留「《CARTER》」这个规范名；CARTER（方法）的 aliases 保留「能力感知强化学习」。"
+    },
+    {
+      "article_id": "2026-12-12-6",
+      "severity": "medium",
+      "problem": "图谱连通性不足：整篇只有一条关系，核心方法 CARTER 与两类工具滥用（不必要调用、冗余交互）、视觉智能体的评测基准均未连边；实体「视觉智能体」被标为 tool，但它是智能体类别而非工具。",
+      "fix": "新增 CARTER --evaluated_on--> 12 个基准（用一个 benchmark 实体「12 个多模态基准」表示），CARTER --addresses--> 「工具过度使用」（topic），并把「视觉智能体」的 type 改为 agent_type 或 model_class（取系统已有最近似类型）。"
+    },
+    {
+      "article_id": "2026-12-12-4",
+      "severity": "medium",
+      "problem": "只有一条关系，且是 AISLE --uses--> 开放分布式自动化实验室网络。原文评测了 9 个大模型（核心研究对象），但这 9 个模型没有被抽成实体，也没有 evaluated_on 边，图谱讲不清「评测对象是谁」。",
+      "fix": "新增实体「9 个大模型」或逐个抽取（类型 model，原文没有命名时用「被评测的 9 个大模型」），新增 AISLE --evaluated--> 这些模型 的关系（evaluated_on 对应 benchmark 类型，不适合用于 paper→model）。并把「开放分布式自动化实验室网络」的 event 参与角色 benchmark 改为 testbed，type 维持 tool。"
+    },
+    {
+      "article_id": "2026-12-12-5",
+      "severity": "low",
+      "problem": "Qwen3-VL-4B 的成功率以 PLAR 为背景，但 PLAR 与 「文本世界模型」的比较仅出现在一个 event 中，关系只有 outperforms 一条，而且没有标注基准（原文是「谜题成功率」）。",
+      "fix": "把 PLAR --outperforms--> 文本世界模型 的 evidence 补上「成功率 60% 对 32%」，并在 relation 或 event 中注明这是谜题任务上的比较。"
+    },
+    {
+      "article_id": "2026-12-12-10",
+      "severity": "low",
+      "problem": "Exa 的 event 中「1 百万开发者与 8,000 家公司使用」「已超 1 亿美元年经常性收入」都是公司自报，但 metrics 直接写成事实，没有注明来源。",
+      "fix": "在对应 metric 的 name 中加「（公司称）」，例如「年经常性收入（公司称）」，与 why_it_matters 一致。"
+    },
+    {
+      "article_id": "2026-12-12-3",
+      "severity": "low",
+      "problem": "metrics 「已确认客户需求 超过 3GW」比原文多出「已确认」三字。原文是「公司称来自超大规模云、托管商与新云的客户需求已超过 3GW」，属于公司说法。",
+      "fix": "把 metric name 改为「客户需求（公司称）超过 3GW」，删除「已确认」。"
+    }
+  ],
+  "lessons": [
+    "计划、预告、即将上线或未来日期的合作、供货、接入、弃用，只能写成带「计划」状态的关系或 metrics，不得用 integrates、supplies、deprecates 等表示当前已成立的关系。",
+    "关系的 evidence 必须直接包含支撑该关系的原文句子；不得用行业常识补全公司归属（如 Chrome developed_by Google），找不到原文支撑就不建边。",
+    "多基准的 outperforms 关系必须限定到原文给出的具体基准，关系或 event 中要写明基准名，不得表示全面领先。"
+  ]
+}

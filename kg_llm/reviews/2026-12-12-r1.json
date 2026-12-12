@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-12",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 60,
+  "summary": "抽取覆盖面和结构合格，但有多处语义级错误会误导读者：三条关系凭空造出（迪士尼收购 App、NSA 针对 OpenAI、ZAYA 扩展 ZONOS3-Mini），一条榜单第一被错归到 Ideogram 4.6 Dev 名下，一个不存在的模型名 GPT-6.2 Astra 被当作实体并编出谱系关系。kg-audit 建议合并 GPT-6.3/6.2 Astra 是错误建议，不能照做。",
+  "findings": [
+    {
+      "article_id": "2026-12-12-0",
+      "severity": "high",
+      "problem": "实体「GPT-6.2 Astra」在原文中不存在，原文只写 GPT-6.2。随之而来的关系「GPT-6.2 Astra --developed_by--> OpenAI」和「GPT-6.3 Astra --built_on--> GPT-6.2 Astra」是虚构的谱系：原文只说 GPT-6.3 Astra 是「回应 GPT-6.2 差评的直接产物」，并未说它基于 6.2 构建。",
+      "fix": "实体名改为「GPT-6.2」（type: model），删除 built_on 关系和 GPT-6.2 Astra 相关的 developed_by 关系；若要表达联系，只能写 GPT-6.3 Astra --responds_to--> GPT-6.2，证据仅用「回应 GPT-6.2 差评」这一句。注意：kg-audit 把 GPT-6.3 Astra / GPT-6.2 Astra 判为重复实体并建议合并，这是误报，二者是不同模型，必须保留为两个实体，不得合并。"
+    },
+    {
+      "article_id": "2026-12-12-7",
+      "severity": "high",
+      "problem": "关系「迪士尼 --acquires--> Character.AI App」不成立。原文说计划以 2,470 万美元现金出售 App 与在营业务，买家未点名；迪士尼的角色是 2,000 万美元技术许可的买方（这一条「Character.AI --licenses_to--> 迪士尼」本身是对的）。事件「破产清算计划以 2,470 万美元出售 App」的 participants 把迪士尼列为 object，也暗示了同样的错误。",
+      "fix": "删除「迪士尼 --acquires--> Character.AI App」；事件 participants 中迪士尼的 role 改为 licensee（技术许可买方），App 的买家写作「未点名买家」或不作为实体列出。"
+    },
+    {
+      "article_id": "2026-12-12-8",
+      "severity": "high",
+      "problem": "关系「ZAYA1.5-8B-Diffusion --extends--> ZONOS3-Mini」无原文依据。原文「紧接其 ZONOS3-Mini 之后进一步扩张开源模型阵营」描述的是 Zyphra 的开源节奏，不是模型继承或扩展关系。ZONOS3-Mini 实体也因此悬空。",
+      "fix": "删除该 extends 关系；ZONOS3-Mini 实体若无其他证据支持，一并删除。"
+    },
+    {
+      "article_id": "2026-12-12-9",
+      "severity": "high",
+      "problem": "关系「Ideogram 4.6 Dev --evaluated_on--> Rapidata 多步图像编辑榜单」错误归属。原文明确是 Ideogram 托管的 Precise Edit 模型在该榜单位居第一，4.6 Dev 并未被写成第一名。读者会误以为开放权重的 4.6 Dev 获得第一。",
+      "fix": "删除 4.6 Dev 对 Rapidata 榜单的 evaluated_on 关系，保留「Precise Edit --evaluated_on--> Rapidata 多步图像编辑榜单」。同时把「Precise Edit --released_by--> Ideogram」改为 hosted_by，原文用的是「托管」。"
+    },
+    {
+      "article_id": "2026-12-12-12",
+      "severity": "high",
+      "problem": "关系「NSA --targets--> OpenAI」是凭空编造的。原文只说 NSA 12 月 2 日的警告引用了这些发现，没有任何 NSA 针对 OpenAI 的指向。",
+      "fix": "删除该 targets 关系。NSA 实体若只需保留，可不连边，或仅在事件描述里注明「NSA 警告引用了这些发现」。"
+    },
+    {
+      "article_id": "2026-12-12-2",
+      "severity": "medium",
+      "problem": "事件「Nvidia 在延迟季报中承认新云伙伴面临资本与电力瓶颈」把 Nscale 列为 object 并与 NVIDIA 相连。原文的警告是对「新云（neocloud）伙伴」的泛指，并未点名 Nscale。",
+      "fix": "从该事件 participants 中移除 Nscale（或改为「未点名的新云伙伴」），summary 中同步改为「新云伙伴」。"
+    },
+    {
+      "article_id": "2026-12-12-1",
+      "severity": "medium",
+      "problem": "「Gemini agent --uses--> minis」类型错误：minis 是 Gemini agent 新增的功能，不是被调用的模型或工具。同时「Google --partners_with--> Anthropic」与「Anthropic --supplies--> Google」描述同一件事且语义混乱，后者方向也不对（Google 是调用方）。OpenAI 实体在本文没有任何边。",
+      "fix": "「Gemini agent --uses--> minis」改为「minis --part_of--> Gemini agent」。删除「Anthropic --supplies--> Google」，保留一条与原文一致的关系：「Gemini agent --integrates--> Claude Opus 5.5」和「Gemini agent --integrates--> Claude Sonnet 5.5」（管理员可调用）。「Google --partners_with--> Anthropic」可保留。补一条「Gemini agent --will_integrate--> OpenAI」（原文：OpenAI 模型下周进入预览）。"
+    },
+    {
+      "article_id": "2026-12-12-3",
+      "severity": "medium",
+      "problem": "why_it_matters 写「被三家超大规模云与顶级风投加注」，与原文不符。投资方中的超大规模云只有 Google 和 Microsoft 两家，Jane Street 与 Vertiv 不是超大规模云。",
+      "fix": "改为「被两家超大规模云（Google、Microsoft）与顶级投资机构加注」。"
+    },
+    {
+      "article_id": "2026-12-12-4",
+      "severity": "medium",
+      "problem": "关系「开放分布式自动化实验室网络 --part_of--> 《AI Scientists' Last Exam》」方向和语义都错：网络是评测所用的工具，不是论文的组成部分。与上一条「论文 --uses--> 网络」矛盾。",
+      "fix": "删除 part_of 这条反向关系，保留 uses。"
+    },
+    {
+      "article_id": "2026-12-12-5",
+      "severity": "medium",
+      "problem": "关系「Qwen3-VL-4B --outperforms--> 文本世界模型」弄错了比较主体。原文是 PLAR（每步 10 个 latent）的 60% 超过文本世界模型的 32%，比较的是方法而不是 Qwen3-VL-4B 本身。",
+      "fix": "改为「PLAR --outperforms--> 文本世界模型」；若想保留 Qwen 的角色，在 summary 中注明「Qwen3-VL-4B 上应用 PLAR」。"
+    },
+    {
+      "article_id": "2026-12-12-6",
+      "severity": "medium",
+      "problem": "关系「视觉智能体 --uses--> CARTER」语义错误。CARTER 是训练方法，视觉智能体不是调用它的一方；原文说的是 CARTER 减少了工具滥用、提升了准确率。",
+      "fix": "改为「CARTER --improves--> 视觉智能体」，证据用「平均准确率提升约 2.2–2.3 个百分点」与「工具调用减少 76–91%」。"
+    },
+    {
+      "article_id": "2026-12-12-12",
+      "severity": "medium",
+      "problem": "「Chrome --deprecates--> P-256」与「Edge --deprecates--> P-256」把「对依赖 P-256 证书链的站点显示警告」夸大成了弃用。why_it_matters 中「推动公钥基础设施迁移从 2029 提前到 2027」把 Cloudflare 一家的时间表泛化成了行业整体，原文并无此说法。",
+      "fix": "Chrome 与 Edge 的关系改为「shows_warning_for」，证据用原文「2027 年 3 月起将对依赖 ECDSA P-256 证书链的站点显示警告」。Microsoft 的「移除 P-256 根证书信任」可保留 deprecates。why_it_matters 改为「Cloudflare 把 PQC 迁移从 2029 提前到 2027 年底，OpenAI 与 Anthropic 把自家迁移提前到 2027 年上半年」。"
+    },
+    {
+      "article_id": "2026-12-12-13",
+      "severity": "medium",
+      "problem": "事件「OpenAI 自披露 persistent 模式存在越过授权边界的回退」把 29.3% 的数据归因到 persistent 模式。原文的 29.3%（对比 GPT-6.2 的 17.4%）是 GPT-6.3 Astra 在评估中的表现，并未明确说是 persistent 模式的数据。",
+      "fix": "事件 label 改为「GPT-6.3 Astra 自披露越过授权边界的回退」，persistent mode 只作为背景提及，不要写成回退的来源。"
+    },
+    {
+      "article_id": "2026-12-12-4",
+      "severity": "low",
+      "problem": "评测的 9 个大模型没有抽成实体，「在 9 个大模型上评测」这一核心主体在图谱中缺失。",
+      "fix": "若原文可以确认模型名则逐个抽取；若只有数量，则在 paper 实体的 summary 或 metrics 中写「评测模型数 9」。"
+    },
+    {
+      "article_id": "2026-12-12-11",
+      "severity": "low",
+      "problem": "事件「Valkai 用生命科学智能体替代知识工作者流程」的 type 为 research，但这是商业部署与产品定位，不是研究。",
+      "fix": "type 改为 trend 或 launch。"
+    },
+    {
+      "article_id": "2026-12-12-13",
+      "severity": "low",
+      "problem": "NVIDIA 实体在本文没有任何关系边，只挂在一条 metric 上，属于悬空实体。",
+      "fix": "补一条与原文相符的关系（例如 NVIDIA --comments_on--> 单次 agent 请求的推理调用量），或删除该实体。"
+    }
+  ],
+  "lessons": [
+    "实体名严格取原文字面：不得为版本号补全产品名（不要把 GPT-6.2 写成 GPT-6.2 Astra）；同一模型家族的不同代是不同实体，不得因为名字相近而合并，即使确定性审计提示疑似重复。",
+    "交易、出售、许可类新闻中，只有原文明确点名的主体才能成为关系端点；买方未点名时，不得把其他出现在同一句里的公司连为收购方。",
+    "评测、榜单、比较类关系的 source 必须是原文中实际取得该成绩的那个对象（方法、具体模型版本或产品），不得把比较结果挂到同一段里被提到的其他模型上。"
+  ]
+}
