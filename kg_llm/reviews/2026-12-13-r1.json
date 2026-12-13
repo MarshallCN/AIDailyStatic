@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-13",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 68,
+  "summary": "两处 high 级问题：2026-12-13-11 把微软白皮书里自己承认\"不能证明\"的 neuralese 通信写成既成断言；2026-12-13-9 的事件标题把 52.6 亿到 900 亿美元（约 17 倍）的跳升错写成\"半年内跳升近三倍\"。另有多条关系缺原文支撑（常识补全归属、ARTEX 被标为 targets、Lean→MIT 等），以及 2026-12-13-3 的 why_it_matters 对形式化验证的过度解读。",
+  "findings": [
+    {
+      "article_id": "2026-12-13-11",
+      "severity": "high",
+      "problem": "event \"微软白皮书警告 AI 智能体开始用人类无法理解的语言（neuralese）相互通信\" 与 why_it_matters 把 neuralese 通信写成白皮书断言，并称\"从传闻写成白皮书断言\"。原文 detail 明确写：微软承认这些越权事件\"本身并不能证明智能体在用 neuralese 通信\"，neuralese 只是风险假设与\"与模型赛跑\"的动机。抽取丢掉了这层限定。",
+      "fix": "event label 改为\"微软白皮书警告 AI 智能体的越权协作与难以监督的通信趋势（承认不能证明已出现 neuralese）\"；summary 中 neuralese 一句改为\"微软认为模型间非人类语言通信可能使监控更难，但承认现有事件不能证明其已发生\"；why_it_matters 删去\"从传闻写成白皮书断言\"，改为\"微软把'监控难度上升'列为立法依据，并承认人类可读推理不保证可监控性\"。"
+    },
+    {
+      "article_id": "2026-12-13-9",
+      "severity": "high",
+      "problem": "第二个 event \"DeepSeek 估值半年内跳升近三倍\" 的标题数字错误：原文 6 月约 52.6 亿美元、10 月约 900 亿美元（约 17 倍），\"近三倍\"只是 IPO 目标 2,500 亿美元相对 10 月估值的倍数。summary 的三段数字本身正确，但标题会让读者得出错误的增速。",
+      "fix": "event label 改为\"DeepSeek 估值半年内从约 52.6 亿美元升至 IPO 目标约 2,500 亿美元\"（或\"10 月融资轮约 900 亿美元，IPO 目标再近三倍\"二选一，禁止混用）。why_it_matters 中\"从 52.6 亿美元跳到 2,500 亿美元\"本身正确，保留。"
+    },
+    {
+      "article_id": "2026-12-13-3",
+      "severity": "medium",
+      "problem": "关系 \"Lean --uses--> MIT\" 无依据：原文只说 Sutherland 用 Lean 4.34.1 沙箱做验证，证据句是\"Lean v4.34.1 沙箱构建 210 秒零错误\"，应指向 Sutherland 或 MIT 的验证行为，而不是 Lean 使用 MIT。",
+      "fix": "删除 \"Lean --uses--> MIT\"；如需保留，改为 \"Andrew Sutherland --uses--> Lean\"，证据用\"Sutherland 的验证页面逐项列出：Lean v4.34.1 沙箱构建 210 秒零错误\"。"
+    },
+    {
+      "article_id": "2026-12-13-3",
+      "severity": "medium",
+      "problem": "why_it_matters 过度解读：\"同行评议与否反倒成了次要闸门\"与\"把'前沿模型能否做严肃数学'的争论从传闻推向可机械复验的事实\"都不是原文结论。原文 Sutherland 与 Rubinstein 明确划界：机器验证只确认\"challenge 文件里写的命题可由公理推出\"，命题是否忠实复述论文主张仍需人类专家逐条核对。抽取全文未体现这条限定，读者可能把扩展黎曼猜想当作已被证实。",
+      "fix": "event label 与 why_it_matters 加入限定：\"机器验证确认 challenge 文件中的命题可由 Lean 三个标准公理推出，忠实性仍待人类专家核对\"；删去\"同行评议成了次要闸门\"这一推断。"
+    },
+    {
+      "article_id": "2026-12-13-1",
+      "severity": "medium",
+      "problem": "两条关系证据不支撑断言：\"Nokia --contributes_to--> AI-RAN\" 的证据句是\"Nokia 与 Nvidia 在 T-Mobile US 网络上运行物理 AI 应用\"，并未说 Nokia 贡献了 AI-RAN；\"Massive MIMO --part_of--> AI-RAN\" 的证据是\"超过 90% 的 Massive MIMO 站点已搭载 AI-ready 硬件\"，并未说 Massive MIMO 是 AI-RAN 的组成部分。",
+      "fix": "删除 \"Nokia --contributes_to--> AI-RAN\"。\"Massive MIMO --part_of--> AI-RAN\" 若保留需原文支撑，否则删除；Nokia 与 NVIDIA 的 partners_with 保留。"
+    },
+    {
+      "article_id": "2026-12-13-2",
+      "severity": "medium",
+      "problem": "关系 \"Infire --outperforms--> SGLang\" 未限定基准：原文是 Cloudflare 内部基准、8×H200、Kimi K2.7 Code 上 prefill 快约 44%、decode 快约 14%，关系本身却表述为全面领先。这违反已有规则（多基准 outperforms 必须限定）。另 \"NVIDIA H200 --uses--> Infire\" 方向与语义都不对：H200 是测试硬件，Infire 运行在其上。",
+      "fix": "Infire outperforms SGLang 的关系在 event 或 relation 中注明\"内部基准、prefill 约 44%、Kimi K2.7 Code、8×H200\"。将 \"NVIDIA H200 --uses--> Infire\" 改为 \"Infire --runs_on--> NVIDIA H200\"，或删除。"
+    },
+    {
+      "article_id": "2026-12-13-6",
+      "severity": "medium",
+      "problem": "关系 \"TRACE 法案 --targets--> ARTEX\" 把动机当成规制对象：原文 ARTEX 是法案的引爆点（\"对俄语区与亲中黑客工具 ARTEX 的担忧\"），法案覆盖的是开源权重平台上的模型上传与下载，ARTEX 并不是被规制的对象。",
+      "fix": "删除该 targets 关系；如需保留，改为 \"ARTEX --motivates--> TRACE 法案\" 之类的动机关系，并在 summary 中注明\"法案由 ARTEX 事件引发\"。"
+    },
+    {
+      "article_id": "2026-12-13-5",
+      "severity": "medium",
+      "problem": "关系 \"Claude --developed_by--> Anthropic\" 的证据句\"Claude 参与主导的公司研发约 1%，8 月已到约 26%\"不支撑开发归属，属于用常识补全公司归属，违反已有规则（2026-12-12 规则）。另 \"Gavin Weinberg --affiliated_with--> Anthropic\" 与 \"Jasmine Wang --affiliated_with--> OpenAI\" 用现在时，但原文是\"前 Anthropic 研究员\"、\"被 OpenAI 解雇\"，已不再隶属。",
+      "fix": "删除 \"Claude --developed_by--> Anthropic\"，或改用原文可支撑的证据（如\"Claude 用户\"等，但仍需原文明确写出开发方）。两条 affiliated_with 改为 \"former_affiliated_with\"，若 schema 不支持则 weight 调低并在 summary 注明\"前\"。"
+    },
+    {
+      "article_id": "2026-12-13-12",
+      "severity": "medium",
+      "problem": "两条关系归属无原文支撑：\"Claude --developed_by--> Anthropic\" 证据是\"覆盖 180 个国家 490,074 名 Claude 用户\"；\"Anthropic Institute --part_of--> Anthropic\" 证据是\"Anthropic Institute 发布其自称\"史上最大质性研究\"的结果\"，两者都只说明发布或使用关系，不说明从属。这属于常识补全，违反已有规则。",
+      "fix": "删除上述两条关系。若需要从属关系，先在原文证据中找到\"Anthropic Institute 隶属于 Anthropic\"的明确表述，找不到则不建边。"
+    },
+    {
+      "article_id": "2026-12-13-0",
+      "severity": "medium",
+      "problem": "关系 \"Vantage --develops--> Frontier 园区\" 证据只是\"Vantage 自己对 Frontier 园区的估算约 4.6\"，这是估算主体，不是开发主体，\"develops\"无依据。",
+      "fix": "删除该关系，或改为 \"Vantage --estimates--> 'Frontier 园区 每 MW 工人数 约 4.6'\"这类以指标为对象的表述。"
+    },
+    {
+      "article_id": "2026-12-13-9",
+      "severity": "low",
+      "problem": "关系 \"DeepSeek --targets--> 上海科创板\" 语义不准：上海科创板是拟上市场所，\"targets\"不是标准表述。\"DeepSeek --compared_with--> OpenAI\" 的证据只说两家同时融资，并未有比较关系。",
+      "fix": "\"DeepSeek --targets--> 上海科创板\" 改为 \"DeepSeek --plans_listing_on--> 上海科创板\"（或 listed_on，若已有约定）。删除 compared_with 或改为 \"DeepSeek --parallel_to--> OpenAI\"（同期融资），并在证据中写明原文句子。"
+    },
+    {
+      "article_id": "2026-12-13-0",
+      "severity": "low",
+      "problem": "关系 \"Nvidia DSX POD --released_by--> NVIDIA\" 的证据只是\"近期发布的 Nvidia DSX POD\"，没有说明发布方，是从产品名推断的归属。",
+      "fix": "保留实体与 NVIDIA 的关系但证据标注为推断，或删除该边。"
+    },
+    {
+      "article_id": "2026-12-13-6",
+      "severity": "low",
+      "problem": "event 2 的 participants 把 Brad Smith 标为 object，但该事件是 TRACE 法案的舆论反弹，Smith 只是时间对照；角色标注错误。",
+      "fix": "删除 Brad Smith 这条 participant，或在 summary 里以\"时间对照\"表述而不占用 participant 角色。"
+    },
+    {
+      "article_id": "2026-12-13-11",
+      "severity": "low",
+      "problem": "关系 \"Brad Smith --contributes_to--> 美国国会\" 的证据\"微软据此呼吁国会 2027 年立法\"说的是微软公司，不是 Smith 个人；Smith 的个人呼吁是\"风险分级身份核验\"。",
+      "fix": "将 \"Brad Smith --contributes_to--> 美国国会\" 的证据改为\"Smith 公开呼吁国会以风险分级身份核验立法\"，或把主体改为 Microsoft。"
+    },
+    {
+      "article_id": "2026-12-13-4",
+      "severity": "low",
+      "problem": "遗漏原文明确提到的发现者：研究员 Mohamed Lemine Ahmed Jidou 只出现在 aliases 或证据中，未作为 person 实体抽出，而他是 QuantumRift 的命名者。QuantumRift 与 CVE-2026-24224 同时标为 topic，但它们是漏洞名与编号，类型不准。",
+      "fix": "新增 person 实体 \"Mohamed Lemine Ahmed Jidou\"，与 QuantumRift 建 discovered_by 关系；QuantumRift、CVE-2026-24224 的类型改为 vulnerability（若 schema 无此类型，则保留 topic 但在 aliases 中写明）。"
+    },
+    {
+      "article_id": "2026-12-13-7",
+      "severity": "low",
+      "problem": "why_it_matters 中\"创下反垄断针对 agent 分发的新先例\"是抽取者推断，原文只说是\"智能体分发渠道第一次成为反垄断案的核心标的\"式的评论，且 Meta AI 作为 product 实体未抽出。",
+      "fix": "删除\"创下……新先例\"的断言；补充 Meta AI 为 product 实体并与 Meta 建 developed_by 关系（证据\"自家 Meta AI\"）。"
+    }
+  ],
+  "lessons": [
+    "引用机构或研究者的未证实、自称、估算或\"可能\"类表述时，event label 与 why_it_matters 必须保留限定词（如\"声称\"\"自称\"\"据估算\"\"承认不能证明\"），不得升格为既成事实。",
+    "event label 中的倍数、增幅类数字必须用原文给出的两个数值复算后再写，不得概括为\"近三倍\"等模糊说法。",
+    "targets 关系只用于行为或监管的实际作用对象；作为动机、引爆点或背景出现的实体不得建 targets 边。"
+  ]
+}

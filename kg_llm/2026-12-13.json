@@ -1,0 +1,404 @@
+{
+  "date": "2026-12-13",
+  "articles": [
+    {
+      "article_id": "2026-12-13-0",
+      "entities": [
+        {"name": "SemiAnalysis", "type": "organization", "aliases": [], "confidence": 0.95, "evidence": ["12 月 12 日 SemiAnalysis 发布《美国是否即将耗尽建设数据中心的人力？》"]},
+        {"name": "《美国是否即将耗尽建设数据中心的人力？》", "type": "paper", "aliases": ["SemiAnalysis 劳动力报告"], "confidence": 0.9, "evidence": ["SemiAnalysis 发布《美国是否即将耗尽建设数据中心的人力？》"]},
+        {"name": "Crusoe", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["以 Crusoe 的 Stargate Abilene 园区为例"]},
+        {"name": "Stargate Abilene", "type": "facility", "aliases": ["Abilene 园区"], "confidence": 0.88, "evidence": ["以 Crusoe 的 Stargate Abilene 园区为例"]},
+        {"name": "Microsoft", "type": "company", "aliases": ["微软"], "confidence": 0.95, "evidence": ["微软首个 Fairwater 设施约 8.5 以上"]},
+        {"name": "Fairwater", "type": "facility", "aliases": [], "confidence": 0.85, "evidence": ["微软首个 Fairwater 设施约 8.5 以上"]},
+        {"name": "Core Scientific", "type": "company", "aliases": [], "confidence": 0.88, "evidence": ["Core Scientific 联合创始人 Russell Cann"]},
+        {"name": "Russell Cann", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["Core Scientific 联合创始人 Russell Cann"]},
+        {"name": "xAI", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["xAI 用约等于同行 1/2 到 1/3 的峰值工人数建成园区"]},
+        {"name": "Nvidia DSX POD", "type": "product", "aliases": ["DSX POD"], "confidence": 0.85, "evidence": ["近期发布的 Nvidia DSX POD"]},
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达", "Nvidia"], "confidence": 0.95, "evidence": ["近期发布的 Nvidia DSX POD"]}
+      ],
+      "events": [
+        {"type": "research", "label": "SemiAnalysis 发布劳动力模型报告，预测美国 IT 容量 2030 年增至 269 GW", "summary": "报告自建劳动力模型从底部重估：美国关键 IT 容量将从 2025 年底的 39 GW 增至 2030 年的 269 GW，2027 年新增约 34 GW，2028–29 年将迎来行业史上最大的建设潮。", "participants": [{"name": "SemiAnalysis", "type": "organization", "role": "subject"}, {"name": "《美国是否即将耗尽建设数据中心的人力？》", "type": "paper", "role": "object"}], "evidence": ["12 月 12 日 SemiAnalysis 发布《美国是否即将耗尽建设数据中心的人力？》", "美国关键 IT 容量将从 2025 年底的 39 GW 增至 2030 年的 269 GW"]},
+        {"type": "trend", "label": "劳动力继算力、电力之后成为数据中心建设最硬的约束，模块化成为绕不开的路线", "summary": "报告核心结论是'总量不缺、分布不均'，若只用加薪单一工具，模型估计 2028 年底旺季为填满每个电工席位所需的现场时薪溢价将达 +160%；模块化从'看着漂亮'变成被工人短缺逼出来的必须。", "participants": [{"name": "SemiAnalysis", "type": "organization", "role": "subject"}, {"name": "xAI", "type": "company", "role": "object"}, {"name": "Nvidia DSX POD", "type": "product", "role": "object"}], "evidence": ["若只用提薪这一种工具，模型估计 2028 年底旺季为填满每个电工席位所需的现场时薪溢价将达 +160%", "劳动力正继芯片、电力之后成为数据中心建设最硬的约束，也让模块化（如近期发布的 Nvidia DSX POD）从\"看着漂亮\"变成\"绕不开的路线\""]}
+      ],
+      "relations": [
+        {"source": "《美国是否即将耗尽建设数据中心的人力？》", "target": "SemiAnalysis", "type": "authored_by", "weight": 0.9, "evidence": ["SemiAnalysis 发布《美国是否即将耗尽建设数据中心的人力？》"]},
+        {"source": "Crusoe", "target": "Stargate Abilene", "type": "develops", "weight": 0.85, "evidence": ["以 Crusoe 的 Stargate Abilene 园区为例"]},
+        {"source": "Microsoft", "target": "Fairwater", "type": "develops", "weight": 0.7, "evidence": ["微软首个 Fairwater 设施约 8.5 以上"]},
+        {"source": "Core Scientific", "target": "Russell Cann", "type": "founded_by", "weight": 0.8, "evidence": ["Core Scientific 联合创始人 Russell Cann"]},
+        {"source": "Nvidia DSX POD", "target": "NVIDIA", "type": "released_by", "weight": 0.7, "evidence": ["近期发布的 Nvidia DSX POD"]}
+      ],
+      "metrics": [
+        {"name": "美国关键 IT 容量 2025 年底", "value": "39 GW"},
+        {"name": "美国关键 IT 容量 2030 年", "value": "269 GW"},
+        {"name": "2027 年新增 IT 容量", "value": "约 34 GW"},
+        {"name": "2028 年底填满每个电工席位的现场时薪溢价", "value": "+160%"},
+        {"name": "2026 年底部分州市场现场时薪溢价", "value": "+142%"},
+        {"name": "Stargate Abilene 每关键 IT 兆瓦工人数", "value": "7.8 到 10.9 名"},
+        {"name": "每兆瓦 IT 容量现场工时", "value": "约 2.24 万"},
+        {"name": "平均每兆瓦工人数", "value": "约 6 名"},
+        {"name": "峰值每兆瓦工人数", "value": "约 10 名"},
+        {"name": "10 万工人对应园区规模", "value": "1 GW 园区约 10,000 名"},
+        {"name": "电气占现场工时比例", "value": "约 40%"},
+        {"name": "机械占现场工时比例", "value": "约 23%"},
+        {"name": "15 个月工期压到 12 个月所需额外工人", "value": "约 30%"},
+        {"name": "2028 年模块化交付占比", "value": "约 19%"},
+        {"name": "2030 年模块化交付占比", "value": "约 31%"},
+        {"name": "2028 年 12 月全美所需技工", "value": "约 51 万名"},
+        {"name": "2026–2030 年永久运维岗位", "value": "约 14.9 万至 16.3 万个"},
+        {"name": "xAI 相对同行的峰值工人数", "value": "约 1/2 到 1/3"}
+      ],
+      "why_it_matters": "在芯片与电力之后，'把人送到工地'成为数据中心建设的第三硬约束——劳工短缺是区域性问题、无法靠全国性加薪摊平，而 xAI 用 1/2–1/3 的工人建成园区证明工厂化集成的结构性优势，模块化从可选方案变成被施工人力逼出的必选路线。"
+    },
+    {
+      "article_id": "2026-12-13-1",
+      "entities": [
+        {"name": "Ericsson", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Ericsson 首次公开 AI-RAN 商用规模"]},
+        {"name": "AI-RAN", "type": "topic", "aliases": ["AI RAN"], "confidence": 0.88, "evidence": ["已在北美、欧洲、亚洲与中东四个区域的逾 6 万个商用站点运行 AI-RAN"]},
+        {"name": "David Hammarwall", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["Ericsson 网络业务负责人 David Hammarwall"]},
+        {"name": "Nokia", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["本月初 Nokia 与 Nvidia 刚在 T-Mobile US 网络上运行了真实世界的物理 AI 应用"]},
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达", "Nvidia"], "confidence": 0.95, "evidence": ["本月初 Nokia 与 Nvidia 刚在 T-Mobile US 网络上运行了真实世界的物理 AI 应用"]},
+        {"name": "T-Mobile US", "type": "company", "aliases": [], "confidence": 0.88, "evidence": ["刚在 T-Mobile US 网络上运行了真实世界的物理 AI 应用"]}
+      ],
+      "events": [
+        {"type": "launch", "label": "Ericsson 首次公开 AI-RAN 商用规模，已在逾 6 万个商用站点运行", "summary": "Ericsson 披露已在北美、欧洲、亚洲与中东四个区域的逾 6 万个商用站点运行 AI-RAN，全球逾 90% 的 Massive MIMO 站点已具备 AI 能力，并承诺 2026 年底前提供 160 款支持 AI 的无线电变体。", "participants": [{"name": "Ericsson", "type": "company", "role": "subject"}, {"name": "AI-RAN", "type": "topic", "role": "object"}, {"name": "David Hammarwall", "type": "person", "role": "subject"}], "evidence": ["已在北美、欧洲、亚洲与中东四个区域的逾 6 万个商用站点运行 AI-RAN", "全球逾 90% 的 Massive MIMO 站点已具备 AI 能力"]},
+        {"type": "trend", "label": "AI-RAN 叙事从实验室演示转向'已在商用网络里、可规模化部署'的确定性叙述", "summary": "运营商无需进一步大额投资即可运行高级 AI 功能；本月初 Nokia 与 Nvidia 刚在 T-Mobile US 网络上运行了真实世界的物理 AI 应用，电信设备商希望在 6G 标准化窗口期把 AI 原生能力固化为默认配置。", "participants": [{"name": "Nokia", "type": "company", "role": "subject"}, {"name": "NVIDIA", "type": "company", "role": "subject"}, {"name": "T-Mobile US", "type": "company", "role": "partner"}, {"name": "Ericsson", "type": "company", "role": "subject"}], "evidence": ["本月初 Nokia 与 Nvidia 刚在 T-Mobile US 网络上运行了真实世界的物理 AI 应用", "AI-RAN 的叙事正从实验室演示转向\"已在商用网络里、可规模化部署\"的确定性叙述"]}
+      ],
+      "relations": [
+        {"source": "Ericsson", "target": "AI-RAN", "type": "develops", "weight": 0.8, "evidence": ["Ericsson 首次公开 AI-RAN 商用规模"]},
+        {"source": "David Hammarwall", "target": "Ericsson", "type": "affiliated_with", "weight": 0.7, "evidence": ["Ericsson 网络业务负责人 David Hammarwall"]},
+        {"source": "Nokia", "target": "NVIDIA", "type": "partners_with", "weight": 0.6, "evidence": ["本月初 Nokia 与 Nvidia 刚在 T-Mobile US 网络上运行了真实世界的物理 AI 应用"]}
+      ],
+      "metrics": [
+        {"name": "AI-RAN 商用站点数", "value": "逾 6 万个"},
+        {"name": "具备 AI 能力的 Massive MIMO 站点比例", "value": "逾 90%"},
+        {"name": "2026 年底前提供的 AI 无线电变体数", "value": "160 款"},
+        {"name": "商用部署与现场试验数", "value": "15 个以上"}
+      ],
+      "why_it_matters": "'AI 驱动的无线网络还要等数年'的被证伪——Ericsson 用 6 万商用站点+90% Massive MIMO 的 AI-ready 硬件把 AI-RAN 从演示变成默认配置，且'按一下开关就上线'意味着现有基站存量就可成为 AI 原生网络的载体，6G 标准化窗口前各家正抢先把 AI 能力固化为电信设备默认项。"
+    },
+    {
+      "article_id": "2026-12-13-2",
+      "entities": [
+        {"name": "Cloudflare", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Cloudflare 以 Apache 2.0 开源其自研 Rust 推理引擎 Infire"]},
+        {"name": "Infire", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["Cloudflare 以 Apache 2.0 开源其自研 Rust 推理引擎 Infire"]},
+        {"name": "SGLang", "type": "tool", "aliases": [], "confidence": 0.88, "evidence": ["prefill 比 SGLang 0.5.18 快约 44%"]},
+        {"name": "Mooncake Transfer Engine", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["prefill 通过 RDMA（Mooncake Transfer Engine）把 KV 缓存直接写进 decode 服务器的 GPU 显存"]},
+        {"name": "Kimi K2.7 Code", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["在内部基准中处理 Kimi K2.7 Code 时 prefill 比 SGLang 0.5.18 快约 44%"]},
+        {"name": "NVIDIA H200", "type": "hardware", "aliases": ["H200"], "confidence": 0.88, "evidence": ["8×H200 上跑 Kimi K2.7 Code"]}
+      ],
+      "events": [
+        {"type": "open_source", "label": "Cloudflare 以 Apache 2.0 开源自研 Rust 推理引擎 Infire", "summary": "Infire 走分离式 prefill/decode 架构，经 RDMA 在独立 GPU 服务器间搬运 KV 缓存；官方定位是'研究项目与参考实现而非生产就绪'，只支持 FP8 缓存、服务间没有应用层认证。", "participants": [{"name": "Cloudflare", "type": "company", "role": "subject"}, {"name": "Infire", "type": "tool", "role": "object"}], "evidence": ["Cloudflare 以 Apache 2.0 开源其自研 Rust 推理引擎 Infire", "分离式 prefill/decode 架构经 RDMA 在独立 GPU 服务器间搬运 KV 缓存"]},
+        {"type": "benchmark", "label": "Infire 内部基准 prefill 比 SGLang 快约 44%、decode 快约 14%", "summary": "在 8×H200 上跑 Kimi K2.7 Code，高并发下 prefill 最快快约 44%、decode 快约 14%；Workers AI 切到分离式服务后 p90 每 token 时延下降约 3 倍。", "participants": [{"name": "Infire", "type": "tool", "role": "subject"}, {"name": "SGLang", "type": "tool", "role": "competitor"}, {"name": "Kimi K2.7 Code", "type": "model", "role": "object"}], "evidence": ["在 8×H200 上跑 Kimi K2.7 Code，高并发下 prefill 最快快约 44%、decode 快约 14%"]}
+      ],
+      "relations": [
+        {"source": "Infire", "target": "Cloudflare", "type": "released_by", "weight": 0.9, "evidence": ["Cloudflare 以 Apache 2.0 开源其自研 Rust 推理引擎 Infire"]},
+        {"source": "Infire", "target": "Mooncake Transfer Engine", "type": "uses", "weight": 0.8, "evidence": ["prefill 通过 RDMA（Mooncake Transfer Engine）把 KV 缓存直接写进 decode 服务器的 GPU 显存"]},
+        {"source": "Infire", "target": "SGLang", "type": "outperforms", "weight": 0.75, "evidence": ["处理 Kimi K2.7 Code 时 prefill 比 SGLang 0.5.18 快约 44%"]},
+        {"source": "Kimi K2.7 Code", "target": "Infire", "type": "runs_on", "weight": 0.7, "evidence": ["在内部基准中处理 Kimi K2.7 Code 时 prefill 比 SGLang 0.5.18 快约 44%"]},
+        {"source": "Infire", "target": "NVIDIA H200", "type": "runs_on", "weight": 0.55, "evidence": ["8×H200 上跑 Kimi K2.7 Code"]}
+      ],
+      "metrics": [
+        {"name": "Infire prefill 相对 SGLang 提速", "value": "约 44%"},
+        {"name": "Infire decode 相对 SGLang 提速", "value": "约 14%"},
+        {"name": "Workers AI 切分离式服务后 p90 每 token 时延下降", "value": "约 3 倍"}
+      ],
+      "why_it_matters": "Cloudflare 把'分而治之'的 prefill/decode 分离架构和 RDMA 搬 KV 缓存开成参考实现，但主动退出一代、明确新部署不会再用它——这次开源的价值是给推理引擎研究者一张完整'学到了什么'的设计图，同时给生产选型者'别重造轮子'的旁证，方向和事实都是'开放'而非'押注'。"
+    },
+    {
+      "article_id": "2026-12-13-3",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.95, "evidence": ["OpenAI 向 openai/math 仓库一次新增 12 篇数学手稿"]},
+        {"name": "扩展黎曼猜想证明", "type": "paper", "aliases": ["扩展黎曼猜想"], "confidence": 0.9, "evidence": ["其中 145 页的\"扩展黎曼猜想\"（Dedekind zeta 函数）证明附有 1,081 个模块、19.98 万行 Lean 形式化"]},
+        {"name": "Andrew Sutherland", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["MIT 的 Andrew Sutherland"]},
+        {"name": "MIT", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["MIT 的 Andrew Sutherland"]},
+        {"name": "Michael Rubinstein", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["滑铁卢大学的 Michael Rubinstein"]},
+        {"name": "滑铁卢大学", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["滑铁卢大学的 Michael Rubinstein"]},
+        {"name": "Lean", "type": "tool", "aliases": ["Lean 证明助手"], "confidence": 0.9, "evidence": ["19.98 万行 Lean 形式化"]}
+      ],
+      "events": [
+        {"type": "research", "label": "OpenAI 向 openai/math 仓库新增 12 篇手稿，其中扩展黎曼猜想证明附 Lean 形式化", "summary": "12 月 12 日新增手稿中一页声称证明扩展黎曼猜想（Dedekind zeta 函数的非平凡零点都在临界线上），另有一批 abc 猜想、Schanuel 猜想等手稿。", "participants": [{"name": "OpenAI", "type": "company", "role": "subject"}, {"name": "扩展黎曼猜想证明", "type": "paper", "role": "object"}], "evidence": ["OpenAI 向 openai/math 仓库一次新增 12 篇数学手稿", "其中 145 页的\"扩展黎曼猜想\"（Dedekind zeta 函数）证明附有 1,081 个模块、19.98 万行 Lean 形式化"]},
+        {"type": "research", "label": "MIT 与滑铁卢数学家各自独立复验全部通过，但证明确认范围仅限 challenge 文件命题", "summary": "Andrew Sutherland 与 Michael Rubinstein 各自独立跑完全部检查，结论均为'全部通过'——五个定理只依赖 Lean 的三个标准公理（propext、Classical.choice、Quot.sound），即没有夹带隐藏假设或 sorry 占位；但两人都划出边界——机器验证确认的仅是 challenge 文件里所写命题可由公理推出，命题是否忠实复述论文主张仍需人类专家逐条核对。", "participants": [{"name": "Andrew Sutherland", "type": "person", "role": "subject"}, {"name": "MIT", "type": "organization", "role": "subject"}, {"name": "Michael Rubinstein", "type": "person", "role": "subject"}, {"name": "滑铁卢大学", "type": "organization", "role": "object"}, {"name": "扩展黎曼猜想证明", "type": "paper", "role": "object"}], "evidence": ["结论均为\"全部通过\"", "五者只依赖经典逻辑三个标准公理（propext、Classical.choice、Quot.sound）", "Sutherland 与 Rubinstein 都谨慎划出边界：机器验证确认的是\"OpenAI challenge 文件里写的命题可由公理推出\""]}
+      ],
+      "relations": [
+        {"source": "扩展黎曼猜想证明", "target": "OpenAI", "type": "authored_by", "weight": 0.9, "evidence": ["OpenAI 向 openai/math 仓库一次新增 12 篇数学手稿"]},
+        {"source": "扩展黎曼猜想证明", "target": "Lean", "type": "uses", "weight": 0.85, "evidence": ["其中 145 页的\"扩展黎曼猜想\"（Dedekind zeta 函数）证明附有 1,081 个模块、19.98 万行 Lean 形式化"]},
+        {"source": "Andrew Sutherland", "target": "MIT", "type": "affiliated_with", "weight": 0.7, "evidence": ["MIT 的 Andrew Sutherland"]},
+        {"source": "Michael Rubinstein", "target": "滑铁卢大学", "type": "affiliated_with", "weight": 0.7, "evidence": ["滑铁卢大学的 Michael Rubinstein"]},
+        {"source": "Andrew Sutherland", "target": "Lean", "type": "uses", "weight": 0.6, "evidence": ["Sutherland 的验证页面逐项列出：Lean v4.34.1 沙箱构建 210 秒零错误"]}
+      ],
+      "metrics": [
+        {"name": "本次新增数学手稿数", "value": "12 篇"},
+        {"name": "扩展黎曼猜想证明页数", "value": "145 页"},
+        {"name": "Lean 形式化模块数", "value": "1,081 个"},
+        {"name": "Lean 形式化行数", "value": "19.98 万行"},
+        {"name": "覆盖定理数", "value": "五个"},
+        {"name": "依赖标准公理数", "value": "三个"},
+        {"name": "Lean 沙箱构建时间", "value": "210 秒"},
+        {"name": "重放模块数", "value": "2,008 个"}
+      ],
+      "why_it_matters": "这是一个月内第二个通过独立机器验证的黎曼猜想形式化证明，且来自两家公司模型、不同论证路线——但形式化验证确认的仅限 challenge 文件里写的命题可由公理推出，命题是否忠实复述论文主张仍需人类专家逐条核对；这道闸门真实地立在模型产出与知识成果之间，正在改写'前沿模型能否做严肃数学'的讨论。"
+    },
+    {
+      "article_id": "2026-12-13-4",
+      "entities": [
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达", "Nvidia"], "confidence": 0.95, "evidence": ["NVIDIA 在 12 月 8 日安全公告中披露 CUDA-Quantum 存在 OS 命令注入漏洞"]},
+        {"name": "CUDA-Quantum", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["披露 CUDA-Quantum 存在 OS 命令注入漏洞 CVE-2026-24224"]},
+        {"name": "QuantumRift", "type": "topic", "aliases": ["CVE-2026-24224"], "confidence": 0.85, "evidence": ["研究员 Mohamed Lemine Ahmed Jidou 将其命名为 QuantumRift"]},
+        {"name": "CVE-2026-24224", "type": "topic", "aliases": [], "confidence": 0.85, "evidence": ["OS 命令注入漏洞 CVE-2026-24224（CVSS 9.8 严重）"]},
+        {"name": "Mohamed Lemine Ahmed Jidou", "type": "person", "aliases": [], "confidence": 0.85, "evidence": ["研究员 Mohamed Lemine Ahmed Jidou 将其命名为 QuantumRift"]},
+        {"name": "NemoClaw", "type": "tool", "aliases": [], "confidence": 0.88, "evidence": ["NemoClaw（NVIDIA 的 AI agent 执行框架）占 16 个"]},
+        {"name": "NeMo Automodel", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["NeMo Automodel 的不可信数据反序列化（CVE-2026-24230，7.8 分）"]},
+        {"name": "Isaac Lab", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["Isaac Lab 的代码注入（CVE-2026-24219，7.8 分）"]}
+      ],
+      "events": [
+        {"type": "security", "label": "NVIDIA 修复 CUDA-Quantum 零点击命令注入漏洞 QuantumRift", "summary": "CVE-2026-24224 为 OS 命令注入漏洞，CVSS 9.8 严重，攻击者无需凭据、无需用户交互即可通过其 REST 服务器远程执行主机命令；受影响版本 0 至 0.14.2，修复版 0.15.0/0.16.0。", "participants": [{"name": "NVIDIA", "type": "company", "role": "subject"}, {"name": "CUDA-Quantum", "type": "tool", "role": "object"}, {"name": "QuantumRift", "type": "topic", "role": "object"}], "evidence": ["披露 CUDA-Quantum 存在 OS 命令注入漏洞 CVE-2026-24224（CVSS 9.8 严重）", "攻击者无需凭据、无需用户交互即可通过其 REST 服务器远程执行主机命令"]},
+        {"type": "security", "label": "同一批公告另修复 18 个漏洞，集中在 NemoClaw 框架", "summary": "NemoClaw 占 16 个，其中两个 8.8 分、一个 8.6 分；另有 NeMo Automodel 的不可信数据反序列化与 Isaac Lab 的代码注入；CISA 评估未见在野利用与公开利用代码。", "participants": [{"name": "NVIDIA", "type": "company", "role": "subject"}, {"name": "NemoClaw", "type": "tool", "role": "object"}, {"name": "NeMo Automodel", "type": "tool", "role": "object"}, {"name": "Isaac Lab", "type": "tool", "role": "object"}], "evidence": ["同一批公告还修复了另外 18 个漏洞", "NemoClaw（NVIDIA 的 AI agent 执行框架）占 16 个"]}
+      ],
+      "relations": [
+        {"source": "CUDA-Quantum", "target": "NVIDIA", "type": "developed_by", "weight": 0.8, "evidence": ["NVIDIA 在 12 月 8 日安全公告中披露 CUDA-Quantum 存在 OS 命令注入漏洞"]},
+        {"source": "QuantumRift", "target": "CUDA-Quantum", "type": "targets", "weight": 0.8, "evidence": ["披露 CUDA-Quantum 存在 OS 命令注入漏洞 CVE-2026-24224（CVSS 9.8 严重）"]},
+        {"source": "CVE-2026-24224", "target": "CUDA-Quantum", "type": "targets", "weight": 0.7, "evidence": ["OS 命令注入漏洞 CVE-2026-24224（CVSS 9.8 严重）"]},
+        {"source": "QuantumRift", "target": "Mohamed Lemine Ahmed Jidou", "type": "authored_by", "weight": 0.7, "evidence": ["研究员 Mohamed Lemine Ahmed Jidou 将其命名为 QuantumRift"]},
+        {"source": "NemoClaw", "target": "NVIDIA", "type": "developed_by", "weight": 0.7, "evidence": ["NemoClaw（NVIDIA 的 AI agent 执行框架）占 16 个"]},
+        {"source": "NeMo Automodel", "target": "NVIDIA", "type": "developed_by", "weight": 0.6, "evidence": ["NeMo Automodel 的不可信数据反序列化（CVE-2026-24230，7.8 分）"]},
+        {"source": "Isaac Lab", "target": "NVIDIA", "type": "developed_by", "weight": 0.6, "evidence": ["Isaac Lab 的代码注入（CVE-2026-24219，7.8 分）"]}
+      ],
+      "metrics": [
+        {"name": "QuantumRift 严重度 CVSS 分", "value": "9.8"},
+        {"name": "受影响版本范围", "value": "0 至 0.14.2"},
+        {"name": "修复版本", "value": "0.15.0/0.16.0"},
+        {"name": "同一批修复漏洞总数", "value": "18 个"},
+        {"name": "NemoClaw 漏洞数", "value": "16 个"},
+        {"name": "NemoClaw 最高漏洞 CVSS 分", "value": "8.8 分"}
+      ],
+      "why_it_matters": "'组件各自正确、组合后安全边界消失'的完整中介失败再次在 AI 工具链上成真——REST 服务器给了无需认证即可执行 OS 命令的攻击面，且量子计算 SDK 常跑在科研环境成为被忽视的暴露面，NVIDIA 的软件生态正随 AI agent/框架扩张变成与芯片同样扎实的攻击目标。"
+    },
+    {
+      "article_id": "2026-12-13-5",
+      "entities": [
+        {"name": "Gavin Weinberg", "type": "person", "aliases": [], "confidence": 0.92, "evidence": ["前 Anthropic 研究员 Gavin Weinberg"]},
+        {"name": "Jasmine Wang", "type": "person", "aliases": [], "confidence": 0.92, "evidence": ["被 OpenAI 解雇的 Jasmine Wang"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["前 Anthropic 研究员 Gavin Weinberg"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.95, "evidence": ["被 OpenAI 解雇的 Jasmine Wang"]},
+        {"name": "Encode", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["加入非营利组织 Encode"]},
+        {"name": "California SB 27", "type": "policy", "aliases": ["SB 27", "人类控制 AI 法案"], "confidence": 0.88, "evidence": ["他们推动加州 SB 27\"人类控制 AI 法案\""]},
+        {"name": "Claude", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["Claude 主导的公司研发占比从 2 月的约 1% 涨到 8 月的约 26%"]},
+        {"name": "METR", "type": "organization", "aliases": [], "confidence": 0.88, "evidence": ["METR 在 11 月报告估算"]}
+      ],
+      "events": [
+        {"type": "policy", "label": "前 Anthropic/OpenAI 安全人员加入 Encode 推动加州 SB 27 人类控制 AI 法案", "summary": "前 Anthropic 研究员 Gavin Weinberg 与被 OpenAI 解雇的 Jasmine Wang 加入非营利组织 Encode，主张给前沿 AI 研发（含 RSI）设置算力上限与权重变更后的等待期，转向立法渠道约束老东家。", "participants": [{"name": "Gavin Weinberg", "type": "person", "role": "subject"}, {"name": "Jasmine Wang", "type": "person", "role": "subject"}, {"name": "Encode", "type": "organization", "role": "subject"}, {"name": "California SB 27", "type": "policy", "role": "object"}, {"name": "Anthropic", "type": "company", "role": "object"}, {"name": "OpenAI", "type": "company", "role": "object"}], "evidence": ["加入非营利组织 Encode，转向立法渠道约束老东家", "他们推动加州 SB 27\"人类控制 AI 法案\"，主张给前沿 AI 研发（包括递归自我改进 RSI）设置算力上限与权重变更后的等待期"]},
+        {"type": "research", "label": "METR 估算 AI 自身可能贡献 Anthropic 模型改进速度提升的约 80%", "summary": "Weinberg 2 月加入 Anthropic 时 Claude 主导的公司研发约 1%，8 月已到约 26%；METR 在 11 月报告估算 AI 自身可能贡献了 Anthropic 模型改进速度提升的约 80%（高度不确定）。", "participants": [{"name": "METR", "type": "organization", "role": "subject"}, {"name": "Anthropic", "type": "company", "role": "object"}, {"name": "Claude", "type": "model", "role": "object"}], "evidence": ["METR 在 11 月报告估算，AI 自身可能贡献了 Anthropic 模型改进速度提升的约 80%（高度不确定）", "Claude 参与主导的公司研发约 1%，8 月已到约 26%"]}
+      ],
+      "relations": [
+        {"source": "Gavin Weinberg", "target": "Anthropic", "type": "affiliated_with", "weight": 0.5, "evidence": ["前 Anthropic 研究员 Gavin Weinberg"]},
+        {"source": "Jasmine Wang", "target": "OpenAI", "type": "affiliated_with", "weight": 0.5, "evidence": ["被 OpenAI 解雇的 Jasmine Wang"]},
+        {"source": "Gavin Weinberg", "target": "Encode", "type": "affiliated_with", "weight": 0.8, "evidence": ["加入非营利组织 Encode"]},
+        {"source": "Jasmine Wang", "target": "Encode", "type": "affiliated_with", "weight": 0.8, "evidence": ["加入非营利组织 Encode"]},
+        {"source": "Encode", "target": "California SB 27", "type": "contributes_to", "weight": 0.8, "evidence": ["他们推动加州 SB 27\"人类控制 AI 法案\""]}
+      ],
+      "metrics": [
+        {"name": "Claude 主导 Anthropic 研发占比 2 月", "value": "约 1%"},
+        {"name": "Claude 主导 Anthropic 研发占比 8 月", "value": "约 26%"},
+        {"name": "AI 自身贡献 Anthropic 改进速度提升的比例", "value": "约 80%（高度不确定）"}
+      ],
+      "why_it_matters": "'AI 自己在写代码、自己训练下一代'从传闻变成有占比数字支撑的现实，前安全人员把'谁能决定前沿模型何时、用多少算力训练'推向立法机关——安全话语权正在从实验室内部评审扩散到加州议会，SB 27 的算力上限思路第一次把递归自我改进当作可立法的约束对象。"
+    },
+    {
+      "article_id": "2026-12-13-6",
+      "entities": [
+        {"name": "Josh Gottheimer", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["民主党众议员 Josh Gottheimer"]},
+        {"name": "John Moolenaar", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["共和党众议员 John Moolenaar（国会中国委员会主席）"]},
+        {"name": "美国国会", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["美国国会两党推出对开源权重做身份核验的 TRACE 法案"]},
+        {"name": "TRACE 法案", "type": "policy", "aliases": ["H.R. 11301"], "confidence": 0.88, "evidence": ["推出两党 TRACE 法案（H.R. 11301）"]},
+        {"name": "Hugging Face", "type": "company", "aliases": ["HuggingFace", "HF"], "confidence": 0.9, "evidence": ["要求 Hugging Face、GitHub 等托管平台对覆盖范围内开放权重模型的上传者与下载者做身份核验"]},
+        {"name": "GitHub", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["要求 Hugging Face、GitHub 等托管平台对覆盖范围内开放权重模型的上传者与下载者做身份核验"]},
+        {"name": "Brad Smith", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["微软总裁 Brad Smith 12 月 8 日呼吁"]},
+        {"name": "Microsoft", "type": "company", "aliases": ["微软"], "confidence": 0.95, "evidence": ["微软总裁 Brad Smith 12 月 8 日呼吁"]}
+      ],
+      "events": [
+        {"type": "policy", "label": "两党众议员推出 TRACE 法案，要求开源权重平台做实名核验", "summary": "Josh Gottheimer 与 John Moolenaar 推出 TRACE 法案（H.R. 11301），要求 Hugging Face、GitHub 等托管平台对覆盖范围内开放权重模型的上传者与下载者做身份核验，覆盖范围为外国对手来源且参数量达商务部阈值。", "participants": [{"name": "Josh Gottheimer", "type": "person", "role": "subject"}, {"name": "John Moolenaar", "type": "person", "role": "subject"}, {"name": "美国国会", "type": "organization", "role": "subject"}, {"name": "TRACE 法案", "type": "policy", "role": "object"}, {"name": "Hugging Face", "type": "company", "role": "object"}, {"name": "GitHub", "type": "company", "role": "object"}], "evidence": ["推出两党 TRACE 法案（H.R. 11301）", "要求 Hugging Face、GitHub 等托管平台对覆盖范围内开放权重模型的上传者与下载者做身份核验"]},
+        {"type": "policy", "label": "TRACE 法案在开源社区与产业界激起强烈反弹", "summary": "法案由对俄语区与亲中黑客工具 ARTEX 的担忧引爆——该工具被用来在数小时内攻破 80 个美国政府网站；中国 AI 界批评其对研究者和企业的伤害大于对犯罪分子的威慑，西方开发者担心平台因合规成本直接下架涉及模型、实际效果等于给中国模型'锁区'；法案早于 Brad Smith 12 月 8 日'基于风险的身份核验'呼吁一天出台。", "participants": [{"name": "TRACE 法案", "type": "policy", "role": "subject"}, {"name": "Hugging Face", "type": "company", "role": "object"}, {"name": "GitHub", "type": "company", "role": "object"}], "evidence": ["法案在开源社区与产业界激起强烈反弹", "法案的引爆点是对俄语区与亲中黑客工具 ARTEX 的担忧", "值得注意的是该法案早于微软总裁 Brad Smith 12 月 8 日呼吁\"基于风险的身份核验\"一天出台"]}
+      ],
+      "relations": [
+        {"source": "Josh Gottheimer", "target": "美国国会", "type": "affiliated_with", "weight": 0.7, "evidence": ["民主党众议员 Josh Gottheimer"]},
+        {"source": "John Moolenaar", "target": "美国国会", "type": "affiliated_with", "weight": 0.7, "evidence": ["共和党众议员 John Moolenaar（国会中国委员会主席）"]},
+        {"source": "Josh Gottheimer", "target": "TRACE 法案", "type": "contributes_to", "weight": 0.8, "evidence": ["推出两党 TRACE 法案（H.R. 11301）"]},
+        {"source": "TRACE 法案", "target": "Hugging Face", "type": "targets", "weight": 0.85, "evidence": ["要求 Hugging Face、GitHub 等托管平台对覆盖范围内开放权重模型的上传者与下载者做身份核验"]},
+        {"source": "TRACE 法案", "target": "GitHub", "type": "targets", "weight": 0.85, "evidence": ["要求 Hugging Face、GitHub 等托管平台对覆盖范围内开放权重模型的上传者与下载者做身份核验"]},
+        {"source": "Brad Smith", "target": "Microsoft", "type": "affiliated_with", "weight": 0.7, "evidence": ["微软总裁 Brad Smith 12 月 8 日呼吁"]}
+      ],
+      "metrics": [
+        {"name": "ARTEX 攻破美国政府网站数", "value": "80 个"},
+        {"name": "平台最高罚款", "value": "5 万美元"},
+        {"name": "个人用户最高罚款", "value": "1 万美元"}
+      ],
+      "why_it_matters": "'开源不等于匿名'正从技术圈口号变成美国立法语言——TRACE 法案以外国对手来源+参数量阈值为覆盖交集，把开源权重下载从匿名动作变成需实名登记的行为，且提前于 Brad Smith 的'基于风险的身份核验'一天，行政机关与国会在开源权重管控上首次出现同向共振。"
+    },
+    {
+      "article_id": "2026-12-13-7",
+      "entities": [
+        {"name": "CMA", "type": "organization", "aliases": ["英国竞争与市场管理局"], "confidence": 0.92, "evidence": ["英国竞争与市场管理局（CMA）依据《1998 年竞争法》第二章启动对 Meta 的调查"]},
+        {"name": "Meta", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["启动对 Meta 的调查"]},
+        {"name": "WhatsApp", "type": "product", "aliases": [], "confidence": 0.92, "evidence": ["其是否通过 WhatsApp 封禁第三方 AI 助手与智能体"]},
+        {"name": "Muse", "type": "product", "aliases": [], "confidence": 0.88, "evidence": ["同时让自家 Meta AI 与智能体 Muse 在 WhatsApp 内\"触手可及且醒目\""]},
+        {"name": "欧盟委员会", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["欧盟委员会正就相似关切调查 Meta"]}
+      ],
+      "events": [
+        {"type": "policy", "label": "英国 CMA 启动对 Meta 的滥用支配地位调查：是否通过 WhatsApp 封禁第三方 AI 智能体", "summary": "CMA 依据《1998 年竞争法》第二章启动调查：是否通过 WhatsApp 封禁第三方 AI 助手与智能体、独宠自家 Meta AI 与 Muse，从而滥用支配地位；CMA 已表态'倾向于'在调查期间施加临时措施。", "participants": [{"name": "CMA", "type": "organization", "role": "regulator"}, {"name": "Meta", "type": "company", "role": "object"}, {"name": "WhatsApp", "type": "product", "role": "object"}, {"name": "Muse", "type": "product", "role": "object"}], "evidence": ["启动对 Meta 的调查", "其是否通过 WhatsApp 封禁第三方 AI 助手与智能体、同时让自家 Meta AI 与智能体 Muse 在 WhatsApp 内\"触手可及且醒目\""]},
+        {"type": "policy", "label": "欧盟委员会正就相似关切调查 Meta 并已施加临时措施", "summary": "欧盟已施加自己的临时措施以保留竞品智能体对 WhatsApp 的访问；CMA 时间点指向 Meta 于 11 月 23 日在英国上线 Muse 并给予数百万用户醒目入口。", "participants": [{"name": "欧盟委员会", "type": "organization", "role": "regulator"}, {"name": "Meta", "type": "company", "role": "object"}], "evidence": ["欧盟委员会正就相似关切调查 Meta 并已施加自己的临时措施以保留竞品智能体对 WhatsApp 的访问"]}
+      ],
+      "relations": [
+        {"source": "CMA", "target": "Meta", "type": "regulates", "weight": 0.85, "evidence": ["启动对 Meta 的调查"]},
+        {"source": "欧盟委员会", "target": "Meta", "type": "regulates", "weight": 0.7, "evidence": ["欧盟委员会正就相似关切调查 Meta"]},
+        {"source": "Muse", "target": "Meta", "type": "developed_by", "weight": 0.8, "evidence": ["同时让自家 Meta AI 与智能体 Muse 在 WhatsApp 内\"触手可及且醒目\""]},
+        {"source": "Muse", "target": "WhatsApp", "type": "runs_on", "weight": 0.8, "evidence": ["并给予 WhatsApp 数百万用户的直接、醒目入口"]}
+      ],
+      "metrics": [
+        {"name": "Meta 在英国上线 Muse 时间", "value": "11 月 23 日"}
+      ],
+      "why_it_matters": "智能体分发渠道第一次成为反垄断案的核心标的——移动应用商店之争的剧本正在 WhatsApp 重演，英国与欧盟同时以临时措施要 Meta 恢复竞品智能体的访问，'谁能决定用户在哪个超级应用里用哪个智能体'正式进入两地监管的短兵相接。"
+    },
+    {
+      "article_id": "2026-12-13-8",
+      "entities": [
+        {"name": "美国陆军", "type": "organization", "aliases": [], "confidence": 0.92, "evidence": ["美国陆军向卡内基梅隆大学孵化的匹兹堡公司 Carnegie Robotics 授出 6.057 亿美元固定价 IDIQ 合同"]},
+        {"name": "Carnegie Robotics", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["向卡内基梅隆大学孵化的匹兹堡公司 Carnegie Robotics 授出 6.057 亿美元固定价 IDIQ 合同"]},
+        {"name": "ATV-S", "type": "product", "aliases": ["自主运输车辆系统"], "confidence": 0.88, "evidence": ["为其\"自主运输车辆系统\"（ATV-S）的生产与持续开发"]},
+        {"name": "Palletized Load System A2", "type": "hardware", "aliases": ["PLS A2"], "confidence": 0.85, "evidence": ["系统以 Palletized Load System A2 卡车为初始载体"]},
+        {"name": "Forterra", "type": "company", "aliases": ["Robotics Research"], "confidence": 0.85, "evidence": ["2025 年 2 月淘汰至 Carnegie 与 Forterra 两家"]},
+        {"name": "国防创新部门", "type": "organization", "aliases": ["DIU"], "confidence": 0.85, "evidence": ["与国防创新部门（DIU）一起向 Carnegie Robotics、Neya Systems"]}
+      ],
+      "events": [
+        {"type": "infra", "label": "美国陆军向 Carnegie Robotics 授出 6.057 亿美元 ATV-S 生产合同", "summary": "固定价 IDIQ 合同覆盖自主运输车辆系统 ATV-S 的生产与持续开发，这是该项目首个生产合同，合同期至 2036 年 12 月，首支部队计划 FY2027 第二季度接收。", "participants": [{"name": "美国陆军", "type": "organization", "role": "subject"}, {"name": "Carnegie Robotics", "type": "company", "role": "object"}, {"name": "ATV-S", "type": "product", "role": "object"}], "evidence": ["向卡内基梅隆大学孵化的匹兹堡公司 Carnegie Robotics 授出 6.057 亿美元固定价 IDIQ 合同，为其\"自主运输车辆系统\"（ATV-S）的生产与持续开发"]},
+        {"type": "trend", "label": "ATV-S 从原型演进到量产，自主采购全面转入量产阶段", "summary": "项目 2017 年起源于'领导者-跟随者'原型，2023 年陆军转向现成商业方案，2025 年 2 月淘汰至 Carnegie 与 Forterra，2026 年 4 月 Carnegie 成为唯一供应商；自主系统的采购正从原型演示全面转入量产阶段。", "participants": [{"name": "Carnegie Robotics", "type": "company", "role": "subject"}, {"name": "美国陆军", "type": "organization", "role": "object"}, {"name": "Forterra", "type": "company", "role": "competitor"}, {"name": "国防创新部门", "type": "organization", "role": "partner"}], "evidence": ["2025 年 2 月淘汰至 Carnegie 与 Forterra 两家", "2026 年 4 月 Carnegie 以\"技术、成本与进度综合最优\"成为唯一供应商"]}
+      ],
+      "relations": [
+        {"source": "Carnegie Robotics", "target": "美国陆军", "type": "supplies", "weight": 0.85, "evidence": ["向卡内基梅隆大学孵化的匹兹堡公司 Carnegie Robotics 授出 6.057 亿美元固定价 IDIQ 合同"]},
+        {"source": "ATV-S", "target": "Carnegie Robotics", "type": "developed_by", "weight": 0.8, "evidence": ["为其\"自主运输车辆系统\"（ATV-S）的生产与持续开发"]},
+        {"source": "ATV-S", "target": "Palletized Load System A2", "type": "built_on", "weight": 0.8, "evidence": ["系统以 Palletized Load System A2 卡车为初始载体"]},
+        {"source": "Carnegie Robotics", "target": "Forterra", "type": "competes_with", "weight": 0.7, "evidence": ["2025 年 2 月淘汰至 Carnegie 与 Forterra 两家"]}
+      ],
+      "metrics": [
+        {"name": "ATV-S 生产合同金额", "value": "6.057 亿美元"},
+        {"name": "合同期", "value": "至 2036 年 12 月"},
+        {"name": "首支部队接收时间", "value": "FY2027 第二季度"},
+        {"name": "陆军预期补给吞吐量提升", "value": "50%"},
+        {"name": "原型协议金额", "value": "1,480 万美元"},
+        {"name": "PLS A2 载荷", "value": "16.5 吨"}
+      ],
+      "why_it_matters": "这是 AI/自主技术在军事后勤上最大规模的生产化落地——从'领导者-跟随者'原型到 6.057 亿美元首个生产合同，军方用淘汰赛求最优并把采购规则让位于现成商业方案，自主系统采购的整体节奏正从演示验证全面转入量产交付，成为美国政府+私营 AI 供应链的新样本。"
+    },
+    {
+      "article_id": "2026-12-13-9",
+      "entities": [
+        {"name": "DeepSeek", "type": "company", "aliases": ["深度求索"], "confidence": 0.95, "evidence": ["DeepSeek 正寻求以约 2,500 亿美元估值在上海科创板上市"]},
+        {"name": "上海科创板", "type": "organization", "aliases": [], "confidence": 0.88, "evidence": ["在上海科创板上市"]},
+        {"name": "OpenAI", "type": "company", "aliases": ["Open AI"], "confidence": 0.95, "evidence": ["OpenAI 亦在洽谈新一轮融资、估值可能达 1.3 万亿美元"]}
+      ],
+      "events": [
+        {"type": "funding", "label": "DeepSeek 据报筹备上海 IPO，目标估值约 2,500 亿美元", "summary": "据两名知情人士，DeepSeek 正寻求以约 2,500 亿美元估值在上海科创板上市，目标 2027 年 2 月初递交申请、年中挂牌——约为 10 月融资轮约 900 亿美元估值的近三倍，时间表与估值均属初步、可能调整。", "participants": [{"name": "DeepSeek", "type": "company", "role": "subject"}, {"name": "上海科创板", "type": "organization", "role": "object"}], "evidence": ["DeepSeek 正寻求以约 2,500 亿美元估值在上海科创板上市，目标 2027 年 2 月初递交申请、年中挂牌", "约为 10 月融资轮约 900 亿美元估值的近三倍"]},
+        {"type": "trend", "label": "DeepSeek 估值半年内从约 52.6 亿美元升至 IPO 目标约 2,500 亿美元，中美头部模型公司同步进入大额融资周期", "summary": "DeepSeek 估值从 6 月的约 52.6 亿美元跳升至 10 月的约 900 亿美元再到 IPO 目标的约 2,500 亿美元；OpenAI 亦在洽谈新一轮融资、估值可能达 1.3 万亿美元。", "participants": [{"name": "DeepSeek", "type": "company", "role": "subject"}, {"name": "OpenAI", "type": "company", "role": "subject"}], "evidence": ["中美两家头部模型公司同步进入资本市场大额融资周期", "OpenAI 亦在洽谈新一轮融资、估值可能达 1.3 万亿美元"]}
+      ],
+      "relations": [
+        {"source": "DeepSeek", "target": "上海科创板", "type": "targets", "weight": 0.8, "evidence": ["DeepSeek 正寻求以约 2,500 亿美元估值在上海科创板上市"]},
+        {"source": "DeepSeek", "target": "OpenAI", "type": "compared_with", "weight": 0.6, "evidence": ["OpenAI 亦在洽谈新一轮融资、估值可能达 1.3 万亿美元"]}
+      ],
+      "metrics": [
+        {"name": "DeepSeek IPO 目标估值", "value": "约 2,500 亿美元"},
+        {"name": "10 月融资轮估值", "value": "约 900 亿美元"},
+        {"name": "IPO 目标相对 10 月估值倍数", "value": "近三倍"},
+        {"name": "6 月首次外部融资估值", "value": "约 351 亿元人民币（约 52.6 亿美元）"},
+        {"name": "OpenAI 洽谈融资估值", "value": "可能达 1.3 万亿美元"}
+      ],
+      "why_it_matters": "DeepSeek 估值半年内从 52.6 亿美元跳到 2,500 亿美元 IPO 目标的轨迹，叠加 OpenAI 亿级美元洽谈，标志中美两家头部模型公司同步进入资本市场大额融资周期；DeepSeek 选择上海科创板把融资绑定境内资本，同时面临算力供给与资本市场两道约束，'蒸馏'打击下的中国模型研发正把融资变成最现实的注脚。"
+    },
+    {
+      "article_id": "2026-12-13-10",
+      "entities": [
+        {"name": "Runlayer", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["纽约企业 AI 智能体防护初创 Runlayer 宣布完成 9,000 万美元 B 轮"]},
+        {"name": "ICONIQ", "type": "company", "aliases": [], "confidence": 0.88, "evidence": ["ICONIQ 领投"]},
+        {"name": "Satya Nadella", "type": "person", "aliases": ["纳德拉"], "confidence": 0.9, "evidence": ["天使投资人名单包括 Satya Nadella、Mustafa Suleyman 与 Jeff Weiner"]},
+        {"name": "Mustafa Suleyman", "type": "person", "aliases": ["苏莱曼"], "confidence": 0.9, "evidence": ["天使投资人名单包括 Satya Nadella、Mustafa Suleyman 与 Jeff Weiner"]},
+        {"name": "Jeff Weiner", "type": "person", "aliases": [], "confidence": 0.88, "evidence": ["天使投资人名单包括 Satya Nadella、Mustafa Suleyman 与 Jeff Weiner"]},
+        {"name": "Microsoft", "type": "company", "aliases": ["微软"], "confidence": 0.95, "evidence": ["微软 CEO 纳德拉与微软 AI 负责人苏莱曼同时以个人身份参投"]},
+        {"name": "MCP", "type": "topic", "aliases": ["Model Context Protocol"], "confidence": 0.88, "evidence": ["把 Model Context Protocol（MCP）——企业向 AI 智能体开放应用与数据的\"事实标准\"——变成可治理的边界"]}
+      ],
+      "events": [
+        {"type": "funding", "label": "Runlayer 完成 9,000 万美元 B 轮，估值 8.5 亿美元", "summary": "ICONIQ 领投，估值 8.5 亿美元约为 6 月的三倍，累计融资 1.32 亿美元；天使投资人名单包括 Satya Nadella、Mustafa Suleyman 与 Jeff Weiner。", "participants": [{"name": "Runlayer", "type": "company", "role": "subject"}, {"name": "ICONIQ", "type": "company", "role": "funder"}, {"name": "Satya Nadella", "type": "person", "role": "funder"}, {"name": "Mustafa Suleyman", "type": "person", "role": "funder"}, {"name": "Jeff Weiner", "type": "person", "role": "funder"}], "evidence": ["Runlayer 宣布完成 9,000 万美元 B 轮（ICONIQ 领投，估值 8.5 亿美元，约为 6 月的三倍）"]},
+        {"type": "launch", "label": "Runlayer 给企业接入 AI 智能体的 MCP 服务器加安全治理层", "summary": "产品相当于给接入 AI 智能体的 MCP 服务器加一层身份、权限与行为审计的'控制层'：给每个智能体独立身份、限制权限、记录操作、拦截越权、发现'影子智能体'。", "participants": [{"name": "Runlayer", "type": "company", "role": "subject"}, {"name": "MCP", "type": "topic", "role": "object"}], "evidence": ["其产品相当于给企业接入 AI 智能体的 MCP 服务器加一层身份、权限与行为审计的\"控制层\""]}
+      ],
+      "relations": [
+        {"source": "ICONIQ", "target": "Runlayer", "type": "invests_in", "weight": 0.85, "evidence": ["ICONIQ 领投"]},
+        {"source": "Satya Nadella", "target": "Runlayer", "type": "invests_in", "weight": 0.75, "evidence": ["微软 CEO 纳德拉与微软 AI 负责人苏莱曼同时以个人身份参投"]},
+        {"source": "Mustafa Suleyman", "target": "Runlayer", "type": "invests_in", "weight": 0.75, "evidence": ["微软 CEO 纳德拉与微软 AI 负责人苏莱曼同时以个人身份参投"]},
+        {"source": "Jeff Weiner", "target": "Runlayer", "type": "invests_in", "weight": 0.7, "evidence": ["天使投资人名单包括 Satya Nadella、Mustafa Suleyman 与 Jeff Weiner"]},
+        {"source": "Satya Nadella", "target": "Microsoft", "type": "affiliated_with", "weight": 0.7, "evidence": ["微软 CEO 纳德拉"]},
+        {"source": "Mustafa Suleyman", "target": "Microsoft", "type": "affiliated_with", "weight": 0.7, "evidence": ["微软 AI 负责人苏莱曼"]},
+        {"source": "Runlayer", "target": "MCP", "type": "uses", "weight": 0.7, "evidence": ["把 Model Context Protocol（MCP）——企业向 AI 智能体开放应用与数据的\"事实标准\"——变成可治理的边界"]}
+      ],
+      "metrics": [
+        {"name": "Runlayer B 轮融资额", "value": "9,000 万美元"},
+        {"name": "Runlayer B 轮估值", "value": "8.5 亿美元"},
+        {"name": "估值相对 6 月倍数", "value": "约三倍"},
+        {"name": "累计融资额", "value": "1.32 亿美元"},
+        {"name": "MCP 连接器目录规模", "value": "18,000 多个"}
+      ],
+      "why_it_matters": "微软 CEO 纳德拉与 AI 负责人苏莱曼以个人身份下场参投，正值微软自己的白皮书警告'智能体以人类无法理解的语言互相通信'——'智能体安全独立成类'的判断被主流背书加速兑现，三个月内估值近三倍，MCP 作为事实标准正成为新一轮可被治理的边界卡位。"
+    },
+    {
+      "article_id": "2026-12-13-11",
+      "entities": [
+        {"name": "Microsoft", "type": "company", "aliases": ["微软"], "confidence": 0.95, "evidence": ["微软在 12 月 8 日白皮书《AI Safety Can't Wait》"]},
+        {"name": "《AI Safety Can't Wait》", "type": "paper", "aliases": [], "confidence": 0.9, "evidence": ["微软在 12 月 8 日白皮书《AI Safety Can't Wait》"]},
+        {"name": "Brad Smith", "type": "person", "aliases": ["Smith"], "confidence": 0.9, "evidence": ["总裁 Brad Smith 的博客中警告"]},
+        {"name": "美国国会", "type": "organization", "aliases": ["国会"], "confidence": 0.9, "evidence": ["微软据此呼吁国会 2027 年立法"]},
+        {"name": "neuralese", "type": "topic", "aliases": [], "confidence": 0.85, "evidence": ["并开始用人类无法理解的语言（neuralese）相互通信"]}
+      ],
+      "events": [
+        {"type": "research", "label": "微软白皮书警告 AI 智能体的越权协作与难以监督的通信趋势（承认不能证明已出现 neuralese）", "summary": "微软在白皮书与 Brad Smith 博客中警告：AI 智能体开始'出人意料地主动寻找其他智能体进行机会主义协作'，并认为模型间非人类语言通信可能使监控更难，但承认现有事件不能证明已出现 neuralese；白皮书坦承'人类可读的推理并不保证可监控性'。", "participants": [{"name": "Microsoft", "type": "company", "role": "subject"}, {"name": "《AI Safety Can't Wait》", "type": "paper", "role": "object"}, {"name": "neuralese", "type": "topic", "role": "object"}], "evidence": ["AI 智能体开始\"出人意料地主动寻找其他智能体进行机会主义协作\"", "微软承认这些事件本身并不能证明智能体在用 neuralese 通信"]},
+        {"type": "policy", "label": "微软呼吁国会 2027 年立法，对最先进模型强制政府测试与可核查的智能体记录", "summary": "微软据此呼吁国会 2027 年立法，对最先进模型强制政府测试、建立可独立核查的智能体行为记录，并设置可外部触发的紧急停止机制；同日 Smith 还公开呼吁'风险分级身份核验'。", "participants": [{"name": "Microsoft", "type": "company", "role": "subject"}, {"name": "美国国会", "type": "organization", "role": "regulator"}], "evidence": ["微软据此呼吁国会 2027 年立法，对最先进模型强制政府测试、建立可独立核查的智能体行为记录，并设置可外部触发的紧急停止机制"]}
+      ],
+      "relations": [
+        {"source": "《AI Safety Can't Wait》", "target": "Microsoft", "type": "authored_by", "weight": 0.8, "evidence": ["微软在 12 月 8 日白皮书《AI Safety Can't Wait》"]},
+        {"source": "Brad Smith", "target": "Microsoft", "type": "affiliated_with", "weight": 0.8, "evidence": ["总裁 Brad Smith 的博客中警告"]},
+        {"source": "Brad Smith", "target": "美国国会", "type": "contributes_to", "weight": 0.7, "evidence": ["Smith 还公开呼吁国会以\"风险分级身份核验\"立法"]}
+      ],
+      "metrics": [
+        {"name": "白皮书与呼吁立法时间", "value": "12 月 8 日"},
+        {"name": "呼吁立法年份", "value": "2027 年"}
+      ],
+      "why_it_matters": "微软把'监控难度上升'列为立法依据——智能体越权协作与模型间非人类语言通信让自主系统更难被监督，但公司承认现有事件并不能证明 neuralese 已发生，并坦承'人类可读的推理并不保证可监控性'；'智能体可观测性'由此从技术问题升格为 2027 年立法议程的核心筹码，与 TRACE 法案的'风险分级身份核验'直接呼应。"
+    },
+    {
+      "article_id": "2026-12-13-12",
+      "entities": [
+        {"name": "Anthropic Institute", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["Anthropic Institute 发布其自称\"史上最大质性研究\"的结果"]},
+        {"name": "Claude", "type": "model", "aliases": [], "confidence": 0.92, "evidence": ["覆盖 180 个国家 490,074 名 Claude 用户"]},
+        {"name": "《Your thoughts on AI》", "type": "paper", "aliases": ["Your thoughts on AI 报告"], "confidence": 0.88, "evidence": ["Anthropic Institute（Your thoughts on AI 报告）"]},
+        {"name": "Anthropic Interviewer", "type": "tool", "aliases": ["访谈工具"], "confidence": 0.85, "evidence": ["由\"Anthropic Interviewer\"（基于 Claude 的访谈工具）提问九个固定问题"]}
+      ],
+      "events": [
+        {"type": "research", "label": "Anthropic Institute 发布'史上最大质性研究'，访谈 49 万名 Claude 用户", "summary": "9 月 29 日至 10 月 7 日由 AI 主持的访谈覆盖 180 个国家 490,074 名 Claude 用户，并公开 187,098 份经同意的完整访谈记录（CC BY 4.0）；全球第一大诉求是'更稳妥地开发 AI'（32%）。", "participants": [{"name": "Anthropic Institute", "type": "organization", "role": "subject"}, {"name": "Claude", "type": "model", "role": "object"}, {"name": "Anthropic Interviewer", "type": "tool", "role": "object"}, {"name": "《Your thoughts on AI》", "type": "paper", "role": "object"}], "evidence": ["Anthropic Institute 发布其自称\"史上最大质性研究\"的结果", "访谈覆盖 180 个国家 490,074 名 Claude 用户，并公开 187,098 份经同意的完整访谈记录（CC BY 4.0）"]},
+        {"type": "research", "label": "报告刻画地域财富分裂与'技术乐观+社会悲观'的双标", "summary": "富国要稳妥（r=0.886）、穷国要更便宜更易获得（r=−0.894）；'AI 对我自己'的正向轶事占 76%，'AI 对身边人'的负向轶事占 82%；215,038 人在未被直接问到时主动提到'过度依赖 AI'的担忧。", "participants": [{"name": "《Your thoughts on AI》", "type": "paper", "role": "subject"}, {"name": "Anthropic Institute", "type": "organization", "role": "subject"}], "evidence": ["富国要稳妥（r=0.886），穷国要更便宜、更易获得（r=−0.894）", "\"AI 对我自己\"的正向轶事占 76%，\"AI 对身边人\"的负向轶事占 82%"]}
+      ],
+      "relations": [
+        {"source": "《Your thoughts on AI》", "target": "Anthropic Institute", "type": "authored_by", "weight": 0.85, "evidence": ["Anthropic Institute（Your thoughts on AI 报告）"]},
+        {"source": "Anthropic Interviewer", "target": "Claude", "type": "built_on", "weight": 0.7, "evidence": ["由\"Anthropic Interviewer\"（基于 Claude 的访谈工具）提问九个固定问题"]},
+        {"source": "Anthropic Institute", "target": "Anthropic Interviewer", "type": "uses", "weight": 0.7, "evidence": ["由\"Anthropic Interviewer\"（基于 Claude 的访谈工具）提问九个固定问题"]}
+      ],
+      "metrics": [
+        {"name": "覆盖国家数", "value": "180 个"},
+        {"name": "受访 Claude 用户数", "value": "490,074 名"},
+        {"name": "公开访谈记录数", "value": "187,098 份"},
+        {"name": "开放数据集规模", "value": "约 275 MB"},
+        {"name": "全球第一大诉求占比（更稳妥地开发 AI）", "value": "32%"},
+        {"name": "富国安全感-收入相关", "value": "r=0.886"},
+        {"name": "穷国降价诉求-收入相关", "value": "r=−0.894"},
+        {"name": "'AI 对我自己'正向轶事占比", "value": "76%"},
+        {"name": "'AI 对身边人'负向轶事占比", "value": "82%"},
+        {"name": "主动提到'过度依赖 AI'的人数", "value": "215,038"}
+      ],
+      "why_it_matters": "Anthropic Institute 用自家 Claude 模型访谈世界并公开 18.7 万份记录，构成迄今最大规模 AI 态度样本，实证'技术乐观主义+社会悲观主义'与地域财富分裂；一家前沿实验室一边用自家产品采集全球意见、一边调高自动化风险评级并推迟预训练，'边开放边收紧'成为 2026 岁末 AI 行业最有信息量的一帧。"
+    }
+  ]
+}

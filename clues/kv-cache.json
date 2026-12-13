@@ -10,18 +10,18 @@
   },
   "status": "ok",
   "stats": {
-    "items": 18,
-    "news": 11,
+    "items": 19,
+    "news": 12,
     "papers": 7,
     "first_date": "2026-03-17",
-    "last_date": "2026-12-04",
+    "last_date": "2026-12-13",
     "months": {
       "2026-03": 3,
       "2026-08": 1,
       "2026-09": 5,
       "2026-10": 3,
       "2026-11": 4,
-      "2026-12": 2
+      "2026-12": 3
     }
   },
   "branches": [
@@ -61,7 +61,8 @@
       "item_ids": [
         "2026-09-21-11",
         "2026-09-29-9",
-        "2026-10-12-7"
+        "2026-10-12-7",
+        "2026-12-13-2"
       ]
     },
     {
@@ -395,6 +396,25 @@
       "matched": [
         "KV cache"
       ]
+    },
+    {
+      "article_id": "2026-12-13-2",
+      "date": "2026-12-13",
+      "title": "Cloudflare 开源 Rust 推理引擎 Infire：Apache 2.0 授权的研究参考实现，prefill 比 SGLang 快 44%",
+      "source": "Cloudflare",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "12 月 11 日 Cloudflare 以 Apache 2.0 开源其自研 Rust 推理引擎 Infire——官方定位是\"研究项目与参考实现而非生产就绪\"；其分离式 prefill/decode 架构经 RDMA 在独立 GPU 服务器间搬运 KV 缓存，在内部基准中处理 Kimi K2.7 Code 时 prefill 比 SGLang 0.5.18 快约 44%、decode 快约 14%，但 Cloudflare 明确表示新部署不会再使用它。",
+      "score": 9.5,
+      "branch": "offload",
+      "matched": [
+        "KV 缓存",
+        "Mooncake",
+        "multi-head latent attention"
+      ]
     }
   ],
   "summary": {
@@ -483,8 +503,8 @@
     ],
     "generated_at": "2026-12-11",
     "covers_until": "2026-12-04",
-    "new_items_since": 0,
-    "stale": false
+    "new_items_since": 1,
+    "stale": true
   },
   "summary_problems": []
 }

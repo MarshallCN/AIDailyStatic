@@ -11,9 +11,6 @@
 
 ## 通用经验
 
-- [2026-12-08] 基础设施/建设项目类新闻中，公司向园区/数据中心项目投建资金用建设（develops/funds）类关系，不要把 invests_in 用在项目上——invests_in 只用于出资方对被投公司本身。
-- [2026-12-08] 一篇"头条汇总/速览"聚合文常含多条彼此无关的新闻，必须拆成各自独立的事件与关系，并为每个主要签署方/被告实体制出至少一条边，别让关键主体在图上孤立。
-- [2026-12-08] "产品上线于 X 生态"只是共同出现，不构成 X integrates 该产品的双向关系——先用行动方向（谁集成谁、谁是行为主体）确认，再决定是否保留边。
 - [2026-12-09] 所有格/产出类关系（developed_by、released_by、authored_by）方向统一为‘被产出物 -> 产出者’：WhatsApp developed_by Meta、Azure developed_by Microsoft，绝不可把被产出物放在 source 位。
 - [2026-12-09] 非软件实体不要用 tool/topic 兜底：训练语料/数据集标 dataset；天体、恶意域名、攻击技能等没有对应类型的对象写进事件描述或 evidence，不单独建节点。
 - [2026-12-09] released_by 只用于该产物本次实际发布的边，若证据只是承载平台或既有产品被提及，删去该边，避免填充性低价值关系。
@@ -26,6 +23,9 @@
 - [2026-12-12] 计划、预告、即将上线或未来日期的合作、供货、接入、弃用，只能写成带「计划」状态的关系或 metrics，不得用 integrates、supplies、deprecates 等表示当前已成立的关系。
 - [2026-12-12] 关系的 evidence 必须直接包含支撑该关系的原文句子；不得用行业常识补全公司归属（如 Chrome developed_by Google），找不到原文支撑就不建边。
 - [2026-12-12] 多基准的 outperforms 关系必须限定到原文给出的具体基准，关系或 event 中要写明基准名，不得表示全面领先。
+- [2026-12-13] 政策、法案与监管调查类新闻中，尚未生效或仅为「拟议」「倾向于」「若落地」的措施，summary 与 why_it_matters 必须保留条件语气，不得写成已施加或已生效。
+- [2026-12-13] 厂商自报的内部基准或自测结果写入 relation 或 metric 时，名称必须带「内部基准」「厂商自测」等限定，不得写成客观的胜负关系。
+- [2026-12-13] 离职或前任人员与原机构的关系必须用过去式或 former 标注（如 former_employee_of），不得用现在时 affiliated_with。
 
 ## 实体规范名对照
 
@@ -70,7 +70,7 @@
 | NSA | organization | 美国国家安全局、美国国安局 |
 | Gemini 4 Neon | model | — |
 | Megaspeed | company | — |
-| Claude Opus 5.5 | model | — |
+| Claude Opus 5.5 | model | Opus 5.5 |
 | Gemini 4 Carbon | model | — |
 | Kimi K3.1 Pro | model | — |
 | Antigravity | product | — |
@@ -84,3 +84,11 @@
 | Cloudflare | company | — |
 | GPT-5.6 Sol | model | — |
 | Lean | tool | Lean 证明助手 |
+| Muse | product | — |
+| SemiAnalysis | organization | — |
+| MIT | organization | 麻省理工、麻省理工学院 |
+| SGLang | tool | — |
+| Trainium3 | hardware | — |
+| Alphabet | company | 谷歌母公司 |
+| Dots | product | 主动式个人智能体 Dots、自主式个人智能体 Dots、OpenAI 的主动式智能体 |
+| Salesforce | company | — |

@@ -1,6 +1,6 @@
 window.CLUE_MANIFEST = {
-  "version": "ebb3d7d0131c",
-  "latest_date": "2026-12-12",
+  "version": "7eb05ab43e82",
+  "latest_date": "2026-12-13",
   "min_items": 4,
   "topics": [
     {
@@ -10,11 +10,11 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "ok",
-      "items": 18,
-      "news": 11,
+      "items": 19,
+      "news": 12,
       "papers": 7,
       "first_date": "2026-03-17",
-      "last_date": "2026-12-04",
+      "last_date": "2026-12-13",
       "summary_excerpt": "从 3 月起，KV cache 的走向很清晰：早期是「压小」与「复用」两路并行。Google 的 TurboQuant 用 PolarQuant+QJL 无损失压缩 KV，最多省 ",
       "summary_date": "2026-12-11"
     },
@@ -70,11 +70,11 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "ok",
-      "items": 15,
-      "news": 12,
+      "items": 16,
+      "news": 13,
       "papers": 3,
       "first_date": "2026-04-14",
-      "last_date": "2026-12-06",
+      "last_date": "2026-12-13",
       "summary_excerpt": "脉络由「怎么批请求」转向「怎么拆并拼回推理阶段」。8 月模型路由先成商业入口——Stripe 收购 OpenRouter；9 月 Semianalysis 以「数据搬运」重框 Mo",
       "summary_date": "2026-12-11"
     },

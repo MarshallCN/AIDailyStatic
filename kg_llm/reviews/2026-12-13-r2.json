@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-13",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 78,
+  "summary": "一处 high：2026-12-13-7 的 why_it_matters 把英国 CMA 尚未落地的临时措施写成既成事实。另有若干 medium：厂商内部基准结论缺限定、CVE 与代号双节点、前员工关系用现在时、2026-12-13-5 的结论语气超出证据、2026-12-13-10 复述了已在第 11 篇修正的 neuralese 说法。round 1 的两处 high（2026-12-13-11 的 neuralese、2026-12-13-9 的估值倍数）已修正，未复现。",
+  "findings": [
+    {
+      "article_id": "2026-12-13-7",
+      "severity": "high",
+      "problem": "why_it_matters 写道「英国与欧盟同时以临时措施要 Meta 恢复竞品智能体的访问」。原文只说欧盟已施加临时措施；英国 CMA 仅表态「倾向于」在调查期间施加临时措施，原文用「若落地，将要求 Meta 恢复此前的条款」。把 CMA 的拟议措施写成已施加，属于把计划写成既成事实。",
+      "fix": "将 why_it_matters 改为「欧盟已施加临时措施以保留竞品智能体访问；英国 CMA 倾向于施加同类临时措施，尚未落地」。event 1 的 summary 同步保留「倾向于」「若落地」的条件语气。"
+    },
+    {
+      "article_id": "2026-12-13-7",
+      "severity": "medium",
+      "problem": "event「英国 CMA 启动对 Meta 的滥用支配地位调查」只写了监管方立场，漏掉原文的 Meta 反驳：Meta 称「CMA 没有理由干预 WhatsApp Business API」，并指责监管把该 API 误当作用户触达聊天机器人的关键渠道。单方面叙述会让图谱读起来像定论。",
+      "fix": "在该 event 的 summary 中补一句 Meta 的反驳，并把「Meta 反驳 CMA 没有理由干预 WhatsApp Business API」作为 Meta 的 event participant 或 summary 内容保留。"
+    },
+    {
+      "article_id": "2026-12-13-2",
+      "severity": "medium",
+      "problem": "relation「Infire --outperforms--> SGLang」与 metric「Infire prefill 相对 SGLang 提速 约 44%」「Infire decode 相对 SGLang 提速 约 14%」没有标注来源。原文明确是 Cloudflare 自家的内部基准，且是 8×H200、高并发下的最快值。事件 label 已写「内部基准」，关系和指标却丢掉了限定，会把厂商自测读成客观胜负。",
+      "fix": "metric 名改为「Infire 相对 SGLang 0.5.18 prefill 提速（Cloudflare 内部基准，8×H200，高并发最快值）约 44%」，decode 同理。relation 的 evidence 补上「内部基准」字样，weight 下调至 0.6 左右。"
+    },
+    {
+      "article_id": "2026-12-13-4",
+      "severity": "medium",
+      "problem": "同一漏洞在图中有两个节点：实体「QuantumRift」的 aliases 含 CVE-2026-24224，同时又单独有实体「CVE-2026-24224」。两个节点各自挂着 targets 关系指向 CUDA-Quantum，跨文章检索时会分裂。",
+      "fix": "合并为一个节点。建议规范名用 CVE-2026-24224，QuantumRift 作为别名（或反过来，但只留一个）。删除重复的 targets 关系，保留一条即可。"
+    },
+    {
+      "article_id": "2026-12-13-4",
+      "severity": "medium",
+      "problem": "relation「Mohamed Lemine Ahmed Jidou --authored_by--> QuantumRift」类型错配。原文说研究员「将其命名为 QuantumRift」，即披露者与命名者，不是作者。authored_by 会让读者以为他写了这个漏洞。",
+      "fix": "改为 discovered_by 或 named_by（若 schema 不允许新类型，则删除该关系，把人物写进 QuantumRift 的 summary 即可）。"
+    },
+    {
+      "article_id": "2026-12-13-5",
+      "severity": "medium",
+      "problem": "why_it_matters 写道「'AI 自己在写代码、自己训练下一代'从传闻变成有占比数字支撑的现实」。原文的 1%→26% 是 Weinberg 个人的陈述，80% 是 METR 的估算且原文标注「高度不确定」。把两个未经独立核实的数字说成「现实」，超出证据。",
+      "fix": "改为「前员工 Weinberg 称 Claude 主导的公司研发占比从 2 月约 1% 升至 8 月约 26%；METR 估算 AI 自身可能贡献约 80% 的改进速度提升（高度不确定）」。把「现实」「从传闻变成」这类判断词去掉。"
+    },
+    {
+      "article_id": "2026-12-13-5",
+      "severity": "medium",
+      "problem": "两条 relation 用现在时：「Gavin Weinberg --affiliated_with--> Anthropic」和「Jasmine Wang --affiliated_with--> OpenAI」。原文是「前 Anthropic 研究员」和「被 OpenAI 解雇」，两人都已离职。图谱会读成他们当前任职，与事件相反。",
+      "fix": "改用表示过去隶属的类型（如 former_employee_of），若 schema 不允许则在 relation 上加 former 标注，并把 weight 降到 0.4 左右。"
+    },
+    {
+      "article_id": "2026-12-13-10",
+      "severity": "medium",
+      "problem": "why_it_matters 写道「正值微软自己的白皮书警告'智能体以人类无法理解的语言互相通信'」，把 neuralese 当成已确认的白皮书断言。这与第 11 篇 round 1 已修正的口径（微软承认不能证明已出现 neuralese）相矛盾，跨文章会互相打架。",
+      "fix": "改为「正值微软白皮书警告智能体越权协作与监控难度上升（微软承认尚不能证明 neuralese 已出现）」。"
+    },
+    {
+      "article_id": "2026-12-13-10",
+      "severity": "low",
+      "problem": "why_it_matters 写「三个月内估值近三倍」。原文 summary 写的是「约为 6 月的三倍」，detail 却写「三个月近三倍」，两者在 6 月至 12 月的时间跨度上不一致。抽取直接采用了 detail 的说法，没有标出矛盾。",
+      "fix": "统一写作「自 6 月以来估值约三倍（6 月约 2.8 亿美元，现为 8.5 亿美元）」，不写「三个月」。"
+    },
+    {
+      "article_id": "2026-12-13-0",
+      "severity": "low",
+      "problem": "relation「Microsoft --develops--> Fairwater」的 evidence 只是「微软首个 Fairwater 设施约 8.5 以上」，这是一个每兆瓦工人数的指标句，并不支撑「开发」关系。",
+      "fix": "改为 operates（若 schema 支持），或把 evidence 改为原文中描述 Microsoft 首个 Fairwater 设施的句子，并降低 weight。"
+    },
+    {
+      "article_id": "2026-12-13-9",
+      "severity": "low",
+      "problem": "relation「DeepSeek --targets--> 上海科创板」类型生硬。targets 更适合漏洞、攻击对象，这里表达的是 IPO 拟上市板块。",
+      "fix": "改为 plans_listing_on 或 listed_on（若 schema 不允许，保留 targets 但在 evidence 中写明「据报拟在」）。"
+    },
+    {
+      "article_id": "2026-12-13-1",
+      "severity": "low",
+      "problem": "relation「Nokia --partners_with--> NVIDIA」的证据来自一句背景说明（本月初在 T-Mobile US 网络上运行物理 AI 应用），不是 Ericsson 这篇的主线。关系成立但证据薄，权重应更低。",
+      "fix": "保留关系，但 weight 降到 0.4 左右，并在 evidence 中注明「背景提及的联合试验」。"
+    },
+    {
+      "article_id": "2026-12-13-6",
+      "severity": "low",
+      "problem": "ARTEX（被用来在数小时内攻破 80 个美国政府网站的工具）是该法案的引爆点，但没有抽为实体，metric 里的「80 个」也无从挂接。",
+      "fix": "新增实体 ARTEX（type: tool），并建立 TRACE 法案与 ARTEX 的 contributes_to 或 motivated_by 关系，证据取原文「法案的引爆点是对俄语区与亲中黑客工具 ARTEX 的担忧」。"
+    },
+    {
+      "article_id": "2026-12-13-12",
+      "severity": "low",
+      "problem": "why_it_matters 引用了「Anthropic 同期调高自动化研究风险评级并推迟下一代预训练」，但该事实没有对应的实体、事件或 relation，图谱里找不到出处。",
+      "fix": "若要保留该判断，新增一个 Anthropic 相关事件（summary 注明来源为原文背景），或从 why_it_matters 中删去该句。"
+    }
+  ],
+  "lessons": [
+    "政策、法案与监管调查类新闻中，尚未生效或仅为「拟议」「倾向于」「若落地」的措施，summary 与 why_it_matters 必须保留条件语气，不得写成已施加或已生效。",
+    "厂商自报的内部基准或自测结果写入 relation 或 metric 时，名称必须带「内部基准」「厂商自测」等限定，不得写成客观的胜负关系。",
+    "离职或前任人员与原机构的关系必须用过去式或 former 标注（如 former_employee_of），不得用现在时 affiliated_with。"
+  ]
+}
