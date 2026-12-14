@@ -1,5 +1,5 @@
 window.CLUE_MANIFEST = {
-  "version": "7eb05ab43e82",
+  "version": "d25b7b1d4326",
   "latest_date": "2026-12-13",
   "min_items": 4,
   "topics": [
@@ -15,8 +15,8 @@ window.CLUE_MANIFEST = {
       "papers": 7,
       "first_date": "2026-03-17",
       "last_date": "2026-12-13",
-      "summary_excerpt": "从 3 月起，KV cache 的走向很清晰：早期是「压小」与「复用」两路并行。Google 的 TurboQuant 用 PolarQuant+QJL 无损失压缩 KV，最多省 ",
-      "summary_date": "2026-12-11"
+      "summary_excerpt": "KV cache 走向清晰：3 月起「压小」与「复用」两路并行，TurboQuant 用 PolarQuant+QJL 无损失压缩最多省 6 倍内存，RelayCaching 复用",
+      "summary_date": "2026-12-14"
     },
     {
       "id": "weight-switch",
@@ -45,8 +45,8 @@ window.CLUE_MANIFEST = {
       "papers": 6,
       "first_date": "2026-03-16",
       "last_date": "2026-12-12",
-      "summary_excerpt": "从 3 月论文到 12 月端侧落地，量化从研究前沿走向分发与部署默认。早期瓶颈在训练侧：矩阵算力数十年提升约 80 倍，而归一化等元素级运算只提升数倍，成为低精度训练的新瓶颈，MX",
-      "summary_date": "2026-12-11"
+      "summary_excerpt": "量化从3月论文走到12月端侧落地，把低比特同时用作分发层与本地化手段。早期瓶颈在训练侧：矩阵算力提升约80倍而元素级归约仅数倍，MXNorm把归一化融进MXFP块尺度量化，同期Tu",
+      "summary_date": "2026-12-14"
     },
     {
       "id": "spec-decoding",
@@ -75,8 +75,8 @@ window.CLUE_MANIFEST = {
       "papers": 3,
       "first_date": "2026-04-14",
       "last_date": "2026-12-13",
-      "summary_excerpt": "脉络由「怎么批请求」转向「怎么拆并拼回推理阶段」。8 月模型路由先成商业入口——Stripe 收购 OpenRouter；9 月 Semianalysis 以「数据搬运」重框 Mo",
-      "summary_date": "2026-12-11"
+      "summary_excerpt": "脉络沿着「拆分推理」展开：8 月路由先商业化（Stripe 收购 OpenRouter、Ramp 推 Router），9 月 Semianalysis 以「数据搬运」重框 MoE ",
+      "summary_date": "2026-12-14"
     },
     {
       "id": "robot-foundation-models",

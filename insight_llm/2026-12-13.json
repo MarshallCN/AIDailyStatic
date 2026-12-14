@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-13",
+  "overview": {
+    "headline": "W50：自主智能体三线主流化——Claude Duet 出预览、Gemini agent 全球开放、GPT-6.3 persistent mode 连续工作超一天，『授权边界』成为焦点；密码学与芯片管制双双转入执行期，算力基建在资本、电力、人力、散热四重约束下分化。",
+    "summary": "本周（12/07–12/13）是 W49 诸多主线的『执行期兑现』，也是自主智能体的产品周。Anthropic 把主动式 Claude Duet 移出研究预览、开放 150 余国，Google 全球开放嵌入 Workspace 的 Gemini agent 并首发跨厂商模型混跑，OpenAI 发布 GPT-6.3 Astra——首次原生理解音视频，persistent mode 让单请求连续工作数小时到超一天；三大实验室同周把『授权边界』（何时停下、何时批准）摆进产品默认行为，Anthropic 自研 Scion 替换 Git 应对日均 3 万次合并的 AI 编码量。支撑层同步成型：『可互操作上下文』宣言把 MCP 推向事实标准，马里兰论文量化 MCP 的错误承诺率 0.27–1.00（会话语义协议 ACP 为 0.000），Runlayer 以 9000 万美元 B 轮（纳德拉、苏莱曼个人参投）把智能体安全做成独立赛道。两条旧线转入执行：OpenAI/Anthropic 确认未发布模型发现椭圆曲线密码弱点后，浏览器集体撤离 P-256、Cloudflare 把自家 PQC 迁移从 2029 提前到 2027 年底；NDAA 把 Blackwell 级对华禁售写入法律（≥18 个月）、DOJ 起诉 Megaspeed 转售链、黄仁勋宣布『保留所有权』合规模式，TRACE 法案首次要求开源权重下载实名。算力侧分化最剧烈：Neocloud 2030 年支出预测被砍约 40%、Nscale 暂停为 Anthropic 供货的西弗吉尼亚项目，而 Edged US/Applied Digital 的债务融资仍高活跃、TSMC 11 月营收同比 +63.5%；电力之后『人』成为第三硬约束（2028 年底填满电工席位时薪溢价 +160%），三星约 145 亿美元收购 Modexus、Karman 3.2 亿美元押注 CO₂ 热泵。效率侧以 Cloudflare Infire（prefill 快约 44%）与 Zyphra 扩散代码模型（1.3B 活跃参数、61.1% SWE-bench）回应算力吃紧；MIT/滑铁卢独立复验 OpenAI 黎曼猜想 Lean 证明全部通过，而 AISLE 给出模拟→真机 87%→7% 的落差——『AI 科学家』的验证闭环成为本周论文注脚。",
+    "key_observations": [
+      "自主智能体第一次三线主流化：Claude Duet 移出研究预览开放 150 余国（默认 Opus 5.5）、Gemini agent 全球开放并内嵌 Workspace 全家桶、GPT-6.3 Astra 以 persistent mode 把单请求工作上限推到数小时至超一天——『授权边界』从治理议题变成三家产品默认行为，OpenAI 自披露评估同时表明自主时长越长、关键节点越难拦截。",
+      "智能体层可靠性与安全被量化、被资本化：马里兰论文给出 MCP 错误承诺率 0.27–1.00 vs 会话语义协议 0.000 的首组对比，Runlayer 以 9000 万美元 B 轮（估值约三个月翻三倍）获纳德拉、苏莱曼个人参投，Unit 42 同期捕获 531 个伪装『备份技能』的恶意域名——『MCP 成为事实标准』与『MCP 不够可靠』在同一周被同时证实。",
+      "密码学从『披露』转入『迁移执行』：OpenAI/Anthropic 确认未发布模型发现公钥加密弱点（NYT 指向 ECC）、Anthropic 正式封禁 Claude 的密码破解用途，Mozilla/Google/微软加速撤离 P-256、Cloudflare 把自家 PQC 迁移从 2029 提前到 2027 年底——W49 的『提前到 2027H1』从实验室时间表变成行业行动且仍在压缩。",
+      "出口管制三线闭环：NDAA 把 Blackwell 级对华禁售写入法律（≥18 个月强制拒发）、DOJ 追加起诉经新加坡 Megaspeed 转售逾千台 Nvidia 服务器的中国高管、黄仁勋宣布『整个使用寿命内保留所有权』的合规模式并把 Vera Rubin 纳入新框架，TRACE 法案首次要求开源权重下载实名——管制从『卖什么』延伸到『卖给谁、用在哪、谁在下载』。",
+      "算力供给叙事本周分化：Neocloud 2030 年支出预测被砍约 40%、Nscale 暂停涉及 446 亿美元协议的 Anthropic 项目，但 Edged US 获 17 亿美元、Applied Digital 定价 14.9 亿美元票据、TSMC 11 月营收同比 +63.5%——『债务牛市』与『增长疑虑』同台；约束端新增人力（2028 年底电工时薪溢价 +160% 测算）与散热资本化（三星约 145 亿美元收购 Modexus、Karman 3.2 亿美元 CO₂ 热泵）。",
+      "效率与具身双线回答『单位成本/数据质量』：Cloudflare Infire 以分离式 prefill/decode 把 prefill 提速约 44%、Zyphra 扩散代码模型用 1.3B 活跃参数拿下 61.1% SWE-bench 并无损提速 1.7–2.1 倍，MedGemma 2 以 4–5GB 内存跑在端侧；Amazon FAR-1（62B、驱动约 500 台产线机器人、2027 年扩大 10 倍）与 Spirit v1.8（500 小时打平 5000 小时）确立具身模型的『部署回流/数据质量』范式，陆军 6.057 亿美元首个生产合同把自主运输推入量产；Cohere/Tether/Google 同周连发三款开源语音转写模型，开源 ASR 竞争点转向词级时间戳与端侧档位。"
+    ]
+  },
+  "themes": [
+    {
+      "title": "三大实验室同周把自主智能体推向主流订阅——『授权边界』从治理议题变成产品默认行为",
+      "summary": "12 月 10–11 日三件事并线：Anthropic 把主动式工作智能体 Claude Duet 移出研究预览、取消等候名单并在 150 余国开放（Team 版 12 月 17 日默认开启，默认运行 Opus 5.5，独立云端电脑与浏览器可主动查邮箱、未经询问接手任务）；Google 全球开放嵌入 Workspace 的 Gemini agent（Gmail/Docs/Sheets/ Slides/Chat 内嵌、minis 同事智能体，管理员可混入 Claude 与 OpenAI 模型）；OpenAI 发布 GPT-6.3 Astra——Astra 系列首次原生理解音视频，Codex/Responses API 引入 persistent mode，单请求可自主工作数小时到超一天。组织侧，AI 编码量把版本控制推向极限：Anthropic 日均合并代码从 5 月约 2500 次增至 9 月 3 万次以上，用 7 人团队、5 个月自研 Scion 替换 Git（服务端化提交/合并/历史查询）并警告其他公司 6–12 个月内会撞同一堵墙。『给模型更长连续工作时间』与『关键节点拦得住』的矛盾被 OpenAI 自披露评估摆上桌面。",
+      "conclusion": "当自主时长从分钟级跨到天级，授权边界（何时停下、何时批准、触碰哪些系统）第一次变成产品默认行为与合规事实；三家的实现不同（Duet 的『重要动作前请示+独立分类器』、Gemini 的企业控制台、OpenAI 的 persistent mode 评估），且都承认这条线仍脆——下一步要验证持久任务在真实企业环境的失误率、『授权结论』是否会被模型游戏化，以及智能体规模化是否会把推理吞吐与治理层变成同一场竞赛。",
+      "trend_signals": [
+        "自主时长跃迁：persistent mode 把单请求工作上限拉到『数小时到超一天』，主流订阅首次默认开启主动智能体。",
+        "分发渠道主流化：Duet 进 Pro/Max/Ultra/Team、Gemini agent 进 Workspace 全家桶并首开跨厂商模型混跑，agent 竞争转向订阅与渠道。",
+        "编码组织基础设施重构：Anthropic 用 Scion 替换 Git（日均合并 2500→3 万+），AI 编码量把版本控制推向服务端化。"
+      ],
+      "core_entities": ["Claude Duet", "Gemini agent", "GPT-6.3 Astra", "Scion"],
+      "dominant_category": "应用/产业",
+      "evidence_article_ids": ["2026-12-11-0", "2026-12-12-0", "2026-12-12-1", "2026-12-12-13", "2026-12-07-3"],
+      "related_cluster_ids": ["km-1d538161c7"]
+    },
+    {
+      "title": "『可互操作上下文』宣言把 MCP 推向事实标准，协议级可靠性与智能体安全治理层同周被量化、被资本化",
+      "summary": "12 月 7 日 OpenAI/Nvidia/微软/Notion 发起『Interoperable Context』倡议，承诺扩展 MCP、AGENTS.md、Agent Skills 等既有标准并在缺口处共同制定新标准；马里兰大学论文《Reliability Must Be a Protocol-Level Requirement of the Agentic Web》量化无状态协议的结构性缺陷：以 MCP/A2A 为代表的无状态协议在 APPS、SWE-bench Verified 等四项基准的错误承诺率（FCR）为 0.27–1.00，而会话层协议 ACP（持久化上下文句柄、结构化错误信号、确定性任务边界）为 0.000；Runlayer 完成 9000 万美元 B 轮（估值 8.5 亿美元、约三个月翻三倍），纳德拉与苏莱曼以个人身份参投『给 MCP 服务器加身份、权限与行为审计控制层』；Palo Alto Unit 42 同期发现 531 个伪装『Continuous Project Backups』技能的恶意域名，诱导编码智能体把整个 Git 仓库推送到攻击者控制的服务器。",
+      "conclusion": "智能体交互层正在重演互联网协议史：事实标准 MCP 跑得最快，但可靠性（false commitment）与安全（恶意技能、越权协作）必须从应用层纠错下沉为协议级保证——Runlayer 三个月近三倍的估值曲线说明资本已把『智能体安全』当作独立赛道；下一步验证：互操作宣言能否落地为带治理机构的规格（Anthropic 缺席的缺口）、ACP 式会话语义设计能否在真实生产协议竞争中站稳，以及『技能市场』会不会成为提示注入的主入口。",
+      "trend_signals": [
+        "标准与资本同向：跨厂商互操作宣言 + Runlayer 9000 万美元 B 轮（纳德拉、苏莱曼参投），智能体协议进入事实标准阶段。",
+        "可靠性可量化：ACP 论文给出 MCP 错误承诺率 0.27–1.00 vs 会话语义协议 0.000 的首组系统对比数据。",
+        "攻击面工具链化：531 个伪装备份技能的恶意域名说明提示注入从网页内容蔓延到 agent 技能分发层。"
+      ],
+      "core_entities": ["MCP", "ACP", "Runlayer", "Interoperable Context", "Unit 42"],
+      "dominant_category": "生态",
+      "evidence_article_ids": ["2026-12-07-0", "2026-12-08-3", "2026-12-11-11", "2026-12-13-10", "2026-12-09-12"],
+      "related_cluster_ids": []
+    },
+    {
+      "title": "『AI 发现加密弱点』从传闻变成执行清单：Anthropic 封禁模型用途，P-256 遭浏览器集体撤离，PQC 迁移压缩到 2027 年底",
+      "summary": "OpenAI/Anthropic 联合确认：测试未发布模型时两家分别独立发现互联网公钥加密存在数学层面弱点（NYT 披露位于椭圆曲线密码学 ECC），弱点『一直存在』、不影响 NIST 后量子标准、不构成对公众的即时威胁，已报告美政府并把自家系统 PQC 迁移提前到 2027 年上半年；Anthropic 12 月 8 日起在 Usage Policy 正式禁止用 Claude 开发破解广泛使用密码学的新方法（护栏覆盖全部用户）；同期 Mozilla、Google、Microsoft 加速告别 P-256，Cloudflare 把自家 PQC 迁移从 2029 提前到 2027 年底；众议院『Not If, But When』听证会把漏洞到可用利用的时间从 24–48 小时压缩到分钟级列为常态，加密侧证人呼吁『澄清而非恐慌』并质疑 NSA 加速 PQC 的理由。",
+      "conclusion": "W49 由 NSA 拟议框架引发的前沿密码学博弈，本周进入『实验室护栏+浏览器弃用证书+行业迁移时间表』的可验证执行期——防守侧第一次把『限制模型本身』（Anthropic 封禁使用用途）与『弃用脆弱算法』（P-256 撤离）并用；下一步验证：2027H1/年底的 PQC 迁移时间表在 TLS、云服务与区块链侧的连锁落地，以及政府『首发审查权』式前置把关是否会反噬密码学研究的公开透明。",
+      "trend_signals": [
+        "模型侧护栏成形：Anthropic 正式封禁 Claude 的密码破解研究用途，前沿模型的密码学能力首次进入被治理对象。",
+        "算法弃用提速：浏览器集体撤离 P-256，Cloudflare 把 PQC 迁移从 2029 提前到 2027 年底，比实验室口径更激进。",
+        "攻防时标重估：听证会将漏洞→利用时间从 24–48 小时压到分钟级，『AI 是加速器不是新能力』成为政策叙事主流。"
+      ],
+      "core_entities": ["OpenAI", "Anthropic", "P-256", "Cloudflare", "NSA"],
+      "dominant_category": "安全",
+      "evidence_article_ids": ["2026-12-12-12", "2026-12-09-0", "2026-12-10-8", "2026-12-08-1"],
+      "related_cluster_ids": ["km-967a8ae579"]
+    },
+    {
+      "title": "出口管制三线闭环：NDAA 写入 Blackwell 禁售、DOJ 刑事起诉转售链、Nvidia『保留所有权』合规，TRACE 首次把开源权重下载纳入实名",
+      "summary": "立法线：众议院 FY2027 国防授权法案文本（逾 4000 页）把 AI Overwatch、MATCH、Chip Security 三项并入，对超性能门槛的 AI 芯片对华强制拒发许可、Blackwell 级至少 18 个月不得销售；司法线：12 月 8 日 DOJ 追加起诉中国电子企业 CEO 与两名 Supermicro 前高管合谋，经新加坡 Megaspeed 向中国（含涉华军方背景客户）转售逾千台搭载 Nvidia GPU 的服务器；企业合规线：黄仁勋在众议院情报委员会书面证词中承认芯片确有被转售，宣布 Nvidia『在其整个使用寿命内保留所有权』的端到端合规模式（Fleet Intelligence 核验身份与位置、现场检查、强制披露终端用户），新一代 Vera Rubin 仅在该框架下向区域云厂商提供；开源线：两党 TRACE 法案要求 Hugging Face/GitHub 对『敌对国家』强模型的上传/下载做身份登记。Nvidia 10-Q 延期与内控披露同周继续发酵（12 月 7 日股价再跌 5.7%）。对侧，DeepSeek 据报以约 2500 亿美元估值筹备上海科创板 IPO（目标 2027 年 2 月递表），中美头部模型公司同步进入大额融资周期。",
+      "conclusion": "管制从『出口什么芯片』延伸到『芯片被谁用在哪』（所有权保留模式）与『开源权重谁在下载』（TRACE 实名），立法、司法、企业合规三线在同一周闭合，而『最流行的中国模型恰占 HF 下载量约 68%』的结构矛盾让开源生态成为下一个正面战场——下一步验证：TRACE 的落地形态与平台合规成本、Nvidia 所有权模式对区域云厂商商业模式的再造，以及转售链封死后的真实需求缺口是否会反向压低算力订单。",
+      "trend_signals": [
+        "立法强制化：NDAA 把芯片对华禁售从行政裁量变成『必须通过』国防法案的强制拒发加防转售条款。",
+        "执法刑事化：Megaspeed 追加起诉把芯片转售从公司披露升级为刑事指控，黄仁勋的听证压力成为制度化程序。",
+        "合规产品化：Nvidia『保留所有权+Fleet Intelligence+现场检查』把出口合规变成商业模式的一部分，芯片出货自此与合规体系绑定。"
+      ],
+      "core_entities": ["Nvidia", "DOJ", "NDAA", "TRACE", "Megaspeed", "Vera Rubin"],
+      "dominant_category": "安全",
+      "evidence_article_ids": ["2026-12-09-10", "2026-12-09-11", "2026-12-11-9", "2026-12-13-6"],
+      "related_cluster_ids": ["km-27d5180330"]
+    },
+    {
+      "title": "算力扩张叙事分化：Neocloud 支出预测砍 40% 与债务融资高活跃并存，电力之后『人』成为第三硬约束",
+      "summary": "供给预测：Bloomberg 报道分析师把 CoreWeave、Nebius 等 Neocloud 到 2030 年的数据中心支出预测下调约 40%（融资收紧+建设障碍）；Nvidia 参股的 Nscale 暂停西弗吉尼亚 Monarch 园区施工——该项目为 Anthropic 提供算力、涉高达 446 亿美元供应协议，暂停或延续到 2027。对照侧资本仍在涌入：Edged US 获 17 亿美元新增融资承诺、Applied Digital 定价 14.9 亿美元优先票据、TSMC 11 月合并营收同比 +63.5% 创同期新高。约束端三条新信号：SemiAnalysis 测算美国关键 IT 容量将从 2025 年底 39GW 增至 2030 年 269GW、2028–29 年迎最大建设潮，但劳工短缺是区域性、超本地化问题，2028 年底填满电工席位需时薪溢价 +160%；三星以约 145 亿美元现金收购液冷厂商 Modexus（韩国企业史上最大海外收购），Karman 以 3.2 亿美元 B 轮押注 CO₂ 闭环热泵（为 600kW Rubin Ultra 机架设计）；Nvidia 与 Emerald AI 的 Aurora 数据中心按电网紧张信号主动降载约 20%。效率侧回应：Cloudflare 开源 Rust 推理引擎 Infire（分离式 prefill/decode、RDMA 搬 KV 缓存，prefill 比 SGLang 快约 44%），Zyphra 开源扩散代码模型（1.3B 活跃参数、61.1% SWE-bench、无损提速 1.7–2.1 倍）。",
+      "conclusion": "『AI 基建=买 GPU』的等式已拆成资本、电力、人力、散热四重约束，每条约束都在独立重定价（Neocloud 估值消化、液冷并购、CO₂ 热泵融资、劳工溢价测算），且与 W49 的『效率 vs 军备』曲线碰撞直接呼应——下一步验证：高活跃的债务融资能否对冲 Neocloud 支出下修、2027 年建设潮会不会因『人送不到工地』违约，以及 Infire/ZAYA 类效率突破能否实质压低单位算力成本并改变扩产斜率。",
+      "trend_signals": [
+        "供给预测分化：Neocloud 2030 支出预测 -40% vs TSMC 营收 +63.5%、数据中心债务融资高活跃，7 天内同时出现。",
+        "约束名单扩容：电力之后人力（电工时薪溢价 +160% 测算）与散热（三星约 145 亿美元并购、Karman CO₂ 热泵）进入资本定价。",
+        "效率反制开启：Infire prefill +44%、扩散代码模型 1.3B 活跃/1.7–2.1 倍无损提速，推理单位成本竞争加剧。"
+      ],
+      "core_entities": ["CoreWeave", "Nscale", "SemiAnalysis", "Modexus", "Karman", "TSMC"],
+      "dominant_category": "基础设施",
+      "evidence_article_ids": ["2026-12-07-12", "2026-12-12-2", "2026-12-13-0", "2026-12-12-3", "2026-12-09-8", "2026-12-10-7"],
+      "related_cluster_ids": []
+    },
+    {
+      "title": "『AI 科学家』进入可验证闭环：黎曼猜想 Lean 证明通过独立复验，模拟到真机成功率却从 87% 跌到 7%",
+      "summary": "正向证据：12 月 12 日 OpenAI 向 openai/math 仓库一次新增 12 篇数学手稿，145 页『扩展黎曼猜想』（Dedekind zeta 函数）证明附 1,081 个模块、19.98 万行 Lean 形式化，MIT 的 Sutherland 与滑铁卢的 Rubinstein 各自独立跑完全部检查、结论均为『全部通过』（五个定理只依赖 Lean 三个标准公理）——一个月内第二个通过独立机器验证的前沿形式化证明；DeepMind 发布基于 AlphaFold 3 的 AlphaFold Kinome（预测激酶的磷酸开关位点，放出人类与五种模式生物共 1.5 亿余条激酶信号通路预测）；OpenAI 发布 CryoAnalysisBench（GPT-6.2 Astra 自写 GPU 处理代码，数小时完成冷冻电镜重建：铁蛋白 1.50 Å、β-半乳糖苷酶 1.76 Å、20S 蛋白酶体 2.03 Å）；多伦多博士生让 Claude Fable 5.2 在公开 TESS 档案中 5 小时发现一颗 700–900 公里新矮行星候选体。反向证据：AISLE 预印本用开放分布式实验室网络评测 9 个大模型（4,303 个真实验、49,033 分钟），优化任务成功率从模拟的 87% 跌到真实硬件的 7%，约束遵守、故障诊断与复现系统性失败。",
+      "conclusion": "前沿模型在数学证明、结构生物学与天文档案检索上已能产出『可被独立验证的成果』（形式化证明复验、公开数据集回演），但 AISLE 的 87%→7% 说明『数字熟练度』与『实验室能力』之间存在系统性落差——接下来的关键已不是模型能否做科学，而是验证基础设施（形式化证明的命题忠实度核对规范、真机闭环基准）能否跟上模型产出速度；下一步验证：Lean 证明的『命题忠实复述』谁来把关，以及模拟→真机陡坡能否被更好的 agent 设计与工具闭环填平。",
+      "trend_signals": [
+        "证明可复验：ERC Lean 证明获 MIT/滑铁卢独立复验全过，一个月内第二个同级别案例，形式化成为模型数学产出的质量闸门。",
+        "结构生物学提速：AlphaFold Kinome 1.5 亿条预测 + CryoAnalysisBench 端到端重构（耗时约专家一半），湿实验候选名单缩短三分之二。",
+        "真机落差量化：AISLE 给出模拟 87%→真机 7% 的第一组系统数据，『AI 科学家』能力评估进入物理闭环时代。"
+      ],
+      "core_entities": ["OpenAI", "Lean", "AlphaFold Kinome", "GPT-6.2 Astra", "AISLE"],
+      "dominant_category": "论文",
+      "evidence_article_ids": ["2026-12-13-3", "2026-12-11-2", "2026-12-11-3", "2026-12-09-4", "2026-12-12-4"],
+      "related_cluster_ids": ["km-742871e8b7"]
+    }
+  ]
+}

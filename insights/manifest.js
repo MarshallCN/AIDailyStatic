@@ -1,7 +1,12 @@
 window.INSIGHT_MANIFEST = {
-  "version": "d2debbab30f2",
-  "latest_week": "2026-12-06",
+  "version": "3e7682a58abc",
+  "latest_week": "2026-12-13",
   "weeks": [
+    {
+      "date": "2026-12-13",
+      "week": "2026-W50",
+      "headline": "W50：自主智能体三线主流化——Claude Duet 出预览、Gemini agent 全球开放、GPT-6.3 persistent mode 连续工作超一"
+    },
     {
       "date": "2026-12-06",
       "week": "2026-W49",
@@ -65,7 +70,7 @@ window.INSIGHT_MANIFEST = {
   ],
   "map": {
     "file": "knowledge-map.json",
-    "map_date": "2026-12-06",
+    "map_date": "2026-12-13",
     "as_of": "2026-12-13",
     "clusters": 10,
     "named": 10
