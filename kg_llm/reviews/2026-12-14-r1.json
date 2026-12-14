@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-14",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 70,
+  "summary": "结构审计满分，但语义上有一处高危错误：2026-12-14-7 把 Tri Dao、Luke Zettlemoyer 连到 Meta 任职，原文只有「Meta（含……）等推出」这一处并列式提及。另有多条关系类型与证据不符（投资、合作、供应、提出者），以及把计划写成指标、日期与发布时间矛盾、why_it_matters 过度断言等中等问题。",
+  "findings": [
+    {
+      "article_id": "2026-12-14-7",
+      "severity": "high",
+      "problem": "affiliated_with 边 Tri Dao --> Meta 与 Luke Zettlemoyer --> Meta 没有原文任职依据。原文只有「Meta（含 Tri Dao、Luke Zettlemoyer 等）等推出 MFL 评测」这一处并列式提及，读者会把两位学者读成 Meta 在职人员。",
+      "fix": "删除这两条 affiliated_with 边。Meta 只通过 Mini-Frontier-Lab --authored_by--> Meta 关联。若保留两位人物实体，confidence 降到 0.5 以下，并在 evidence 注明「原文仅并列提及，任职未核实」。事件 1 的 participants 中两人 role 改为 contributor。"
+    },
+    {
+      "article_id": "2026-12-14-9",
+      "severity": "medium",
+      "problem": "关系 NVIDIA --invests_in--> Nscale 的 evidence 是「Nvidia 牵线下 Nscale 叫停……」，只说明牵线，不支持投资关系。原文正文没有投资表述，只有 Nvidia-backed 这一标题性说法。",
+      "fix": "改用 backed_by，evidence 引用原文中的 Nvidia-backed 表述；若坚持 invests_in，必须给出原文中的投资句并把 weight 降到 0.5 左右。"
+    },
+    {
+      "article_id": "2026-12-14-9",
+      "severity": "medium",
+      "problem": "关系 Nscale --partners_with--> Anthropic 错用类型。原文是 Nscale 为 Anthropic 供算力的 450 亿美元 AI 计算协议，是供应关系。",
+      "fix": "改为 Nscale --supplies--> Anthropic，与 2026-12-14-4 中 Cloudflare --supplies--> 未具名公司 的用法保持一致。"
+    },
+    {
+      "article_id": "2026-12-14-9",
+      "severity": "medium",
+      "problem": "事件「融资压力扩散」中的 Nscale 取消 16.5 亿美元收购 Anyscale 没有对应关系边，图谱里 Nscale 与 Anyscale 之间无连接。另外 SB Energy --develops--> SB Energy PORTS 的证据只说 PORTS 园区「与 OpenAI 关联」，develops 未被支持。",
+      "fix": "为 Nscale 与 Anyscale 增加一条边，type 用 acquires，evidence 写明「已取消」，weight 设为 0.6。SB Energy 与 PORTS 的边改为 associated_with 或删除。"
+    },
+    {
+      "article_id": "2026-12-14-4",
+      "severity": "medium",
+      "problem": "「一家未具名的美国 AI 公司」被建成 type=company 的实体并作为两个事件的参与者。它不是可识别的主体，跨文章会被错误合并。「GPU 训练集群」被建成 topic 实体，并通过 Cloudflare --compared_with--> GPU 训练集群 连边，而原文只是在否定「不是在追赶训练集群」，不是对照关系。",
+      "fix": "未具名公司不建 company 实体，改为 type=unknown 或只在事件 summary 文字里描述，并从 participants 中移除。删除 GPU 训练集群 实体及 compared_with 边。"
+    },
+    {
+      "article_id": "2026-12-14-4",
+      "severity": "medium",
+      "problem": "第二个事件「上调四季度与全年营收指引，盘后涨 3%」类型标为 infra，错配。它的 participants 还把未具名公司列为 object，但原文中指引上调并不涉及该交易对手。",
+      "fix": "type 改为 trend 或 financial 类（按 schema 选最近的），participants 只保留 Cloudflare（subject），删除未具名公司。"
+    },
+    {
+      "article_id": "2026-12-14-4",
+      "severity": "medium",
+      "problem": "metric「2026 年二季度末前交付算力比例 约 45%」把计划写成了指标，且时间与文章日期 2026-12-14 矛盾，因为 2026 年二季度已经过去。这一矛盾原文自身存在，抽取照录时没有标注存疑。",
+      "fix": "metric 改名为「计划交付比例（原文称 2026 年二季度末）」，value 写 45%，并在 summary 中注明「时点与发布日矛盾，待核实」。不要把它写成已完成的交付。"
+    },
+    {
+      "article_id": "2026-12-14-0",
+      "severity": "medium",
+      "problem": "关系 DeepSeek V4.1-Flash-1214 --uses--> Claude Code 把评测 harness 读成了模型使用产品。原文说的是 Coding-agent 结果在 Claude Code harness 里跑出，这是评测环境，不是模型的依赖。",
+      "fix": "删除 uses 边；若需保留，改 type 为 evaluated_with，并在 Claude Code 实体的 summary 注明它是评测 harness。"
+    },
+    {
+      "article_id": "2026-12-14-0",
+      "severity": "medium",
+      "problem": "outperforms 边（对 GPT-6.2 Sol、Claude Opus 5.5）以及 evaluated_on 边都基于 DeepSeek 官方自测表，evidence 没有保留「自测」限定，读者会把自报结果当成独立结论。",
+      "fix": "两条 outperforms 边的 evidence 补上「官方自测表」字样，weight 下调到 0.5。"
+    },
+    {
+      "article_id": "2026-12-14-0",
+      "severity": "medium",
+      "problem": "why_it_matters 写「开源模型贴脸追赶……差距量化压缩」，并把 39.2 到 61.1 的提升说成「近乎翻倍」，实际是约 56%。原文的定性是「仍落后于头部闭源模型」，why_it_matters 的说法与原文相反。",
+      "fix": "改写为：自报终端 Agent 分数由 39.2 升至 61.1（约 +56%），官方自测，整体仍落后于头部闭源模型。"
+    },
+    {
+      "article_id": "2026-12-14-1",
+      "severity": "medium",
+      "problem": "metric「Gemini Agent 支持语言数 70 多种」归属有误。原文「支持 70 多种语言」的句子主语是 Android/iOS 的 Gemini Live，不是 Gemini Agent。",
+      "fix": "把该 metric 改归属为 Gemini Live，或从 Gemini Agent 的 metrics 中删除。"
+    },
+    {
+      "article_id": "2026-12-14-1",
+      "severity": "low",
+      "problem": "Gemini Agent 的别名「Agent」过于泛化，跨文章会误连到任何 Agent；实体「Calendar」没有写全称，与 Google Calendar 的规范名不统一。",
+      "fix": "删除别名「Agent」；将「Calendar」改为「Google Calendar」，并把 Gmail 与 Calendar 的 evidence 统一引用原文句子。"
+    },
+    {
+      "article_id": "2026-12-14-6",
+      "severity": "medium",
+      "problem": "类型错配：A-MoT 是本文提出的架构、PHT 是训练方法，二者都被标为 topic；MoT 是既有的架构范式，不是本文的实体。「生成/编辑基准」把 11 个基准合并成一个 benchmark 节点，别名却是「11 个生成/编辑基准」这样的计数，无法识别具体基准。",
+      "fix": "A-MoT 改为 method 或 model 组件，PHT 改为 method，MoT 不作为实体（或在 A-MoT 的 summary 中提及）。删除「生成/编辑基准」节点与别名，若原文有具体基准名则逐个建实体。"
+    },
+    {
+      "article_id": "2026-12-14-6",
+      "severity": "medium",
+      "problem": "why_it_matters 写「原生像素方案第一次给出可与闭源并列的行业标杆」，原文没有这一判断。11 项顶级成绩是论文自报，事件中没有标注。",
+      "fix": "改为：论文自报在 11 项生成/编辑基准上取得顶级成绩（总量 61B、激活 7B）；删除「第一次」「可与闭源并列」的断言。事件 summary 中补上「论文自报」。"
+    },
+    {
+      "article_id": "2026-12-14-8",
+      "severity": "low",
+      "problem": "关系 Andrew Bailey --contributes_to--> 五项检验 语义不准。Bailey 是提出者，「contributes_to」读不出这层意思。why_it_matters 写「央行行长第一次把公众信任正式并进 AI 估值函数」，「第一次」原文没有依据。",
+      "fix": "关系改为 proposed，type 用 proposed 或 authored。删除 why_it_matters 中的「第一次」，改为「Bailey 主张把公众信任纳入 AI 估值框架」。"
+    },
+    {
+      "article_id": "2026-12-14-3",
+      "severity": "low",
+      "problem": "关系 Computer --developed_by--> Perplexity 的 evidence 是「有人质疑 Computer 硬件前景」的句子，不能支持归属关系。事件 trend 中「现金流从搜索转向长任务」是报道的解读，summary 写成了事实陈述。",
+      "fix": "归属边的 evidence 改引原文中 Perplexity 自家 Computer 与 Teammates 产品的描述。trend summary 注明「据报道分析」。"
+    },
+    {
+      "article_id": "2026-12-14-10",
+      "severity": "low",
+      "problem": "天使投资人（OpenAI、NVIDIA、DeepMind、Palantir）出现在 evidence 中，但没有建实体。a16z Speedrun 类型为 organization，Inovo.vc 类型为 company，两个投资机构类型不一致。MI355X --developed_by--> AMD 的 evidence 只写了 AMD 工程师调优，没有说明 AMD 开发该芯片。",
+      "fix": "统一投资机构的类型。MI355X 与 AMD 的边 evidence 补充芯片归属原文句子，若原文没有，则 weight 降到 0.5 并注明为背景知识。"
+    }
+  ],
+  "lessons": [
+    "关系类型必须由证据中的动词决定：投资用 invests_in，供应算力或服务用 supplies，合作才用 partners_with；「牵线」「提及」「同台」「评测于同一 harness」一律不建 invests_in 或 uses 边。",
+    "人物与机构之间的 affiliated_with 边只在原文明确写出任职关系时建立；「X（含 A、B）等」这类并列式提及不得推断为任职。",
+    "自报基准结果（官方自测、论文自报）建 outperforms 或 evaluated_on 边时，evidence 必须保留「自测」或「自报」限定；计划或目标日期照录时在 metric 中保留「计划」字样，并与发布日期核对，矛盾时标注存疑。"
+  ]
+}

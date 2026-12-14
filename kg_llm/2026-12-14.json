@@ -1,0 +1,2172 @@
+{
+  "date": "2026-12-14",
+  "articles": [
+    {
+      "article_id": "2026-12-14-0",
+      "entities": [
+        {
+          "name": "DeepSeek",
+          "type": "company",
+          "aliases": [
+            "深度求索"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "12 月 14 日 DeepSeek 发布 V4.1-Flash-1214 升级 checkpoint"
+          ]
+        },
+        {
+          "name": "DeepSeek V4.1-Flash-1214",
+          "type": "model",
+          "aliases": [
+            "V4.1-Flash-1214"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "12 月 14 日 DeepSeek 发布 V4.1-Flash-1214 升级 checkpoint"
+          ]
+        },
+        {
+          "name": "V4.1-Flash",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "在 V4.1-Flash 与 V4.1-Flash-1017 基础上的升级发布"
+          ]
+        },
+        {
+          "name": "GPT-6.2 Sol",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "在官方表中高于 GPT-6.2 Sol 的 11.6"
+          ]
+        },
+        {
+          "name": "Claude Opus 5.5",
+          "type": "model",
+          "aliases": [
+            "Opus 5.5"
+          ],
+          "confidence": 0.92,
+          "evidence": [
+            "在官方表中高于 GPT-6.2 Sol 的 11.6 与 Claude Opus 5.5 的 10.1"
+          ]
+        },
+        {
+          "name": "Terminal-Bench 4.1",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "官方自测中 Terminal-Bench 4.1 从 39.2 升至 61.1"
+          ]
+        },
+        {
+          "name": "Terminal-Bench Science 0.1",
+          "type": "benchmark",
+          "aliases": [
+            "Terminal-Bench Science"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "Terminal-Bench Science 0.1 从 11.3 升到 46.5"
+          ]
+        },
+        {
+          "name": "SWE-sweep",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "SWE-sweep 从 4.9 升到 13.1"
+          ]
+        },
+        {
+          "name": "OSWorld V2.1",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "OSWorld V2.1 离线子集从 74.9 升到 83.3"
+          ]
+        },
+        {
+          "name": "THU-ResearchMath",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "Tsinghua 私有 THU-ResearchMath 从 42.7 升到 65.7"
+          ]
+        },
+        {
+          "name": "Claude Code",
+          "type": "tool",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "结果是在 Claude Code harness 里跑的"
+          ]
+        },
+        {
+          "name": "Huawei Ascend 950DT",
+          "type": "hardware",
+          "aliases": [
+            "Ascend 950DT"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "为华为 Ascend 950DT 编写 kernel"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "DeepSeek 以 MIT 许可开源 V4.1-Flash-1214 权重",
+          "summary": "12 月 14 日 DeepSeek 发布 V4.1-Flash-1214 升级 checkpoint，权重以 MIT 授权开源在 Hugging Face 与 ModelScope。",
+          "participants": [
+            {
+              "name": "DeepSeek",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "DeepSeek V4.1-Flash-1214",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "权重以 MIT 授权开源在 Hugging Face 与 ModelScope",
+            "本仓库与模型权重以 MIT 许可证授权"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "官方自测 Terminal-Bench 4.1 从 39.2 升至 61.1、Science 从 11.3 升至 46.5，SWE-sweep 超过头部闭源",
+          "summary": "DeepSeek 官方自测中 Terminal-Bench 4.1 从 39.2 升至 61.1、Terminal-Bench Science 0.1 从 11.3 升到 46.5（约四倍），SWE-sweep 从 4.9 升到 13.1，在官方表中高于 GPT-6.2 Sol 的 11.6 与 Claude Opus 5.5 的 10.1；两个内部基准还测训练基础设施与为华为 Ascend 950DT 编写 kernel。",
+          "participants": [
+            {
+              "name": "DeepSeek V4.1-Flash-1214",
+              "type": "model",
+              "role": "subject"
+            },
+            {
+              "name": "Terminal-Bench 4.1",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "Terminal-Bench Science 0.1",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "GPT-6.2 Sol",
+              "type": "model",
+              "role": "competitor"
+            },
+            {
+              "name": "Claude Opus 5.5",
+              "type": "model",
+              "role": "competitor"
+            },
+            {
+              "name": "Huawei Ascend 950DT",
+              "type": "hardware",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Terminal-Bench 4.1 从 39.2 升至 61.1、Terminal-Bench Science 从 11.3 升至 46.5",
+            "在官方表中高于 GPT-6.2 Sol 的 11.6 与 Claude Opus 5.5 的 10.1",
+            "两个内部基准分别测训练基础设施（分布式并行、RL 系统）与为华为 Ascend 950DT 编写 kernel"
+          ]
+        },
+        {
+          "type": "launch",
+          "label": "V4.1-Flash-1214 在 web/移动端/API 同步上线，旧 Flash 请求无缝切换",
+          "summary": "API 不新增端点，对现有 Flash 模型名的请求自动由新版本服务；官方给出 1M 上下文窗口搭配至少 256K 输出 token 的部署建议。",
+          "participants": [
+            {
+              "name": "DeepSeek",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "DeepSeek V4.1-Flash-1214",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "web/移动端/API 同步上线（旧 Flash 请求无缝切到新版本）",
+            "API 不新增端点：对现有 Flash 模型名的请求自动由新版本服务"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "DeepSeek",
+          "type": "released_by",
+          "weight": 0.9,
+          "evidence": [
+            "12 月 14 日 DeepSeek 发布 V4.1-Flash-1214 升级 checkpoint"
+          ]
+        },
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "V4.1-Flash",
+          "type": "built_on",
+          "weight": 0.85,
+          "evidence": [
+            "在 V4.1-Flash 与 V4.1-Flash-1017 基础上的升级发布"
+          ]
+        },
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "Terminal-Bench 4.1",
+          "type": "evaluated_on",
+          "weight": 0.8,
+          "evidence": [
+            "官方自测中 Terminal-Bench 4.1 从 39.2 升至 61.1"
+          ]
+        },
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "Terminal-Bench Science 0.1",
+          "type": "evaluated_on",
+          "weight": 0.8,
+          "evidence": [
+            "Terminal-Bench Science 0.1 从 11.3 升到 46.5"
+          ]
+        },
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "SWE-sweep",
+          "type": "evaluated_on",
+          "weight": 0.75,
+          "evidence": [
+            "SWE-sweep 从 4.9 升到 13.1（在官方表中高于 GPT-6.2 Sol 的 11.6 与 Claude Opus 5.5 的 10.1）"
+          ]
+        },
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "OSWorld V2.1",
+          "type": "evaluated_on",
+          "weight": 0.7,
+          "evidence": [
+            "OSWorld V2.1 离线子集从 74.9 升到 83.3"
+          ]
+        },
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "THU-ResearchMath",
+          "type": "evaluated_on",
+          "weight": 0.7,
+          "evidence": [
+            "Tsinghua 私有 THU-ResearchMath 从 42.7 升到 65.7"
+          ]
+        },
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "GPT-6.2 Sol",
+          "type": "outperforms",
+          "weight": 0.5,
+          "evidence": [
+            "SWE-sweep 从 4.9 升到 13.1（在官方表中高于 GPT-6.2 Sol 的 11.6 与 Claude Opus 5.5 的 10.1）",
+            "官方自测中 Terminal-Bench 4.1 从 39.2 升至 61.1、Terminal-Bench Science 从 11.3 升至 46.5"
+          ]
+        },
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "Claude Opus 5.5",
+          "type": "outperforms",
+          "weight": 0.5,
+          "evidence": [
+            "SWE-sweep 从 4.9 升到 13.1（在官方表中高于 GPT-6.2 Sol 的 11.6 与 Claude Opus 5.5 的 10.1）",
+            "官方自测中 Terminal-Bench 4.1 从 39.2 升至 61.1、Terminal-Bench Science 从 11.3 升至 46.5"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Terminal-Bench 4.1 分数（自 1017 版）",
+          "value": "39.2 → 61.1"
+        },
+        {
+          "name": "Terminal-Bench Science 0.1 分数",
+          "value": "11.3 → 46.5（约四倍）"
+        },
+        {
+          "name": "SWE-sweep 分数",
+          "value": "4.9 → 13.1"
+        },
+        {
+          "name": "OSWorld V2.1 离线子集分数",
+          "value": "74.9 → 83.3"
+        },
+        {
+          "name": "THU-ResearchMath 分数",
+          "value": "42.7 → 65.7"
+        },
+        {
+          "name": "GPT-6.2 Sol 在 SWE-sweep 的分数",
+          "value": "11.6"
+        },
+        {
+          "name": "Claude Opus 5.5 在 SWE-sweep 的分数",
+          "value": "10.1"
+        },
+        {
+          "name": "V4.1-Flash 架构主干参数",
+          "value": "552B"
+        },
+        {
+          "name": "读 prompt 时激活参数",
+          "value": "8B"
+        },
+        {
+          "name": "生成时激活参数",
+          "value": "16B"
+        },
+        {
+          "name": "上下文窗口",
+          "value": "100 万 token"
+        },
+        {
+          "name": "推荐部署搭配",
+          "value": "1M 上下文窗口搭配至少 256K 输出 token"
+        }
+      ],
+      "why_it_matters": "一次 checkpoint 更新让 DeepSeek 官方自测的终端 Agent 分数由 39.2 升至 61.1（约 +56%），SWE-sweep 在官方表上超过 GPT-6.2 Sol 与 Claude Opus 5.5，但整体仍落后于头部闭源模型；权重 MIT 开源、旧 Flash 请求无缝切换——'开源模型贴脸追赶'从叙事变成带具体涨幅、可被复测的量化差距。"
+    },
+    {
+      "article_id": "2026-12-14-1",
+      "entities": [
+        {
+          "name": "Google",
+          "type": "company",
+          "aliases": [
+            "谷歌"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "Google 在 Gemini app 新增 Agent 标签"
+          ]
+        },
+        {
+          "name": "Gemini Agent",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "Google 在 Gemini app 新增 Agent 标签，推出一款可标记紧急邮件"
+          ]
+        },
+        {
+          "name": "Gemini",
+          "type": "product",
+          "aliases": [
+            "Gemini app"
+          ],
+          "confidence": 0.88,
+          "evidence": [
+            "Google 在 Gemini app 新增 Agent 标签"
+          ]
+        },
+        {
+          "name": "Gmail",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "可起草 Gmail 回复"
+          ]
+        },
+        {
+          "name": "Google Calendar",
+          "type": "product",
+          "aliases": [
+            "Calendar"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "Gmail 与 Calendar 连接后可主动发现日程冲突"
+          ]
+        },
+        {
+          "name": "Meta",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "Meta 本周已发布能购物、订机票、发邮件、付款的 Muse 智能体"
+          ]
+        },
+        {
+          "name": "Muse",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "Meta 本周已发布能购物、订机票、发邮件、付款的 Muse 智能体"
+          ]
+        },
+        {
+          "name": "OpenAI",
+          "type": "company",
+          "aliases": [
+            "Open AI"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "OpenAI 则推出跨 app 追逐用户目标的常开型 agent（dots）"
+          ]
+        },
+        {
+          "name": "Dots",
+          "type": "product",
+          "aliases": [
+            "主动式个人智能体 Dots"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "OpenAI 则推出跨 app 追逐用户目标的常开型 agent（dots）"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Google 在 Gemini app 推出免费消费级助理 Gemini Agent",
+          "summary": "12 月 14 日 Google 在 Gemini app 新增 Agent 标签，推出一款可标记紧急邮件、管日程、在后台办杂务的免费个人助理，面向美国、加拿大、澳大利亚与韩国年满 18 岁的个人账户用户开放；Google 同时给 Android/iOS 的 Gemini Live 增加 Agent 能力并支持 70 多种语言。",
+          "participants": [
+            {
+              "name": "Google",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Gemini Agent",
+              "type": "product",
+              "role": "object"
+            },
+            {
+              "name": "Gemini",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Google 在 Gemini app 新增 Agent 标签，推出一款可标记紧急邮件",
+            "面向美国、加拿大、澳大利亚与韩国年满 18 岁的个人账户用户开放"
+          ]
+        },
+        {
+          "type": "trend",
+          "label": "Google 以免费加四国先行的分发策略入场消费级常驻 Agent 竞赛",
+          "summary": "Meta 本周已发布能购物、订机票、发邮件、付款的 Muse 智能体，OpenAI 推出跨 app 追逐用户目标的常开型 agent（dots），Google 用免费加四国先行把入口门槛进一步拉低，并把发送消息、购买等动作限制为用户确认。",
+          "participants": [
+            {
+              "name": "Google",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Meta",
+              "type": "company",
+              "role": "competitor"
+            },
+            {
+              "name": "OpenAI",
+              "type": "company",
+              "role": "competitor"
+            },
+            {
+              "name": "Muse",
+              "type": "product",
+              "role": "object"
+            },
+            {
+              "name": "Dots",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "消费级 Agent 竞赛中的最新落子",
+            "Meta 本周已发布能购物、订机票、发邮件、付款的 Muse 智能体",
+            "OpenAI 则推出跨 app 追逐用户目标的常开型 agent（dots）"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Gemini Agent",
+          "target": "Google",
+          "type": "released_by",
+          "weight": 0.9,
+          "evidence": [
+            "Google 在 Gemini app 新增 Agent 标签，推出一款可标记紧急邮件"
+          ]
+        },
+        {
+          "source": "Gemini Agent",
+          "target": "Gemini",
+          "type": "runs_on",
+          "weight": 0.75,
+          "evidence": [
+            "Google 在 Gemini app 新增 Agent 标签"
+          ]
+        },
+        {
+          "source": "Gemini Agent",
+          "target": "Gmail",
+          "type": "uses",
+          "weight": 0.7,
+          "evidence": [
+            "Gmail 与 Calendar 连接后可主动发现日程冲突、起草回复"
+          ]
+        },
+        {
+          "source": "Gemini Agent",
+          "target": "Google Calendar",
+          "type": "uses",
+          "weight": 0.7,
+          "evidence": [
+            "Gmail 与 Calendar 连接后可主动发现日程冲突、起草回复"
+          ]
+        },
+        {
+          "source": "Muse",
+          "target": "Meta",
+          "type": "developed_by",
+          "weight": 0.85,
+          "evidence": [
+            "Meta 本周已发布能购物、订机票、发邮件、付款的 Muse 智能体"
+          ]
+        },
+        {
+          "source": "Dots",
+          "target": "OpenAI",
+          "type": "developed_by",
+          "weight": 0.85,
+          "evidence": [
+            "OpenAI 则推出跨 app 追逐用户目标的常开型 agent（dots）"
+          ]
+        },
+        {
+          "source": "Gemini Agent",
+          "target": "Meta",
+          "type": "competes_with",
+          "weight": 0.6,
+          "evidence": [
+            "Meta 本周已发布能购物、订机票、发邮件、付款的 Muse 智能体"
+          ]
+        },
+        {
+          "source": "Gemini Agent",
+          "target": "OpenAI",
+          "type": "competes_with",
+          "weight": 0.6,
+          "evidence": [
+            "OpenAI 则推出跨 app 追逐用户目标的常开型 agent（dots）"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Gemini Live 支持语言数（Android/iOS）",
+          "value": "70 多种"
+        },
+        {
+          "name": "首批发售市场数",
+          "value": "四国（美国、加拿大、澳大利亚、韩国）"
+        },
+        {
+          "name": "使用年龄门槛",
+          "value": "18 岁"
+        }
+      ],
+      "why_it_matters": "Google 用免费加四国先行的分发策略把消费级'常驻 Agent'从 demo 推进到真实入口之争，并刻意把购买与打电话等'替用户花钱'的动作限制到最小范围——竞争点第一次落在分发策略与信任设计上，'谁来批准、钱怎么走'开始决定产品形态。"
+    },
+    {
+      "article_id": "2026-12-14-2",
+      "entities": [
+        {
+          "name": "OpenAI",
+          "type": "company",
+          "aliases": [
+            "Open AI"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "OpenAI 在桌面 ChatGPT 上线 Skydive"
+          ]
+        },
+        {
+          "name": "Skydive",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "OpenAI 在桌面 ChatGPT 上线 Skydive"
+          ]
+        },
+        {
+          "name": "ChatGPT",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "OpenAI 在桌面 ChatGPT 上线 Skydive"
+          ]
+        },
+        {
+          "name": "Terra",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "极速模式下每分钟可点约 300 次，比 ChatGPT 里的 Terra 快约 26 倍"
+          ]
+        },
+        {
+          "name": "Ryan Hileman",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "工程负责人 Ryan Hileman 的点很直白"
+          ]
+        },
+        {
+          "name": "Tomer",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "安全工程师 Tomer 称加大探针后精度达标且仍在实时运行"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "OpenAI 在桌面 ChatGPT 上线语音控制电脑的高速 agent Skydive",
+          "summary": "12 月 14 日 OpenAI 在桌面 ChatGPT 上线 Skydive，用语音指挥模型操作电脑，首次让电脑使用与语音同跑并保持响应速度。",
+          "participants": [
+            {
+              "name": "OpenAI",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Skydive",
+              "type": "product",
+              "role": "object"
+            },
+            {
+              "name": "ChatGPT",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "OpenAI 在桌面 ChatGPT 上线 Skydive",
+            "模型、网络、客户端都必须以惊人速度运行"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "Skydive 官方称速度为现有 Voice 产品的 17 倍、极速模式比 Terra 快约 26 倍",
+          "summary": "官方称工作速度是现有 Voice 产品的 17 倍；极速模式下每分钟可点约 300 次，比 ChatGPT 里的 Terra 快约 26 倍；$100/月档每周只能用约 5 小时就会烧掉全部额度。",
+          "participants": [
+            {
+              "name": "Skydive",
+              "type": "product",
+              "role": "subject"
+            },
+            {
+              "name": "Terra",
+              "type": "product",
+              "role": "competitor"
+            }
+          ],
+          "evidence": [
+            "官方称工作速度是现有 Voice 产品的 17 倍",
+            "极速模式下每分钟可点约 300 次，比 ChatGPT 里的 Terra 快约 26 倍"
+          ]
+        },
+        {
+          "type": "security",
+          "label": "OpenAI 为 Skydive 采用探针加复核的两阶段活体安全栈",
+          "summary": "为适配实时交互，OpenAI 改用两阶段安全栈：先让一个比通常更大的探针实时检查模型内部激活、标记可疑行为，再由第二个推理系统跟进复核。",
+          "participants": [
+            {
+              "name": "OpenAI",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Skydive",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "它采用两阶段活体安全栈：先以探针检查模型内部激活标记异常，再由第二个推理系统复核"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Skydive",
+          "target": "OpenAI",
+          "type": "released_by",
+          "weight": 0.9,
+          "evidence": [
+            "OpenAI 在桌面 ChatGPT 上线 Skydive"
+          ]
+        },
+        {
+          "source": "Skydive",
+          "target": "ChatGPT",
+          "type": "runs_on",
+          "weight": 0.8,
+          "evidence": [
+            "OpenAI 在桌面 ChatGPT 上线 Skydive"
+          ]
+        },
+        {
+          "source": "Skydive",
+          "target": "Terra",
+          "type": "outperforms",
+          "weight": 0.7,
+          "evidence": [
+            "极速模式下每分钟可点约 300 次，比 ChatGPT 里的 Terra 快约 26 倍"
+          ]
+        },
+        {
+          "source": "Ryan Hileman",
+          "target": "OpenAI",
+          "type": "affiliated_with",
+          "weight": 0.7,
+          "evidence": [
+            "工程负责人 Ryan Hileman 的点很直白"
+          ]
+        },
+        {
+          "source": "Tomer",
+          "target": "OpenAI",
+          "type": "affiliated_with",
+          "weight": 0.65,
+          "evidence": [
+            "安全工程师 Tomer 称加大探针后精度达标且仍在实时运行"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "官方声称相对现有 Voice 产品的速度倍数",
+          "value": "17 倍"
+        },
+        {
+          "name": "极速模式每分钟点击次数",
+          "value": "约 300 次"
+        },
+        {
+          "name": "官方声称相对 Terra 的提速倍数",
+          "value": "约 26 倍"
+        },
+        {
+          "name": "$100/月档每周可用时长",
+          "value": "约 5 小时"
+        },
+        {
+          "name": "$500/月档每周可用时长",
+          "value": "约 25 小时"
+        }
+      ],
+      "why_it_matters": "语音交互与 AI 电脑操作第一次在同一个 agent 里以极低延迟合并进同一条链路，但极端 token 消耗（$100/月档每周约 5 小时）把它钉在'有限爆发式使用'而非常开助手——实时性同时倒逼安全架构从逐 prompt 审核转向探针加复核两阶段，'快'与'可监督'在同一产品里互为代价。"
+    },
+    {
+      "article_id": "2026-12-14-3",
+      "entities": [
+        {
+          "name": "Perplexity",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Perplexity CEO Aravind Srinivas 在 LinkedIn 透露"
+          ]
+        },
+        {
+          "name": "Aravind Srinivas",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "Perplexity CEO Aravind Srinivas 在 LinkedIn 透露"
+          ]
+        },
+        {
+          "name": "NVIDIA",
+          "type": "company",
+          "aliases": [
+            "英伟达",
+            "Nvidia"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "最近完成一轮 350 亿美元估值的融资，Nvidia 大幅参与"
+          ]
+        },
+        {
+          "name": "Computer",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "今年 2 月有人质疑 Perplexity 的 Computer 硬件在浏览器市场退潮中的前景"
+          ]
+        },
+        {
+          "name": "Teammates",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "其中 74% 为 agent 任务（Computer 或 Teammates）"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "funding",
+          "label": "Perplexity 以 350 亿美元估值完成新一轮融资，Nvidia 大幅参与",
+          "summary": "CEO Aravind Srinivas 在 LinkedIn 的年终盘点长文中透露公司近期以 350 亿美元估值完成一轮融资，Nvidia 大幅参与，但未披露融资规模；该估值较 2025 年 9 月的 200 亿美元抬升了 75%。",
+          "participants": [
+            {
+              "name": "Perplexity",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "NVIDIA",
+              "type": "company",
+              "role": "funder"
+            },
+            {
+              "name": "Aravind Srinivas",
+              "type": "person",
+              "role": "subject"
+            }
+          ],
+          "evidence": [
+            "最近完成一轮 350 亿美元估值的融资，Nvidia 大幅参与",
+            "这个数字本身比 2025 年 9 月的 200 亿美元估值抬升了 75%"
+          ]
+        },
+        {
+          "type": "trend",
+          "label": "企业业务占营收 48%、74% 的 token 是 agent 任务，现金流转向企业长任务",
+          "summary": "企业业务已占营收 48%，覆盖 52 家 F100；年内处理 token 数超过 1 千万亿，其中 74% 是 agent 任务（Computer 或 Teammates 产品），报道解读为现金流正从搜索引擎式查询转向替企业干活的长任务。",
+          "participants": [
+            {
+              "name": "Perplexity",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Computer",
+              "type": "product",
+              "role": "object"
+            },
+            {
+              "name": "Teammates",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "企业业务已占营收 48%，覆盖 52 家 F100",
+            "其中 74% 是 agent 任务（Computer 或 Teammates 产品）"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "NVIDIA",
+          "target": "Perplexity",
+          "type": "invests_in",
+          "weight": 0.85,
+          "evidence": [
+            "最近完成一轮 350 亿美元估值的融资，Nvidia 大幅参与"
+          ]
+        },
+        {
+          "source": "Aravind Srinivas",
+          "target": "Perplexity",
+          "type": "affiliated_with",
+          "weight": 0.8,
+          "evidence": [
+            "Perplexity CEO Aravind Srinivas 在 LinkedIn 透露"
+          ]
+        },
+        {
+          "source": "Computer",
+          "target": "Perplexity",
+          "type": "developed_by",
+          "weight": 0.7,
+          "evidence": [
+            "其中 74% 是 agent 任务（Computer 或 Teammates 产品）"
+          ]
+        },
+        {
+          "source": "Teammates",
+          "target": "Perplexity",
+          "type": "developed_by",
+          "weight": 0.7,
+          "evidence": [
+            "其中 74% 是 agent 任务（Computer 或 Teammates 产品）"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Perplexity 本轮融资估值",
+          "value": "350 亿美元"
+        },
+        {
+          "name": "估值相对 2025 年 9 月涨幅",
+          "value": "75%"
+        },
+        {
+          "name": "2025 年 9 月融资估值与金额",
+          "value": "200 亿美元 / 2 亿美元"
+        },
+        {
+          "name": "企业业务占营收比例",
+          "value": "48%"
+        },
+        {
+          "name": "F100 客户数",
+          "value": "52 家"
+        },
+        {
+          "name": "年内处理 token 数",
+          "value": "超 1 千万亿"
+        },
+        {
+          "name": "agent 任务 token 占比",
+          "value": "74%"
+        }
+      ],
+      "why_it_matters": "350 亿美元估值背后撑起它的是企业端（48% 营收、52 家 F100、74% agent token）而非被看淡的消费 AI 浏览器——资本在消费者工具遇冷时仍向能证明 agent 带来可计量企业价值的公司集中，Perplexity 的叙事已从 AI 搜索入口切换到企业 agent 生产力。"
+    },
+    {
+      "article_id": "2026-12-14-4",
+      "entities": [
+        {
+          "name": "Cloudflare",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "12 月 14 日 Cloudflare 宣布与一家未具名的美国 AI 公司签署逾 86 亿美元的七年协议"
+          ]
+        },
+        {
+          "name": "一家未具名的美国 AI 公司",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.6,
+          "evidence": [
+            "Cloudflare 宣布与一家未具名的美国 AI 公司签署逾 86 亿美元的七年协议"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "infra",
+          "label": "Cloudflare 与一家未具名的美国 AI 公司签署 7 年 86 亿美元算力协议",
+          "summary": "协议含约 79 亿美元 CPU 算力基建合同与逾 7.5 亿美元云服务扩容，以应对规模化运行 AI agent 的算力需求；Cloudflare 计划 2026 年二季度末前交付约 45% 算力（该时点早于发布日 2026-12-14，原文口径待核实）、2027 年底前全部部署，并自担约 23 亿美元购置新设备。",
+          "participants": [
+            {
+              "name": "Cloudflare",
+              "type": "company",
+              "role": "subject"
+            }
+          ],
+          "evidence": [
+            "Cloudflare 宣布与一家未具名的美国 AI 公司签署逾 86 亿美元的七年协议（含 79 亿美元 CPU 算力基建合同与逾 7.5 亿美元云服务扩容）"
+          ]
+        },
+        {
+          "type": "trend",
+          "label": "Cloudflare 上调四季度与全年营收指引，盘后股价涨逾 3%",
+          "summary": "四季度营收预期从 8.45–8.46 亿美元上调到 8.75–8.76 亿美元，全年从 29.63–29.64 亿上调到 29.93–29.94 亿美元，盘后股价涨逾 3%。",
+          "participants": [
+            {
+              "name": "Cloudflare",
+              "type": "company",
+              "role": "subject"
+            }
+          ],
+          "evidence": [
+            "四季度营收预期从 8.45–8.46 亿美元上调到 8.75–8.76 亿美元",
+            "盘后股价涨逾 3%"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Cloudflare",
+          "target": "一家未具名的美国 AI 公司",
+          "type": "supplies",
+          "weight": 0.9,
+          "evidence": [
+            "Cloudflare 宣布与一家未具名的美国 AI 公司签署逾 86 亿美元的七年协议（含 79 亿美元 CPU 算力基建合同与逾 7.5 亿美元云服务扩容）"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "协议总额",
+          "value": "逾 86 亿美元（7 年）"
+        },
+        {
+          "name": "CPU 算力基建合同金额",
+          "value": "约 79 亿美元"
+        },
+        {
+          "name": "云服务扩容金额",
+          "value": "逾 7.5 亿美元"
+        },
+        {
+          "name": "计划交付比例（原文称 2026 年二季度末）",
+          "value": "约 45%"
+        },
+        {
+          "name": "全部部署完成时限",
+          "value": "2027 年底前"
+        },
+        {
+          "name": "购置新设备支出",
+          "value": "约 23 亿美元"
+        },
+        {
+          "name": "四季度营收指引",
+          "value": "8.45–8.46 亿 → 8.75–8.76 亿美元"
+        },
+        {
+          "name": "全年营收指引",
+          "value": "29.63–29.64 亿 → 29.93–29.94 亿美元"
+        },
+        {
+          "name": "盘后股价涨幅",
+          "value": "逾 3%"
+        }
+      ],
+      "why_it_matters": "这份大单当场变成抬指引而非远期锁单，且合同点名 CPU 算力与云服务而非 GPU——'运行 agent 的分布式算力层'第一次成为有数字支撑的独立需求叙事，Cloudflare 用自担 23 亿美元设备的交付节奏把'agent 长任务消耗 CPU 与网络'的判断直接押进了全年指引。"
+    },
+    {
+      "article_id": "2026-12-14-5",
+      "entities": [
+        {
+          "name": "LingSante",
+          "type": "organization",
+          "aliases": [
+            "LingSante 团队"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "LingSante 团队发布 560B 总参/25B 激活的开放权重医疗混合专家模型 LingSante-3.1-flash"
+          ]
+        },
+        {
+          "name": "LingSante-3.1-flash",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "在医疗专业行为基准上排名第二（仅次 GPT-6 Astra）"
+          ]
+        },
+        {
+          "name": "LingSante-3.1-flash 论文",
+          "type": "paper",
+          "aliases": [
+            "2612.16318"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "LingSante 团队发布 560B 总参/25B 激活的开放权重医疗混合专家模型 LingSante-3.1-flash"
+          ]
+        },
+        {
+          "name": "GPT-6 Astra",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "在医疗专业行为基准上排名第二（仅次 GPT-6 Astra）"
+          ]
+        },
+        {
+          "name": "医疗专业行为基准",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "在医疗专业行为基准上排名第二（仅次 GPT-6 Astra）"
+          ]
+        },
+        {
+          "name": "inclusionAI",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "权重已开源在 inclusionAI"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "LingSante 团队发布开放权重医疗 MoE LingSante-3.1-flash 论文",
+          "summary": "论文提出 560B 总参/25B 激活的开放权重医疗混合专家模型 LingSante-3.1-flash，配 100 万 token 上下文与 2.4T 医疗语料，瞄准医疗推理加环境交互的完整工作流。",
+          "participants": [
+            {
+              "name": "LingSante",
+              "type": "organization",
+              "role": "subject"
+            },
+            {
+              "name": "LingSante-3.1-flash 论文",
+              "type": "paper",
+              "role": "object"
+            },
+            {
+              "name": "LingSante-3.1-flash",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "LingSante 团队发布 560B 总参/25B 激活的开放权重医疗混合专家模型 LingSante-3.1-flash"
+          ]
+        },
+        {
+          "type": "open_source",
+          "label": "LingSante-3.1-flash 权重开源在 inclusionAI",
+          "summary": "权重已开源在 inclusionAI；模型卡与论文都明确标注研究评估用途，不得作为诊断、处方或治疗的独立依据。",
+          "participants": [
+            {
+              "name": "LingSante",
+              "type": "organization",
+              "role": "subject"
+            },
+            {
+              "name": "LingSante-3.1-flash",
+              "type": "model",
+              "role": "object"
+            },
+            {
+              "name": "inclusionAI",
+              "type": "organization",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "权重已开源在 inclusionAI",
+            "研究评估用途，不得作为诊断、处方或治疗的独立依据"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "LingSante-3.1-flash 在医疗专业行为基准排名第二，仅次 GPT-6 Astra",
+          "summary": "模型在医疗专业行为基准上排名第二（仅次 GPT-6 Astra），用多教师策略蒸馏（MOPD/E-MOPD）把强化学习能力并入单一模型。",
+          "participants": [
+            {
+              "name": "LingSante-3.1-flash",
+              "type": "model",
+              "role": "subject"
+            },
+            {
+              "name": "医疗专业行为基准",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "GPT-6 Astra",
+              "type": "model",
+              "role": "competitor"
+            }
+          ],
+          "evidence": [
+            "在医疗专业行为基准上排名第二（仅次 GPT-6 Astra）"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "LingSante-3.1-flash 论文",
+          "target": "LingSante",
+          "type": "authored_by",
+          "weight": 0.85,
+          "evidence": [
+            "LingSante 团队发布 560B 总参/25B 激活的开放权重医疗混合专家模型 LingSante-3.1-flash"
+          ]
+        },
+        {
+          "source": "LingSante-3.1-flash",
+          "target": "LingSante",
+          "type": "released_by",
+          "weight": 0.85,
+          "evidence": [
+            "LingSante 团队发布 560B 总参/25B 激活的开放权重医疗混合专家模型 LingSante-3.1-flash"
+          ]
+        },
+        {
+          "source": "LingSante-3.1-flash",
+          "target": "医疗专业行为基准",
+          "type": "evaluated_on",
+          "weight": 0.8,
+          "evidence": [
+            "在医疗专业行为基准上排名第二（仅次 GPT-6 Astra）"
+          ]
+        },
+        {
+          "source": "LingSante-3.1-flash",
+          "target": "GPT-6 Astra",
+          "type": "compared_with",
+          "weight": 0.7,
+          "evidence": [
+            "在医疗专业行为基准上排名第二（仅次 GPT-6 Astra）"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "LingSante-3.1-flash 总参数",
+          "value": "560B"
+        },
+        {
+          "name": "LingSante-3.1-flash 激活参数",
+          "value": "25B"
+        },
+        {
+          "name": "上下文窗口",
+          "value": "100 万 token"
+        },
+        {
+          "name": "医疗语料规模",
+          "value": "2.4T"
+        },
+        {
+          "name": "路由专家数（含共享专家）",
+          "value": "512 个路由专家 + 1 个共享专家"
+        },
+        {
+          "name": "每 token 激活路由专家数",
+          "value": "8 个"
+        },
+        {
+          "name": "KDA 层数与 Gated MLA 层数",
+          "value": "63 层对 9 层（另 4 个 dense 层）"
+        },
+        {
+          "name": "医疗专业行为基准排名",
+          "value": "第二（仅次 GPT-6 Astra）"
+        }
+      ],
+      "why_it_matters": "开放权重阵营第一次在医疗这类高风险垂直基准逼近头部闭源（排名第二、仅次 GPT-6 Astra），且用 MOPD/E-MOPD 把多专长 RL 并入单模型——'开放模型+领域数据+蒸馏'的可复制性有了新证据，但模型卡同时声明不得作为诊断依据，榜单领先与临床应用边界在同一篇里被同时声明。"
+    },
+    {
+      "article_id": "2026-12-14-6",
+      "entities": [
+        {
+          "name": "WeGen2",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "论文提出 WeGen2，原生像素空间架构统一文本、图像及上下文的多模态创作"
+          ]
+        },
+        {
+          "name": "A-MoT",
+          "type": "tool",
+          "aliases": [
+            "非对称混合 Transformer"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "作者提出非对称混合 Transformer（A-MoT）"
+          ]
+        },
+        {
+          "name": "PHT",
+          "type": "tool",
+          "aliases": [
+            "渐进异质训练"
+          ],
+          "confidence": 0.8,
+          "evidence": [
+            "训练侧配合渐进异质训练（PHT）"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "论文提出原生像素空间多模态创作模型 WeGen2，A-MoT 统一理解与生成",
+          "summary": "WeGen2 在像素层面直接建模避免离散 token 重建损失，用非对称混合 Transformer（A-MoT）让理解与生成分支各取所需，训练侧配合渐进异质训练（PHT）。",
+          "participants": [
+            {
+              "name": "WeGen2",
+              "type": "model",
+              "role": "object"
+            },
+            {
+              "name": "A-MoT",
+              "type": "topic",
+              "role": "object"
+            },
+            {
+              "name": "PHT",
+              "type": "topic",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "论文提出 WeGen2，原生像素空间架构统一文本、图像及上下文的多模态创作",
+            "首次把带注意力残差的 Transformer 收进 MoT"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "WeGen2 在 11 个生成/编辑基准拿到顶级成绩",
+          "summary": "总量 61B、每 token 激活 7B 参数，论文自报已在 11 个生成/编辑基准上拿到顶级成绩。",
+          "participants": [
+            {
+              "name": "WeGen2",
+              "type": "model",
+              "role": "subject"
+            }
+          ],
+          "evidence": [
+            "在 11 个生成/编辑基准上拿到顶级成绩"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "A-MoT",
+          "target": "WeGen2",
+          "type": "part_of",
+          "weight": 0.8,
+          "evidence": [
+            "引入非对称混合 Transformer（A-MoT）"
+          ]
+        },
+        {
+          "source": "WeGen2",
+          "target": "PHT",
+          "type": "uses",
+          "weight": 0.7,
+          "evidence": [
+            "训练侧配合渐进异质训练（PHT）"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "WeGen2 总量参数",
+          "value": "61B"
+        },
+        {
+          "name": "WeGen2 每 token 激活参数",
+          "value": "7B"
+        },
+        {
+          "name": "论文自报顶级成绩的生成/编辑基准数",
+          "value": "11 个"
+        }
+      ],
+      "why_it_matters": "'像素空间 + MoT 原生统一'与离散 token 模态统一成为多模态架构的两条竞争路线；论文自报 61B 总量、7B 激活的 WeGen2 在 11 项生成/编辑基准上拿到顶级成绩，把'能否用激活参数换取高质量原生创作'的效率取舍摆上台面——这一路线能否成立仍待独立复测与更大规模验证。"
+    },
+    {
+      "article_id": "2026-12-14-7",
+      "entities": [
+        {
+          "name": "Mini-Frontier-Lab",
+          "type": "benchmark",
+          "aliases": [
+            "MFL"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "Meta（含 Tri Dao、Luke Zettlemoyer 等）等推出 Mini-Frontier-Lab（MFL）评测"
+          ]
+        },
+        {
+          "name": "Meta",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Meta（含 Tri Dao、Luke Zettlemoyer 等）等推出 Mini-Frontier-Lab（MFL）评测"
+          ]
+        },
+        {
+          "name": "Tri Dao",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.4,
+          "evidence": [
+            "Meta（含 Tri Dao、Luke Zettlemoyer 等）等推出 Mini-Frontier-Lab（MFL）评测：29 个长程开放式研究任务、覆盖真实 LLM 训练栈与 8-GPU 节点（原文仅并列提及，任职未核实）"
+          ]
+        },
+        {
+          "name": "Luke Zettlemoyer",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.4,
+          "evidence": [
+            "Meta（含 Tri Dao、Luke Zettlemoyer 等）等推出 Mini-Frontier-Lab（MFL）评测：29 个长程开放式研究任务、覆盖真实 LLM 训练栈与 8-GPU 节点（原文仅并列提及，任职未核实）"
+          ]
+        },
+        {
+          "name": "递归自我改进",
+          "type": "topic",
+          "aliases": [
+            "RSI"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "把递归自我改进（RSI）从一个口号变成可测量的能力标尺"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "Meta 等推出 Mini-Frontier-Lab 评测，模拟前沿模型完整研发循环",
+          "summary": "MFL 包含 29 个长程开放式研究任务，覆盖真实 LLM 训练栈与单个 8-GPU 节点，用环境链让 agent 把一个任务的产出带进下一个任务，每个任务设有人类专家制定的前沿线。",
+          "participants": [
+            {
+              "name": "Meta",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Mini-Frontier-Lab",
+              "type": "benchmark",
+              "role": "object"
+            },
+            {
+              "name": "Tri Dao",
+              "type": "person",
+              "role": "contributor"
+            },
+            {
+              "name": "Luke Zettlemoyer",
+              "type": "person",
+              "role": "contributor"
+            }
+          ],
+          "evidence": [
+            "Meta（含 Tri Dao、Luke Zettlemoyer 等）等推出 Mini-Frontier-Lab（MFL）评测"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "8 个前沿模型在 MFL 的最优通过率仅 3.4%（pass@1）",
+          "summary": "结果显示当前 8 个前沿模型中最强者达标率仅 3.4%（pass@1），与完整递归自我改进仍有巨大差距。",
+          "participants": [
+            {
+              "name": "Mini-Frontier-Lab",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "递归自我改进",
+              "type": "topic",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "当前 8 个前沿模型最优通过率仅 3.4%（pass@1）"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Mini-Frontier-Lab",
+          "target": "Meta",
+          "type": "authored_by",
+          "weight": 0.85,
+          "evidence": [
+            "Meta（含 Tri Dao、Luke Zettlemoyer 等）等推出 Mini-Frontier-Lab（MFL）评测"
+          ]
+        },
+        {
+          "source": "Mini-Frontier-Lab",
+          "target": "递归自我改进",
+          "type": "targets",
+          "weight": 0.7,
+          "evidence": [
+            "把递归自我改进（RSI）从一个口号变成可测量的能力标尺"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "MFL 开放式任务数",
+          "value": "29 个"
+        },
+        {
+          "name": "节点 GPU 规模",
+          "value": "单个 8-GPU 节点"
+        },
+        {
+          "name": "全循环任务选取数",
+          "value": "29 个中选取 5 个"
+        },
+        {
+          "name": "8 个前沿模型最优通过率",
+          "value": "3.4%（pass@1）"
+        }
+      ],
+      "why_it_matters": "MFL 第一次把递归自我改进从口号变成可测量的能力标尺——在真实 LLM 训练栈、8-GPU 节点与环境链设计下最优通过率仅 3.4%，'AI 全自主迭代下一代'因此在监管讨论里有了刻度：辅助研发在加速，而全自主 RSI 与它之间仍隔着巨大的工程鸿沟。"
+    },
+    {
+      "article_id": "2026-12-14-8",
+      "entities": [
+        {
+          "name": "Andrew Bailey",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "英格兰银行行长 Andrew Bailey 发布长文并表态"
+          ]
+        },
+        {
+          "name": "英格兰银行",
+          "type": "organization",
+          "aliases": [
+            "Bank of England"
+          ],
+          "confidence": 0.92,
+          "evidence": [
+            "英格兰银行行长 Andrew Bailey 发布长文并表态"
+          ]
+        },
+        {
+          "name": "五项检验",
+          "type": "policy",
+          "aliases": [
+            "AI 基础设施融资韧性检验"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "并对 AI 基础设施融资韧性提出五项检验"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "Bailey 发布长文把公众信任界定为 AI 估值问题的一部分",
+          "summary": "英格兰银行行长 Andrew Bailey 发布长文：AI 若要兑现其经济回报，需先赢得公众信任，这可能需要某种政府监管；公众信任影响采用、可经济部署前沿、被折现现金流与支撑 AI 基础设施的需求。",
+          "participants": [
+            {
+              "name": "Andrew Bailey",
+              "type": "person",
+              "role": "subject"
+            },
+            {
+              "name": "英格兰银行",
+              "type": "organization",
+              "role": "subject"
+            }
+          ],
+          "evidence": [
+            "英格兰银行行长 Andrew Bailey 发布长文并表态：AI 若要兑现其经济回报，需先赢得公众信任",
+            "公众信任因此是估值问题的一部分"
+          ]
+        },
+        {
+          "type": "policy",
+          "label": "Bailey 主张模型发布前后独立测试、并对 AI 基础设施融资韧性提出五项检验",
+          "summary": "落到可操作的第一步是独立测试——模型发布前测试、部署后持续评估；在融资侧提出五项检验，覆盖债权清偿速度与资产贬值速度的错配、抵押品再部署、收入独立性、损失归属与结构同步恶化表现。",
+          "participants": [
+            {
+              "name": "Andrew Bailey",
+              "type": "person",
+              "role": "subject"
+            },
+            {
+              "name": "五项检验",
+              "type": "policy",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "主张模型发布前后都应做独立测试、并对 AI 基础设施融资韧性提出五项检验"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Andrew Bailey",
+          "target": "英格兰银行",
+          "type": "affiliated_with",
+          "weight": 0.85,
+          "evidence": [
+            "英格兰银行行长 Andrew Bailey 发布长文并表态"
+          ]
+        },
+        {
+          "source": "Andrew Bailey",
+          "target": "五项检验",
+          "type": "authored_by",
+          "weight": 0.7,
+          "evidence": [
+            "并对 AI 基础设施融资韧性提出五项检验"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Bailey 提出的经济价值不确定性维度",
+          "value": "四个"
+        },
+        {
+          "name": "AI 基础设施融资韧性检验项数",
+          "value": "五项"
+        },
+        {
+          "name": "G20 峰会背景",
+          "value": "迈阿密峰会移交英国轮值"
+        }
+      ],
+      "why_it_matters": "央行行长把公众信任正式并进 AI 的估值函数——信任影响采用、可经济部署前沿、被折现现金流与基础设施需求，监管实体的独立评估由此从'为了安全'变成'为了定价'；GPU 快速过时与经济残值、数据中心长寿命的错配同时被列为金融稳定风险，AI 的资本结构正式进入宏观审慎视野。"
+    },
+    {
+      "article_id": "2026-12-14-9",
+      "entities": [
+        {
+          "name": "Nscale",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "Nscale 因融资压力暂停其 690 亿美元规模的西弗吉尼亚 Monarch 数据中心建设"
+          ]
+        },
+        {
+          "name": "Anthropic",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "该园区是为向 Anthropic 供算力而建、是其 450 亿美元合作的一部分"
+          ]
+        },
+        {
+          "name": "Monarch 数据中心",
+          "type": "facility",
+          "aliases": [
+            "Monarch 园区",
+            "西弗吉尼亚 Monarch 数据中心"
+          ],
+          "confidence": 0.88,
+          "evidence": [
+            "Nscale 因融资压力暂停其 690 亿美元规模的西弗吉尼亚 Monarch 数据中心建设"
+          ]
+        },
+        {
+          "name": "Anyscale",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "取消了以 16.5 亿美元收购 AI 软件公司 Anyscale 的交易"
+          ]
+        },
+        {
+          "name": "NVIDIA",
+          "type": "company",
+          "aliases": [
+            "英伟达",
+            "Nvidia"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "与 Nvidia 自己刚披露的 neocloud 融资压力互相印证"
+          ]
+        },
+        {
+          "name": "SB Energy",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "与 OpenAI 关联的 SB Energy PORTS 园区约 4.25GW IT 负载相关"
+          ]
+        },
+        {
+          "name": "SB Energy PORTS",
+          "type": "facility",
+          "aliases": [
+            "PORTS 园区"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "与 OpenAI 关联的 SB Energy PORTS 园区约 4.25GW IT 负载相关"
+          ]
+        },
+        {
+          "name": "OpenAI",
+          "type": "company",
+          "aliases": [
+            "Open AI"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "与 OpenAI 关联的 SB Energy PORTS 园区"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "infra",
+          "label": "Nscale 因融资未到位暂停 690 亿美元规模的 Monarch 数据中心建设",
+          "summary": "英企 Nscale 因融资压力暂停其 690 亿美元规模的西弗吉尼亚 Monarch 数据中心建设，该园区是为向 Anthropic 供算力而建、是其 450 亿美元合作的一部分；Nscale 称尚未获全额融资，预计 2027 一季度融资完成后复工。",
+          "participants": [
+            {
+              "name": "Nscale",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Monarch 数据中心",
+              "type": "facility",
+              "role": "object"
+            },
+            {
+              "name": "Anthropic",
+              "type": "company",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Nscale 因融资压力暂停其 690 亿美元规模的西弗吉尼亚 Monarch 数据中心建设",
+            "该园区是为向 Anthropic 供算力而建、是其 450 亿美元合作的一部分",
+            "预计 2027 一季度融资完成后复工"
+          ]
+        },
+        {
+          "type": "trend",
+          "label": "融资压力扩散：Nscale 取消 16.5 亿美元收购 Anyscale 的交易并推迟 IPO",
+          "summary": "更早的动作已暴露资金缺口：叫停西弗吉尼亚之前，Nscale 取消了以 16.5 亿美元收购 AI 软件公司 Anyscale 的交易，还把此前计划的赴美 IPO 推迟。",
+          "participants": [
+            {
+              "name": "Nscale",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Anyscale",
+              "type": "company",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "取消了以 16.5 亿美元收购 AI 软件公司 Anyscale 的交易",
+            "还把此前计划的赴美 IPO 推迟"
+          ]
+        },
+        {
+          "type": "trend",
+          "label": "NVIDIA 披露 neocloud 融资压力、施工延迟与最大 1180 亿美元担保敞口",
+          "summary": "Nvidia 在三季度 10-Q 中警告 neocloud 合作伙伴的融资约束、施工延迟与电力短缺可能拖慢基础设施落地并压制未来营收；最大担保敞口达 1180 亿美元，其中 1050 亿与 OpenAI 关联的 SB Energy PORTS 园区约 4.25GW IT 负载相关。",
+          "participants": [
+            {
+              "name": "NVIDIA",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "SB Energy",
+              "type": "company",
+              "role": "object"
+            },
+            {
+              "name": "SB Energy PORTS",
+              "type": "facility",
+              "role": "object"
+            },
+            {
+              "name": "OpenAI",
+              "type": "company",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Nvidia 在三季度 10-Q 中警告：neocloud 合作伙伴的融资约束、施工延迟与电力短缺可能拖慢基础设施落地并压制未来营收",
+            "其最大担保敞口达 1180 亿美元",
+            "与 OpenAI 关联的 SB Energy PORTS 园区约 4.25GW IT 负载相关"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Nscale",
+          "target": "Monarch 数据中心",
+          "type": "develops",
+          "weight": 0.85,
+          "evidence": [
+            "Nscale 因融资压力暂停其 690 亿美元规模的西弗吉尼亚 Monarch 数据中心建设"
+          ]
+        },
+        {
+          "source": "Nscale",
+          "target": "Anthropic",
+          "type": "supplies",
+          "weight": 0.8,
+          "evidence": [
+            "该园区是为向 Anthropic 供算力而建、是其 450 亿美元合作的一部分"
+          ]
+        },
+        {
+          "source": "Nscale",
+          "target": "Anyscale",
+          "type": "acquires",
+          "weight": 0.6,
+          "evidence": [
+            "取消了以 16.5 亿美元收购 AI 软件公司 Anyscale 的交易"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Monarch 园区计划资本投入",
+          "value": "逾 690 亿美元"
+        },
+        {
+          "name": "Nscale 与 Anthropic 的 AI 计算协议金额",
+          "value": "450 亿美元"
+        },
+        {
+          "name": "取消的 Anyscale 收购金额",
+          "value": "16.5 亿美元"
+        },
+        {
+          "name": "NVIDIA 最大担保敞口",
+          "value": "1180 亿美元"
+        },
+        {
+          "name": "与 OpenAI 关联的担保敞口",
+          "value": "1050 亿美元（SB Energy PORTS 约 4.25GW IT 负载）"
+        },
+        {
+          "name": "对特定 neocloud 的云服务协议承诺",
+          "value": "320 亿美元"
+        },
+        {
+          "name": "Monarch 复工时间预期",
+          "value": "2027 年一季度融资完成后"
+        }
+      ],
+      "why_it_matters": "Nscale 停工加取消收购加推迟 IPO，把 neocloud 融资压力从 Nvidia 10-Q 里的警告变成行业注脚——GPU 融资依赖大规模合同加后验交付，资本市况一收紧，靠'先承诺产能、后到位资金'的玩家最先受挫，Anthropic、OpenAI 这类需求方的风险因此从'够不够快'转向'供应商能否按承诺交付'。"
+    },
+    {
+      "article_id": "2026-12-14-10",
+      "entities": [
+        {
+          "name": "Hoid",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "AI 基础设施初创 Hoid 宣布完成 780 万美元种子轮"
+          ]
+        },
+        {
+          "name": "Inovo.vc",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "Inovo.vc 领投"
+          ]
+        },
+        {
+          "name": "Triatomic",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "Triatomic、a16z Speedrun 及来自 OpenAI、NVIDIA、DeepMind、Palantir 的天使参与"
+          ]
+        },
+        {
+          "name": "a16z Speedrun",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "Triatomic、a16z Speedrun 及来自 OpenAI、NVIDIA、DeepMind、Palantir 的天使参与"
+          ]
+        },
+        {
+          "name": "AMD",
+          "type": "company",
+          "aliases": [
+            "超威半导体"
+          ],
+          "confidence": 0.92,
+          "evidence": [
+            "AMD 工程师曾花 26 天把 DeepSeek-V4-Pro 调到 MI355X 上提速约 110 倍"
+          ]
+        },
+        {
+          "name": "DeepSeek",
+          "type": "company",
+          "aliases": [
+            "深度求索"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "把 DeepSeek-V4-Pro 调到 MI355X 上提速约 110 倍"
+          ]
+        },
+        {
+          "name": "DeepSeek-V4-Pro",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "把 DeepSeek-V4-Pro 调到 MI355X 上提速约 110 倍"
+          ]
+        },
+        {
+          "name": "MI355X",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "AMD 工程师曾花 26 天把 DeepSeek-V4-Pro 调到 MI355X 上提速约 110 倍"
+          ]
+        },
+        {
+          "name": "Momčilo Mrkaić",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "CEO Momčilo Mrkaić 之前在 Databricks 做性能"
+          ]
+        },
+        {
+          "name": "Pavle Pađin",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "CTO Pavle Pađin 与 CPO Vladimir Zeljković 在 Tenstorrent 做过 AI 编译器"
+          ]
+        },
+        {
+          "name": "Vladimir Zeljković",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "CPO Vladimir Zeljković 在 Tenstorrent 做过 AI 编译器"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "funding",
+          "label": "Hoid 完成 780 万美元种子轮，Inovo.vc 领投",
+          "summary": "AI 基础设施初创 Hoid 宣布完成 780 万美元种子轮，Inovo.vc 领投，Triatomic、a16z Speedrun 及来自 OpenAI、NVIDIA、DeepMind、Palantir 的天使参与。",
+          "participants": [
+            {
+              "name": "Hoid",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Inovo.vc",
+              "type": "company",
+              "role": "funder"
+            },
+            {
+              "name": "Triatomic",
+              "type": "company",
+              "role": "funder"
+            },
+            {
+              "name": "a16z Speedrun",
+              "type": "organization",
+              "role": "funder"
+            }
+          ],
+          "evidence": [
+            "AI 基础设施初创 Hoid 宣布完成 780 万美元种子轮",
+            "Inovo.vc 领投，Triatomic、a16z Speedrun 及来自 OpenAI、NVIDIA、DeepMind、Palantir 的天使参与"
+          ]
+        },
+        {
+          "type": "infra",
+          "label": "Hoid 用 AI agent 把芯片调优从周级工程变成自动流程",
+          "summary": "Hoid 的 agent 自动为不同芯片优化 AI 模型：找性能瓶颈、测试特定硬件的优化、只保留可测得提升的改动，再用自研低延迟 runtime 跑在目标硬件上，目前支持 NVIDIA 与 AMD；例证是 AMD 工程师曾花 26 天把 DeepSeek-V4-Pro 调到 MI355X 上提速约 110 倍。",
+          "participants": [
+            {
+              "name": "Hoid",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "DeepSeek-V4-Pro",
+              "type": "model",
+              "role": "object"
+            },
+            {
+              "name": "MI355X",
+              "type": "hardware",
+              "role": "object"
+            },
+            {
+              "name": "AMD",
+              "type": "company",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "其 AI agent 自动为不同芯片优化 AI 模型",
+            "AMD 工程师曾花 26 天把 DeepSeek-V4-Pro 调到 MI355X 上提速约 110 倍"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Inovo.vc",
+          "target": "Hoid",
+          "type": "invests_in",
+          "weight": 0.85,
+          "evidence": [
+            "Inovo.vc 领投"
+          ]
+        },
+        {
+          "source": "Triatomic",
+          "target": "Hoid",
+          "type": "invests_in",
+          "weight": 0.8,
+          "evidence": [
+            "Triatomic、a16z Speedrun 及来自 OpenAI、NVIDIA、DeepMind、Palantir 的天使参与"
+          ]
+        },
+        {
+          "source": "a16z Speedrun",
+          "target": "Hoid",
+          "type": "invests_in",
+          "weight": 0.8,
+          "evidence": [
+            "Triatomic、a16z Speedrun 及来自 OpenAI、NVIDIA、DeepMind、Palantir 的天使参与"
+          ]
+        },
+        {
+          "source": "Momčilo Mrkaić",
+          "target": "Hoid",
+          "type": "affiliated_with",
+          "weight": 0.75,
+          "evidence": [
+            "CEO Momčilo Mrkaić 之前在 Databricks 做性能"
+          ]
+        },
+        {
+          "source": "Pavle Pađin",
+          "target": "Hoid",
+          "type": "affiliated_with",
+          "weight": 0.75,
+          "evidence": [
+            "CTO Pavle Pađin 与 CPO Vladimir Zeljković 在 Tenstorrent 做过 AI 编译器"
+          ]
+        },
+        {
+          "source": "Vladimir Zeljković",
+          "target": "Hoid",
+          "type": "affiliated_with",
+          "weight": 0.75,
+          "evidence": [
+            "CPO Vladimir Zeljković 在 Tenstorrent 做过 AI 编译器"
+          ]
+        },
+        {
+          "source": "DeepSeek-V4-Pro",
+          "target": "DeepSeek",
+          "type": "developed_by",
+          "weight": 0.7,
+          "evidence": [
+            "AMD 工程师曾花 26 天把 DeepSeek-V4-Pro 调到 MI355X 上提速约 110 倍"
+          ]
+        },
+        {
+          "source": "DeepSeek-V4-Pro",
+          "target": "MI355X",
+          "type": "runs_on",
+          "weight": 0.7,
+          "evidence": [
+            "AMD 工程师曾花 26 天把 DeepSeek-V4-Pro 调到 MI355X 上提速约 110 倍"
+          ]
+        },
+        {
+          "source": "MI355X",
+          "target": "AMD",
+          "type": "developed_by",
+          "weight": 0.5,
+          "evidence": [
+            "AMD 工程师曾花 26 天把 DeepSeek-V4-Pro 调到 MI355X 上提速约 110 倍"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Hoid 种子轮融资额",
+          "value": "780 万美元"
+        },
+        {
+          "name": "AMD 工程师调优 DeepSeek-V4-Pro 到 MI355X 的耗时",
+          "value": "26 天"
+        },
+        {
+          "name": "调优后的吞吐提升",
+          "value": "约 110 倍"
+        },
+        {
+          "name": "Hoid 公司创立时间",
+          "value": "2026 年 6 月"
+        }
+      ],
+      "why_it_matters": "'为一颗新芯片调准模型'正在从 AMD 工程师 26 天、110 倍提速的稀缺工程变成可自动化的服务——当算力供应链走向 NVIDIA/AMD/自研/国产加速器多元并立，谁先把'换硬件不重写 kernel'做成默认能力，谁就卡住软硬件解耦的咽喉，这也正是 DeepSeek 自写 Ascend kernel 与 CUDA 生态壁垒对照下的新卡位。"
+    }
+  ]
+}

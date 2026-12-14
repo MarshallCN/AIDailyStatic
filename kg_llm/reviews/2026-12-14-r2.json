@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-14",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 68,
+  "summary": "结构审计满分，但语义上仍有两处高危错误：2026-12-14-8 的 authored_by 方向反了（Bailey 与「五项检验」互换），2026-12-14-9 把已取消的 Anyscale 收购写成已发生的 acquires 边（第一轮修订引入）。另有多处中等问题：对标关系的证据超出原文范围、若干隶属与产出关系证据不足、同一实体在 entities 与 participants 中类型不一致、以及一个未具名占位实体。",
+  "findings": [
+    {
+      "article_id": "2026-12-14-8",
+      "severity": "high",
+      "problem": "关系 \"Andrew Bailey --authored_by--> 五项检验\" 方向反了。按 kg-lessons 中既定的产出类关系规则，应为被产出物指向产出者，读成「Bailey 由五项检验创作」是错误事实。",
+      "fix": "改为 \"五项检验 --authored_by--> Andrew Bailey\"，证据保持「主张模型发布前后都应做独立测试、并对 AI 基础设施融资韧性提出五项检验」。"
+    },
+    {
+      "article_id": "2026-12-14-9",
+      "severity": "high",
+      "problem": "关系 \"Nscale --acquires--> Anyscale\" 把已取消的交易写成既成事实。原文是「取消了以 16.5 亿美元收购 AI 软件公司 Anyscale 的交易」。这是第一轮按「图谱缺边」修订时引入的新错误。",
+      "fix": "删除该 acquires 边。取消信息保留在事件「融资压力扩散」的 summary 里（已有），不要生成任何收购类关系。"
+    },
+    {
+      "article_id": "2026-12-14-0",
+      "severity": "medium",
+      "problem": "关系 \"DeepSeek V4.1-Flash-1214 --outperforms--> GPT-6.2 Sol\" 与 \"--outperforms--> Claude Opus 5.5\"（weight 0.5）的证据混入了 Terminal-Bench 4.1 与 Terminal-Bench Science 的句子，而这两句并不包含 GPT-6.2 Sol 或 Claude Opus 5.5 的对比。原文只在 SWE-sweep 上给出高于两者的官方表数字，并明确说整体仍落后于头部闭源模型。",
+      "fix": "两条 outperforms 边的证据只保留「SWE-sweep 从 4.9 升到 13.1（在官方表中高于 GPT-6.2 Sol 的 11.6 与 Claude Opus 5.5 的 10.1）」，删除 Terminal-Bench 句子；或在 summary 中写明「仅限 SWE-sweep」。"
+    },
+    {
+      "article_id": "2026-12-14-2",
+      "severity": "medium",
+      "problem": "关系 \"Ryan Hileman --affiliated_with--> OpenAI\" 与 \"Tomer --affiliated_with--> OpenAI\" 的证据只是「工程负责人 Ryan Hileman」「安全工程师 Tomer」，两句都没有写出任职公司，OpenAI 是从上下文推断的。",
+      "fix": "若原文上下文能支持，证据里补上指向 OpenAI 的句子；否则把两条边的 confidence/weight 降到 0.5 以下，并在 evidence 注明「雇主由上下文推断」。"
+    },
+    {
+      "article_id": "2026-12-14-3",
+      "severity": "medium",
+      "problem": "关系 \"Computer --developed_by--> Perplexity\" 与 \"Teammates --developed_by--> Perplexity\" 的证据是「其中 74% 是 agent 任务（Computer 或 Teammates 产品）」，只说明它们是产品名，并没有说明归属。Computer 的归属在原文其它位置有「Perplexity 的 Computer」的表述，证据应改用它。Teammates 没有归属句。",
+      "fix": "Computer 的边证据改为「今年 2 月有人质疑 Perplexity 的 Computer 硬件在浏览器市场退潮中的前景」；Teammates 的边若无归属句，删除 developed_by 边，保留在事件 participants 中即可。"
+    },
+    {
+      "article_id": "2026-12-14-4",
+      "severity": "medium",
+      "problem": "实体 \"一家未具名的美国 AI 公司\"（type organization, confidence 0.6）是占位描述，不是规范名。它会在图谱中形成一个不能跨文章合并的节点，并被 supplies 边指向。",
+      "fix": "删除该实体和 Cloudflare --supplies--> 该实体 的边，把交易对手描述保留在事件 summary 中。若删除后本篇关系数为 0，接受 audit 的关系不足提示并在 summary 注明，不要用占位名凑边。"
+    },
+    {
+      "article_id": "2026-12-14-6",
+      "severity": "medium",
+      "problem": "同一实体类型不一致：A-MoT 与 PHT 在 entities 中是 tool，在事件 participants 中是 topic。A-MoT 和 PHT 是架构与训练方法，不是软件工具，tool 类型不合适。",
+      "fix": "两处统一为 topic（或你们本体中的方法类型），entities 与 participants 中都改成同一个 type。"
+    },
+    {
+      "article_id": "2026-12-14-10",
+      "severity": "medium",
+      "problem": "同一实体类型不一致：Inovo.vc 在 entities 中是 organization，在事件 participants 中是 company；Triatomic 在 entities 中是 company，a16z Speedrun 在 entities 中是 organization，两者在事件中的 type 也没有统一。",
+      "fix": "统一 Inovo.vc、Triatomic、a16z Speedrun 的 type：投资机构统一为 organization（或统一为 company），entities 与所有 participants 保持一致。"
+    },
+    {
+      "article_id": "2026-12-14-10",
+      "severity": "medium",
+      "problem": "关系 \"MI355X --developed_by--> AMD\" 的证据是「AMD 工程师曾花 26 天把 DeepSeek-V4-Pro 调到 MI355X 上提速约 110 倍」，这句只说明 AMD 工程师做了调优，没有说明 AMD 开发了 MI355X。",
+      "fix": "删除该 developed_by 边，或在证据中改用能支持归属的原文表述；不要用调优句支持硬件归属。"
+    },
+    {
+      "article_id": "2026-12-14-7",
+      "severity": "low",
+      "problem": "实体 Tri Dao 与 Luke Zettlemoyer 的 evidence 中混入了抽取代理自己的注释「（原文仅并列提及，任职未核实）」，这不是原文句子，证据字段应只放原文。",
+      "fix": "evidence 只保留原文「Meta（含 Tri Dao、Luke Zettlemoyer 等）等推出 Mini-Frontier-Lab（MFL）评测」；注释信息放到 confidence 或 summary 中。"
+    },
+    {
+      "article_id": "2026-12-14-5",
+      "severity": "low",
+      "problem": "why_it_matters 中「开放权重阵营第一次在医疗这类高风险垂直基准逼近头部闭源」的「第一次」是抽取代理的判断，原文没有这个说法。",
+      "fix": "删除「第一次」，改为「在医疗专业行为基准上排名第二，仅次 GPT-6 Astra」这一原文事实陈述。"
+    },
+    {
+      "article_id": "2026-12-14-6",
+      "severity": "low",
+      "problem": "事件 \"WeGen2 在 11 个生成/编辑基准拿到顶级成绩\" 的 label 没有标明是论文自报，读者会读成独立结论。",
+      "fix": "label 改为「论文自报 WeGen2 在 11 个生成/编辑基准拿到顶级成绩」。"
+    },
+    {
+      "article_id": "2026-12-14-4",
+      "severity": "low",
+      "problem": "why_it_matters 中「运行 agent 的分布式算力层第一次成为有数字支撑的独立需求叙事」的「第一次」是抽取代理的推断，原文只说 Cloudflare 想以此切入。",
+      "fix": "删除「第一次」，改写为「Cloudflare 想以此切入运行 agent 的分布式算力层」。"
+    },
+    {
+      "article_id": "2026-12-14-1",
+      "severity": "low",
+      "problem": "漏抽 Gemini Live（原文给 Android/iOS 增加 Agent 能力并支持 70 多种语言）与 Google Pay（美国用户购买路径）两个主体，图谱丢失了分发与支付的连接。",
+      "fix": "补充 Gemini Live 实体（product），并增加 Gemini Agent --uses--> Google Pay 边（证据：美国用户还能经 Google Pay 完成购买）。"
+    }
+  ],
+  "lessons": [
+    "原文写明取消、暂停、拟议或传闻中的投资、收购、合作时，不得生成 invests_in、acquires、partners_with 等已发生关系边，删除该边，只在事件 summary 中用「取消」「拟」等词描述。",
+    "同一实体在 entities 与各事件 participants 中的 type 必须完全一致；发现不一致时统一为本体中最贴切的类型后再输出。",
+    "原文只出现「一家未具名的公司」等占位描述时不建实体节点，也不用占位名连边，只在事件 summary 中描述交易或事件。"
+  ]
+}

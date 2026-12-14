@@ -11,9 +11,6 @@
 
 ## 通用经验
 
-- [2026-12-09] 所有格/产出类关系（developed_by、released_by、authored_by）方向统一为‘被产出物 -> 产出者’：WhatsApp developed_by Meta、Azure developed_by Microsoft，绝不可把被产出物放在 source 位。
-- [2026-12-09] 非软件实体不要用 tool/topic 兜底：训练语料/数据集标 dataset；天体、恶意域名、攻击技能等没有对应类型的对象写进事件描述或 evidence，不单独建节点。
-- [2026-12-09] released_by 只用于该产物本次实际发布的边，若证据只是承载平台或既有产品被提及，删去该边，避免填充性低价值关系。
 - [2026-12-10] evidence 必须引用完整成句的原文片段，禁止半句截断（如括号未闭合、断言中途断开）；截断引用无法验证且常丢失关键限定，抽取时补全整句或换用完整引文。
 - [2026-12-10] 同一份报告/研究在多篇文章出现时，必须在每篇文章里抽同一个规范的 paper 实体并带统一别名（如"VLSI 2026 报告/大会综述"、"OpenAI 能耗报告"），即使某篇只是引用它；只在一篇抽实体会让引用链在图上断裂。
 - [2026-12-10] 实体类型按本体含义分配：数据中心、园区等设施类主体标 facility，不要因"与科技相关"就归入 hardware；同一事件内的数值（估值、金额）必须自洽，发现原文数字冲突时以标题/摘要/多数一致值为准统一。
@@ -26,6 +23,9 @@
 - [2026-12-13] 政策、法案与监管调查类新闻中，尚未生效或仅为「拟议」「倾向于」「若落地」的措施，summary 与 why_it_matters 必须保留条件语气，不得写成已施加或已生效。
 - [2026-12-13] 厂商自报的内部基准或自测结果写入 relation 或 metric 时，名称必须带「内部基准」「厂商自测」等限定，不得写成客观的胜负关系。
 - [2026-12-13] 离职或前任人员与原机构的关系必须用过去式或 former 标注（如 former_employee_of），不得用现在时 affiliated_with。
+- [2026-12-14] 原文写明取消、暂停、拟议或传闻中的投资、收购、合作时，不得生成 invests_in、acquires、partners_with 等已发生关系边，删除该边，只在事件 summary 中用「取消」「拟」等词描述。
+- [2026-12-14] 同一实体在 entities 与各事件 participants 中的 type 必须完全一致；发现不一致时统一为本体中最贴切的类型后再输出。
+- [2026-12-14] 原文只出现「一家未具名的公司」等占位描述时不建实体节点，也不用占位名连边，只在事件 summary 中描述交易或事件。
 
 ## 实体规范名对照
 
@@ -92,3 +92,11 @@
 | Alphabet | company | 谷歌母公司 |
 | Dots | product | 主动式个人智能体 Dots、自主式个人智能体 Dots、OpenAI 的主动式智能体 |
 | Salesforce | company | — |
+| Terminal-Bench 4.1 | benchmark | — |
+| 美国国会 | organization | US Congress |
+| Copilot | product | — |
+| GB300 | hardware | — |
+| Gemini API | product | — |
+| GPT-6.2 Sol | model | — |
+| Hy4 | model | 混元 Hy4 |
+| Nasdaq | organization | 纳斯达克 |
