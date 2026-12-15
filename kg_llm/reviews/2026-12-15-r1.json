@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-15",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 74,
+  "summary": "结构指标满分但语义上有若干问题：第 5 篇的 why_it_matters 写成「上调营收指引」，原文只说更新了指引；第 12 篇漏抽 GPT-6.3 且把 OpenRouter 写成运行平台；第 6 篇「四款」只列出两款。另有多处把厂商或媒体口径写成事实、关系证据不支撑关系类型、第 8 篇 why_it_matters 混入 IBM 内容。",
+  "findings": [
+    {
+      "article_id": "2026-12-15-5",
+      "severity": "high",
+      "problem": "why_it_matters 称该合同「当场变为上调营收指引的依据」并说「锁进全年指引」。原文只写财报「已更新四季度与全年收入指引（营收分别约 8.75 亿与 29.93 亿美元）」，没有说指引被上调。这是读者会据以做财务判断的方向性错误。",
+      "fix": "删除「上调」相关表述，改为：财报同步更新了四季度与全年收入指引（约 8.75 亿与 29.93 亿美元），原文未说明较此前的变动方向。"
+    },
+    {
+      "article_id": "2026-12-15-5",
+      "severity": "medium",
+      "problem": "关系 Cloudflare --develops--> CPU 计算基础设施 类型错误，原文是签约提供 CPU 算力与云服务，不是 Cloudflare 研发这套基础设施。未具名的美国 AI 公司只出现在描述里，没有作为实体，所以合同的对手方在图里是空的。「CPU 计算基础设施」标成 hardware 也不准确，它是合同标的。",
+      "fix": "新增实体「未具名美国 AI 公司」（type company，aliases 为空，在 summary 注明未具名），建立 Cloudflare 与它之间的服务/协议关系。把 develops 改为表示提供服务的关系，「CPU 计算基础设施」改为 service 类型或保留为合同标的。"
+    },
+    {
+      "article_id": "2026-12-15-5",
+      "severity": "medium",
+      "problem": "原文标题写「七年」，正文写「四年逾 86 亿美元」，同时又写「七年期年均超 12 亿美元」，原文自身前后不一致。抽取的 event label 只采用「四年」，why_it_matters 又采用「七年」，没有标注矛盾。",
+      "fix": "在 event summary 或 metrics 中注明：原文对协议期限表述不一致（标题与年均换算为七年，正文「四年逾 86 亿美元」），统一用一种并标注来源表述，不要两种混用。"
+    },
+    {
+      "article_id": "2026-12-15-5",
+      "severity": "low",
+      "problem": "why_it_matters 称「约 23 亿美元资本开支有一半要在两季度内砸下」。原文是约一半在 2026 年第四季度投入，其余分别在 2027 年上半年（约 40%）与第三季度，不是「两季度」。",
+      "fix": "改为：约一半资本开支预计 2026 年第四季度投入，其余在 2027 年上半年与第三季度。"
+    },
+    {
+      "article_id": "2026-12-15-6",
+      "severity": "medium",
+      "problem": "事件 label 写「暂停对华发货四款」，但 participants 和关系里只有 L20 与 RTX Pro 6000D。原文第三款是 RTX Pro 5000（已点名），第四款未获确认，抽取完全漏掉 RTX Pro 5000。另外 RTX Pro 5500 是取消 12 月交付计划，不属于「暂停发货的四款」，却在 summary 与关系里被并列。",
+      "fix": "新增实体 RTX Pro 5000（type hardware，与 NVIDIA 建立 developed_by 关系）。event label 改为「暂停发货 L20、RTX Pro 5000、RTX Pro 6000D 等符合出口管制的芯片（第四款未获确认）」。RTX Pro 5500 单独作为「取消 12 月小规模交付」描述，不计入暂停的四款。"
+    },
+    {
+      "article_id": "2026-12-15-6",
+      "severity": "medium",
+      "problem": "关系 美国商务部 --regulates--> NVIDIA 的证据是「英伟达已告知中国客户暂停对华发货…」，这条证据只说明英伟达的发货决定，并不能支撑商务部对英伟达的监管关系。原文只说这些芯片符合美国出口管制。",
+      "fix": "删除该 regulates 关系；如需保留，改用证据直接支持的表述，例如「符合美国出口管制」作为芯片属性写在 L20 或 RTX Pro 6000D 的 summary 里，不要建立商务部与英伟达的关系边。"
+    },
+    {
+      "article_id": "2026-12-15-6",
+      "severity": "low",
+      "problem": "事件类型 policy 用于英伟达自身的发货决定，容易让读者误以为是政府政策。event 2 的 label 写「中国企业」，原文具体是字节跳动、阿里与腾讯。",
+      "fix": "暂停发货事件改为 business 或 trend 类型，不用 policy。订购事件 label 改为「字节跳动、阿里与腾讯此前合计订购逾 300 万张卡片」。"
+    },
+    {
+      "article_id": "2026-12-15-11",
+      "severity": "medium",
+      "problem": "关系 NASA --uses--> Microsoft IIS 不成立。原文说 NASA 是 AI 辅助攻击的受害机构，IIS 是被利用的漏洞所在的软件，并未说 NASA 使用 IIS。metrics 中「AI 令攻击者最大提速倍数 100 倍」来自安全专家的警告，不是测得的数字，却被写成 metric 事实。",
+      "fix": "删除 NASA uses IIS 关系，改为 NemesIIS 攻击的受害方关系（如 targeted 或 victim_of 类型，证据写「NASA、能源部、专利商标局等……成为……受害者」）。将 100 倍 metric 改为「安全专家警告：AI 可令攻击速度最高提升至 100 倍（未经测量）」。"
+    },
+    {
+      "article_id": "2026-12-15-11",
+      "severity": "low",
+      "problem": "原文点名的能源部、专利商标局、国家公园管理局、橡树岭国家实验室、内华达国家安全点等受害方只抽了 NASA。能源部与专利商标局在标题性信息中出现，属于核心受害主体。",
+      "fix": "至少补充能源部、专利商标局两个 organization 实体，并分别与 NemesIIS 建立受害关系。"
+    },
+    {
+      "article_id": "2026-12-15-12",
+      "severity": "medium",
+      "problem": "关系 GPT-6.2 Astra --runs_on--> OpenRouter 不准确。原文 OpenRouter 只是第三方统计消费占比的数据来源（06.ai 口径），并非模型运行平台。读者会误以为模型跑在 OpenRouter 上。",
+      "fix": "改用 available_on 或删除。若保留，证据只写「GPT-6.2 Astra 在 OpenRouter 估算消费金额中的占比约 5.9%」，并在 summary 注明这是第三方统计口径。"
+    },
+    {
+      "article_id": "2026-12-15-12",
+      "severity": "medium",
+      "problem": "漏抽 GPT-6.3。它是本篇 event 2 的主体（OpenAI 为 GPT-6.3 开出 3 倍额度），metric 也指向它，但它没有实体，event 2 的 participants 只有 OpenAI。另外 metric「三家核心客户对高端版本合计支出约上一代同期 5%」来自新智元与每日经济新闻的报道，没有写明是媒体口径，也不是 OpenAI 披露。",
+      "fix": "新增实体 GPT-6.3（type model），建立 OpenAI --released_by--> GPT-6.3 关系，并把它加入 event 2 的 participants。把该 5% metric 注明为「媒体报道口径，非官方披露」。"
+    },
+    {
+      "article_id": "2026-12-15-8",
+      "severity": "medium",
+      "problem": "why_it_matters 写「而解 IBM侧的发布只是其中一个入口」，这句话与本篇内容无关，实际引用的是第 7 篇 IBM 的 ProgInf。这是跨文章内容混入。另外「第一次让编码 agent 的成本性能前沿由编排+开源双驱动」中的「第一次」在原文中没有依据。",
+      "fix": "删除 IBM 相关句子和「第一次」。只用本篇原文事实重写 why_it_matters，例如：Sakana 同时开源 harness 并发布编排模型 Fugu Max v2，输入价降至每百万 token 1 美元，但性能数字为厂商自测。"
+    },
+    {
+      "article_id": "2026-12-15-0",
+      "severity": "medium",
+      "problem": "why_it_matters 称 Skydive「首次在消费级 agent 里把'说话→电脑动作'压进约 2 分钟的任务」。原文只说 OSWorld 2.1 上平均约 2 分钟、此前约 11 分钟，没有「首次」的说法。",
+      "fix": "删除「首次」，改为：在 OSWorld 2.1 上任务平均耗时约 2 分钟（此前约 11 分钟，据 OpenAI 公布）。"
+    },
+    {
+      "article_id": "2026-12-15-2",
+      "severity": "medium",
+      "problem": "基准规范名跨文章不一致。本篇写「OSWorld V2.1」，第 0 篇写「OSWorld 2.1」，图谱会把同一基准拆成两个节点，无法跨文章连通。另外 why_it_matters 写「可复测涨幅」，但所有数字都是厂商口径，原文没有独立复测。",
+      "fix": "统一为与第 0 篇一致的规范名「OSWorld 2.1」，并把 OSWorld V2.1 放入 aliases。why_it_matters 删除「可复测」，改为「厂商口径、未见独立复测」。"
+    },
+    {
+      "article_id": "2026-12-15-2",
+      "severity": "low",
+      "problem": "event 1 写「以宽松 MIT 系许可在 Hugging Face 开放权重」，把许可性质当成既成事实。原文是「DeepSeek 称许可宽松（MIT 系）」。NVIDIA 与华为只出现在 event 参与者里，没有与 DeepSeek 直接建立关系边，所以两家公司在图中只是悬挂节点。",
+      "fix": "event label 改为「DeepSeek 称以宽松 MIT 系许可在 Hugging Face 开放权重」。新增 DeepSeek 与 NVIDIA、华为的 partner 类关系，证据写「首次由英伟达 GPU 与华为昇腾 950DT 联合训练」。"
+    },
+    {
+      "article_id": "2026-12-15-9",
+      "severity": "medium",
+      "problem": "why_it_matters 写「资本在个人工具遇冷时仍向……集中」，并称「被看淡的消费 AI 搜索」。原文没有这些内容，是抽取代理自己加的行业判断，却放在事实性分析的位置上。另外 Computer 是通用词，作为实体名太宽泛，跨文章容易误连。",
+      "fix": "删除「个人工具遇冷」和「被看淡的消费 AI 搜索」相关表述，只保留原文数据（企业业务 48%、52 家财富 100 强、74% 的 token 为智能体任务）。Computer 实体的 aliases 或 summary 中注明它是 Perplexity 的智能体产品，并标注「原文仅称 Computer」。"
+    },
+    {
+      "article_id": "2026-12-15-1",
+      "severity": "low",
+      "problem": "Meta 与 Muse 之间没有关系边。原文「Meta 的 Muse」是明确的归属关系，但 Muse 只与 Gemini Agent 建立了 competes_with，Meta 在本篇是孤立实体（只在 event 参与者中出现）。",
+      "fix": "新增 Muse --developed_by--> Meta，证据写「Meta 的 Muse」。"
+    },
+    {
+      "article_id": "2026-12-15-4",
+      "severity": "low",
+      "problem": "event 2 的参与者包括 Alibaba（role partner），但关系中没有 Apple 与 Alibaba 的合作边。why_it_matters 说这种混合架构「规避了在华模型合规与本地化成本，又守住了自有模型的入口主权」，这是抽取代理的推断，原文没有这一判断。",
+      "fix": "新增 Apple --partners_with--> Alibaba，证据写「集成阿里千问进入 Siri、写作工具与视觉智能」。why_it_matters 删除合规成本与入口主权的推断，只保留原文的「苹果自研模型打底、千问补位」。"
+    },
+    {
+      "article_id": "2026-12-15-7",
+      "severity": "low",
+      "problem": "只抽了 IFEval 一个基准，IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval 都未抽。event 的 label 只写「平均提升约 5 分」，FinanceReasoning 倒退 13 分的负面结果只在 summary 中，标题层面被省略。",
+      "fix": "为主要基准补充实体（至少 AgentIF 与 FinanceReasoning 之外的几个指令遵循基准），并在 event label 中写明「在 FinanceReasoning 上反而低约 13 分」。"
+    }
+  ],
+  "lessons": [
+    "同一基准、产品或模型跨文章出现时，先查 KG 中已有的规范名并沿用（如 OSWorld 2.1，不写 OSWorld V2.1），不同写法放入 aliases。",
+    "厂商自报、第三方统计或媒体转述的数字，在 event label、summary 与 metrics 中保留归因（如「厂商口径」「第三方口径」「媒体报道口径」），不得写成既成事实。",
+    "合同、协议或服务类新闻中，签约对手方（即使未具名）必须建立为实体，并用表示提供服务的关系连接，不用 develops 表示签约，也不把合同标的当作研发产品。"
+  ]
+}

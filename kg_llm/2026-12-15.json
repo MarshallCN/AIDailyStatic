@@ -1,0 +1,2666 @@
+{
+  "date": "2026-12-15",
+  "articles": [
+    {
+      "article_id": "2026-12-15-0",
+      "entities": [
+        {
+          "name": "OpenAI",
+          "type": "company",
+          "aliases": [
+            "Open AI"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "OpenAI 发布 Skydive，一个把“语言变成动作”的电脑操作界面"
+          ]
+        },
+        {
+          "name": "Skydive",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "OpenAI 发布 Skydive，一个把“语言变成动作”的电脑操作界面"
+          ]
+        },
+        {
+          "name": "ChatGPT",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "用户在 ChatGPT macOS 桌面端用打字或语音说出想做的事"
+          ]
+        },
+        {
+          "name": "GPT-6",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "Skydive 基于 GPT-6 模型家族在“computer use 速度、准确率与对齐”上的进展"
+          ]
+        },
+        {
+          "name": "OSWorld 2.1",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "在 OSWorld 2.1 上，任务平均耗时约 2 分钟"
+          ]
+        },
+        {
+          "name": "Google",
+          "type": "company",
+          "aliases": [
+            "谷歌"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "与谷歌同日放出的免费 Gemini Agent 正面交锋"
+          ]
+        },
+        {
+          "name": "Gemini Agent",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "与谷歌同日放出的免费 Gemini Agent 正面交锋"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "OpenAI 发布面向 macOS 的 Skydive 电脑操作界面",
+          "summary": "OpenAI 推出 Skydive，用户在 ChatGPT macOS 桌面端用打字或语音说出想做的事，模型便实时点击、输入、在各应用间导航并叠加图形说明。",
+          "participants": [
+            {
+              "name": "OpenAI",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Skydive",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "OpenAI 发布 Skydive，一个把“语言变成动作”的电脑操作界面",
+            "用户在 ChatGPT macOS 桌面端用打字或语音说出想做的事"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "Skydive 声称比现有 computer use 快 10 倍以上，OSWorld 2.1 平均耗时约 2 分钟",
+          "summary": "Skydive 采用实时视频流持续观察整个桌面、语音以音频 token 流直接进入模型，速度声称超过现有 computer use 的 10 倍；OSWorld 2.1 上任务平均耗时约 2 分钟（此前约 11 分钟），报告的人类中位耗时 1.6 小时。",
+          "participants": [
+            {
+              "name": "Skydive",
+              "type": "product",
+              "role": "subject"
+            },
+            {
+              "name": "OSWorld 2.1",
+              "type": "benchmark",
+              "role": "benchmark"
+            }
+          ],
+          "evidence": [
+            "速度声称超过现有 computer use 的 10 倍",
+            "在 OSWorld 2.1 上，任务平均耗时约 2 分钟",
+            "报告的人类中位耗时是 1.6 小时"
+          ]
+        },
+        {
+          "type": "trend",
+          "label": "Skydive 与谷歌同日放出的免费 Gemini Agent 正面交锋",
+          "summary": "Skydive 是 OpenAI 个人智能体竞争的一环，与谷歌同日放出的免费 Gemini Agent 正面交锋。",
+          "participants": [
+            {
+              "name": "OpenAI",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Skydive",
+              "type": "product",
+              "role": "object"
+            },
+            {
+              "name": "Google",
+              "type": "company",
+              "role": "competitor"
+            },
+            {
+              "name": "Gemini Agent",
+              "type": "product",
+              "role": "competitor"
+            }
+          ],
+          "evidence": [
+            "它是 OpenAI 个人智能体竞争的一环，与谷歌同日放出的免费 Gemini Agent 正面交锋"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Skydive",
+          "target": "OpenAI",
+          "type": "released_by",
+          "weight": 0.9,
+          "evidence": [
+            "OpenAI 发布 Skydive，一个把“语言变成动作”的电脑操作界面"
+          ]
+        },
+        {
+          "source": "Skydive",
+          "target": "GPT-6",
+          "type": "built_on",
+          "weight": 0.8,
+          "evidence": [
+            "Skydive 基于 GPT-6 模型家族在“computer use 速度、准确率与对齐”上的进展"
+          ]
+        },
+        {
+          "source": "Skydive",
+          "target": "OSWorld 2.1",
+          "type": "evaluated_on",
+          "weight": 0.8,
+          "evidence": [
+            "在 OSWorld 2.1 上，任务平均耗时约 2 分钟"
+          ]
+        },
+        {
+          "source": "Skydive",
+          "target": "ChatGPT",
+          "type": "runs_on",
+          "weight": 0.75,
+          "evidence": [
+            "用户在 ChatGPT macOS 桌面端用打字或语音说出想做的事"
+          ]
+        },
+        {
+          "source": "Skydive",
+          "target": "Gemini Agent",
+          "type": "competes_with",
+          "weight": 0.7,
+          "evidence": [
+            "与谷歌同日放出的免费 Gemini Agent 正面交锋"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "声称相对现有 computer use 的提速倍数",
+          "value": "10 倍以上"
+        },
+        {
+          "name": "OSWorld 2.1 任务平均耗时",
+          "value": "约 2 分钟（此前约 11 分钟）"
+        },
+        {
+          "name": "报告的人类中位耗时",
+          "value": "1.6 小时"
+        }
+      ],
+      "why_it_matters": "OpenAI 把 computer use 的感知方式从逐张截图换成语义持续视频流、让语音以音频 token 直接进模型，在 OSWorld 2.1 上任务平均耗时约 2 分钟（此前约 11 分钟，据 OpenAI 公布），但‘速度超过现有 computer use 10 倍’是厂商口径；与谷歌免费 Gemini Agent 同日同赛道对撞，个人智能体入口之争从‘谁能做’转到‘谁能更快且更省’。"
+    },
+    {
+      "article_id": "2026-12-15-1",
+      "entities": [
+        {
+          "name": "Google",
+          "type": "company",
+          "aliases": [
+            "谷歌"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "谷歌 12 月 15 日起在美国、加拿大、澳大利亚、韩国向符合条件的个人用户免费开放 Gemini Agent"
+          ]
+        },
+        {
+          "name": "Gemini Agent",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "谷歌 12 月 15 日起在美国、加拿大、澳大利亚、韩国向符合条件的个人用户免费开放 Gemini Agent"
+          ]
+        },
+        {
+          "name": "Gemini",
+          "type": "product",
+          "aliases": [
+            "Gemini 应用"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "谷歌在 Gemini 应用中推出免费的 Gemini Agent"
+          ]
+        },
+        {
+          "name": "Gmail",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "在 Gmail 起草回复"
+          ]
+        },
+        {
+          "name": "Google Calendar",
+          "type": "product",
+          "aliases": [
+            "Calendar",
+            "日历"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "把截止日期加入日历"
+          ]
+        },
+        {
+          "name": "Josh Woodward",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "谷歌副总裁 Josh Woodward 曾表示该 agent 具备记忆能力"
+          ]
+        },
+        {
+          "name": "OpenAI",
+          "type": "company",
+          "aliases": [
+            "Open AI"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "谷歌迎战 OpenAI 的 Skydive"
+          ]
+        },
+        {
+          "name": "Skydive",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "谷歌迎战 OpenAI 的 Skydive、Meta 的 Muse 等个人智能体产品"
+          ]
+        },
+        {
+          "name": "Meta",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "谷歌迎战 OpenAI 的 Skydive、Meta 的 Muse 等个人智能体产品"
+          ]
+        },
+        {
+          "name": "Muse",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "谷歌迎战 OpenAI 的 Skydive、Meta 的 Muse 等个人智能体产品"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "谷歌向美国、加拿大、澳大利亚、韩国免费开放 Gemini Agent",
+          "summary": "谷歌 12 月 15 日起在四个国家向符合条件的个人用户免费开放 Gemini Agent（逐步放量），覆盖 Android、iOS、Web、macOS 与 Windows，把日程、起草邮件、电话呼出与支付整合进一个持续对话。",
+          "participants": [
+            {
+              "name": "Google",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Gemini Agent",
+              "type": "product",
+              "role": "object"
+            },
+            {
+              "name": "Gemini",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "谷歌 12 月 15 日起在美国、加拿大、澳大利亚、韩国向符合条件的个人用户免费开放 Gemini Agent（逐步放量）",
+            "它把日常任务整合进一个持续对话"
+          ]
+        },
+        {
+          "type": "trend",
+          "label": "谷歌以免费分发放松入口，加入与 OpenAI Skydive、Meta Muse 的个人智能体竞赛",
+          "summary": "该 agent 的自动化依赖可撤销的'委托授权'，被普遍视为谷歌迎战 OpenAI 的 Skydive、Meta 的 Muse 等个人智能体产品，瞄准'下一个数十亿用户'。",
+          "participants": [
+            {
+              "name": "Google",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "OpenAI",
+              "type": "company",
+              "role": "competitor"
+            },
+            {
+              "name": "Skydive",
+              "type": "product",
+              "role": "object"
+            },
+            {
+              "name": "Meta",
+              "type": "company",
+              "role": "competitor"
+            },
+            {
+              "name": "Muse",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "此举被普遍视为谷歌迎战 OpenAI 的 Skydive、Meta 的 Muse 等个人智能体产品",
+            "瞄准“下一个数十亿用户”"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Gemini Agent",
+          "target": "Google",
+          "type": "released_by",
+          "weight": 0.9,
+          "evidence": [
+            "谷歌 12 月 15 日起在美国、加拿大、澳大利亚、韩国向符合条件的个人用户免费开放 Gemini Agent"
+          ]
+        },
+        {
+          "source": "Gemini Agent",
+          "target": "Gemini",
+          "type": "runs_on",
+          "weight": 0.75,
+          "evidence": [
+            "谷歌在 Gemini 应用中推出免费的 Gemini Agent"
+          ]
+        },
+        {
+          "source": "Gemini Agent",
+          "target": "Gmail",
+          "type": "uses",
+          "weight": 0.7,
+          "evidence": [
+            "在 Gmail 起草回复"
+          ]
+        },
+        {
+          "source": "Gemini Agent",
+          "target": "Google Calendar",
+          "type": "uses",
+          "weight": 0.7,
+          "evidence": [
+            "把截止日期加入日历"
+          ]
+        },
+        {
+          "source": "Gemini Agent",
+          "target": "Skydive",
+          "type": "competes_with",
+          "weight": 0.7,
+          "evidence": [
+            "谷歌迎战 OpenAI 的 Skydive、Meta 的 Muse 等个人智能体产品"
+          ]
+        },
+        {
+          "source": "Gemini Agent",
+          "target": "Muse",
+          "type": "competes_with",
+          "weight": 0.7,
+          "evidence": [
+            "谷歌迎战 OpenAI 的 Skydive、Meta 的 Muse 等个人智能体产品"
+          ]
+        },
+        {
+          "source": "Josh Woodward",
+          "target": "Google",
+          "type": "affiliated_with",
+          "weight": 0.7,
+          "evidence": [
+            "谷歌副总裁 Josh Woodward 曾表示该 agent 具备记忆能力"
+          ]
+        },
+        {
+          "source": "Muse",
+          "target": "Meta",
+          "type": "developed_by",
+          "weight": 0.7,
+          "evidence": [
+            "Meta 的 Muse"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "首批免费开放国家数",
+          "value": "四个（美国、加拿大、澳大利亚、韩国）"
+        },
+        {
+          "name": "电话呼出限制范围",
+          "value": "美、加、澳三国"
+        },
+        {
+          "name": "Google Pay 结账限制",
+          "value": "仅限美国"
+        },
+        {
+          "name": "免费档并发任务配额",
+          "value": "最多约 15 个"
+        },
+        {
+          "name": "覆盖平台数",
+          "value": "Android、iOS、Web、macOS、Windows"
+        }
+      ],
+      "why_it_matters": "谷歌把付费的 Gemini Tasks 免费化并整合进新 agent，加上'委托授权''可撤销权限''批准提示'的信任设计，等于把个人智能体的分发门槛与安全范式同时定调：'免费 + 四国先行'压低获客成本，而让用户审批每一次替自己花钱的动作——首批开放面刻意绕开电话与支付权限最大的市场，钱怎么走成了产品形态的分水岭。"
+    },
+    {
+      "article_id": "2026-12-15-2",
+      "entities": [
+        {
+          "name": "DeepSeek",
+          "type": "company",
+          "aliases": [
+            "深度求索"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "DeepSeek 发布 V4.1-Flash-1214，在 Hugging Face 开放权重"
+          ]
+        },
+        {
+          "name": "DeepSeek V4.1-Flash-1214",
+          "type": "model",
+          "aliases": [
+            "V4.1-Flash-1214"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "DeepSeek 发布 V4.1-Flash-1214，在 Hugging Face 开放权重"
+          ]
+        },
+        {
+          "name": "V4.1-Flash",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "新版本在 V4.1-Flash 与 V4.1-Flash-1017 基础上系统性补齐短板"
+          ]
+        },
+        {
+          "name": "Hugging Face",
+          "type": "organization",
+          "aliases": [
+            "HuggingFace"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "在 Hugging Face 开放权重"
+          ]
+        },
+        {
+          "name": "Terminal-Bench 4.1",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "新版本 Terminal-Bench 4.1 得分由 39.2% 升至 61.1%"
+          ]
+        },
+        {
+          "name": "OSWorld 2.1",
+          "type": "benchmark",
+          "aliases": [
+            "OSWorld V2.1"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "OSWorld V2.1 的 82 项离线子集得 83.3%"
+          ]
+        },
+        {
+          "name": "THU-ResearchMath",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "清华 THU-ResearchMath 由 42.7% 升至 65.7%"
+          ]
+        },
+        {
+          "name": "Claude Code",
+          "type": "tool",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "编码智能体分数以 Claude Code 为测试框架测得"
+          ]
+        },
+        {
+          "name": "NVIDIA",
+          "type": "company",
+          "aliases": [
+            "英伟达",
+            "Nvidia"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "这是 DeepSeek 首次由英伟达 GPU 与华为昇腾 950DT 联合训练"
+          ]
+        },
+        {
+          "name": "Huawei",
+          "type": "company",
+          "aliases": [
+            "华为"
+          ],
+          "confidence": 0.92,
+          "evidence": [
+            "这是 DeepSeek 首次由英伟达 GPU 与华为昇腾 950DT 联合训练"
+          ]
+        },
+        {
+          "name": "Huawei Ascend 950DT",
+          "type": "hardware",
+          "aliases": [
+            "Ascend 950DT"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "首次由英伟达 GPU 与华为昇腾 950DT 联合训练"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "DeepSeek 称以宽松 MIT 系许可在 Hugging Face 开放 V4.1-Flash-1214 权重",
+          "summary": "DeepSeek 发布 V4.1-Flash-1214，在 Hugging Face 开放权重，称许可宽松（MIT 系），网页端、App 与 API 同步切换，调用方式与价格不变。",
+          "participants": [
+            {
+              "name": "DeepSeek",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "DeepSeek V4.1-Flash-1214",
+              "type": "model",
+              "role": "object"
+            },
+            {
+              "name": "Hugging Face",
+              "type": "organization",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "DeepSeek 发布 V4.1-Flash-1214，在 Hugging Face 开放权重，称许可宽松（MIT 系）"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "官方自测 Terminal-Bench 4.1 升至 61.1%、OSWorld V2.1 得 83.3%、THU-ResearchMath 升至 65.7%",
+          "summary": "据崇实（厂商口径）数据，Terminal-Bench 4.1 由 39.2% 升至 61.1%，OSWorld V2.1 的 82 项离线子集得 83.3%，清华 THU-ResearchMath 由 42.7% 升至 65.7%；编码智能体分数以 Claude Code 为测试框架测得。",
+          "participants": [
+            {
+              "name": "DeepSeek V4.1-Flash-1214",
+              "type": "model",
+              "role": "subject"
+            },
+            {
+              "name": "Terminal-Bench 4.1",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "OSWorld 2.1",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "THU-ResearchMath",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "Claude Code",
+              "type": "tool",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "新版本 Terminal-Bench 4.1 得分由 39.2% 升至 61.1%",
+            "OSWorld V2.1 的 82 项离线子集得 83.3%",
+            "清华 THU-ResearchMath 由 42.7% 升至 65.7%",
+            "编码智能体分数以 Claude Code 为测试框架测得"
+          ]
+        },
+        {
+          "type": "infra",
+          "label": "DeepSeek 首次由英伟达 GPU 与华为昇腾 950DT 联合训练",
+          "summary": "这是 DeepSeek 首次由英伟达 GPU 与华为昇腾 950DT 联合训练，DeepSeek 称其性能可比肩数倍规模的开放模型，但仍落后领先闭源模型。",
+          "participants": [
+            {
+              "name": "DeepSeek",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Huawei Ascend 950DT",
+              "type": "hardware",
+              "role": "object"
+            },
+            {
+              "name": "NVIDIA",
+              "type": "company",
+              "role": "partner"
+            },
+            {
+              "name": "Huawei",
+              "type": "company",
+              "role": "partner"
+            }
+          ],
+          "evidence": [
+            "这是 DeepSeek 首次由英伟达 GPU 与华为昇腾 950DT 联合训练"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "DeepSeek",
+          "type": "released_by",
+          "weight": 0.9,
+          "evidence": [
+            "DeepSeek 发布 V4.1-Flash-1214"
+          ]
+        },
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "V4.1-Flash",
+          "type": "built_on",
+          "weight": 0.85,
+          "evidence": [
+            "新版本在 V4.1-Flash 与 V4.1-Flash-1017 基础上系统性补齐短板"
+          ]
+        },
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "Terminal-Bench 4.1",
+          "type": "evaluated_on",
+          "weight": 0.85,
+          "evidence": [
+            "新版本 Terminal-Bench 4.1 得分由 39.2% 升至 61.1%"
+          ]
+        },
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "OSWorld 2.1",
+          "type": "evaluated_on",
+          "weight": 0.8,
+          "evidence": [
+            "OSWorld V2.1 的 82 项离线子集得 83.3%"
+          ]
+        },
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "THU-ResearchMath",
+          "type": "evaluated_on",
+          "weight": 0.8,
+          "evidence": [
+            "清华 THU-ResearchMath 由 42.7% 升至 65.7%"
+          ]
+        },
+        {
+          "source": "DeepSeek V4.1-Flash-1214",
+          "target": "Claude Code",
+          "type": "uses",
+          "weight": 0.6,
+          "evidence": [
+            "编码智能体分数以 Claude Code 为测试框架测得"
+          ]
+        },
+        {
+          "source": "DeepSeek",
+          "target": "Huawei Ascend 950DT",
+          "type": "uses",
+          "weight": 0.7,
+          "evidence": [
+            "这是 DeepSeek 首次由英伟达 GPU 与华为昇腾 950DT 联合训练"
+          ]
+        },
+        {
+          "source": "DeepSeek",
+          "target": "NVIDIA",
+          "type": "partners_with",
+          "weight": 0.6,
+          "evidence": [
+            "这是 DeepSeek 首次由英伟达 GPU 与华为昇腾 950DT 联合训练"
+          ]
+        },
+        {
+          "source": "DeepSeek",
+          "target": "Huawei",
+          "type": "partners_with",
+          "weight": 0.6,
+          "evidence": [
+            "这是 DeepSeek 首次由英伟达 GPU 与华为昇腾 950DT 联合训练"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Terminal-Bench 4.1 得分（官方口径）",
+          "value": "39.2% → 61.1%"
+        },
+        {
+          "name": "OSWorld 2.1 82 项离线子集得分",
+          "value": "83.3%"
+        },
+        {
+          "name": "THU-ResearchMath 得分（官方口径）",
+          "value": "42.7% → 65.7%"
+        },
+        {
+          "name": "预填充激活参数",
+          "value": "80 亿"
+        },
+        {
+          "name": "解码激活参数",
+          "value": "160 亿"
+        },
+        {
+          "name": "总参数规模",
+          "value": "约 7630 亿"
+        }
+      ],
+      "why_it_matters": "一次权重开放让 DeepSeek 的终端 agent 分数（Terminal-Bench 4.1 39.2→61.1、OSWorld 82 项 83.3）明显跳升，且首次用'英伟达 GPU + 华为昇腾 950DT 联合训练'——开源模型在并行工具调用与长程 CUA 上追平头部叙事第一次伴随厂商口径的涨幅（未见独立复测），而'仍落后领先闭源模型'的保留与'仍需多卡企业级部署'的结构约束被同时写进声明。"
+    },
+    {
+      "article_id": "2026-12-15-3",
+      "entities": [
+        {
+          "name": "ByteDance",
+          "type": "company",
+          "aliases": [
+            "字节跳动",
+            "字节"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "字节跳动 Seed 团队 12 月 14 日发布 3D 生成大模型 Seed3D 3.0"
+          ]
+        },
+        {
+          "name": "Seed3D 3.0",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "字节跳动 Seed 团队 12 月 14 日发布 3D 生成大模型 Seed3D 3.0"
+          ]
+        },
+        {
+          "name": "即梦",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "目前已在即梦上线"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "字节跳动发布 3D 生成大模型 Seed3D 3.0",
+          "summary": "字节跳动 Seed 团队发布 Seed3D 3.0，几何最高支持 4K 分辨率并提供 Low 到 Ultra 五档，纹理提供 4K、8K 两档，支持输入 1–6 张多视角参考图并新增部件级精修。",
+          "participants": [
+            {
+              "name": "ByteDance",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Seed3D 3.0",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "字节跳动 Seed 团队 12 月 14 日发布 3D 生成大模型 Seed3D 3.0"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "120 名专业评审员对比五款主流模型，Seed3D 3.0 偏好率更优",
+          "summary": "评测采用 120 名具 3D 建模经验的专业评审员对比五款主流模型，结果在几何、纹理与拆件上偏好率均更优。",
+          "participants": [
+            {
+              "name": "Seed3D 3.0",
+              "type": "model",
+              "role": "subject"
+            }
+          ],
+          "evidence": [
+            "评测采用 120 名具 3D 建模经验的专业评审员对比五款主流模型，结果在几何、纹理与拆件上偏好率均更优"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Seed3D 3.0",
+          "target": "ByteDance",
+          "type": "released_by",
+          "weight": 0.9,
+          "evidence": [
+            "字节跳动 Seed 团队 12 月 14 日发布 3D 生成大模型 Seed3D 3.0"
+          ]
+        },
+        {
+          "source": "Seed3D 3.0",
+          "target": "即梦",
+          "type": "runs_on",
+          "weight": 0.85,
+          "evidence": [
+            "目前已在即梦上线"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "几何最高分辨率",
+          "value": "4K（并有五档精度）"
+        },
+        {
+          "name": "纹理分辨率档位",
+          "value": "4K、8K 两档"
+        },
+        {
+          "name": "多视角参考图输入范围",
+          "value": "1–6 张"
+        },
+        {
+          "name": "测评专业评审员人数",
+          "value": "120 名"
+        }
+      ],
+      "why_it_matters": "Seed3D 3.0 把 3D 生成从'能出图'推进到'能进生产流程'——多视角参考、部件级原位精修与 PBR 材质，直接服务双臂机器人仿真和工业设计的 sim-ready 资产需求，但'偏好率更优'是字节自测且低模与手脸/细线仍是公开短板，生产级可用性仍待第三方验证。"
+    },
+    {
+      "article_id": "2026-12-15-4",
+      "entities": [
+        {
+          "name": "Apple",
+          "type": "company",
+          "aliases": [
+            "苹果"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "Apple Intelligence 正式在中国大陆对符合条件的 iPhone、iPad 与 Mac 开放"
+          ]
+        },
+        {
+          "name": "Apple Intelligence",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "Apple Intelligence 正式在中国大陆对符合条件的 iPhone、iPad 与 Mac 开放"
+          ]
+        },
+        {
+          "name": "Siri",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "Siri 可转向千问回答更宽泛的问题"
+          ]
+        },
+        {
+          "name": "Qwen",
+          "type": "model",
+          "aliases": [
+            "千问",
+            "通义千问"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "集成阿里千问进入 Siri、写作工具与视觉智能"
+          ]
+        },
+        {
+          "name": "Alibaba",
+          "type": "company",
+          "aliases": [
+            "阿里",
+            "阿里巴巴"
+          ],
+          "confidence": 0.92,
+          "evidence": [
+            "集成阿里千问进入 Siri、写作工具与视觉智能"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Apple Intelligence 正式在中国大陆上线",
+          "summary": "Apple Intelligence 随 iOS 27.3 / iPadOS 27.3 与 macOS Golden Gate 27.3 对符合条件的 iPhone、iPad 与 Mac 开放，距苹果第一次对外展示 Apple Intelligence 已超过两年；此次不含 WWDC 2026 宣布的新生代 Siri。",
+          "participants": [
+            {
+              "name": "Apple",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Apple Intelligence",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Apple Intelligence 正式在中国大陆对符合条件的 iPhone、iPad 与 Mac 开放",
+            "此次不包括 WWDC 2026 宣布的新生代 Siri"
+          ]
+        },
+        {
+          "type": "partnership",
+          "label": "Siri、写作工具与视觉智能接入阿里千问",
+          "summary": "集成方式是'苹果自研模型打底、千问补位'：Siri 可转向千问回答更宽泛的问题，写作工具里可用千问按描述起草，视觉智能也接入千问做文本与图像理解。",
+          "participants": [
+            {
+              "name": "Apple",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Qwen",
+              "type": "model",
+              "role": "object"
+            },
+            {
+              "name": "Siri",
+              "type": "product",
+              "role": "object"
+            },
+            {
+              "name": "Alibaba",
+              "type": "company",
+              "role": "partner"
+            }
+          ],
+          "evidence": [
+            "集成方式是“苹果自研模型打底、千问补位”",
+            "Siri 可转向千问回答更宽泛的问题"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Apple Intelligence",
+          "target": "Apple",
+          "type": "released_by",
+          "weight": 0.9,
+          "evidence": [
+            "Apple Intelligence 正式在中国大陆对符合条件的 iPhone、iPad 与 Mac 开放"
+          ]
+        },
+        {
+          "source": "Apple Intelligence",
+          "target": "Qwen",
+          "type": "integrates",
+          "weight": 0.85,
+          "evidence": [
+            "集成阿里千问进入 Siri、写作工具与视觉智能"
+          ]
+        },
+        {
+          "source": "Siri",
+          "target": "Qwen",
+          "type": "uses",
+          "weight": 0.8,
+          "evidence": [
+            "Siri 可转向千问回答更宽泛的问题"
+          ]
+        },
+        {
+          "source": "Qwen",
+          "target": "Alibaba",
+          "type": "developed_by",
+          "weight": 0.85,
+          "evidence": [
+            "集成阿里千问进入 Siri、写作工具与视觉智能"
+          ]
+        },
+        {
+          "source": "Apple",
+          "target": "Alibaba",
+          "type": "partners_with",
+          "weight": 0.75,
+          "evidence": [
+            "集成阿里千问进入 Siri、写作工具与视觉智能"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "随系统版本上线",
+          "value": "iOS 27.3 / iPadOS 27.3 与 macOS Golden Gate 27.3"
+        },
+        {
+          "name": "支持机型起点",
+          "value": "iPhone 15 Pro 起"
+        }
+      ],
+      "why_it_matters": "苹果第一次把生成式 AI 服务真正落地中国大陆，采用‘自研模型打底、千问补位’的混合架构而非全外购——但新生代 Siri 缺席意味着这次是‘保守交付’，苹果在华智能体验的完整形态与对阿里千问的依赖程度都还没到终局。"
+    },
+    {
+      "article_id": "2026-12-15-5",
+      "entities": [
+        {
+          "name": "Cloudflare",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Cloudflare 宣布与一家未具名的美国 AI 公司达成四年逾 86 亿美元的协议"
+          ]
+        },
+        {
+          "name": "CPU 计算基础设施",
+          "type": "product",
+          "aliases": [
+            "CPU 算力基础设施"
+          ],
+          "confidence": 0.8,
+          "evidence": [
+            "一份 79 亿美元的 CPU 计算基础设施合同"
+          ]
+        },
+        {
+          "name": "agentic workflow",
+          "type": "topic",
+          "aliases": [],
+          "confidence": 0.8,
+          "evidence": [
+            "支撑 agentic workflow 的 CPU 需求暴增"
+          ]
+        },
+        {
+          "name": "未具名美国 AI 公司",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.7,
+          "evidence": [
+            "Cloudflare 宣布与一家未具名的美国 AI 公司达成四年逾 86 亿美元的协议"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "infra",
+          "label": "Cloudflare 与一家未具名美国 AI 公司达成四年逾 86 亿美元的 CPU 算力与云服务协议",
+          "summary": "协议含一份 79 亿美元的 CPU 计算基础设施合同与逾 7.5 亿美元云服务承诺；原文对协议期限表述不一致（标题称七年、正文写四年逾 86 亿美元、另按七年换算年均超 12 亿美元）。Cloudflare 预计 2027 财年 Q2 末交付约 45% CPU 算力、2027 年底全部部署，为此新增约 23 亿美元资本开支。",
+          "participants": [
+            {
+              "name": "Cloudflare",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "CPU 计算基础设施",
+              "type": "hardware",
+              "role": "object"
+            },
+            {
+              "name": "未具名美国 AI 公司",
+              "type": "company",
+              "role": "partner"
+            }
+          ],
+          "evidence": [
+            "Cloudflare 宣布与一家未具名的美国 AI 公司达成四年逾 86 亿美元的协议：一份 79 亿美元的 CPU 计算基础设施合同"
+          ]
+        },
+        {
+          "type": "trend",
+          "label": "Cloudflare 判断未来五年智能体与网民比值将达 1000:1，CPU 需求因此暴增",
+          "summary": "Cloudflare 判断'未来五年内智能体数量与网民的比值将达到 1000:1'，随着数十亿智能体代理人类执行任务，支撑 agentic workflow 的 CPU 需求暴增；该协议预计令未来收入显著依赖单一客户。",
+          "participants": [
+            {
+              "name": "Cloudflare",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "agentic workflow",
+              "type": "topic",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Cloudflare 判断“未来五年内智能体数量与网民的比值将达到 1000:1”",
+            "支撑 agentic workflow 的 CPU 需求暴增"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Cloudflare",
+          "target": "agentic workflow",
+          "type": "targets",
+          "weight": 0.7,
+          "evidence": [
+            "支撑 agentic workflow 的 CPU 需求暴增"
+          ]
+        },
+        {
+          "source": "Cloudflare",
+          "target": "未具名美国 AI 公司",
+          "type": "supplies",
+          "weight": 0.8,
+          "evidence": [
+            "Cloudflare 宣布与一家未具名的美国 AI 公司达成四年逾 86 亿美元的协议：一份 79 亿美元的 CPU 计算基础设施合同"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "协议总额",
+          "value": "四年逾 86 亿美元"
+        },
+        {
+          "name": "CPU 计算基础设施合同金额",
+          "value": "79 亿美元"
+        },
+        {
+          "name": "云服务承诺金额",
+          "value": "逾 7.5 亿美元"
+        },
+        {
+          "name": "七年期年均合同额",
+          "value": "超 12 亿美元"
+        },
+        {
+          "name": "2027 财年 Q2 末交付比例",
+          "value": "约 45%"
+        },
+        {
+          "name": "新增资本开支",
+          "value": "约 23 亿美元"
+        },
+        {
+          "name": "现金及可出售证券覆盖",
+          "value": "账面 51 亿美元"
+        },
+        {
+          "name": "智能体与网民比值预测",
+          "value": "1000:1（未来五年）"
+        },
+        {
+          "name": "更新后的四季度收入指引",
+          "value": "约 8.75 亿美元（未说明较此前变动方向）"
+        },
+        {
+          "name": "更新后的全年收入指引",
+          "value": "约 29.93 亿美元（未说明较此前变动方向）"
+        },
+        {
+          "name": "资本开支投入节奏",
+          "value": "约一半 2026 Q4，其余 2027 年上半年（约 40%）与 Q3"
+        },
+        {
+          "name": "协议期限表述（原文自身不一致）",
+          "value": "标题七年，正文四年逾 86 亿美元，另按七年换算年均超 12 亿美元"
+        }
+      ],
+      "why_it_matters": "这份大单把‘运行 AI agent 的 CPU 算力层’压榨成有具体数字的需求叙事——79 亿美元 CPU 基建加 7.5 亿云服务，财报同步更新了四季度与全年收入指引（约 8.75 亿与 29.93 亿美元，原文未说明较此前的变动方向）；Cloudflare 预计未来收入将显著依赖单一客户，约一半资本开支预计 2026 年第四季度投入、其余在 2027 年上半年与第三季度，‘agent 长任务带动 CPU 与网络’从判断变成了财务上可见的赌注。"
+    },
+    {
+      "article_id": "2026-12-15-6",
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "company",
+          "aliases": [
+            "英伟达",
+            "Nvidia"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "英伟达已告知中国客户暂停对华发货几款符合美国出口管制的 AI 芯片"
+          ]
+        },
+        {
+          "name": "L20",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "数据中心加速卡 L20"
+          ]
+        },
+        {
+          "name": "RTX Pro 6000D",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "为满足出口限制设计的改装显卡 RTX Pro 6000D"
+          ]
+        },
+        {
+          "name": "RTX Pro 5500",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "英伟达同时取消了新款 RTX Pro 5500 的 12 月小规模交付计划"
+          ]
+        },
+        {
+          "name": "Jensen Huang",
+          "type": "person",
+          "aliases": [
+            "黄仁勋"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "美国两党正对英伟达及其 CEO 黄仁勋就商业行为与高性能芯片涉嫌转运中国展开调查"
+          ]
+        },
+        {
+          "name": "美国商务部",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "商务部长 Howard Lutnick 也将于周四出席参议院银行委员会作证"
+          ]
+        },
+        {
+          "name": "Howard Lutnick",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "商务部长 Howard Lutnick 也将于周四出席参议院银行委员会作证"
+          ]
+        },
+        {
+          "name": "ByteDance",
+          "type": "company",
+          "aliases": [
+            "字节跳动",
+            "字节"
+          ],
+          "confidence": 0.92,
+          "evidence": [
+            "字节跳动、阿里与腾讯此前合计订购逾 300 万张卡片"
+          ]
+        },
+        {
+          "name": "Alibaba",
+          "type": "company",
+          "aliases": [
+            "阿里",
+            "阿里巴巴"
+          ],
+          "confidence": 0.92,
+          "evidence": [
+            "字节跳动、阿里与腾讯此前合计订购逾 300 万张卡片"
+          ]
+        },
+        {
+          "name": "Tencent",
+          "type": "company",
+          "aliases": [
+            "腾讯"
+          ],
+          "confidence": 0.92,
+          "evidence": [
+            "字节跳动、阿里与腾讯此前合计订购逾 300 万张卡片"
+          ]
+        },
+        {
+          "name": "RTX Pro 5000",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "专业 GPU RTX Pro 5000"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "英伟达暂停对华发货 L20、RTX Pro 5000、RTX Pro 6000D 等符合出口管制的 AI 芯片（第四款未获确认）",
+          "summary": "路透社援引两名知情人士报道，英伟达已告知中国客户暂停对华发货 L20、RTX Pro 5000、RTX Pro 6000D 等符合美国出口管制的 AI 芯片（第四款未获确认）；英伟达同时取消了新款 RTX Pro 5500 的 12 月交付，公司未公开解释原因或恢复时间。",
+          "participants": [
+            {
+              "name": "NVIDIA",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "L20",
+              "type": "hardware",
+              "role": "object"
+            },
+            {
+              "name": "RTX Pro 6000D",
+              "type": "hardware",
+              "role": "object"
+            },
+            {
+              "name": "RTX Pro 5000",
+              "type": "hardware",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "英伟达已告知中国客户暂停对华发货几款符合美国出口管制的 AI 芯片",
+            "英伟达同时取消了新款 RTX Pro 5500 的 12 月小规模交付计划"
+          ]
+        },
+        {
+          "type": "trend",
+          "label": "字节跳动、阿里与腾讯此前合计订购逾 300 万张英伟达芯片，价值超 350 亿美元",
+          "summary": "字节跳动、阿里与腾讯此前合计订购逾 300 万张卡片，按标价价值超 350 亿美元；此次暂停恰逢美国两党正对英伟达及其 CEO 黄仁勋就高性能芯片涉嫌转运中国展开调查。",
+          "participants": [
+            {
+              "name": "NVIDIA",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "ByteDance",
+              "type": "company",
+              "role": "object"
+            },
+            {
+              "name": "Alibaba",
+              "type": "company",
+              "role": "object"
+            },
+            {
+              "name": "Tencent",
+              "type": "company",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "字节跳动、阿里与腾讯此前合计订购逾 300 万张卡片，按标价价值超 350 亿美元",
+            "美国两党正对英伟达及其 CEO 黄仁勋就商业行为与高性能芯片涉嫌转运中国展开调查"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "L20",
+          "target": "NVIDIA",
+          "type": "developed_by",
+          "weight": 0.8,
+          "evidence": [
+            "受影响的四款产品包括数据中心加速卡 L20"
+          ]
+        },
+        {
+          "source": "RTX Pro 6000D",
+          "target": "NVIDIA",
+          "type": "developed_by",
+          "weight": 0.8,
+          "evidence": [
+            "为满足出口限制设计的改装显卡 RTX Pro 6000D"
+          ]
+        },
+        {
+          "source": "RTX Pro 5500",
+          "target": "NVIDIA",
+          "type": "developed_by",
+          "weight": 0.75,
+          "evidence": [
+            "英伟达同时取消了新款 RTX Pro 5500 的 12 月小规模交付计划"
+          ]
+        },
+        {
+          "source": "Jensen Huang",
+          "target": "NVIDIA",
+          "type": "affiliated_with",
+          "weight": 0.7,
+          "evidence": [
+            "美国两党正对英伟达及其 CEO 黄仁勋就商业行为与高性能芯片涉嫌转运中国展开调查"
+          ]
+        },
+        {
+          "source": "Howard Lutnick",
+          "target": "美国商务部",
+          "type": "affiliated_with",
+          "weight": 0.75,
+          "evidence": [
+            "商务部长 Howard Lutnick 也将于周四出席参议院银行委员会作证"
+          ]
+        },
+        {
+          "source": "RTX Pro 5000",
+          "target": "NVIDIA",
+          "type": "developed_by",
+          "weight": 0.8,
+          "evidence": [
+            "专业 GPU RTX Pro 5000"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "中国客户合计订购卡片数",
+          "value": "逾 300 万张"
+        },
+        {
+          "name": "按标价价值",
+          "value": "超 350 亿美元"
+        },
+        {
+          "name": "出口限制持续时间",
+          "value": "自 2022 年首次出口限制以来四年"
+        }
+      ],
+      "why_it_matters": "英伟达主动停发四款'为合规设计'的对华芯片并取消 RTX Pro 5500 交付，等于叫停其自 2022 年以来'弱化版芯片换市场'的监管校准路线——在国会对公司及 CEO 展开转运调查、商务部长即将作证的高压时点，未公开原因且无恢复时间，对华销售策略在测算与合规之间进入阶段性质疑。"
+    },
+    {
+      "article_id": "2026-12-15-7",
+      "entities": [
+        {
+          "name": "IBM",
+          "type": "company",
+          "aliases": [
+            "IBM 研究院"
+          ],
+          "confidence": 0.92,
+          "evidence": [
+            "IBM 研究院发布 Programmatic Inference（ProgInf）"
+          ]
+        },
+        {
+          "name": "ProgInf",
+          "type": "tool",
+          "aliases": [
+            "Programmatic Inference"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "IBM 研究院发布 Programmatic Inference（ProgInf）"
+          ]
+        },
+        {
+          "name": "ProgInf 论文",
+          "type": "paper",
+          "aliases": [
+            "2612.08326"
+          ],
+          "confidence": 0.88,
+          "evidence": [
+            "论文本身也坦承盲区"
+          ]
+        },
+        {
+          "name": "Granite 4.1",
+          "type": "model",
+          "aliases": [
+            "Granite-4.1"
+          ],
+          "confidence": 0.88,
+          "evidence": [
+            "生成器基于 Granite-4.1-3B/8B"
+          ]
+        },
+        {
+          "name": "IFEval",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）"
+          ]
+        },
+        {
+          "name": "FinanceReasoning",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "在 FinanceReasoning 上 ProgInf 反而比 8B 直接回答低约 13 分"
+          ]
+        },
+        {
+          "name": "IFBench",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）"
+          ]
+        },
+        {
+          "name": "FollowBench",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）"
+          ]
+        },
+        {
+          "name": "AgentIF",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）"
+          ]
+        },
+        {
+          "name": "PLAIDEval",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）"
+          ]
+        },
+        {
+          "name": "ManyIFEval",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）"
+          ]
+        },
+        {
+          "name": "WildIFEval",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "IBM 研究院发布 Programmatic Inference（ProgInf），把请求编译成自我验证的 Python 程序",
+          "summary": "ProgInf 把一次有界自然语言请求编译成一个请求专属、可执行的 Python 程序，程序内嵌验证器与局部修复策略，某步失败只重试该步而非整体重生成。",
+          "participants": [
+            {
+              "name": "IBM",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "ProgInf",
+              "type": "tool",
+              "role": "object"
+            },
+            {
+              "name": "ProgInf 论文",
+              "type": "paper",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "IBM 研究院发布 Programmatic Inference（ProgInf）",
+            "把一次有界自然语言请求编译成一个请求专属、可执行的 Python 程序"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "ProgInf 在指令遵循基准上比直接生成平均提升约 5 分，但在 FinanceReasoning 上反而低约 13 分",
+          "summary": "在七个指令遵循基准与三个能力探针上，ProgInf 比直接生成平均提升 4.7 分（3B）与 5.3 分（8B）；但在 FinanceReasoning 上反而比 8B 直接回答低约 13 分。",
+          "participants": [
+            {
+              "name": "ProgInf",
+              "type": "tool",
+              "role": "subject"
+            },
+            {
+              "name": "IFEval",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "IFBench",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "FollowBench",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "AgentIF",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "PLAIDEval",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "ManyIFEval",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "WildIFEval",
+              "type": "benchmark",
+              "role": "benchmark"
+            }
+          ],
+          "evidence": [
+            "在七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）与三个能力探针上",
+            "ProgInf 比直接生成平均提升 4.7 分",
+            "在 FinanceReasoning 上 ProgInf 反而比 8B 直接回答低约 13 分"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "ProgInf 论文",
+          "target": "IBM",
+          "type": "authored_by",
+          "weight": 0.85,
+          "evidence": [
+            "IBM 研究院发布 Programmatic Inference（ProgInf）"
+          ]
+        },
+        {
+          "source": "ProgInf",
+          "target": "Granite 4.1",
+          "type": "built_on",
+          "weight": 0.8,
+          "evidence": [
+            "生成器基于 Granite-4.1-3B/8B"
+          ]
+        },
+        {
+          "source": "ProgInf",
+          "target": "IFEval",
+          "type": "evaluated_on",
+          "weight": 0.75,
+          "evidence": [
+            "七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）"
+          ]
+        },
+        {
+          "source": "ProgInf",
+          "target": "FinanceReasoning",
+          "type": "evaluated_on",
+          "weight": 0.7,
+          "evidence": [
+            "在 FinanceReasoning 上 ProgInf 反而比 8B 直接回答低约 13 分"
+          ]
+        },
+        {
+          "source": "ProgInf",
+          "target": "IFBench",
+          "type": "evaluated_on",
+          "weight": 0.7,
+          "evidence": [
+            "七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）"
+          ]
+        },
+        {
+          "source": "ProgInf",
+          "target": "FollowBench",
+          "type": "evaluated_on",
+          "weight": 0.7,
+          "evidence": [
+            "七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）"
+          ]
+        },
+        {
+          "source": "ProgInf",
+          "target": "AgentIF",
+          "type": "evaluated_on",
+          "weight": 0.7,
+          "evidence": [
+            "七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）"
+          ]
+        },
+        {
+          "source": "ProgInf",
+          "target": "PLAIDEval",
+          "type": "evaluated_on",
+          "weight": 0.7,
+          "evidence": [
+            "七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）"
+          ]
+        },
+        {
+          "source": "ProgInf",
+          "target": "ManyIFEval",
+          "type": "evaluated_on",
+          "weight": 0.7,
+          "evidence": [
+            "七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）"
+          ]
+        },
+        {
+          "source": "ProgInf",
+          "target": "WildIFEval",
+          "type": "evaluated_on",
+          "weight": 0.7,
+          "evidence": [
+            "七个指令遵循基准（IFEval、IFBench、FollowBench、AgentIF、PLAIDEval、ManyIFEval、WildIFEval）"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "指令遵循平均提升（3B 生成器）",
+          "value": "4.7 分"
+        },
+        {
+          "name": "指令遵循平均提升（8B 生成器）",
+          "value": "5.3 分"
+        },
+        {
+          "name": "FinanceReasoning 上相对 8B 直接回答的落差",
+          "value": "低约 13 分"
+        }
+      ],
+      "why_it_matters": "ProgInf 把'让程序自己检查自己'变成可部署的推理范式——混合确定性执行与语义委托、失败局部精修，在指令遵循上平均提升约 5 分，但论文直陈自写检查会漏掉模型自己都没意识到的问题、且 FinanceReasoning 上反而倒退 13 分，把'可验证推理'的能力边界和失效场景同时摆在台面上。"
+    },
+    {
+      "article_id": "2026-12-15-8",
+      "entities": [
+        {
+          "name": "Sakana AI",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Sakana AI 发布 Sakana Code，一个高性能、可扩展的开源编码智能体"
+          ]
+        },
+        {
+          "name": "Sakana Code",
+          "type": "tool",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "Sakana AI 发布 Sakana Code，一个高性能、可扩展的开源编码智能体"
+          ]
+        },
+        {
+          "name": "Fugu Max v2",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "同时发布新一代编排模型 Fugu Max v2"
+          ]
+        },
+        {
+          "name": "GitHub",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "核心引擎与 CLI 以 Apache 2.0 在 GitHub 公开"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "Sakana AI 以 Apache 2.0 开源编码智能体 Sakana Code",
+          "summary": "Sakana Code 的核心引擎与 CLI 以 Apache 2.0 在 GitHub 公开，控制循环、工具集、中间件与用户界面均可作为插件替换，托管 demo 已开放。",
+          "participants": [
+            {
+              "name": "Sakana AI",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Sakana Code",
+              "type": "tool",
+              "role": "object"
+            },
+            {
+              "name": "GitHub",
+              "type": "organization",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Sakana AI 发布 Sakana Code，一个高性能、可扩展的开源编码智能体",
+            "核心引擎与 CLI 以 Apache 2.0 在 GitHub 公开"
+          ]
+        },
+        {
+          "type": "launch",
+          "label": "Sakana AI 发布新一代编排模型 Fugu Max v2",
+          "summary": "Fugu Max v2 是'把多模型编成一个'的编排模型，作为 Sakana Code 的默认模型，混合开源、闭源与定制模型并对中间流程按成本效率做端到端训练。",
+          "participants": [
+            {
+              "name": "Sakana AI",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Fugu Max v2",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "同时发布新一代编排模型 Fugu Max v2"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Sakana Code",
+          "target": "Sakana AI",
+          "type": "released_by",
+          "weight": 0.9,
+          "evidence": [
+            "Sakana AI 发布 Sakana Code，一个高性能、可扩展的开源编码智能体"
+          ]
+        },
+        {
+          "source": "Sakana Code",
+          "target": "Fugu Max v2",
+          "type": "integrates",
+          "weight": 0.8,
+          "evidence": [
+            "同时发布新一代编排模型 Fugu Max v2，并作为 Sakana Code 的默认模型"
+          ]
+        },
+        {
+          "source": "Fugu Max v2",
+          "target": "Sakana AI",
+          "type": "developed_by",
+          "weight": 0.85,
+          "evidence": [
+            "Sakana AI 发布...新一代编排模型 Fugu Max v2"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Fugu Max v2 输入价",
+          "value": "每百万 token 1 美元（原 2 美元）"
+        },
+        {
+          "name": "Fugu Max v2 输出价",
+          "value": "4.5 美元"
+        },
+        {
+          "name": "Fugu Max v2 缓存输入价",
+          "value": "0.1 美元"
+        },
+        {
+          "name": "xhigh 档平均解决率（厂商自测）",
+          "value": "75.4%"
+        },
+        {
+          "name": "每任务平均成本（厂商自测）",
+          "value": "约 0.57 美元"
+        },
+        {
+          "name": "新用户注册额度",
+          "value": "10 美元（2027 年 1 月 31 日前）"
+        }
+      ],
+      "why_it_matters": "Sakana 同时开源 harness、发布编排模型 Fugu Max v2，并把输入价砍半到每百万 token 1 美元，开源闭环的目标是‘harness 与模型共同进化’，这让编码 agent 的成本性能前沿变成由编排+开源双驱动，但性能数字（xhigh 档 75.4% 解决率、每任务约 0.57 美元）为厂商自测。"
+    },
+    {
+      "article_id": "2026-12-15-9",
+      "entities": [
+        {
+          "name": "Perplexity",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Perplexity CEO Aravind Srinivas 在 LinkedIn 的年末更新中透露"
+          ]
+        },
+        {
+          "name": "Aravind Srinivas",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "Perplexity CEO Aravind Srinivas 在 LinkedIn 的年末更新中透露"
+          ]
+        },
+        {
+          "name": "NVIDIA",
+          "type": "company",
+          "aliases": [
+            "英伟达",
+            "Nvidia"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "英伟达“substantial backing”（大力参投）"
+          ]
+        },
+        {
+          "name": "Computer",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "74% 是 Computer 或 Teammates 里的智能体任务"
+          ],
+          "note": "Perplexity 的智能体产品；原文仅称 Computer，未给出更正式名称"
+        },
+        {
+          "name": "Teammates",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "74% 是 Computer 或 Teammates 里的智能体任务"
+          ]
+        },
+        {
+          "name": "Portable Computer",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "其本地运行的个人桌面智能体 Portable Computer 是重点方向之一"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "funding",
+          "label": "Perplexity 以 350 亿美元估值完成融资，英伟达大力参投",
+          "summary": "Perplexity CEO Aravind Srinivas 在 LinkedIn 年末更新中透露公司近日完成一轮 350 亿美元估值的融资，英伟达分管参与，规模与持股比例未披露；该估值较 2025 年 9 月的 200 亿美元上涨约 75%。",
+          "participants": [
+            {
+              "name": "Perplexity",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "NVIDIA",
+              "type": "company",
+              "role": "funder"
+            },
+            {
+              "name": "Aravind Srinivas",
+              "type": "person",
+              "role": "subject"
+            }
+          ],
+          "evidence": [
+            "Perplexity CEO Aravind Srinivas 在 LinkedIn 的年末更新中透露",
+            "公司近日完成了一轮 350 亿美元估值的融资"
+          ]
+        },
+        {
+          "type": "trend",
+          "label": "Perplexity 企业业务占收入 48%、74% 的 token 是智能体任务",
+          "summary": "企业业务占收入的 48%，含 52 家财富 100 强客户；今年迄今处理超过 1 万亿 token，其中 74% 是 Computer 或 Teammates 里的智能体任务，收入同比增 4.5 倍。",
+          "participants": [
+            {
+              "name": "Perplexity",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Computer",
+              "type": "product",
+              "role": "object"
+            },
+            {
+              "name": "Teammates",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "企业业务占收入的 48%",
+            "74% 是 Computer 或 Teammates 里的智能体任务"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "NVIDIA",
+          "target": "Perplexity",
+          "type": "invests_in",
+          "weight": 0.85,
+          "evidence": [
+            "英伟达“substantial backing”（大力参投）"
+          ]
+        },
+        {
+          "source": "Aravind Srinivas",
+          "target": "Perplexity",
+          "type": "affiliated_with",
+          "weight": 0.8,
+          "evidence": [
+            "Perplexity CEO Aravind Srinivas 在 LinkedIn 的年末更新中透露"
+          ]
+        },
+        {
+          "source": "Computer",
+          "target": "Perplexity",
+          "type": "developed_by",
+          "weight": 0.7,
+          "evidence": [
+            "74% 是 Computer 或 Teammates 里的智能体任务"
+          ]
+        },
+        {
+          "source": "Teammates",
+          "target": "Perplexity",
+          "type": "developed_by",
+          "weight": 0.7,
+          "evidence": [
+            "74% 是 Computer 或 Teammates 里的智能体任务"
+          ]
+        },
+        {
+          "source": "Portable Computer",
+          "target": "Perplexity",
+          "type": "developed_by",
+          "weight": 0.7,
+          "evidence": [
+            "其本地运行的个人桌面智能体 Portable Computer 是重点方向之一"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Perplexity 本轮融资估值",
+          "value": "350 亿美元"
+        },
+        {
+          "name": "估值相对 2025 年 9 月涨幅",
+          "value": "约 75%（200 亿 → 350 亿）"
+        },
+        {
+          "name": "企业业务占收入比例",
+          "value": "48%"
+        },
+        {
+          "name": "财富 100 强客户数",
+          "value": "52 家"
+        },
+        {
+          "name": "年内处理 token 数",
+          "value": "超 1 万亿"
+        },
+        {
+          "name": "智能体任务 token 占比",
+          "value": "74%"
+        },
+        {
+          "name": "收入同比增幅",
+          "value": "4.5 倍"
+        },
+        {
+          "name": "烧钱率降幅",
+          "value": "47%"
+        },
+        {
+          "name": "毛利率提升",
+          "value": "19 个百分点"
+        }
+      ],
+      "why_it_matters": "350 亿美元估值靠的是企业端（48% 营收、52 家 F100、74% agent token），而英伟达‘既供算力又入股’的双重布局正在把估值长尾锁进自己的生态每一层。"
+    },
+    {
+      "article_id": "2026-12-15-10",
+      "entities": [
+        {
+          "name": "Kuaishou",
+          "type": "company",
+          "aliases": [
+            "快手"
+          ],
+          "confidence": 0.92,
+          "evidence": [
+            "快手旗下 Kling AI 12 月 14 日向全球订阅用户开放 Kling 4.5 Preview"
+          ]
+        },
+        {
+          "name": "Kling 4.5 Preview",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "快手旗下 Kling AI 12 月 14 日向全球订阅用户开放 Kling 4.5 Preview"
+          ]
+        },
+        {
+          "name": "Kling 4.0",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "相比 Kling 4.0 的 30 秒上限延长一半"
+          ]
+        },
+        {
+          "name": "ComfyUI",
+          "type": "tool",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "ComfyUI 同日加入 Kling 4.5 节点"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "快手 Kling 向全球订阅用户开放 4.5 Preview，单次生成最长 45 秒含音视频",
+          "summary": "Kling 4.5 Preview 支持文生视频与图生视频，单次生成 3 到 45 秒视频，提示词上限从 8,000 提升到 16,000 token，新增 18 种对话语言，并引入 480p Draft Mode 低成本试稿。",
+          "participants": [
+            {
+              "name": "Kuaishou",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Kling 4.5 Preview",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "快手旗下 Kling AI 12 月 14 日向全球订阅用户开放 Kling 4.5 Preview",
+            "单次可生成 3 到 45 秒视频"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Kling 4.5 Preview",
+          "target": "Kuaishou",
+          "type": "released_by",
+          "weight": 0.9,
+          "evidence": [
+            "快手旗下 Kling AI 12 月 14 日向全球订阅用户开放 Kling 4.5 Preview"
+          ]
+        },
+        {
+          "source": "Kling 4.5 Preview",
+          "target": "Kling 4.0",
+          "type": "extends",
+          "weight": 0.8,
+          "evidence": [
+            "相比 Kling 4.0 的 30 秒上限延长一半"
+          ]
+        },
+        {
+          "source": "ComfyUI",
+          "target": "Kling 4.5 Preview",
+          "type": "integrates",
+          "weight": 0.7,
+          "evidence": [
+            "ComfyUI 同日加入 Kling 4.5 节点"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "单次生成时长范围",
+          "value": "3 到 45 秒（相比 4.0 的 30 秒上限延长一半）"
+        },
+        {
+          "name": "提示词上限",
+          "value": "16,000 token（原本 8,000）"
+        },
+        {
+          "name": "新增对话语言数",
+          "value": "18 种"
+        },
+        {
+          "name": "草稿模式每帧价格",
+          "value": "0.014 美元（480p）"
+        },
+        {
+          "name": "成片每帧价格",
+          "value": "0.072 美元（1080p）"
+        },
+        {
+          "name": "支持画幅数",
+          "value": "六种（21:9 到 9:16）"
+        },
+        {
+          "name": "全球用户规模",
+          "value": "超 1 亿用户与 5 万企业客户"
+        }
+      ],
+      "why_it_matters": "Kling 4.5 Preview 单次把时长上限拉到 45 秒并把叙事（对白、音乐、镜头）塞进一次模型运行，提示词上限翻倍到 16,000，加上 480p Draft Mode 把生成成本拆成'先试稿再成片'——但性能数字主要来自公司演示、无独立基准，'时长与成本前沿'与'可独立复测'之间仍横着一条自报口径的鸿沟。"
+    },
+    {
+      "article_id": "2026-12-15-11",
+      "entities": [
+        {
+          "name": "Microsoft",
+          "type": "company",
+          "aliases": [
+            "微软",
+            "MSFT"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "入侵利用了微软 Internet Information Services（IIS）软件近期披露的漏洞"
+          ]
+        },
+        {
+          "name": "Microsoft IIS",
+          "type": "tool",
+          "aliases": [
+            "IIS"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "入侵利用了微软 Internet Information Services（IIS）软件近期披露的漏洞"
+          ]
+        },
+        {
+          "name": "SOCRadar",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "安全公司 SOCRadar 将之标识为 NemesIIS"
+          ]
+        },
+        {
+          "name": "NemesIIS",
+          "type": "tool",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "安全公司 SOCRadar 将之标识为 NemesIIS（CVE-2026-142748）"
+          ]
+        },
+        {
+          "name": "ARTEX",
+          "type": "tool",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "SOCRadar 发现名为 ARTEX 的 AI 渗透测试平台"
+          ]
+        },
+        {
+          "name": "NASA",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "NASA、能源部、专利商标局等在列的约 80 个联邦、州及地方政府机构成为新一轮 AI 辅助网络攻击的受害者"
+          ]
+        },
+        {
+          "name": "能源部",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "NASA、能源部、专利商标局等在列的约 80 个联邦、州及地方政府机构成为新一轮 AI 辅助网络攻击的受害者"
+          ]
+        },
+        {
+          "name": "专利商标局",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "NASA、能源部、专利商标局等在列的约 80 个联邦、州及地方政府机构成为新一轮 AI 辅助网络攻击的受害者"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "AI 辅助网络攻击波及约 80 个美国政府机构，攻击利用微软 IIS 漏洞",
+          "summary": "路透社审阅数据显示，NASA、能源部、专利商标局等在列的约 80 个联邦、州及地方政府机构成为新一轮 AI 辅助网络攻击的受害者，入侵利用了微软 IIS 近期披露的漏洞 NemesIIS（CVE-2026-142748）；微软已于 12 月 8 日修复。",
+          "participants": [
+            {
+              "name": "NASA",
+              "type": "organization",
+              "role": "object"
+            },
+            {
+              "name": "Microsoft IIS",
+              "type": "tool",
+              "role": "object"
+            },
+            {
+              "name": "Microsoft",
+              "type": "company",
+              "role": "subject"
+            }
+          ],
+          "evidence": [
+            "NASA、能源部、专利商标局等在列的约 80 个联邦、州及地方政府机构成为新一轮 AI 辅助网络攻击的受害者",
+            "入侵利用了微软 Internet Information Services（IIS）软件近期披露的漏洞"
+          ]
+        },
+        {
+          "type": "security",
+          "label": "SOCRadar 发现名为 ARTEX 的 AI 渗透测试平台",
+          "summary": "SOCRadar 在攻击者暴露文件中发现 ARTEX AI 渗透测试平台，其智能体对可识别组织运行了 43 个任务（其中 20 个针对美国联邦公共服务），但未显示 ARTEX 是否编写了利用 NemesIIS 的脚本。",
+          "participants": [
+            {
+              "name": "SOCRadar",
+              "type": "organization",
+              "role": "subject"
+            },
+            {
+              "name": "ARTEX",
+              "type": "tool",
+              "role": "object"
+            },
+            {
+              "name": "NemesIIS",
+              "type": "tool",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "SOCRadar 发现名为 ARTEX 的 AI 渗透测试平台"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Microsoft IIS",
+          "target": "Microsoft",
+          "type": "developed_by",
+          "weight": 0.85,
+          "evidence": [
+            "入侵利用了微软 Internet Information Services（IIS）软件近期披露的漏洞"
+          ]
+        },
+        {
+          "source": "NemesIIS",
+          "target": "Microsoft IIS",
+          "type": "targets",
+          "weight": 0.8,
+          "evidence": [
+            "安全公司 SOCRadar 将之标识为 NemesIIS（CVE-2026-142748）"
+          ]
+        },
+        {
+          "source": "NemesIIS",
+          "target": "NASA",
+          "type": "targets",
+          "weight": 0.75,
+          "evidence": [
+            "NASA、能源部、专利商标局等在列的约 80 个联邦、州及地方政府机构成为新一轮 AI 辅助网络攻击的受害者"
+          ]
+        },
+        {
+          "source": "NemesIIS",
+          "target": "能源部",
+          "type": "targets",
+          "weight": 0.7,
+          "evidence": [
+            "NASA、能源部、专利商标局等在列的约 80 个联邦、州及地方政府机构成为新一轮 AI 辅助网络攻击的受害者"
+          ]
+        },
+        {
+          "source": "NemesIIS",
+          "target": "专利商标局",
+          "type": "targets",
+          "weight": 0.7,
+          "evidence": [
+            "NASA、能源部、专利商标局等在列的约 80 个联邦、州及地方政府机构成为新一轮 AI 辅助网络攻击的受害者"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "受波及政府机构数",
+          "value": "约 80 个"
+        },
+        {
+          "name": "漏洞编号",
+          "value": "CVE-2026-142748（NemesIIS）"
+        },
+        {
+          "name": "两家黑客潜在受害机构合计",
+          "value": "超 300 家"
+        },
+        {
+          "name": "AI 令攻击速度最高提升倍数（安全专家警告，未经测量）",
+          "value": "100 倍"
+        },
+        {
+          "name": "ARTEX 运行任务数",
+          "value": "43 个（20 个针对美国联邦公共服务）"
+        },
+        {
+          "name": "微软修复时间",
+          "value": "12 月 8 日"
+        }
+      ],
+      "why_it_matters": "约 80 个联邦/州/地方政府机构被同一波 AI 辅助攻击席卷，突破口竟是一个微软 IIS 的已披露漏洞（NemesIIS）——攻击者暴露文件中还出现可识别组织、跑 43 个任务的 ARTEX 渗透平台，'AI 辅助'从威胁叙事变成被观测到的攻击基础设施，但真实入侵仍由人工完成，提示 AI 在规模化侦察与脚本化上的作用被高估也未被证实。"
+    },
+    {
+      "article_id": "2026-12-15-12",
+      "entities": [
+        {
+          "name": "OpenAI",
+          "type": "company",
+          "aliases": [
+            "Open AI"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "OpenAI 为新发布的 GPT-6.3 向 Plus、Pro、Business 用户开出 3 倍使用额度且 API 价格不变"
+          ]
+        },
+        {
+          "name": "GPT-6.2 Astra",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "GPT-6.2 Astra 在 OpenRouter 估算消费金额中的占比约 5.9%"
+          ]
+        },
+        {
+          "name": "OpenRouter",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "GPT-6.2 Astra 在 OpenRouter 估算消费金额中的占比约 5.9%"
+          ]
+        },
+        {
+          "name": "GPT-6",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "对比 GPT-6 在去年 9 月发布相同时长后的 23.9%"
+          ]
+        },
+        {
+          "name": "Google",
+          "type": "company",
+          "aliases": [
+            "谷歌"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "谷歌 Gemini 4 Neon 等竞品正分流部分份额"
+          ]
+        },
+        {
+          "name": "Gemini 4 Neon",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "谷歌 Gemini 4 Neon 等竞品正分流部分份额"
+          ]
+        },
+        {
+          "name": "GPT-6.3",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.92,
+          "evidence": [
+            "OpenAI 为新发布的 GPT-6.3 向 Plus、Pro、Business 用户开出 3 倍使用额度且 API 价格不变"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "GPT-6.2 Astra 在 OpenRouter 估算消费占比降至约 5.9%，开发者转向多模型切换",
+          "summary": "据 AI 数据追踪站 06.ai（第三方口径），截至 12 月 3 日 GPT-6.2 Astra 在 OpenRouter 估算消费金额中的占比约 5.9%，对比 GPT-6 去年 9 月发布相同时长后的 23.9% 明显下滑。",
+          "participants": [
+            {
+              "name": "GPT-6.2 Astra",
+              "type": "model",
+              "role": "subject"
+            },
+            {
+              "name": "OpenRouter",
+              "type": "organization",
+              "role": "object"
+            },
+            {
+              "name": "GPT-6",
+              "type": "model",
+              "role": "competitor"
+            }
+          ],
+          "evidence": [
+            "GPT-6.2 Astra 在 OpenRouter 估算消费金额中的占比约 5.9%",
+            "对比 GPT-6 在去年 9 月发布相同时长后的 23.9%"
+          ]
+        },
+        {
+          "type": "trend",
+          "label": "OpenAI 为 GPT-6.3 开出 3 倍使用额度且 API 价格不变",
+          "summary": "作为应对，OpenAI 为新发布的 GPT-6.3 向 Plus、Pro、Business 用户开出 3 倍使用额度且 API 价格不变，试图用'加量不加价'锁定开发者。",
+          "participants": [
+            {
+              "name": "OpenAI",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "GPT-6.3",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "OpenAI 为新发布的 GPT-6.3 向 Plus、Pro、Business 用户开出 3 倍使用额度且 API 价格不变"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "GPT-6.2 Astra",
+          "target": "GPT-6",
+          "type": "compared_with",
+          "weight": 0.75,
+          "evidence": [
+            "对比 GPT-6 在去年 9 月发布相同时长后的 23.9%"
+          ]
+        },
+        {
+          "source": "Gemini 4 Neon",
+          "target": "GPT-6.2 Astra",
+          "type": "competes_with",
+          "weight": 0.7,
+          "evidence": [
+            "谷歌 Gemini 4 Neon 等竞品正分流部分份额"
+          ]
+        },
+        {
+          "source": "Gemini 4 Neon",
+          "target": "Google",
+          "type": "developed_by",
+          "weight": 0.8,
+          "evidence": [
+            "谷歌 Gemini 4 Neon 等竞品正分流部分份额"
+          ]
+        },
+        {
+          "source": "GPT-6.3",
+          "target": "OpenAI",
+          "type": "released_by",
+          "weight": 0.85,
+          "evidence": [
+            "OpenAI 为新发布的 GPT-6.3 向 Plus、Pro、Business 用户开出 3 倍使用额度且 API 价格不变"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "GPT-6.2 Astra 在 OpenRouter 消费占比",
+          "value": "约 5.9%（第三方口径）"
+        },
+        {
+          "name": "GPT-6 同期占比（去年 9 月）",
+          "value": "23.9%"
+        },
+        {
+          "name": "三家核心客户对高端版本合计支出比例（媒体报道口径，非官方披露）",
+          "value": "约上一代同期的 5%"
+        },
+        {
+          "name": "GPT-6.3 使用额度",
+          "value": "3 倍（API 价格不变）"
+        }
+      ],
+      "why_it_matters": "GPT-6.2 Astra 在 OpenRouter 的第三方消费占比塌到 5.9%、三家核心客户高端支出据媒体报道口径仅上一代同期约 5%，把'统一 API 换模型只改几行代码'的结构性后果摆上台面——OpenAI 立刻把 GPT-6.3 的额度开到 3 倍且不涨价，等于承认：在可切换时代，粘性要靠价格与能力而非绑定，长尾 API 收入的护城河正在变浅。"
+    }
+  ]
+}

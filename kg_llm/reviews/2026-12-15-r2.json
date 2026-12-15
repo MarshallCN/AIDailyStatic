@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-15",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 78,
+  "summary": "结构指标满分，但语义上仍有一处高危：第 6 篇的 why_it_matters 把原文只标为「信号」、且原因与恢复时间均未公开的暂停发货，写成英伟达「主动」「叫停」对华策略，读者会得出原文没有的结论。另有若干中等问题：第 2 篇把硬件联合训练写成 partners_with，第 3 篇的厂商自测基准未加限定，第 8 篇 evidence 用省略号拼接两句。审计建议把 RTX Pro 5500 与 RTX Pro 5000、GPT-6 与 GPT-6.3 合并，这两组是不同产品，不能合并。",
+  "findings": [
+    {
+      "article_id": "2026-12-15-6",
+      "severity": "high",
+      "problem": "why_it_matters 写「英伟达主动停发四款'为合规设计'的对华芯片……等于叫停其自 2022 年以来'弱化版芯片换市场'的监管校准路线」。原文只写英伟达「告知中国客户暂停对华发货」，第四款未获确认，原因未公开、无恢复时间，并且只说此次暂停「被视为」该路线「遇阻的信号」。「主动」「叫停路线」都是原文没有的定性，且「为合规设计」只适用于 RTX Pro 6000D，不适用于 L20 与 RTX Pro 5000。",
+      "fix": "删除「主动」「等于叫停其……路线」的表述，改为：英伟达告知中国客户暂停对华发货 L20、RTX Pro 5000、RTX Pro 6000D（第四款未获确认）并取消 RTX Pro 5500 的 12 月交付，原因与恢复时间未公开；路透社称此举被视为其「监管校准」路线遇阻的信号。「为合规设计」仅限定 RTX Pro 6000D。"
+    },
+    {
+      "article_id": "2026-12-15-2",
+      "severity": "medium",
+      "problem": "关系 DeepSeek --partners_with--> NVIDIA 与 DeepSeek --partners_with--> Huawei 的证据是「首次由英伟达 GPU 与华为昇腾 950DT 联合训练」，这只说明训练所用硬件来源，不能推出 DeepSeek 与两家公司建立了合作关系。与已有规则「不得把共同出现或提供算力升格为 partners_with」相冲突。",
+      "fix": "删除这两条 partners_with；若要保留，改为 DeepSeek --uses--> NVIDIA（GPU）并在 summary 中注明硬件来源，华为侧同理。仅保留 DeepSeek --uses--> Huawei Ascend 950DT。"
+    },
+    {
+      "article_id": "2026-12-15-2",
+      "severity": "medium",
+      "problem": "why_it_matters 写「开源模型在并行工具调用与长程 CUA 上追平头部叙事」。原文没有任何与头部闭源模型的对比数字，只说 DeepSeek「称其性能……仍落后领先闭源模型」。「追平」是抽取者的推断，且与原文「仍落后」直接冲突。",
+      "fix": "改为：DeepSeek 自报 Terminal-Bench 4.1、OSWorld V2.1 等分数明显提升（厂商口径，未见独立复测），但其自身表述仍落后于领先闭源模型。删除「追平头部」。"
+    },
+    {
+      "article_id": "2026-12-15-2",
+      "severity": "medium",
+      "problem": "关系 V4.1-Flash-1214 --uses--> Claude Code 不准确。原文是「编码智能体分数以 Claude Code 为测试框架测得」，Claude Code 是评测框架而非模型使用的工具。",
+      "fix": "改为 DeepSeek V4.1-Flash-1214 --evaluated_on--> Claude Code（或删除该边，仅在 benchmark 事件 summary 中提及「以 Claude Code 为测试框架」）。"
+    },
+    {
+      "article_id": "2026-12-15-3",
+      "severity": "medium",
+      "problem": "benchmark 事件「120 名专业评审员对比五款主流模型，Seed3D 3.0 偏好率更优」的 label 与 summary 把结果写成客观胜出，未标注这是字节自测。why_it_matters 里才提到「字节自测」，违反「厂商自测结果必须带限定」的规则。",
+      "fix": "事件 label 改为「字节自测：120 名专业评审员的偏好率对比中 Seed3D 3.0 更优」，summary 中加「（厂商自测）」。"
+    },
+    {
+      "article_id": "2026-12-15-8",
+      "severity": "medium",
+      "problem": "关系 Fugu Max v2 --developed_by--> Sakana AI 的 evidence 写成「Sakana AI 发布...新一代编排模型 Fugu Max v2」，用省略号拼接了两句原文，不是原文连续摘录，不满足 evidence 必须直接包含支撑句的要求。",
+      "fix": "evidence 改为原文连续句：「同时发布新一代编排模型 Fugu Max v2，并作为 Sakana Code 的默认模型」。"
+    },
+    {
+      "article_id": "2026-12-15-9",
+      "severity": "medium",
+      "problem": "关系 Computer --developed_by--> Perplexity 与 Teammates --developed_by--> Perplexity 的证据「74% 是 Computer 或 Teammates 里的智能体任务」并不包含归属关系，属于用常识补全归属，违反「找不到原文支撑就不建边」的规则。Portable Computer 的证据虽提到 Perplexity 方向，但也只说「其本地运行的个人桌面智能体」，原文同样未写明由 Perplexity 开发。",
+      "fix": "删除 Computer、Teammates 的 developed_by 边；Portable Computer 的 developed_by 边仅在证据句中出现明确归属时保留，否则删除。如需表达产品关系，改用 Perplexity 与产品在 trend 事件 summary 中的描述。"
+    },
+    {
+      "article_id": "2026-12-15-9",
+      "severity": "low",
+      "problem": "融资事件 summary 写「英伟达分管参与」，语义不通，原文是「substantial backing」（大力参投）。",
+      "fix": "改为「英伟达大力参投（substantial backing），规模与持股比例未披露」。"
+    },
+    {
+      "article_id": "2026-12-15-11",
+      "severity": "medium",
+      "problem": "entity NemesIIS 被标为 tool，但原文明确它是 CVE-2026-142748 对应的漏洞，类型应为 vulnerability 而不是工具。ARTEX 标为 tool 是合适的。",
+      "fix": "NemesIIS 的 type 应与库内漏洞类实体的既有类型一致（先查 kg_llm 已有实体的 type 再定）；若库内没有漏洞类型，可暂保留 tool 但须在 summary 中注明它是漏洞编号 CVE-2026-142748。"
+    },
+    {
+      "article_id": "2026-12-15-11",
+      "severity": "medium",
+      "problem": "关系 NemesIIS --targets--> NASA、能源部、专利商标局 的证据是受害名单，原文写的是这些机构在「新一轮 AI 辅助网络攻击」中成为受害者，并未说明每家都是 NemesIIS 所攻击；路透社也称暂无法确定入侵严重程度。",
+      "fix": "关系改为 NemesIIS --targets--> Microsoft IIS 保留；对 NASA 等三个机构，删除 NemesIIS 直接 targets 的边，改由 security 事件 summary 描述「约 80 个政府机构成为本轮 AI 辅助攻击的受害者，入侵利用了 IIS 漏洞」。"
+    },
+    {
+      "article_id": "2026-12-15-5",
+      "severity": "medium",
+      "problem": "关系 Cloudflare --targets--> agentic workflow 的 type 不当。原文是 Cloudflare 判断 agentic workflow 带动 CPU 需求，并非 Cloudflare 以 agentic workflow 为目标客户或攻击对象；targets 在本库中多用于安全攻击。",
+      "fix": "删除该边，或改为 Cloudflare --develops--> ... 之外的中性关系；推荐删除，把「CPU 需求因 agentic workflow 暴增」保留在 trend 事件 summary 中。"
+    },
+    {
+      "article_id": "2026-12-15-5",
+      "severity": "low",
+      "problem": "CPU 计算基础设施 被标为 hardware 且与 product 两种类型并存，原文描述的是 CPU 算力基础设施合同，本质是服务/算力容量。当前 entity 与事件中的 type 不一致（entity 为 product，事件参与者为 hardware）。",
+      "fix": "统一为同一类型；建议统一为 product（或在库中选定的算力服务类型），并保证 entity 与事件参与者一致。"
+    },
+    {
+      "article_id": "2026-12-15-4",
+      "severity": "low",
+      "problem": "关系 Apple --partners_with--> Alibaba 的证据只是「集成阿里千问进入 Siri、写作工具与视觉智能」。集成第三方模型可以理解为合作，但原文未使用「合作」「合作伙伴」字样，属于弱证据。",
+      "fix": "保留时把 type 改为 integrates（Apple --integrates--> Qwen 已存在），或将 partners_with 替换为仅在 partnership 事件 summary 中描述。"
+    },
+    {
+      "article_id": "2026-12-15-12",
+      "severity": "medium",
+      "problem": "审计报告的「GPT-6 / GPT-6.3 疑似重复」是误报：GPT-6（2026 年 9 月发布）与 GPT-6.3（本次新发布）是不同模型，该文 why_it_matters 与事件都把它们作为两个主体比较。把它们合并会让 GPT-6.3 的额度与价格政策错误地归到 GPT-6 上。",
+      "fix": "保持 GPT-6 与 GPT-6.3 为两个独立 entity，不加入对方 aliases；忽略审计的合并建议。"
+    },
+    {
+      "article_id": "2026-12-15-12",
+      "severity": "low",
+      "problem": "why_it_matters 写「OpenAI 立刻把 GPT-6.3 的额度开到 3 倍……等于承认：在可切换时代，粘性要靠价格与能力」。原文只说「作为应对……试图用'加量不加价'锁定开发者」，「承认」是抽取者的结论。",
+      "fix": "改为「原文称 OpenAI 此举是对模型切换趋势的应对，意图以加量不加价锁定开发者」，去掉「等于承认」。"
+    },
+    {
+      "article_id": "2026-12-15-0",
+      "severity": "low",
+      "problem": "benchmark 事件与 metric 中的「声称比现有 computer use 快 10 倍以上」「OSWorld 2.1 平均耗时约 2 分钟」来自 OpenAI 发布口径，metric 没有标注「厂商口径」。另 OSWorld 2.1 的「此前约 11 分钟」对比未进入 metrics。",
+      "fix": "metric name 改为「OpenAI 声称的提速倍数（厂商口径）」；补一条 metric「OSWorld 2.1 此前平均耗时约 11 分钟（厂商口径对比）」。"
+    }
+  ],
+  "lessons": [
+    "同系列的不同型号或版本（如 RTX Pro 5000 与 RTX Pro 5500、GPT-6 与 GPT-6.3）是不同实体，各自建节点；只有同一产品的写法变体才放进 aliases，不得因名称相近合并。",
+    "evidence 必须是原文中连续出现的句子或短语，不得用省略号拼接不同句子，也不得改写成原文没有的表述。",
+    "why_it_matters 中，原文标注为「信号」「被视为」「可能」的判断，只能照原样复述，不得升格为已发生的结论或公司策略转变。"
+  ]
+}
