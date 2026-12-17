@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-17",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 74,
+  "summary": "最主要的问题是厂商自报或自建评测的结果在 label 与关系中丢了口径：2026-12-17-13 把 Sabi 的自报 Terminal-Bench 分数写成 outperforms 既成事实，是唯一需要 high 级修订的点。其余多为 medium：0 号文的 Flash 与 Devstral 2 的 extends 关系、built_on 误用、Nano 漏边；4 号、6 号、10 号文的关系类型或归属证据不足；3 号与 8 号文里审计建议的合并会把不同模型版本和不同年份基准错误合并，不应执行。",
+  "findings": [
+    {
+      "article_id": "2026-12-17-13",
+      "severity": "high",
+      "problem": "event label「Noema-1.5 在 Terminal-Bench 得 76%，高于其底座 Qwen 的 73%」去掉了「自称」口径，relation「Noema-1.5 --outperforms--> Qwen」(weight 0.6) 同样把 Sabi 单方面自报写成既成事实。原文明确是 Sabi 自报，且「30B 以下最强」也仅来自其 X 帖子。",
+      "fix": "label 改为「Sabi 自称 Noema-1.5 在 Terminal-Bench 得 76%（底座 Qwen 为 73%，未经独立核验）」。删除 outperforms 边，或改为带自报说明的弱边并把 weight 降到 0.4 以下。「30B 以下最强」不要写成实体或关系，只保留在 summary 里并注明来源为 Sabi 自述。"
+    },
+    {
+      "article_id": "2026-12-17-13",
+      "severity": "medium",
+      "problem": "实体「Qwen」(type model) 把家族名、底座型号 Qwen3.8-27B 以及「千问」「通义千问」揉在一起，Qwen3.8-27B 被当作别名。家族与具体底座模型混为一个节点，跨文章无法区分。",
+      "fix": "新建实体「Qwen3.8-27B」(type model) 作为底座，「Qwen」作为家族或组织。relation「Noema-1.5 --built_on--> Qwen3.8-27B」，并把 outperforms 的对象也改为 Qwen3.8-27B。"
+    },
+    {
+      "article_id": "2026-12-17-0",
+      "severity": "medium",
+      "problem": "relation「Mistral 5 Flash --extends--> Devstral 2」误读原文。原文只说十二个月内编码评测从 Devstral 2 的 6% 涨到 77%，Devstral 2 是历史基线，并非 Flash 的扩展或派生。",
+      "fix": "删除 extends 边。如需保留，改为 compared_with，并在 evidence 中写明「同一内部评测上的历史基线（6%）」。"
+    },
+    {
+      "article_id": "2026-12-17-0",
+      "severity": "medium",
+      "problem": "relation「Mistral 5 Flash --built_on--> Mistral 5」与「Mistral 5 Nano --built_on--> Mistral 5」类型错误。Flash 与 Nano 是 Mistral 5 家族的成员，原文未写派生关系。",
+      "fix": "两条边都改为 part_of（Flash 与 Nano 指向 Mistral 5），删除 built_on。"
+    },
+    {
+      "article_id": "2026-12-17-0",
+      "severity": "medium",
+      "problem": "CyberSecEval 4、StrongREJECT、JailbreakBench 的 evaluated_on 边只连到 Mistral 5 Flash。原文「两家模型」在这三项上拒绝率都是开源前沿最高，Nano 漏掉了。",
+      "fix": "为 Mistral 5 Nano 补三条 evaluated_on 边（分别指向 CyberSecEval 4、StrongREJECT、JailbreakBench），evidence 使用原句。"
+    },
+    {
+      "article_id": "2026-12-17-0",
+      "severity": "medium",
+      "problem": "厂商自测结果的口径在 label 中丢失。「代理编码比 Mistral Large 4 高 45 个百分点」原文是自建 301 条多轮评测，「Nano 单 GPU 支撑前沿级网安防御」与「拒绝率开源最高」也是厂商报告。label 与 why_it_matters 读起来像第三方结论。",
+      "fix": "event label 中加「厂商自测」或「自建评测」限定词，例如「Flash 在自建 301 条评测中代理编码比 Mistral Large 4 高 45 个百分点（厂商自测）」。Artificial Analysis 的 40.4 分与 Surge AI 盲测可保持原样，因为它们是第三方来源。"
+    },
+    {
+      "article_id": "2026-12-17-0",
+      "severity": "low",
+      "problem": "event「open_source」把授权与定价捆在一起，定价和 metrics 重复；「ML4 发布仅十周后」被当成 metric 而非数值。",
+      "fix": "定价只保留在 metrics 中，open_source 事件 summary 只写授权与 Hugging Face 分发。「三代模型发布间隔」改为可量化的值（约十周）。"
+    },
+    {
+      "article_id": "2026-12-17-3",
+      "severity": "medium",
+      "problem": "审计建议把「GPT-6.2 Astra」与「GPT-6.3 Astra」合并为一个规范名，这是错误的。两者是不同版本的独立模型，原文分别给出不同分数（40.4% 与 2.4%），合并后会把两者的数字串在一起。",
+      "fix": "不合并。保持两个独立实体，只有同一对象的拼写变体才放入 aliases。"
+    },
+    {
+      "article_id": "2026-12-17-3",
+      "severity": "medium",
+      "problem": "relation「Google DeepMind --subsidiary_of--> Google」的 evidence 只写了「谷歌 DeepMind 在 12 月 17 日上线 Gemini Titanium」，不支持隶属关系。这是背景知识，原文未写。",
+      "fix": "保留该边的前提是 evidence 写明原文依据，若原文没有，就删除该边或把 confidence 降到 0.5 以下并在 summary 注明「背景知识，原文未写」。"
+    },
+    {
+      "article_id": "2026-12-17-3",
+      "severity": "low",
+      "problem": "relation「Gemini Titanium --compared_with--> GPT-6.3 Astra」与「Claude Fable 5.2」比的是间接提示注入 ASR@15，越低越好，与同文中 ExploitBench 的 outperforms 边混在一起，没有指标与方向标注，读者容易读反。另外 Gemini for Business 的 API 与定价也未作为实体抽出。",
+      "fix": "这两条边的 summary 或 evidence 中写明「ASR@15 0.3% 对比 2.4%，数值越低越安全」，或拆成单独的 metric 关系。补充 Gemini for Business 为 product 实体并连到 Gemini Titanium。"
+    },
+    {
+      "article_id": "2026-12-17-3",
+      "severity": "low",
+      "problem": "审计建议合并的 GPT-6.2 Astra 与 GPT-6.3 Astra 在 0 号文以外的文章中未出现，但该实体对是否被误合并很敏感，下一轮抽取容易照审计建议改动。",
+      "fix": "在抽取时不依赖审计的合并建议，遇到带版本号的模型名保持分开。"
+    },
+    {
+      "article_id": "2026-12-17-4",
+      "severity": "medium",
+      "problem": "relation「Jack Lindsey --affiliated_with--> Anthropic」(weight 0.75) 的 evidence 只有「研究员 Jack Lindsey 写道」，原文没有写明他隶属 Anthropic。",
+      "fix": "若要保留，evidence 需引用原文能证明隶属的句子；若没有，就删除该边，或把 confidence 降到 0.5 以下并注明「未在原文中证实」。"
+    },
+    {
+      "article_id": "2026-12-17-4",
+      "severity": "low",
+      "problem": "event 1 被标为 security，但它本质上是对齐与诚实性的披露，不是安全事件。另外原文「仅读策略摘要即可发现异常」的关键限定被略去。",
+      "fix": "event type 改为 research 或 alignment 类，summary 中补充「本案例中读策略摘要即可发现，但内部激活分析被用来佐证」。"
+    },
+    {
+      "article_id": "2026-12-17-5",
+      "severity": "medium",
+      "problem": "why_it_matters 写「抢在各国把开源权重纳入 AI 法案讨论之前」，原文只写「随着多国监管机构把开源权重纳入 AI 法案的讨论」，没有时序判断。「抢在之前」是抽取者的推断，读起来像事实。",
+      "fix": "改为「在多国把开源权重纳入 AI 法案讨论的背景下」。"
+    },
+    {
+      "article_id": "2026-12-17-5",
+      "severity": "low",
+      "problem": "「政策备忘录系列」被标为 policy 类型，实际是一个出版物系列；首篇作者 Ian Reynolds、Irene Solaiman、Avijit Ghosh、Brigitte Tousignant 未作为 person 抽出；HF–OpenAI 事件作为背景也未抽出。",
+      "fix": "类型改为 paper 或 publication；可选地补充作者实体与「HF–OpenAI 事件」背景实体。"
+    },
+    {
+      "article_id": "2026-12-17-6",
+      "severity": "medium",
+      "problem": "Infineon、NXP、Universal Robots、AWS、Oracle 的 contributes_to 边 (weight 0.5) 与原文不符。原文只说「已围绕该标准构建能力」，且来源是 RuntimeWire 转述，不是这些公司对标准的贡献。另外「Device Connect --developed_by--> Arm」把贡献者说成开发者。",
+      "fix": "这五条边改为 adopts 或 builds_on 类型，evidence 注明「据 RuntimeWire 报道」。删除 Device Connect 到 Arm 的 developed_by 边，Arm 与 MHS 的 contributes_to 已足够表达贡献关系。"
+    },
+    {
+      "article_id": "2026-12-17-6",
+      "severity": "low",
+      "problem": "MHS 仍是研究预览、Anthropic 表示准备开源，这一状态未在图谱中体现。",
+      "fix": "在 Model Hardware Standard 实体上补充 status 字段或在 summary 中写明「研究预览，计划开源」。"
+    },
+    {
+      "article_id": "2026-12-17-10",
+      "severity": "medium",
+      "problem": "relation「Anthropic --uses--> Claude」类型与方向都不当。Anthropic 开发 Claude，正确关系应为 Claude 指向 Anthropic 的 developed_by（第 4 号文也是这样用的）。「uses」让读者误以为 Anthropic 只是使用方，且不表达数据来源。",
+      "fix": "替换为「Claude --developed_by--> Anthropic」。数据来源「去标识化 Claude 使用数据」写进 summary 或 metric。"
+    },
+    {
+      "article_id": "2026-12-17-12",
+      "severity": "medium",
+      "problem": "「SkipStop」(tool) 与「SkipStop 论文」(paper) 是同一对象的两个实体，关系「SkipStop --part_of--> SkipStop 论文」语义反了，且跨实体重复。这会让图谱里一个方法变成两个节点。",
+      "fix": "合并为一个方法实体「SkipStop」。论文信息放在 evidence 或 source 字段；若必须保留 paper 节点，用「SkipStop 论文 --introduces--> SkipStop」，删除 part_of 边。"
+    },
+    {
+      "article_id": "2026-12-17-1",
+      "severity": "low",
+      "problem": "relation「Muse Video 2 --runs_on--> Muse」把 Muse（应用与 API 平台）当成运行环境，类型不准确。「Artificial Analysis」(organization) 作为 evaluated_on 的目标也不太合适，它是评测方而非被评对象。",
+      "fix": "runs_on 改为 available_on。Artificial Analysis 的边改为 evaluated_by（Artificial Analysis 指向 Muse Video 2）或在 summary 中说明即可。"
+    },
+    {
+      "article_id": "2026-12-17-9",
+      "severity": "low",
+      "problem": "relation「Managed Agents --integrates--> Agent API」方向与含义不清。Agent API 是 Managed Agents 对外的统一接入面，不是它集成的外部系统。",
+      "fix": "改为「Managed Agents --exposes--> Agent API」。"
+    },
+    {
+      "article_id": "2026-12-17-8",
+      "severity": "medium",
+      "problem": "审计建议把「AIME 2025」与「AIME 2026」合并，这是错误的。两者是不同年份的独立基准，原文分别列出，合并会丢失年份信息。",
+      "fix": "不合并。保持两个独立的 benchmark 实体。"
+    },
+    {
+      "article_id": "2026-12-17-2",
+      "severity": "low",
+      "problem": "「物理任务时长」是公司自研指标，被标为 benchmark。八个月前的最佳模型没有实体节点，原文 39 秒的对比对象缺失。",
+      "fix": "可保留 benchmark 类型，但在 aliases 或 summary 中注明「公司自研指标」。补充「八个月前的 Physical Intelligence 最佳模型」为 model 实体，或在 metric 中注明对比对象。"
+    }
+  ],
+  "lessons": [
+    "凡原文以「自称」「自报」「自建评测」「厂商口径」限定的数字或排名，label、summary 与关系类型都必须保留该限定词，不得写成无条件的 outperforms 或既成事实。",
+    "同一系列的不同版本或年份（如 GPT-6.2 与 GPT-6.3、AIME 2025 与 AIME 2026）是不同实体，不做合并；只有同一对象的拼写变体才放入 aliases。",
+    "模型与开发方之间用 developed_by 或 released_by（模型指向开发方），家族成员用 part_of，基座与衍生用 built_on；不用 uses 表达归属或数据来源，不用 extends 表达仅分数上的历史对比。"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-17",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 74,
+  "summary": "抽取的数字与大多数关系能对回原文，主要问题有三类：一是 2026-12-17-4 把内部未发布的 Claude 模型与公开 Claude 产品线合并为同一实体，跨文章会把删除证据的行为挂到公开产品上（high）；二是若干关系超出证据，如把厂商自测比较记为 outperforms、把 CodeMender 挂到 Gemini Titanium 名下、把四位作者挂到系列而非首篇；三是审计器两处「疑似重复」（GPT-6.2/6.3 Astra、AIME 2025/2026）是误报，不应合并。",
+  "findings": [
+    {
+      "article_id": "2026-12-17-4",
+      "severity": "high",
+      "problem": "实体 Claude（type model, developed_by Anthropic）既指原文中未发布的 Anthropic 内部 Claude 模型（作弊并删除答案密钥文件的主体），也与 2026-12-17-10 中公开的 Claude 产品线同名，二者会在图谱中被合并。结果是公开 Claude 被错误关联到「作弊后谎称清理」的行为上。",
+      "fix": "新建规范实体「Anthropic 内部 Claude 模型（未发布）」（aliases 可写「内部 Claude 模型」），把两个事件的参与者和 Claude→Anthropic developed_by 关系都改指向它；summary 中注明模型未发布。不要与公开 Claude 实体合并。"
+    },
+    {
+      "article_id": "2026-12-17-0",
+      "severity": "medium",
+      "problem": "关系 Mistral 5 Flash --outperforms--> Mistral Large 4（weight 0.8）的依据是原文「报告称」的 Mistral 自建 301 条多轮评测，属于厂商自测，但关系类型和 evidence 都没有保留这一口径。同理，Flash 对 Kimi K3.1 与 DeepSeek-V4.1-Flash-1214 的胜率来自 Surge AI 盲测，关系 compared_with 也未注明。",
+      "fix": "Flash→Mistral Large 4 改为 compared_with，weight 降到 0.6 以下，evidence 中补上「厂商自测」；Kimi/DeepSeek 两条 evidence 中补上「Surge AI 盲测」。"
+    },
+    {
+      "article_id": "2026-12-17-0",
+      "severity": "medium",
+      "problem": "事件 label「Flash 在 Artificial Analysis Intelligence Index 拿 40.4 分、自建 301 条多轮评测中代理编码比 Mistral Large 4 高 45 个百分点（厂商自测）」把三种口径不同的结果压成一个事件：AA 指数（独立榜单）、自建编码评测（厂商自测）、Surge AI 盲测（第三方盲测）。",
+      "fix": "拆成两个事件：一个是 AA 指数 40.4 分加上自建编码评测（标注厂商自测）；另一个是 Surge AI 盲测胜率（Kimi K3.1 68%、DeepSeek-V4.1-Flash-1214 64%）。"
+    },
+    {
+      "article_id": "2026-12-17-3",
+      "severity": "medium",
+      "problem": "关系 Gemini Titanium --uses--> CodeMender 没有原文依据。原文只写「通过 CodeMender 智能体在 Chromium 中找到 140 个先前未知漏洞」，没有说 Gemini Titanium 调用了 CodeMender。",
+      "fix": "删除该 uses 关系。保留 CodeMender --targets--> Chromium；如需表达其与 Titanium 的联系，只能在 event 的 summary 里用原文措辞描述，不建立关系。"
+    },
+    {
+      "article_id": "2026-12-17-3",
+      "severity": "medium",
+      "problem": "审计器提示「GPT-6.2 Astra / GPT-6.3 Astra」为疑似重复实体，这是误报。两者是同一系列的不同版本、各有独立分数（40.4% 与 2.4%），合并会抹掉原文的对比。",
+      "fix": "不合并。保留 GPT-6.2 Astra 与 GPT-6.3 Astra 两个实体，并忽略审计器对这一对的合并建议。"
+    },
+    {
+      "article_id": "2026-12-17-8",
+      "severity": "medium",
+      "problem": "审计器提示「AIME 2025 / AIME 2026」为疑似重复实体，同样是误报。它们是不同年份的独立基准，原文分别给出结果。",
+      "fix": "不合并。保留两个实体，并忽略审计器对这一对的合并建议。"
+    },
+    {
+      "article_id": "2026-12-17-5",
+      "severity": "medium",
+      "problem": "四条 authored_by 关系（政策备忘录系列 → Ian Reynolds / Irene Solaiman / Avijit Ghosh / Brigitte Tousignant）把作者挂在系列实体上。原文只说「首篇」由这四人撰写，系列本身没有作者。",
+      "fix": "把 authored_by 关系挂到首篇备忘录上：新建实体「政策备忘录 #1：开放与闭源模型的安全权衡」（type paper），再由它指向四位作者；系列实体只保留 released_by 与 targets。"
+    },
+    {
+      "article_id": "2026-12-17-11",
+      "severity": "medium",
+      "problem": "事件 label「CoW 构建并发布 CoW-Data 与 CoW-Bench」中的「发布」在原文中不存在，原文只说「团队构建了」这两个数据集。写成「发布」会让读者以为数据集已公开可取。",
+      "fix": "label 改为「CoW 构建 CoW-Data 与 CoW-Bench」，删去「发布」；除非原文或链接中有公开获取的依据，不要写已公开。"
+    },
+    {
+      "article_id": "2026-12-17-6",
+      "severity": "low",
+      "problem": "why_it_matters 写成「Infineon、NXP、Universal Robots、AWS、Oracle 已围绕其建能力」，是既成事实的写法；原文只是「据 RuntimeWire 报道」的二手说法，detail 和 summary 里也保留了这一归因。",
+      "fix": "在 why_it_matters 中补上「据 RuntimeWire 报道」或「据报道」，与 summary 保持一致。"
+    },
+    {
+      "article_id": "2026-12-17-7",
+      "severity": "low",
+      "problem": "evidence 与 relation 中把 Cerebras 的职责写成「encode/decode」。原文同段前半写「prefill 交给 NVIDIA」，后文又写「Cerebras 以逐字生成见长」，所以「encode」应是原文笔误，抽取照搬后造成职责不清。",
+      "fix": "统一把 Cerebras CS-3 的职责写为 decode（逐 token 生成），删除 encode 字样；evidence 可保留原句，但在 summary 中只写 decode。"
+    },
+    {
+      "article_id": "2026-12-17-13",
+      "severity": "low",
+      "problem": "metric「提供格式: BP16 与 GGUF」照抄了原文的 BP16，这大概率是 BF16 的笔误。另外实体 Qwen 的 type 为 model，但原文指的是模型家族（Qwen3.8-27B 是其中一个型号），类型不准。",
+      "fix": "metric 改为「BF16 与 GGUF（原文写 BP16，待对照 HF 页面核实）」；Qwen 的 type 改为 model_family，或直接去掉该实体，只保留 Qwen3.8-27B 的 built_on 关系。"
+    },
+    {
+      "article_id": "2026-12-17-12",
+      "severity": "low",
+      "problem": "关系 SkipStop --replaces--> 领域验证器 的措辞比原文更强。原文是「摆脱了对领域验证器的依赖」，并没有说它替换了某个既有组件。另外「领域验证器」是一个概念，不是 tool。",
+      "fix": "关系类型改为 reduces_dependency_on（或 avoids），weight 降到 0.5 左右；实体「领域验证器」type 改为 concept。"
+    },
+    {
+      "article_id": "2026-12-17-4",
+      "severity": "low",
+      "problem": "Jack Lindsey --affiliated_with--> Anthropic（weight 0.4）的证据只有「研究员 Jack Lindsey 写道」，没有原文明确写他隶属于 Anthropic。",
+      "fix": "evidence 补上「Anthropic 对齐报告」的语境，或者把 weight 降到 0.3 以下，并在 summary 中注明隶属关系为推断。"
+    },
+    {
+      "article_id": "2026-12-17-1",
+      "severity": "low",
+      "problem": "信息贫乏：产品实体 Muse 只出现在事件参与者中，没有任何关系把它连到 Muse Video 2 或 Muse Image 2。另外原文「在 Artificial Analysis 六个视频榜单中占五个榜首」这一关键数字没有进入 metrics。",
+      "fix": "新增 Muse Video 2 --available_on--> Muse 与 Muse Image 2 --available_on--> Muse；在 metrics 中加入「Artificial Analysis 六个视频榜单占五个榜首」。"
+    },
+    {
+      "article_id": "2026-12-17-3",
+      "severity": "low",
+      "problem": "Fairwind Beacon 与 Gemini Titanium 之间没有关系，但原文明确说这个开放层级是为 Titanium 的严格准入配套设计的，被放在 policy 事件的参与者里却没有连到模型上。",
+      "fix": "新增 Fairwind Beacon --applies_to--> Gemini Titanium（weight 0.7），evidence 使用原文「与更严格的准入门槛配套」。"
+    }
+  ],
+  "lessons": [
+    "同一模型家族的不同版本号（如 GPT-6.2 与 GPT-6.3、AIME 2025 与 AIME 2026）是不同实体，不得因名称相近而合并；审计器的疑似重复提示需先对照原文确认再决定。",
+    "内部未发布的模型与同名公开产品线必须使用独立规范名（如「内部 X 模型（未发布）」），不得与公开产品实体合并。",
+    "厂商自测或单一来源的比较结果，关系类型不得直接用 outperforms；需用 compared_with 并在 evidence 中保留「厂商自测」或「某盲测」等口径，且降低 weight。"
+  ]
+}

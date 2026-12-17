@@ -10,18 +10,18 @@
   },
   "status": "ok",
   "stats": {
-    "items": 16,
-    "news": 13,
+    "items": 17,
+    "news": 14,
     "papers": 3,
     "first_date": "2026-04-14",
-    "last_date": "2026-12-13",
+    "last_date": "2026-12-17",
     "months": {
       "2026-04": 1,
       "2026-07": 2,
       "2026-08": 3,
       "2026-09": 3,
       "2026-11": 1,
-      "2026-12": 6
+      "2026-12": 7
     }
   },
   "branches": [
@@ -45,7 +45,8 @@
         "2026-12-02-3",
         "2026-12-04-13",
         "2026-12-06-8",
-        "2026-12-13-2"
+        "2026-12-13-2",
+        "2026-12-17-7"
       ]
     },
     {
@@ -365,6 +366,23 @@
       "matched": [
         "prefill/decode"
       ]
+    },
+    {
+      "article_id": "2026-12-17-7",
+      "date": "2026-12-17",
+      "title": "Gimlet Cloud 把推理拆到两套芯片：NVIDIA 负责 prefill、Cerebras 负责 decode，峰值单用户 1600 tok/s",
+      "source": "Cerebras",
+      "url": "https://www.cerebras.ai/blog/gimlet-labs-deploys-ultrafast-inference-cluster-powered-by-nvidia-and-cerebras-into-production",
+      "category": [
+        "基础设施"
+      ],
+      "kind": "news",
+      "summary": "Gimlet Labs 在生产环境把每次推理请求一分为二——prefill 跑在 NVIDIA GB300 NVL72 上、解码跑在 Cerebras CS-3 上，对私有开放权重模型达到单用户最高约 1600 token/s。",
+      "score": 4.0,
+      "branch": "disagg",
+      "matched": [
+        "prefill 与 decode"
+      ]
     }
   ],
   "summary": {
@@ -438,8 +456,8 @@
     ],
     "generated_at": "2026-12-14",
     "covers_until": "2026-12-13",
-    "new_items_since": 0,
-    "stale": false
+    "new_items_since": 1,
+    "stale": true
   },
   "summary_problems": []
 }

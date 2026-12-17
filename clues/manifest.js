@@ -1,6 +1,6 @@
 window.CLUE_MANIFEST = {
-  "version": "1263fa8cbdd4",
-  "latest_date": "2026-12-15",
+  "version": "7b2c9ba942da",
+  "latest_date": "2026-12-17",
   "min_items": 4,
   "topics": [
     {
@@ -55,11 +55,11 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "ok",
-      "items": 11,
-      "news": 4,
+      "items": 12,
+      "news": 5,
       "papers": 7,
       "first_date": "2026-03-16",
-      "last_date": "2026-11-24",
+      "last_date": "2026-12-17",
       "summary_excerpt": "脉络从「固定草稿模型不匹配目标分布」起步：3 月 OnlineSPEC 引在线学习让草稿动态适配目标，SpecForge 用生产级训练框架补高质量 drafter 供应缺口（端到端",
       "summary_date": "2026-12-11"
     },
@@ -70,11 +70,11 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "ok",
-      "items": 16,
-      "news": 13,
+      "items": 17,
+      "news": 14,
       "papers": 3,
       "first_date": "2026-04-14",
-      "last_date": "2026-12-13",
+      "last_date": "2026-12-17",
       "summary_excerpt": "脉络沿着「拆分推理」展开：8 月路由先商业化（Stripe 收购 OpenRouter、Ramp 推 Router），9 月 Semianalysis 以「数据搬运」重框 MoE ",
       "summary_date": "2026-12-14"
     },
@@ -85,11 +85,11 @@ window.CLUE_MANIFEST = {
       "added_by": "hermes",
       "added_at": "2026-12-10",
       "status": "ok",
-      "items": 43,
-      "news": 31,
+      "items": 44,
+      "news": 32,
       "papers": 12,
       "first_date": "2026-03-18",
-      "last_date": "2026-12-08",
+      "last_date": "2026-12-17",
       "summary_excerpt": "本轮脉络是从单一形态、面向具体任务的 VLA 策略，走向跨具身、同时预测视频与动作的通用基础模型。早期靠神经符号 VLA（训练能耗降至约 1%）与双手灵巧抓取数据集补效率与数据短板",
       "summary_date": "2026-12-11"
     }
