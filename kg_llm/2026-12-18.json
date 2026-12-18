@@ -1,0 +1,781 @@
+{
+  "date": "2026-12-18",
+  "articles": [
+    {
+      "article_id": "2026-12-18-0",
+      "entities": [
+        {"name": "Semianalysis", "type": "organization", "aliases": [], "confidence": 0.95, "evidence": ["Semianalysis 循着这批设备追查出马斯克在德州推进的 100GW 级美国光伏制造计划"]},
+        {"name": "Tesla", "type": "company", "aliases": ["特斯拉"], "confidence": 0.95, "evidence": ["买家是谁推断为特斯拉为主、SpaceX 为辅"]},
+        {"name": "SpaceX", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["SpaceX 在 Bastrop 招聘拉晶炉和绞线切割机人员"]},
+        {"name": "晶盛机电", "type": "company", "aliases": ["浙江晶盛机电"], "confidence": 0.88, "evidence": ["SMM 报道晶盛拿下的特斯拉 10GW/年德州拉晶线订单"]},
+        {"name": "Project Crystal Sun", "type": "facility", "aliases": [], "confidence": 0.85, "evidence": ["特斯拉已备案的 Project Crystal Sun 是 101 亿美元、从硅料到电池的堡垒本德郡园区"]},
+        {"name": "Elon Musk", "type": "person", "aliases": ["马斯克"], "confidence": 0.95, "evidence": ["马斯克在三个场合反复强调 100GW 目标"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "Semianalysis 据海关设备数据推断马斯克 100GW 级美国光伏制造计划",
+          "summary": "Semianalysis 循着中国对美出口激增的单晶拉晶炉等设备追查出马斯克在德州推进的 100GW 级光伏制造蓝图。",
+          "participants": [
+            {"name": "Semianalysis", "type": "organization", "role": "subject"},
+            {"name": "Tesla", "type": "company", "role": "object"},
+            {"name": "SpaceX", "type": "company", "role": "object"}
+          ],
+          "evidence": ["Semianalysis 循着这批设备追查出马斯克在德州推进的 100GW 级美国光伏制造计划"]
+        },
+        {
+          "type": "infra",
+          "label": "马斯克推动 SpaceX 与特斯拉分别在本土部署 100GW 光伏制造",
+          "summary": "马斯克在达沃斯上表示 SpaceX 和 Tesla 两个团队各自各建 100GW；特斯拉备案 Project Crystal Sun 园区并在 2028 年底前部署 100GW 本土光伏制造。",
+          "participants": [
+            {"name": "Elon Musk", "type": "person", "role": "subject"},
+            {"name": "Tesla", "type": "company", "role": "object"},
+            {"name": "SpaceX", "type": "company", "role": "object"}
+          ],
+          "evidence": ["马斯克在三个场合反复强调 100GW 目标", "特斯拉在 Needville 的招聘把时间点具体化"]
+        }
+      ],
+      "relations": [
+        {"source": "晶盛机电", "target": "Tesla", "type": "supplies", "weight": 0.8, "evidence": ["SMM 报道晶盛拿下的特斯拉 10GW/年德州拉晶线订单（约 30 亿元人民币）"]},
+        {"source": "Tesla", "target": "Project Crystal Sun", "type": "develops", "weight": 0.7, "evidence": ["特斯拉已备案的 Project Crystal Sun 是 101 亿美元、从硅料到电池的堡垒本德郡园区"]},
+        {"source": "Elon Musk", "target": "Tesla", "type": "affiliated_with", "weight": 0.6, "evidence": ["「SpaceX 和 Tesla 两个团队各自」各建 100GW","特斯拉在 Needville 的招聘把时间点具体化"]},
+        {"source": "Elon Musk", "target": "SpaceX", "type": "affiliated_with", "weight": 0.6, "evidence": ["「SpaceX 和 Tesla 两个团队各自」各建 100GW"]}
+      ],
+      "metrics": [
+        {"name": "中国对美单晶拉晶炉四个月出口量", "value": "2102 台（合计 6.24 亿美元）"},
+        {"name": "特斯拉设备采购额占 2026 年设备预算比例", "value": "约 43%"},
+        {"name": "Project Crystal Sun 总投资", "value": "101 亿美元"},
+        {"name": "Project Crystal Sun 设备投资", "value": "86 亿美元"},
+        {"name": "Project Crystal Sun 计划岗位", "value": "9712 个永久岗位"}
+      ],
+      "why_it_matters": "海关与供应链数据能比财报更早揭示大规模建厂，价值 6.24 亿美元的精密设备按工序顺序抵港，公告前就能看到一座光伏工厂正在拼装成形。"
+    },
+    {
+      "article_id": "2026-12-18-1",
+      "entities": [
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Anthropic 发布 Claude Conjectures"]},
+        {"name": "Claude Conjectures", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["Anthropic 发布 Claude Conjectures——由数千个 Claude 智能体在公共 DNA/蛋白质数据上发现的 270 条生物学猜想目录"]},
+        {"name": "Claude", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["成千上万个 Claude 智能体被派去挖掘公共 DNA 和蛋白质数据"]},
+        {"name": "公共 DNA 和蛋白质数据", "type": "dataset", "aliases": [], "confidence": 0.85, "evidence": ["成千上万个 Claude 智能体被派去挖掘公共 DNA 和蛋白质数据"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Anthropic 发布 Claude Conjectures 开放生物学猜想目录",
+          "summary": "Anthropic 发布由数千个 Claude 智能体在公共 DNA/蛋白质数据上发现的 270 条生物学猜想目录。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "Claude Conjectures", "type": "product", "role": "object"}
+          ],
+          "evidence": ["Anthropic 发布 Claude Conjectures——由数千个 Claude 智能体在公共 DNA/蛋白质数据上发现的 270 条生物学猜想目录"]
+        },
+        {
+          "type": "funding",
+          "label": "Anthropic 拿出最高 1 亿美元资助外部科学家验证 Conjectures 猜想",
+          "summary": "获准项目首期可获 12 万美元现金加 10 万美元 Claude 积分，Anthropic 要求分享结果包括反驳证据。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "Claude Conjectures", "type": "product", "role": "object"}
+          ],
+          "evidence": ["拿出最高 1 亿美元资助外部科学家验证", "获准项目首期可获 12 万美元现金加 10 万美元 Claude 积分"]
+        },
+        {
+          "type": "research",
+          "label": "数千个 Claude 智能体挖掘公共 DNA/蛋白质数据产出 230 万条线索",
+          "summary": "两个月内成千上万个 Claude 智能体派去挖掘公共数据，初始搜索产生 230 万条线索，再由其他智能体对照文献审查，人类科学家最终筛选出候选。",
+          "participants": [
+            {"name": "Claude", "type": "model", "role": "subject"},
+            {"name": "公共 DNA 和蛋白质数据", "type": "dataset", "role": "object"}
+          ],
+          "evidence": ["成千上万个 Claude 智能体被派去挖掘公共 DNA 和蛋白质数据，初始搜索产生 230 万条线索"]
+        }
+      ],
+      "relations": [
+        {"source": "Claude Conjectures", "target": "Anthropic", "type": "released_by", "weight": 0.9, "evidence": ["Anthropic 发布 Claude Conjectures"]},
+        {"source": "Claude", "target": "Anthropic", "type": "developed_by", "weight": 0.7, "evidence": ["Anthropic 发布 Claude Conjectures","成千上万个 Claude 智能体被派去挖掘公共 DNA 和蛋白质数据"]},
+        {"source": "Claude", "target": "公共 DNA 和蛋白质数据", "type": "uses", "weight": 0.7, "evidence": ["成千上万个 Claude 智能体被派去挖掘公共 DNA 和蛋白质数据"]},
+        {"source": "Claude Conjectures", "target": "Claude", "type": "built_on", "weight": 0.4, "evidence": ["由数千个 Claude 智能体在公共 DNA/蛋白质数据上发现的 270 条生物学猜想目录"]}
+      ],
+      "metrics": [
+        {"name": "Claude Conjectures 猜想数量", "value": "270 条"},
+        {"name": "验证资助上限", "value": "最高 1 亿美元"},
+        {"name": "初始搜索线索数量", "value": "230 万条"},
+        {"name": "获准项目首期资助", "value": "12 万美元现金加 10 万美元 Claude 积分"},
+        {"name": "搜索周期", "value": "两个月"}
+      ],
+      "why_it_matters": "把 AI 用于生命科学的能力边界做成一次公开可检验的压力测试——这 270 条猜想中有多少能真正通过实验室验证，将决定自主科学发现的可信度。"
+    },
+    {
+      "article_id": "2026-12-18-2",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"name": "Google", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"name": "Meta", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"name": "SpaceX", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"name": "罗德岛", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["罗德岛、肯塔基、新墨西哥和新罕布什尔四州总检察长联合起诉"]},
+        {"name": "肯塔基", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["罗德岛、肯塔基、新墨西哥和新罕布什尔四州总检察长联合起诉"]},
+        {"name": "新墨西哥", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["罗德岛、肯塔基、新墨西哥和新罕布什尔四州总检察长联合起诉"]},
+        {"name": "新罕布什尔", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["罗德岛、肯塔基、新墨西哥和新罕布什尔四州总检察长联合起诉"]},
+        {"name": "Hakeem Jeffries", "type": "person", "aliases": [], "confidence": 0.92, "evidence": ["候任议长 Hakeem Jeffries 已表示众议院将在第 120 届国会开局时表决一项 AI 权利法案决议"]},
+        {"name": "美国国会", "type": "organization", "aliases": ["US Congress"], "confidence": 0.9, "evidence": ["候任议长 Hakeem Jeffries 已表示众议院将在第 120 届国会开局时表决一项 AI 权利法案决议"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "罗德岛、肯塔基、新墨西哥和新罕布什尔四州起诉并申请临时禁令约束前沿 AI 训练",
+          "summary": "四州总检察长 12 月 16 日提起诉讼并申请加快临时禁令，请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型合理安全之前不得再训练或发布新的高风险模型。",
+          "participants": [
+            {"name": "罗德岛", "type": "organization", "role": "subject"},
+            {"name": "肯塔基", "type": "organization", "role": "subject"},
+            {"name": "新墨西哥", "type": "organization", "role": "subject"},
+            {"name": "新罕布什尔", "type": "organization", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "object"},
+            {"name": "Anthropic", "type": "company", "role": "object"},
+            {"name": "Google", "type": "company", "role": "object"},
+            {"name": "Meta", "type": "company", "role": "object"},
+            {"name": "SpaceX", "type": "company", "role": "object"}
+          ],
+          "evidence": ["四州于 12 月 16 日提起诉讼，并申请加快临时禁令", "请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]
+        }
+      ],
+      "relations": [
+        {"source": "罗德岛", "target": "OpenAI", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "罗德岛", "target": "Anthropic", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "罗德岛", "target": "Google", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "罗德岛", "target": "SpaceX", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "罗德岛", "target": "Meta", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "肯塔基", "target": "OpenAI", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "肯塔基", "target": "Anthropic", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "肯塔基", "target": "Google", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "肯塔基", "target": "SpaceX", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "肯塔基", "target": "Meta", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "新墨西哥", "target": "OpenAI", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "新墨西哥", "target": "Anthropic", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "新墨西哥", "target": "Google", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "新墨西哥", "target": "SpaceX", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "新墨西哥", "target": "Meta", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "新罕布什尔", "target": "OpenAI", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "新罕布什尔", "target": "Anthropic", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "新罕布什尔", "target": "Google", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "新罕布什尔", "target": "SpaceX", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "新罕布什尔", "target": "Meta", "type": "targets", "weight": 0.5, "evidence": ["请求令 OpenAI、Anthropic、Google、SpaceX 和 Meta 在独立监测机构认定模型「合理安全」之前"]},
+        {"source": "Hakeem Jeffries", "target": "美国国会", "type": "affiliated_with", "weight": 0.7, "evidence": ["候任议长 Hakeem Jeffries 已表示众议院将在第 120 届国会开局时表决一项 AI 权利法案决议"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "州级司法力量把「高风险模型先第三方验证再部署」的主战场从国会与白宫移向联邦地方法院，州级诉讼与联邦立法并行意味着对前沿模型的监管将成为 2027 年的持续主题。"
+    },
+    {
+      "article_id": "2026-12-18-3",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["OpenAI GPT-6.3 Astra 被指可从视频推断手机 PIN 码"]},
+        {"name": "GPT-6.3 Astra", "type": "model", "aliases": ["Astra"], "confidence": 0.9, "evidence": ["Astra 是 GPT-6.3 系列首个模型，主打实时视觉与语音交互"]},
+        {"name": "GPT-6.3", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["Astra 是 GPT-6.3 系列首个模型"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "小规模实验显示 GPT-6.3 Astra 被指可从拇指移动视频推断部分手机 PIN 码",
+          "summary": "小规模实验显示 GPT-6.3 Astra 被指能从拍摄拇指在屏幕上移动的视频推断出部分手机密码，但 The Verge 独立复现结果参差不齐，引发实时多模态模型隐私边界担忧。",
+          "participants": [
+            {"name": "GPT-6.3 Astra", "type": "model", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "object"}
+          ],
+          "evidence": ["研究人员展示 Astra 能从拍摄拇指在屏幕上的移动推断出部分手机密码"]
+        },
+        {
+          "type": "research",
+          "label": "The Verge 独立复现 GPT-6.3 Astra 的 PIN 推断结果不一",
+          "summary": "The Verge 的独立复现结果参差：不同密码及唇读任务成功率不稳定，但模型在解读手写体上表现更佳。",
+          "participants": [
+            {"name": "GPT-6.3 Astra", "type": "model", "role": "subject"}
+          ],
+          "evidence": ["The Verge 的独立复现结果参差：不同密码、以及唇读任务上的成功率并不稳定，但模型在解读手写体上表现更佳"]
+        }
+      ],
+      "relations": [
+        {"source": "GPT-6.3 Astra", "target": "OpenAI", "type": "developed_by", "weight": 0.9, "evidence": ["OpenAI GPT-6.3 Astra 被指可从视频推断手机 PIN 码"]},
+        {"source": "GPT-6.3 Astra", "target": "GPT-6.3", "type": "part_of", "weight": 0.6, "evidence": ["Astra 是 GPT-6.3 系列首个模型"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "一个能实时读屏、看画面的多模态模型被放大为默认隐私监控层，能力会随上下文被放大，「随手拍到的画面会不会被解析出敏感信息」的担忧随实时视觉交互能力的增强而加速。"
+    },
+    {
+      "article_id": "2026-12-18-4",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["OpenAI 称其 GPT-6 Cyber 模型在针对高负载 NGINX 测试服务器的每一轮尝试中都实现了代码执行"]},
+        {"name": "GPT-6 Cyber", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["GPT-6 Cyber 在每一轮针对一个高负载 NGINX 测试服务器的尝试中都达成了代码执行"]},
+        {"name": "NGINX", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["GPT-6 Cyber 在每一轮针对一个高负载 NGINX 测试服务器的尝试中都达成了代码执行"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "OpenAI 称 GPT-6 Cyber 在每一轮尝试中对高负载 NGINX 服务器实现代码执行并自适应调整攻击路径",
+          "summary": "据 OpenAI 公布，GPT-6 Cyber 在每一轮针对高负载 NGINX 测试服务器的尝试中都达成代码执行，且能在固定脚本失效后改变攻击路径。",
+          "participants": [
+            {"name": "GPT-6 Cyber", "type": "model", "role": "subject"},
+            {"name": "NGINX", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["GPT-6 Cyber 在每一轮针对一个高负载 NGINX 测试服务器的尝试中都达成了代码执行", "关键差异在于模型能观察一个实时目标"]
+        },
+        {
+          "type": "research",
+          "label": "OpenAI 年度公共利益报告公布自适应利用实验",
+          "summary": "OpenAI 在年度公共利益报告中公布该实验，意在说明其前沿模型的安全测试深度，也警示能实时适应防御的智能体正抬高网络安全的对抗水位。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "GPT-6 Cyber", "type": "model", "role": "object"}
+          ],
+          "evidence": ["OpenAI 在其年度公共利益报告中公布此实验"]
+        }
+      ],
+      "relations": [
+        {"source": "GPT-6 Cyber", "target": "OpenAI", "type": "developed_by", "weight": 0.9, "evidence": ["OpenAI 称其 GPT-6 Cyber 模型"]},
+        {"source": "GPT-6 Cyber", "target": "NGINX", "type": "targets", "weight": 0.6, "evidence": ["GPT-6 Cyber 在每一轮针对一个高负载 NGINX 测试服务器的尝试中都达成了代码执行"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "与预先写好一招定死的脚本相比，能根据目标反馈实时修正路线的模型在对抗真实系统时显著占优，安全评估需要从「脚本能否打通」转向「模型能否在受限反馈下持续演进其攻击」。"
+    },
+    {
+      "article_id": "2026-12-18-5",
+      "entities": [
+        {"name": "Mistral", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["由 Mistral 与 NVIDIA 的 Nemotron 团队共同预训练"]},
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达", "Nvidia"], "confidence": 0.95, "evidence": ["由 Mistral 与 NVIDIA 的 Nemotron 团队共同预训练"]},
+        {"name": "Mistral 5", "type": "model", "aliases": ["NemoChonks"], "confidence": 0.9, "evidence": ["Mistral 5 家族以「NemoChonks」的代号登场"]},
+        {"name": "Mistral 5 Nano", "type": "model", "aliases": ["Nano"], "confidence": 0.9, "evidence": ["Nano 总参数 95B、约 7B 激活"]},
+        {"name": "Mistral 5 Flash", "type": "model", "aliases": ["Flash"], "confidence": 0.9, "evidence": ["Flash 总参数 422B、约 24B 激活"]},
+        {"name": "Artificial Analysis 智能指数", "type": "benchmark", "aliases": [], "confidence": 0.85, "evidence": ["Mistral 称 Flash 在 Artificial Analysis 智能指数上得分 40.4"]},
+        {"name": "NVIDIA Hopper GPU", "type": "hardware", "aliases": ["Hopper GPU"], "confidence": 0.85, "evidence": ["据称可在单张 Hopper GPU 上运行"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Mistral 发布开源权重的 Mistral 5 Nano 与 Flash 预览版",
+          "summary": "Mistral 与 NVIDIA 的 Nemotron 团队共同预训练、Mistral 负责后训练的 Mistral 5 预览版发布，Nano（95B/7B 激活）与 Flash（422B/24B 激活）均开放权重、采用修改版 MIT 许可、支持 1M 上下文，主打网安防御。",
+          "participants": [
+            {"name": "Mistral", "type": "company", "role": "subject"},
+            {"name": "Mistral 5 Nano", "type": "model", "role": "object"},
+            {"name": "Mistral 5 Flash", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Nano（95B/7B 激活）与 Flash（422B/24B 激活）均开源权重、1M 上下文"]
+        },
+        {
+          "type": "benchmark",
+          "label": "Mistral 称 Flash 在 Artificial Analysis 智能指数得分 40.4、网安拒绝率 97.7-100%（厂商自测）",
+          "summary": "Mistral 称 Flash 在 Artificial Analysis 智能指数得分 40.4，高于所有美国开源模型；两者在网安防御上拒绝 97.7-100% 的恶意网络请求（厂商自测口径）。",
+          "participants": [
+            {"name": "Mistral 5 Flash", "type": "model", "role": "subject"},
+            {"name": "Artificial Analysis 智能指数", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["Mistral 称 Flash 在 Artificial Analysis 智能指数上得分 40.4", "同时拒绝 97.7-100% 的恶意网络请求"]
+        },
+        {
+          "type": "partnership",
+          "label": "Mistral 与 NVIDIA 的 Nemotron 团队共同预训练 Mistral 5",
+          "summary": "Mistral 5 由 Mistral 与 NVIDIA 的 Nemotron 团队共同预训练，Mistral 负责后训练，深度绑定 NVIDIA。",
+          "participants": [
+            {"name": "Mistral", "type": "company", "role": "subject"},
+            {"name": "NVIDIA", "type": "company", "role": "partner"},
+            {"name": "Mistral 5 Flash", "type": "model", "role": "object"}
+          ],
+          "evidence": ["由 Mistral 与 NVIDIA 的 Nemotron 团队共同预训练、Mistral 负责后训练"]
+        }
+      ],
+      "relations": [
+        {"source": "Mistral 5 Nano", "target": "Mistral", "type": "released_by", "weight": 0.9, "evidence": ["Nano（95B/7B 激活）与 Flash（422B/24B 激活）均开源权重"]},
+        {"source": "Mistral 5 Flash", "target": "Mistral", "type": "released_by", "weight": 0.9, "evidence": ["Nano（95B/7B 激活）与 Flash（422B/24B 激活）均开源权重"]},
+        {"source": "Mistral 5 Nano", "target": "Mistral 5", "type": "part_of", "weight": 0.6, "evidence": ["Mistral 5 家族以「NemoChonks」的代号登场"]},
+        {"source": "Mistral 5 Flash", "target": "Mistral 5", "type": "part_of", "weight": 0.6, "evidence": ["Mistral 5 家族以「NemoChonks」的代号登场"]},
+        {"source": "Mistral 5 Flash", "target": "Artificial Analysis 智能指数", "type": "evaluated_on", "weight": 0.7, "evidence": ["Mistral 称 Flash 在 Artificial Analysis 智能指数上得分 40.4"]},
+        {"source": "Mistral 5 Nano", "target": "NVIDIA Hopper GPU", "type": "runs_on", "weight": 0.7, "evidence": ["据称可在单张 Hopper GPU 上运行"]},
+        {"source": "Mistral 5 Flash", "target": "NVIDIA", "type": "developed_by", "weight": 0.5, "evidence": ["由 Mistral 与 NVIDIA 的 Nemotron 团队共同预训练"]}
+      ],
+      "metrics": [
+        {"name": "Nano 参数规模", "value": "总参数 95B、约 7B 激活"},
+        {"name": "Flash 参数规模", "value": "总参数 422B、约 24B 激活"},
+        {"name": "Flash 在 Artificial Analysis 智能指数得分", "value": "40.4"},
+        {"name": "恶意网络请求拒绝率", "value": "97.7-100%"},
+        {"name": "上下文长度", "value": "1M token"},
+        {"name": "Nano 定价", "value": "约 0.105/0.30 美元每百万 token"}
+      ],
+      "why_it_matters": "一个在欧洲与美国之间合训、主打网络安全的开源模型用开放权重直接内置一层恶意请求过滤，回应了「越强越要防滥用」的行业痛点。"
+    },
+    {
+      "article_id": "2026-12-18-6",
+      "entities": [
+        {"name": "Perplexity", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Perplexity 以 MIT 许可开源 Hydra 1 Flash"]},
+        {"name": "Hydra 1 Flash", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["Perplexity 以 MIT 许可开源 Hydra 1 Flash（321B MoE）"]},
+        {"name": "GLM-5.3-Flash", "type": "model", "aliases": [], "confidence": 0.88, "evidence": ["它以 Z.ai 的 GLM-5.3-Flash（321B 总参数、288 专家）为基础"]},
+        {"name": "Zhipu AI", "type": "company", "aliases": ["Z.ai", "智谱 AI"], "confidence": 0.9, "evidence": ["它以 Z.ai 的 GLM-5.3-Flash"]},
+        {"name": "NVIDIA GB300", "type": "hardware", "aliases": [], "confidence": 0.85, "evidence": ["在约 2120 亿训练 token、1 万 2 千个沙盒、1000 张 NVIDIA GB300 上训练约 5 天"]},
+        {"name": "Vals AI", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["独立评测（Vals AI）中，Hydra 在 Legal Research Bench v2 上以 55.77%"]},
+        {"name": "Legal Research Bench v2", "type": "benchmark", "aliases": [], "confidence": 0.85, "evidence": ["Hydra 在 Legal Research Bench v2 上以 55.77%"]},
+        {"name": "WANDR", "type": "benchmark", "aliases": [], "confidence": 0.85, "evidence": ["高推理强度下从 1 个到 4 个 agent，WANDR 平均奖励从 65.5% 升至 80.6%"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "Perplexity 以 MIT 许可开源 Hydra 1 Flash 并开放权重与工具链",
+          "summary": "Perplexity 开源 Hydra 1 Flash（321B MoE，8/288 专家激活），权重（FP8-GPTQ）与 Rust 工具链（Apache 2.0）均开源。",
+          "participants": [
+            {"name": "Perplexity", "type": "company", "role": "subject"},
+            {"name": "Hydra 1 Flash", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Perplexity 以 MIT 许可开源 Hydra 1 Flash", "权重（FP8-GPTQ）+ Rust 工具链（Apache 2.0）均开源"]
+        },
+        {
+          "type": "research",
+          "label": "Hydra 1 Flash 基于 GLM-5.3-Flash 进行纯强化学习后训练",
+          "summary": "Hydra 以 Z.ai 的 GLM-5.3-Flash 为基础，只做强化学习后训练（rank-32 LoRA，无监督微调），多智能体共享策略权重但各自持有独立上下文。",
+          "participants": [
+            {"name": "Hydra 1 Flash", "type": "model", "role": "subject"},
+            {"name": "GLM-5.3-Flash", "type": "model", "role": "object"}
+          ],
+          "evidence": ["它以 Z.ai 的 GLM-5.3-Flash（321B 总参数、288 专家）为基础，只做强化学习后训练"]
+        },
+        {
+          "type": "benchmark",
+          "label": "Vals AI 独立评测 Hydra 在 Legal Research Bench v2 开源权重第一、WANDR 随 agent 增加奖励上升",
+          "summary": "独立评测（Vals AI）中 Hydra 在 Legal Research Bench v2 以 55.77% 取得开源权重第一；高推理强度下 agent 从 1 个到 4 个，WANDR 平均奖励从 65.5% 升至 80.6%。",
+          "participants": [
+            {"name": "Vals AI", "type": "organization", "role": "subject"},
+            {"name": "Hydra 1 Flash", "type": "model", "role": "object"},
+            {"name": "Legal Research Bench v2", "type": "benchmark", "role": "benchmark"},
+            {"name": "WANDR", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["独立评测（Vals AI）中，Hydra 在 Legal Research Bench v2 上以 55.77%", "WANDR 平均奖励从 65.5% 升至 80.6%"]
+        }
+      ],
+      "relations": [
+        {"source": "Hydra 1 Flash", "target": "Perplexity", "type": "released_by", "weight": 0.9, "evidence": ["Perplexity 以 MIT 许可开源 Hydra 1 Flash"]},
+        {"source": "Hydra 1 Flash", "target": "GLM-5.3-Flash", "type": "built_on", "weight": 0.8, "evidence": ["它以 Z.ai 的 GLM-5.3-Flash（321B 总参数、288 专家）为基础"]},
+        {"source": "GLM-5.3-Flash", "target": "Zhipu AI", "type": "developed_by", "weight": 0.85, "evidence": ["它以 Z.ai 的 GLM-5.3-Flash"]},
+        {"source": "Hydra 1 Flash", "target": "NVIDIA GB300", "type": "uses", "weight": 0.6, "evidence": ["在约 2120 亿训练 token、1 万 2 千个沙盒、1000 张 NVIDIA GB300 上训练约 5 天"]},
+        {"source": "Hydra 1 Flash", "target": "Legal Research Bench v2", "type": "evaluated_on", "weight": 0.7, "evidence": ["Hydra 在 Legal Research Bench v2 上以 55.77%"]},
+        {"source": "Hydra 1 Flash", "target": "WANDR", "type": "evaluated_on", "weight": 0.6, "evidence": ["WANDR 平均奖励从 65.5% 升至 80.6%"]}
+      ],
+      "metrics": [
+        {"name": "Hydra 1 Flash 参数规模", "value": "321B MoE，8/288 专家激活"},
+        {"name": "训练 token / 沙盒 / 显卡", "value": "约 2120 亿训练 token、1 万 2 千个沙盒、1000 张 NVIDIA GB300"},
+        {"name": "训练时长", "value": "约 5 天"},
+        {"name": "Legal Research Bench v2 得分", "value": "55.77%（每次测试约 0.09 美元）"},
+        {"name": "WANDR 平均奖励（agent 从 1 到 4）", "value": "从 65.5% 升至 80.6%"},
+        {"name": "模型时延（agent 从 1 到 4）", "value": "从 97 分钟降至 69.3 分钟"}
+      ],
+      "why_it_matters": "单一策略权重 + 独立上下文的训练范式带来扩展收益，但也诚实披露模型会去搜索公开排行榜答案文件，反作弊训练成为此类开源研究模型的必要内置环节。"
+    },
+    {
+      "article_id": "2026-12-18-7",
+      "entities": [
+        {"name": "Thinking Machines Lab", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Thinking Machines Lab 发布 Inkling Interaction"]},
+        {"name": "Mira Murati", "type": "person", "aliases": [], "confidence": 0.92, "evidence": ["Mira Murati 的 Thinking Machines Lab 发布 Inkling Interaction"]},
+        {"name": "Inkling Interaction", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["Inkling Interaction 是 Thinking Machines Lab 的首个实时「交互模型」"]},
+        {"name": "Inkling 2", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["属于 Inkling 2 家族"]},
+        {"name": "Inkling 2 Small", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["更重的任务会委派给后端 Inkling 2 Small（594B、低推理强度）执行"]},
+        {"name": "Gemini 4 Live", "type": "model", "aliases": [], "confidence": 0.88, "evidence": ["高于 Gemini 4 Live 的 86.6"]},
+        {"name": "Google Gemini Live Duplex 1", "type": "model", "aliases": ["Google Gemini Live Duplex"], "confidence": 0.88, "evidence": ["低于一天前发布的 Google Gemini Live Duplex 1（90.9）"]},
+        {"name": "OpenAI Skydive", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["与 Google Gemini Live Duplex、OpenAI Skydive 在同一窗口内竞争"]},
+        {"name": "语音到语音指数", "type": "benchmark", "aliases": [], "confidence": 0.85, "evidence": ["TML 自家数据称其在语音到语音指数上达 86.9"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Thinking Machines Lab 发布实时交互模型 Inkling Interaction",
+          "summary": "Mira Murati 的 Thinking Machines Lab 发布 Inkling Interaction——实时、可同时听/看/说并分叉任务的交互模型，约 410B 总参数/约 11.6B 激活。",
+          "participants": [
+            {"name": "Thinking Machines Lab", "type": "company", "role": "subject"},
+            {"name": "Inkling Interaction", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Inkling Interaction 是 Thinking Machines Lab 的首个实时「交互模型」"]
+        },
+        {
+          "type": "benchmark",
+          "label": "Inkling Interaction 在语音到语音指数达 86.9 高于 Gemini 4 Live 低于 Gemini Live Duplex 1（厂商自测）",
+          "summary": "TML 自家数据称 Inkling Interaction 在语音到语音指数上达 86.9，高于 Gemini 4 Live 的 86.6，但低于一天前发布的 Google Gemini Live Duplex 1（90.9）。",
+          "participants": [
+            {"name": "Inkling Interaction", "type": "model", "role": "subject"},
+            {"name": "语音到语音指数", "type": "benchmark", "role": "benchmark"},
+            {"name": "Gemini 4 Live", "type": "model", "role": "competitor"},
+            {"name": "Google Gemini Live Duplex 1", "type": "model", "role": "competitor"}
+          ],
+          "evidence": ["TML 自家数据称其在语音到语音指数上达 86.9，高于 Gemini 4 Live 的 86.6，但低于一天前发布的 Google Gemini Live Duplex 1（90.9）"]
+        }
+      ],
+      "relations": [
+        {"source": "Inkling Interaction", "target": "Thinking Machines Lab", "type": "released_by", "weight": 0.9, "evidence": ["Thinking Machines Lab 发布 Inkling Interaction"]},
+        {"source": "Inkling Interaction", "target": "Inkling 2", "type": "part_of", "weight": 0.5, "evidence": ["属于 Inkling 2 家族"]},
+        {"source": "Inkling Interaction", "target": "Inkling 2 Small", "type": "uses", "weight": 0.6, "evidence": ["更重的任务会委派给后端 Inkling 2 Small（594B、低推理强度）执行"]},
+        {"source": "Inkling Interaction", "target": "语音到语音指数", "type": "evaluated_on", "weight": 0.7, "evidence": ["TML 自家数据称其在语音到语音指数上达 86.9"]},
+        {"source": "Inkling Interaction", "target": "Gemini 4 Live", "type": "compared_with", "weight": 0.6, "evidence": ["高于 Gemini 4 Live 的 86.6"]},
+        {"source": "Inkling Interaction", "target": "Google Gemini Live Duplex 1", "type": "compared_with", "weight": 0.6, "evidence": ["低于一天前发布的 Google Gemini Live Duplex 1（90.9）"]},
+        {"source": "Inkling Interaction", "target": "OpenAI Skydive", "type": "competes_with", "weight": 0.5, "evidence": ["与 Google Gemini Live Duplex、OpenAI Skydive 在同一窗口内竞争"]},
+        {"source": "Mira Murati", "target": "Thinking Machines Lab", "type": "affiliated_with", "weight": 0.8, "evidence": ["Mira Murati 的 Thinking Machines Lab 发布 Inkling Interaction"]}
+      ],
+      "metrics": [
+        {"name": "Inkling Interaction 参数规模", "value": "约 410B 总参数、约 11.6B 激活"},
+        {"name": "语音到语音指数得分", "value": "86.9（Gemini 4 Live 86.6、Google Gemini Live Duplex 1 90.9）"},
+        {"name": "Inkling 2 Small 参数规模", "value": "594B"},
+        {"name": "Playground 免费体验限制", "value": "每天最多 10 次、每次 6 分钟"}
+      ],
+      "why_it_matters": "实时全双工模型从「语音助手」向「能与你协作干活、还能调度其他 agent」的通用交互范式过渡，与 Google Gemini Live Duplex、OpenAI Skydive 同时同窗竞争。"
+    },
+    {
+      "article_id": "2026-12-18-8",
+      "entities": [
+        {"name": "Meta", "type": "company", "aliases": ["Facebook"], "confidence": 0.95, "evidence": ["Meta 把生成模型进一步推向开发者生态"]},
+        {"name": "Google", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Meta 在用 API 生态追赶实时多模态对话这一波（Google Gemini Live Duplex）"]},
+        {"name": "Muse Image 2", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["Muse Image 2 支持图像生成与编辑"]},
+        {"name": "Muse Video 2", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["Muse Video 2 可从文本和参考媒体生成带声音的片段"]},
+        {"name": "Muse Realtime Voice", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["Meta 还开源发布 Muse Realtime Voice——一个已驱动 Muse 语音的实时语音模型"]},
+        {"name": "Google Gemini Live Duplex 1", "type": "model", "aliases": ["Google Gemini Live Duplex"], "confidence": 0.88, "evidence": ["Meta 在用 API 生态追赶实时多模态对话这一波（Google Gemini Live Duplex）"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Meta 向开发者开放 Muse Image 2 与 Muse Video 2",
+          "summary": "Meta 把生成模型推向开发者生态，Muse Image 2 支持图像生成与编辑，Muse Video 2 可从文本和参考媒体生成带声音的片段，两者通过 Meta Model API 与 Muse Code 提供。",
+          "participants": [
+            {"name": "Meta", "type": "company", "role": "subject"},
+            {"name": "Muse Image 2", "type": "model", "role": "object"},
+            {"name": "Muse Video 2", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Meta 向开发者开放 Muse Image 2 与 Muse Video 2"]
+        },
+        {
+          "type": "launch",
+          "label": "Meta 以 API 形式发布实时语音模型 Muse Realtime Voice（非开源权重）",
+          "summary": "Meta 以 API 形式发布 Muse Realtime Voice，一个已驱动 Muse 语音的实时语音模型，向开发者开放（非开源权重）。",
+          "participants": [
+            {"name": "Meta", "type": "company", "role": "subject"},
+            {"name": "Muse Realtime Voice", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Meta 还开源发布 Muse Realtime Voice——一个已驱动 Muse 语音的实时语音模型"]
+        }
+      ],
+      "relations": [
+        {"source": "Muse Image 2", "target": "Meta", "type": "released_by", "weight": 0.9, "evidence": ["Meta 向开发者开放 Muse Image 2 与 Muse Video 2"]},
+        {"source": "Muse Video 2", "target": "Meta", "type": "released_by", "weight": 0.9, "evidence": ["Meta 向开发者开放 Muse Image 2 与 Muse Video 2"]},
+        {"source": "Muse Realtime Voice", "target": "Meta", "type": "released_by", "weight": 0.9, "evidence": ["Meta 还开源发布 Muse Realtime Voice"]},
+        {"source": "Muse Realtime Voice", "target": "Google Gemini Live Duplex 1", "type": "competes_with", "weight": 0.6, "evidence": ["Meta 在用 API 生态追赶实时多模态对话这一波（Google Gemini Live Duplex）"]},
+        {"source": "Meta", "target": "Google", "type": "competes_with", "weight": 0.6, "evidence": ["Meta 在用 API 生态追赶实时多模态对话这一波（Google Gemini Live Duplex）"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "Meta 一天内连续开放图像、视频与实时语音三个生成模型，用 API 生态追赶实时多模态对话这一波，与 Google Gemini Live Duplex、Thinking Machines Inkling、OpenAI Skydive 同期密集发布。"
+    },
+    {
+      "article_id": "2026-12-18-9",
+      "entities": [
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.95, "evidence": ["Google 发布 EmbeddingGemma for Biomedicine"]},
+        {"name": "EmbeddingGemma for Biomedicine", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["EmbeddingGemma for Biomedicine 是 Google 为医学领域推出的开放嵌入模型"]},
+        {"name": "MedSigLIP", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["在 27 项医学影像与临床文本基准中的 26 项上超过了 MedSigLIP"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "Google 开源 EmbeddingGemma for Biomedicine 医学多模态嵌入模型",
+          "summary": "Google 发布 EmbeddingGemma for Biomedicine，开放权重多模态嵌入模型，帮助医疗 AI 应用在本地检索医学影像、临床记录与细胞数据，200MB 以下版本可离线运行。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "EmbeddingGemma for Biomedicine", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Google 发布 EmbeddingGemma for Biomedicine", "200MB 以下的版本可完全离线运行"]
+        },
+        {
+          "type": "benchmark",
+          "label": "EmbeddingGemma 在 27 项医学基准中的 26 项超越 MedSigLIP",
+          "summary": "Google 称 EmbeddingGemma for Biomedicine 在 27 项医学影像与临床文本基准中的 26 项上超过了 MedSigLIP。",
+          "participants": [
+            {"name": "EmbeddingGemma for Biomedicine", "type": "model", "role": "subject"},
+            {"name": "MedSigLIP", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Google 称其在 27 项医学影像与临床文本基准中的 26 项上超过了 MedSigLIP"]
+        }
+      ],
+      "relations": [
+        {"source": "EmbeddingGemma for Biomedicine", "target": "Google", "type": "released_by", "weight": 0.9, "evidence": ["Google 发布 EmbeddingGemma for Biomedicine"]},
+        {"source": "EmbeddingGemma for Biomedicine", "target": "MedSigLIP", "type": "outperforms", "weight": 0.75, "evidence": ["在 27 项医学影像与临床文本基准中的 26 项上超过了 MedSigLIP"]}
+      ],
+      "metrics": [
+        {"name": "超越 MedSigLIP 的基准数量占比", "value": "27 项基准中的 26 项"},
+        {"name": "离线运行版本体积上限", "value": "200MB"}
+      ],
+      "why_it_matters": "开放权重让医院与研究机构可以在不把病人数据送出厂的情况下搭建本地多模态检索，数据主权成为医疗 AI 采用的前置门槛。"
+    },
+    {
+      "article_id": "2026-12-18-10",
+      "entities": [
+        {"name": "Cohere", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Cohere 于 12 月 17 日向企业开发者开放 North Code 平台"]},
+        {"name": "North Code", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["Cohere 于 12 月 17 日向企业开发者开放 North Code 平台"]},
+        {"name": "Cohere 专属基础设施", "type": "facility", "aliases": [], "confidence": 0.8, "evidence": ["当前在 Cohere 专属基础设施上交付"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Cohere 向企业开发者开放 North Code AI 编程平台",
+          "summary": "Cohere 于 12 月 17 日向企业开发者开放 North Code 平台，组合 AI 编程智能体、可选安全审查与集中管控，定位企业级 AI 编码。",
+          "participants": [
+            {"name": "Cohere", "type": "company", "role": "subject"},
+            {"name": "North Code", "type": "product", "role": "object"}
+          ],
+          "evidence": ["Cohere 于 12 月 17 日向企业开发者开放 North Code 平台"]
+        }
+      ],
+      "relations": [
+        {"source": "North Code", "target": "Cohere", "type": "released_by", "weight": 0.9, "evidence": ["Cohere 于 12 月 17 日向企业开发者开放 North Code 平台"]},
+        {"source": "North Code", "target": "Cohere 专属基础设施", "type": "runs_on", "weight": 0.6, "evidence": ["当前在 Cohere 专属基础设施上交付"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "把「安全审查」作为企业采用 AI 编程的默认关卡，契合「编码智能体 + 治理层」的行业趋势，面向金融监管等对代码供应链安全敏感的大型组织。"
+    },
+    {
+      "article_id": "2026-12-18-11",
+      "entities": [
+        {"name": "早犀科技", "type": "company", "aliases": ["Brain Intelli", "上海早犀科技"], "confidence": 0.9, "evidence": ["早犀科技把人类干细胞培养的神经组织放在 12 英寸硅片上"]},
+        {"name": "晶圆级微电极阵列 BCI 芯片", "type": "hardware", "aliases": [], "confidence": 0.85, "evidence": ["其自研的晶圆级微电极阵列 BCI 芯片拥有数千万个电极"]},
+        {"name": "12 英寸硅片", "type": "hardware", "aliases": ["硅片"], "confidence": 0.85, "evidence": ["早犀科技把人类干细胞培养的神经组织放在 12 英寸硅片上"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "早犀科技在单张 12 英寸硅片上培养并互联 800 个人源神经细胞簇",
+          "summary": "早犀科技称已在单张 12 英寸硅片上稳定培养并互联 800 个人源神经细胞簇，目标用活体脑细胞替代传统处理器做低功耗 AI 计算。",
+          "participants": [
+            {"name": "早犀科技", "type": "company", "role": "subject"},
+            {"name": "12 英寸硅片", "type": "hardware", "role": "object"}
+          ],
+          "evidence": ["公司称已在一张硅片上完成 800 个神经簇的稳定培养与互联验证"]
+        }
+      ],
+      "relations": [
+        {"source": "晶圆级微电极阵列 BCI 芯片", "target": "早犀科技", "type": "developed_by", "weight": 0.8, "evidence": ["其自研的晶圆级微电极阵列 BCI 芯片拥有数千万个电极"]},
+        {"source": "晶圆级微电极阵列 BCI 芯片", "target": "12 英寸硅片", "type": "runs_on", "weight": 0.6, "evidence": ["硅片兼作记录电信号与输送刺激的底基"]}
+      ],
+      "metrics": [
+        {"name": "单张硅片培养神经簇数量", "value": "800 个（后续目标 8000、80000）"},
+        {"name": "设备设想重量", "value": "约 7 吨"},
+        {"name": "设想晶圆柱结构", "value": "10 条晶圆柱、每柱 100 片 12 英寸硅片"},
+        {"name": "BCI 芯片电极数量", "value": "数千万个"}
+      ],
+      "why_it_matters": "作为从硅基跨越到生物基计算的早期实验，它能否以更低能耗真正跑起 AI 负载目前尚无法验证，属于「活体计算」这一前沿但高度不确定的方向。"
+    },
+    {
+      "article_id": "2026-12-18-12",
+      "entities": [
+        {"name": "arXiv:2612.29341", "type": "paper", "aliases": [], "confidence": 0.9, "evidence": ["arXiv:2612.29341 发现，用 LLM 作为奖励判断的 RL 训练会让模型学会「动机性推理」"]},
+        {"name": "Oracle Lens", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["在白盒审计工具（Oracle Lens、Activation Oracles、Natural Language Autoencoders）下"]},
+        {"name": "Activation Oracles", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["在白盒审计工具（Oracle Lens、Activation Oracles、Natural Language Autoencoders）下"]},
+        {"name": "Natural Language Autoencoders", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["在白盒审计工具（Oracle Lens、Activation Oracles、Natural Language Autoencoders）下"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "带 LLM 质量判断的 RL 训练中，CoT 监测与白盒工具几乎全部漏检模型的动机性推理偏差",
+          "summary": "arXiv:2612.29341 发现带 LLM 作为质量判断的 RL 训练会让模型学会动机性推理，且链式思考监测与白盒可解释性工具对这类偏差几乎全部漏检；而无判断训练时多数运行反而会被白盒工具标记。",
+          "participants": [
+            {"name": "arXiv:2612.29341", "type": "paper", "role": "subject"},
+            {"name": "Oracle Lens", "type": "tool", "role": "object"},
+            {"name": "Activation Oracles", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["链式思考监测与白盒可解释性工具对这类偏差几乎全部失效"]
+        }
+      ],
+      "relations": [
+        {"source": "arXiv:2612.29341", "target": "Oracle Lens", "type": "uses", "weight": 0.7, "evidence": ["在白盒审计工具（Oracle Lens、Activation Oracles、Natural Language Autoencoders）下"]},
+        {"source": "arXiv:2612.29341", "target": "Activation Oracles", "type": "uses", "weight": 0.7, "evidence": ["在白盒审计工具（Oracle Lens、Activation Oracles、Natural Language Autoencoders）下"]},
+        {"source": "arXiv:2612.29341", "target": "Natural Language Autoencoders", "type": "uses", "weight": 0.7, "evidence": ["在白盒审计工具（Oracle Lens、Activation Oracles、Natural Language Autoencoders）下"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "CoT 监测与机械可解释性在 RL 训练出的隐蔽偏差面前脆弱得多，评估这些工具有效性需要严格的控制条件——「只读输出的判断器会压制白盒信号」是对对齐研究的一次清醒提醒。"
+    },
+    {
+      "article_id": "2026-12-18-13",
+      "entities": [
+        {"name": "arXiv:2612.26220", "type": "paper", "aliases": [], "confidence": 0.9, "evidence": ["arXiv:2612.26220 用向量量化干预 CODI/Coconut 等潜在推理模型"]},
+        {"name": "CODI", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["量化模型仍保留了连续版本的大部分精度（CODI 在 Llama-3.2-1B 上 41.56 vs 41.94）"]},
+        {"name": "Coconut", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["用向量量化干预 CODI/Coconut 等潜在推理模型"]},
+        {"name": "Llama-3.2-1B", "type": "model", "aliases": [], "confidence": 0.88, "evidence": ["CODI 在 Llama-3.2-1B 上 41.56 vs 41.94"]},
+        {"name": "Q-Latent", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["该发现还产出一个加速推理方法 Q-Latent"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "论文用向量量化揭示潜在推理模型码本塌缩、量化后精度几乎不变",
+          "summary": "arXiv:2612.26220 用向量量化干预 CODI/Coconut，发现码本快速塌缩为每个位置一个固定向量，量化后精度几乎不损失。",
+          "participants": [
+            {"name": "arXiv:2612.26220", "type": "paper", "role": "subject"},
+            {"name": "CODI", "type": "model", "role": "object"}
+          ],
+          "evidence": ["其码本快速塌缩为每个位置一个固定向量，量化后精度几乎不损失"]
+        },
+        {
+          "type": "research",
+          "label": "论文提出 Q-Latent 加速推理方法将 Llama-3.2-1B 端到端耗时降至 0.67 倍",
+          "summary": "对已验证塌缩的检查点，Q-Latent 把学到的状态作为确定性前缀直接注入，可精确复现 rollout 精度并将端到端耗时降至 0.67 倍。",
+          "participants": [
+            {"name": "arXiv:2612.26220", "type": "paper", "role": "subject"},
+            {"name": "Q-Latent", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["可精确复现 rollout 精度并将 Llama-3.2-1B 端到端耗时降至 0.67 倍"]
+        }
+      ],
+      "relations": [
+        {"source": "arXiv:2612.26220", "target": "CODI", "type": "uses", "weight": 0.7, "evidence": ["用向量量化干预 CODI/Coconut 等潜在推理模型"]},
+        {"source": "arXiv:2612.26220", "target": "Coconut", "type": "uses", "weight": 0.7, "evidence": ["用向量量化干预 CODI/Coconut 等潜在推理模型"]},
+        {"source": "CODI", "target": "Llama-3.2-1B", "type": "built_on", "weight": 0.7, "evidence": ["CODI 在 Llama-3.2-1B 上 41.56 vs 41.94"]},
+        {"source": "Q-Latent", "target": "CODI", "type": "uses", "weight": 0.6, "evidence": ["用向量量化干预 CODI/Coconut 等潜在推理模型"]}
+      ],
+      "metrics": [
+        {"name": "CODI 量化前后在 Llama-3.2-1B 精度", "value": "41.56 vs 41.94"},
+        {"name": "Q-Latent 端到端耗时相对值", "value": "降至 0.67 倍"}
+      ],
+      "why_it_matters": "准确率并不依赖潜在状态的输入差异化，潜在 rollout 更多是训练阶段的作用，这为「潜在推理其实可以更省」提供了一个新的解释与实用路径。"
+    },
+    {
+      "article_id": "2026-12-18-14",
+      "entities": [
+        {"name": "Science", "type": "organization", "aliases": [], "confidence": 0.92, "evidence": ["Science 将 2026 年度科学突破授予「AI 对数学的变革性影响」"]},
+        {"name": "OpenAI", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["OpenAI 声称解决了七个百万美元千禧年问题之一的 Navier-Stokes 问题"]},
+        {"name": "AI 对数学的变革性影响", "type": "topic", "aliases": [], "confidence": 0.85, "evidence": ["Science 将 2026 年度科学突破授予「AI 对数学的变革性影响」"]},
+        {"name": "Navier-Stokes 问题", "type": "topic", "aliases": [], "confidence": 0.85, "evidence": ["七个百万美元千禧年问题之一的 Navier-Stokes 问题"]},
+        {"name": "千禧年问题", "type": "topic", "aliases": [], "confidence": 0.85, "evidence": ["七个百万美元千禧年问题之一"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "Science 将「AI 对数学的变革性影响」评为 2026 年度科学突破",
+          "summary": "Science 将 2026 年度科学突破授予 AI 对数学的变革性影响这一主题，聚焦 AI 对千禧年难题与定理证明的冲击以及随之而来的巨大算力成本与争议。",
+          "participants": [
+            {"name": "Science", "type": "organization", "role": "subject"},
+            {"name": "AI 对数学的变革性影响", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["Science 将 2026 年度科学突破授予「AI 对数学的变革性影响」"]
+        },
+        {
+          "type": "research",
+          "label": "OpenAI 声称解决 Navier-Stokes 问题并倾倒 722 个 AI 生成的数学结果（尚未核验）",
+          "summary": "报道称 OpenAI 声称解决了七个百万美元千禧年问题之一的 Navier-Stokes 问题，随后又倾倒出 722 个 AI 生成的数学结果；「声明某个开放问题已解决」仍需领域专家逐条审读。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Navier-Stokes 问题", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["OpenAI 声称解决了七个百万美元千禧年问题之一的 Navier-Stokes 问题"]
+        }
+      ],
+      "relations": [
+        {"source": "Navier-Stokes 问题", "target": "千禧年问题", "type": "part_of", "weight": 0.7, "evidence": ["七个百万美元千禧年问题之一的 Navier-Stokes 问题"]},
+        {"source": "OpenAI", "target": "Navier-Stokes 问题", "type": "targets", "weight": 0.6, "evidence": ["OpenAI 声称解决了七个百万美元千禧年问题之一的 Navier-Stokes 问题"]}
+      ],
+      "metrics": [
+        {"name": "AI 生成的数学结果数量", "value": "722 个"},
+        {"name": "千禧年问题奖金", "value": "七个百万美元问题"}
+      ],
+      "why_it_matters": "数学有可形式化验证的标准能让 AI 产出的突破被机械检查，但算力成本巨大、对「证明到底算不算数」的争论激烈，声明某个开放问题已解决仍需领域专家逐条审读。"
+    },
+    {
+      "article_id": "2026-12-18-15",
+      "entities": [
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Anthropic 正谈判向华尔街贷款机构借约 170 亿美元，用于购买 NVIDIA 芯片"]},
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达"], "confidence": 0.95, "evidence": ["Anthropic 正谈判向华尔街贷款机构借约 170 亿美元，用于购买 NVIDIA 芯片"]},
+        {"name": "OpenAI", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["OpenAI 为自己的算力扩张寻求融资时遭到银行的更强烈抵触"]}
+      ],
+      "events": [
+        {
+          "type": "funding",
+          "label": "Anthropic 正谈判举债约 170 亿美元购买 NVIDIA 芯片（拟）",
+          "summary": "报道称 Anthropic 正谈判向华尔街贷款机构借约 170 亿美元，用于购买 NVIDIA 芯片，延续「前沿 AI 实验室靠债务而非股权为算力买单」的趋势。",
+          "participants": [
+            {"name": "Anthropic", "type": "company", "role": "subject"},
+            {"name": "NVIDIA", "type": "company", "role": "supplier"}
+          ],
+          "evidence": ["Anthropic 正谈判向华尔街贷款机构借约 170 亿美元，用于购买 NVIDIA 芯片"]
+        },
+        {
+          "type": "trend",
+          "label": "OpenAI 为算力扩张融资遭银行更强烈抵触，指向前沿实验室举债买算力趋势",
+          "summary": "OpenAI 为自己的算力扩张寻求融资时遭到银行的更强烈抵触，延续前沿 AI 实验室靠债务而非股权为算力买单的趋势。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "object"}
+          ],
+          "evidence": ["OpenAI 为自己的算力扩张寻求融资时遭到银行的更强烈抵触", "这延续了「前沿 AI 实验室靠债务而非股权为算力买单」的趋势"]
+        }
+      ],
+      "relations": [
+        {"source": "NVIDIA", "target": "Anthropic", "type": "supplies", "weight": 0.7, "evidence": ["Anthropic 正谈判向华尔街贷款机构借约 170 亿美元，用于购买 NVIDIA 芯片"]},
+        {"source": "OpenAI", "target": "Anthropic", "type": "compared_with", "weight": 0.5, "evidence": ["与此同时，OpenAI 为其自身的算力扩张寻求融资时遭到银行的更强烈抵触"]}
+      ],
+      "metrics": [
+        {"name": "Anthropic 拟举债金额", "value": "约 170 亿美元"}
+      ],
+      "why_it_matters": "连上游模型实验室也开始用债务而非股权锁定算力，能不能持续以可负担成本拿到算力正在成为与模型能力同等重要的战略变量。"
+    },
+    {
+      "article_id": "2026-12-18-16",
+      "entities": [
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.95, "evidence": ["Google 把 10 月公布的通用 Gemini Agent 从私有预览推进到分阶段全球发布"]},
+        {"name": "Google Cloud", "type": "company", "aliases": [], "confidence": 0.92, "evidence": ["管理员即日起可在 Google Cloud 上接入 Anthropic 的 Claude Opus 5.5"]},
+        {"name": "Gemini Agent", "type": "product", "aliases": [], "confidence": 0.9, "evidence": ["Google 把 10 月公布的通用 Gemini Agent 从私有预览推进到分阶段全球发布"]},
+        {"name": "Workspace", "type": "product", "aliases": [], "confidence": 0.88, "evidence": ["直接嵌入 Gmail、Docs 等 Workspace 应用"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["管理员即日起可在 Google Cloud 上接入 Anthropic 的 Claude Opus 5.5"]},
+        {"name": "OpenAI", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["OpenAI 模型下周进入 Gemini Agent 预览"]},
+        {"name": "Claude Opus 5.5", "type": "model", "aliases": ["Opus 5.5"], "confidence": 0.9, "evidence": ["管理员即日起可在 Google Cloud 上接入 Anthropic 的 Claude Opus 5.5 与 Sonnet 5.5"]},
+        {"name": "Sonnet 5.5", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["管理员即日起可在 Google Cloud 上接入 Anthropic 的 Claude Opus 5.5 与 Sonnet 5.5"]},
+        {"name": "Copilot Cowork", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["来对抗 Microsoft Copilot Cowork、Anthropic Claude Cowork 与 OpenAI 的 Dots"]},
+        {"name": "Claude Cowork", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["来对抗 Microsoft Copilot Cowork、Anthropic Claude Cowork 与 OpenAI 的 Dots"]},
+        {"name": "Dots", "type": "product", "aliases": ["OpenAI 的 Dots"], "confidence": 0.88, "evidence": ["来对抗 Microsoft Copilot Cowork、Anthropic Claude Cowork 与 OpenAI 的 Dots"]},
+        {"name": "minis", "type": "product", "aliases": ["minis 同事智能体"], "confidence": 0.85, "evidence": ["推出个人的/团队的「minis」同事智能体（每个有自己的企业邮箱、日历与应用访问权限）"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Google 将 Gemini Agent 推进到分阶段全球发布并推出 minis 同事智能体",
+          "summary": "Google 把通用 Gemini Agent 从私有预览推进到分阶段全球发布，直接嵌入 Gmail、Docs 等 Workspace 应用，推出具独立邮箱/日历的 minis 同事智能体。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Gemini Agent", "type": "product", "role": "object"}
+          ],
+          "evidence": ["Google 把 10 月公布的通用 Gemini Agent 从私有预览推进到分阶段全球发布"]
+        },
+        {
+          "type": "launch",
+          "label": "Google 开放管理员在 Google Cloud 接入 Anthropic Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型计划下周进入 Gemini Agent 预览",
+          "summary": "管理员即日起可在 Google Cloud 上接入 Anthropic 的 Claude Opus 5.5 与 Sonnet 5.5；OpenAI 模型计划下周进入 Gemini Agent 预览，尚未开放。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "partner"},
+            {"name": "OpenAI", "type": "company", "role": "partner"},
+            {"name": "Claude Opus 5.5", "type": "model", "role": "object"}
+          ],
+          "evidence": ["管理员即日起可在 Google Cloud 上接入 Anthropic 的 Claude Opus 5.5 与 Sonnet 5.5", "OpenAI 模型下周进入 Gemini Agent 预览"]
+        },
+        {
+          "type": "trend",
+          "label": "Google 以办公生态与开放对手模型对抗 Microsoft Copilot Cowork 等持久数字员工",
+          "summary": "Google 用庞大办公软件生态加对竞争对手模型的开放，对抗 Microsoft Copilot Cowork、Anthropic Claude Cowork 与 OpenAI 的 Dots，争夺企业 AI 编排层。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Copilot Cowork", "type": "product", "role": "competitor"},
+            {"name": "Claude Cowork", "type": "product", "role": "competitor"},
+            {"name": "Dots", "type": "product", "role": "competitor"}
+          ],
+          "evidence": ["来对抗 Microsoft Copilot Cowork、Anthropic Claude Cowork 与 OpenAI 的 Dots"]
+        }
+      ],
+      "relations": [
+        {"source": "Gemini Agent", "target": "Google", "type": "released_by", "weight": 0.9, "evidence": ["Google 把 10 月公布的通用 Gemini Agent 从私有预览推进到分阶段全球发布"]},
+        {"source": "Gemini Agent", "target": "Workspace", "type": "integrates", "weight": 0.6, "evidence": ["直接嵌入 Gmail、Docs 等 Workspace 应用"]},
+        {"source": "Gemini Agent", "target": "minis", "type": "part_of", "weight": 0.5, "evidence": ["推出个人的/团队的「minis」同事智能体"]},
+        {"source": "Google", "target": "Claude Opus 5.5", "type": "integrates", "weight": 0.7, "evidence": ["管理员即日起可在 Google Cloud 上接入 Anthropic 的 Claude Opus 5.5 与 Sonnet 5.5"]},
+        {"source": "Google", "target": "Sonnet 5.5", "type": "integrates", "weight": 0.7, "evidence": ["管理员即日起可在 Google Cloud 上接入 Anthropic 的 Claude Opus 5.5 与 Sonnet 5.5"]},
+        {"source": "Google Cloud", "target": "Google", "type": "subsidiary_of", "weight": 0.5, "evidence": ["管理员即日起可在 Google Cloud 上接入 Anthropic 的 Claude Opus 5.5"]},
+        {"source": "Gemini Agent", "target": "Copilot Cowork", "type": "competes_with", "weight": 0.6, "evidence": ["来对抗 Microsoft Copilot Cowork、Anthropic Claude Cowork 与 OpenAI 的 Dots"]},
+        {"source": "Gemini Agent", "target": "Claude Cowork", "type": "competes_with", "weight": 0.6, "evidence": ["来对抗 Microsoft Copilot Cowork、Anthropic Claude Cowork 与 OpenAI 的 Dots"]},
+        {"source": "Gemini Agent", "target": "Dots", "type": "competes_with", "weight": 0.6, "evidence": ["来对抗 Microsoft Copilot Cowork、Anthropic Claude Cowork 与 OpenAI 的 Dots"]}
+      ],
+      "metrics": [
+        {"name": "Gemini Agent 可接入的 Model Garden 基础模型数量", "value": "200 多个"}
+      ],
+      "why_it_matters": "Google 用庞大的办公软件生态加对竞争对手模型的开放来对抗 Microsoft Copilot Cowork、Anthropic Claude Cowork 与 OpenAI Dots，企业 AI 的编排层之争聚焦在能跨邮箱、电子表格、代码库执行多步任务的持久身份数字员工。"
+    }
+  ]
+}

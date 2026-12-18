@@ -1,6 +1,6 @@
 window.CLUE_MANIFEST = {
-  "version": "7b2c9ba942da",
-  "latest_date": "2026-12-17",
+  "version": "b1b6bd7ee5f6",
+  "latest_date": "2026-12-18",
   "min_items": 4,
   "topics": [
     {
@@ -40,11 +40,11 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "ok",
-      "items": 33,
-      "news": 27,
-      "papers": 6,
+      "items": 35,
+      "news": 28,
+      "papers": 7,
       "first_date": "2026-03-16",
-      "last_date": "2026-12-12",
+      "last_date": "2026-12-18",
       "summary_excerpt": "量化从3月论文走到12月端侧落地，把低比特同时用作分发层与本地化手段。早期瓶颈在训练侧：矩阵算力提升约80倍而元素级归约仅数倍，MXNorm把归一化融进MXFP块尺度量化，同期Tu",
       "summary_date": "2026-12-14"
     },

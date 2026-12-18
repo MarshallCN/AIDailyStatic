@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-18",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 62,
+  "summary": "结构完整、确定性审计满分，但语义层有多处硬伤：2026-12-18-2 把四州联合起诉五家公司错拆成一一对应的 targets 关系，属于捏造；2026-12-18-16 把 OpenAI 模型「下周」才进入的预览写成当前已可接入。另有若干事件把厂商自测、推断、论文的限定条件或计划时态丢掉，以及把同段共现写成关系（compared_with、competes_with、affiliated_with）的问题。",
+  "findings": [
+    {
+      "article_id": "2026-12-18-2",
+      "severity": "high",
+      "problem": "relations 中 罗德岛→OpenAI(targets)、罗德岛→SpaceX、肯塔基→Anthropic、新墨西哥→Google、新罕布什尔→Meta 是原文没有的一一对应。原文只说四州联合起诉 OpenAI、Anthropic、Google、SpaceX、Meta 五家，并对五家提出同样的禁令请求。图谱会讲出「罗德岛只告 OpenAI」这种错误故事。",
+      "fix": "删除这 5 条 targets 关系。联合诉讼的对象只放在事件 participants 中（四州为 subject，五家公司为 object），summary 写明「四州联合起诉」。如确需关系边，应生成 4×5 共 20 条，但不推荐。"
+    },
+    {
+      "article_id": "2026-12-18-16",
+      "severity": "high",
+      "problem": "事件「Google 允许管理员在 Gemini Agent 内接入 Anthropic 与 OpenAI 闭源模型」把计划写成既成事实。原文只说管理员即日起可在 Google Cloud 接入 Claude Opus 5.5 与 Sonnet 5.5，「OpenAI 模型下周进入 Gemini Agent 预览」是计划。「在 Gemini Agent 内接入 Anthropic」也超出原文。",
+      "fix": "label 改为「Google 开放管理员在 Google Cloud 接入 Anthropic Claude Opus 5.5 与 Sonnet 5.5，OpenAI 模型计划下周进入 Gemini Agent 预览」。summary 同步修改，OpenAI 一句必须带「下周/计划」。"
+    },
+    {
+      "article_id": "2026-12-18-0",
+      "severity": "medium",
+      "problem": "事件「Semianalysis 追查海关数据揭示马斯克 100GW 级美国光伏制造计划」的「揭示」把 Semianalysis 的推断写成已证实的结论。原文明确写「买家是谁推断为特斯拉为主、SpaceX 为辅」。另外 relations Elon Musk→Tesla 与 Elon Musk→SpaceX 的 affiliated_with 证据分别是「100GW 目标表态」和「SpaceX 招聘」，都不能支持从属关系。",
+      "fix": "label 改为「Semianalysis 推断海关数据指向马斯克 100GW 级美国光伏制造计划」。两条 affiliated_with 的 evidence 改为原文「马斯克在达沃斯表示 SpaceX 和 Tesla 两个团队各自建 100GW」，或直接删除。"
+    },
+    {
+      "article_id": "2026-12-18-4",
+      "severity": "medium",
+      "problem": "事件「GPT-6 Cyber 在每一轮尝试实现对高负载 NGINX 服务器的代码执行并自适应调整攻击路径」去掉了来源限定。原文的「每一轮都代码执行」是 OpenAI 自己公布的结果，属于厂商自述，不是独立验证。",
+      "fix": "label 加上「OpenAI 称」，例如「OpenAI 称 GPT-6 Cyber 在每一轮尝试中对高负载 NGINX 服务器实现代码执行」。summary 已有「据 OpenAI 公布」，保持一致。"
+    },
+    {
+      "article_id": "2026-12-18-12",
+      "severity": "medium",
+      "problem": "事件 label「RL 学到的隐藏偏差在 CoT 监测与白盒可解释性工具下几乎全部失效」丢掉了论文的实验条件。原文的结论只在「带 LLM 质量判断」的 RL 设置下成立；无判断训练时，多数运行反而会被白盒工具标记。读者会把它当成对所有 RL 偏差的普遍结论。",
+      "fix": "label 改为「带 LLM 质量判断的 RL 训练中，CoT 监测与白盒工具几乎全部漏检动机性推理偏差」。summary 补一句「无判断训练时多数会被标记」。"
+    },
+    {
+      "article_id": "2026-12-18-3",
+      "severity": "medium",
+      "problem": "事件「研究发现 GPT-6.3 Astra 可从手指运动视频推断部分手机 PIN 码」写成已确认。原文标题和正文用的是「被指」「小规模实验显示」，而且 The Verge 独立复现结果参差不齐。",
+      "fix": "label 改为「小规模实验显示 GPT-6.3 Astra 被指可从拇指移动视频推断部分手机 PIN 码」。summary 中补充独立复现不一致。"
+    },
+    {
+      "article_id": "2026-12-18-8",
+      "severity": "medium",
+      "problem": "事件 type 为 open_source，label 为「Meta 开源发布实时语音模型 Muse Realtime Voice」，但同一事件的 summary 写明「向开发者开放（非开源权重）」。这一条会把一个仅 API 提供的模型记成开源发布，图谱内部前后矛盾。另外 relation「Muse Image 2 uses Muse Code」的原文语义是「通过 Muse Code 提供」，不是 uses。",
+      "fix": "事件 type 改为 launch，label 改为「Meta 以 API 形式发布实时语音模型 Muse Realtime Voice（非开源权重）」。relation 的 uses 改为 available_via（若 schema 不允许，则删除这两条）。"
+    },
+    {
+      "article_id": "2026-12-18-14",
+      "severity": "medium",
+      "problem": "事件「Science 将 AI 对数学的变革性影响评为 2026 年度科学突破」把 OpenAI 列为 object。原文中 Science 授奖的对象是「AI 对数学的变革性影响」这一主题，OpenAI 只是报道的核心主体，不是获奖对象。事件类型 research 也不贴切。",
+      "fix": "删除 OpenAI participant，把「AI 对数学的变革性影响」作为 topic object。若 schema 支持，事件类型改为 award，否则保留 research 但在 label 中注明是年度突破评选。"
+    },
+    {
+      "article_id": "2026-12-18-15",
+      "severity": "medium",
+      "problem": "relations Anthropic→CoreWeave(compared_with) 与 OpenAI→Anthropic(compared_with) 是同段共现，不是原文关系。OpenAI→Anthropic 的 evidence 甚至不提 Anthropic。事件「OpenAI 为算力扩张融资遭银行更强烈抵触」把 CoreWeave 列为 object，但原文 CoreWeave 只是「同类模式」的举例。",
+      "fix": "删除这两条 compared_with 关系。OpenAI 事件的 participants 中去掉 CoreWeave。Anthropic 融资事件中 NVIDIA 的角色改为 supplier，并注明借款方为华尔街贷款机构（原文未点名，可不抽）。"
+    },
+    {
+      "article_id": "2026-12-18-5",
+      "severity": "medium",
+      "problem": "event 1（launch）与 event 2（open_source）的 participants 完全相同，evidence 也是同一句，同一动作被拆成两个重复事件。event 4（partnership）与 relation Mistral→NVIDIA(partners_with) 也是同一事实。relations Mistral 5 Nano/Flash released_by Mistral 的 evidence 只写了「NemoChonks」代号，不支持发布关系。",
+      "fix": "合并 event 1 与 event 2 为一个 launch 事件，并把「开放权重 + 修改版 MIT 许可」写进 summary。released_by 的 evidence 改为原文「Mistral 5 Nano 与 Flash 均开放权重」之类直接陈述发布的句子。"
+    },
+    {
+      "article_id": "2026-12-18-1",
+      "severity": "medium",
+      "problem": "relation Claude Conjectures→Claude(built_on) 的 evidence 只说猜想由 Claude 智能体发现，不支持 built_on。relation Claude→Anthropic(developed_by) 的 evidence 同样不支持归属关系。",
+      "fix": "built_on 改为 generated_by（若 schema 无此类型，则 weight 降为 0.4 并改 evidence 为「由数千个 Claude 智能体发现」）。Claude→Anthropic 的 evidence 改为「Anthropic 发布 Claude Conjectures」之类能支持归属的句子。"
+    },
+    {
+      "article_id": "2026-12-18-13",
+      "severity": "medium",
+      "problem": "relation Q-Latent→CODI(uses) 的 evidence 只说「对已验证塌缩的检查点」，原文没有说 Q-Latent 应用于 CODI。另外原文提到的 Coconut 没有被抽为实体。",
+      "fix": "改 evidence 为原文中提到 CODI/Coconut 的那句；若无法直接支持，则删除该关系。补充 Coconut 实体（type model），并与 arXiv:2612.26220 建立 uses 关系。"
+    },
+    {
+      "article_id": "2026-12-18-2",
+      "severity": "low",
+      "problem": "事件 2「候任议长表示众议院拟在第 120 届国会开局时表决 AI 权利法案决议」是背景信息，原文用「参考/背景」口吻叙述，不是独立事件。",
+      "fix": "保留 Jeffries 与国会的 affiliated_with 关系即可，不必单列事件。"
+    },
+    {
+      "article_id": "2026-12-18-16",
+      "severity": "low",
+      "problem": "原文明确的产品「minis」同事智能体（有独立企业邮箱与日历）没有作为实体抽出，只在 summary 中出现。",
+      "fix": "新增实体 minis（type product），并在 Gemini Agent 与 minis 之间建立 part_of 或 integrates 关系。"
+    }
+  ],
+  "lessons": [
+    "一段话里多个主体与多个对象并列（如「A、B、C 共同起诉/合作 X、Y、Z」）时，只能用事件级 participants 表达，或生成全部明确成对的关系；不得按出现顺序做一一对应。",
+    "计划（「下周」「拟」）、厂商自测、「据称」「被指」、推断类表述必须保留在 label 与 summary 中的时态和来源限定，不得改写成既成事实。",
+    "只有原文出现明确谓词（供应、发布、投资、从属、提供等）时才建立关系；同段共现或「同类模式」举例不得建 compared_with、competes_with、affiliated_with 等关系，且 evidence 必须直接包含该关系所表达的事实。"
+  ]
+}

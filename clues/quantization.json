@@ -10,17 +10,17 @@
   },
   "status": "ok",
   "stats": {
-    "items": 33,
-    "news": 27,
-    "papers": 6,
+    "items": 35,
+    "news": 28,
+    "papers": 7,
     "first_date": "2026-03-16",
-    "last_date": "2026-12-12",
+    "last_date": "2026-12-18",
     "months": {
       "2026-03": 3,
       "2026-09": 5,
       "2026-10": 7,
       "2026-11": 14,
-      "2026-12": 4
+      "2026-12": 6
     }
   },
   "branches": [
@@ -28,7 +28,8 @@
       "id": "ptq",
       "title": "训练后量化（PTQ / GPTQ / AWQ）",
       "item_ids": [
-        "2026-11-17-9"
+        "2026-11-17-9",
+        "2026-12-18-6"
       ]
     },
     {
@@ -85,6 +86,13 @@
         "2026-12-08-5",
         "2026-12-11-8",
         "2026-12-12-8"
+      ]
+    },
+    {
+      "id": "_other",
+      "title": "综合进展",
+      "item_ids": [
+        "2026-12-18-13"
       ]
     }
   ],
@@ -680,6 +688,42 @@
         "GGUF",
         "量化为"
       ]
+    },
+    {
+      "article_id": "2026-12-18-6",
+      "date": "2026-12-18",
+      "title": "Perplexity 开源 Hydra 1 Flash：321B MoE 多智能体研究模型，纯 RL 后训练",
+      "source": "Perplexity",
+      "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "Perplexity 以 MIT 许可开源 Hydra 1 Flash（321B MoE，8/288 专家激活），它是基于 GLM-5.3-Flash 的纯强化学习后训练，用于单/多智能体 Web 研究。",
+      "score": 3.0,
+      "branch": "ptq",
+      "matched": [
+        "GPTQ",
+        "cs:FP8"
+      ]
+    },
+    {
+      "article_id": "2026-12-18-13",
+      "date": "2026-12-18",
+      "title": "论文：潜在推理模型并未真正利用 token 连续性，量化塌缩后精度几乎不变",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.26220",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "arXiv:2612.26220 用向量量化干预 CODI/Coconut 等潜在推理模型发现，其码本快速塌缩为每个位置一个固定向量，量化后精度几乎不损失——准确率并不依赖潜在状态的输入差异化。",
+      "score": 5.0,
+      "branch": "_other",
+      "matched": [
+        "量化后",
+        "量化模型"
+      ]
     }
   ],
   "summary": {
@@ -769,8 +813,8 @@
     ],
     "generated_at": "2026-12-14",
     "covers_until": "2026-12-12",
-    "new_items_since": 0,
-    "stale": false
+    "new_items_since": 2,
+    "stale": true
   },
   "summary_problems": []
 }

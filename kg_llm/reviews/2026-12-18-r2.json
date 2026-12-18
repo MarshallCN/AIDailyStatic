@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-18",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 70,
+  "summary": "抽取的实体和大部分数字能对回原文，但有三类问题会误导读者：一是 2026-12-18-15 把仍在谈判中的 Anthropic 采购写成已成立的 NVIDIA 供货关系（high）；二是 2026-12-18-6 把报告方自测的 WANDR 结果挂到独立评测机构 Vals AI 名下（high）；三是多处关系超出证据，包括把招聘启事中的部署目标写成特斯拉既定承诺、把仅因共现出现的主体连成 compared_with 或 affiliated_with、以及 2026-12-18-13 的 built_on 与 uses 边证据不支持。",
+  "findings": [
+    {
+      "article_id": "2026-12-18-15",
+      "severity": "high",
+      "problem": "关系 NVIDIA --supplies--> Anthropic（weight 0.7）把原文仅为「正谈判向华尔街贷款机构借约 170 亿美元，用于购买 NVIDIA 芯片」的拟议交易写成已成立的供货关系，违反已有规则「计划、谈判中的供货只能写成带计划状态的关系」。",
+      "fix": "删除 NVIDIA --supplies--> Anthropic 边。如需保留图谱连接，改为带计划状态的关系（如 negotiating_purchase_from），weight 降到 0.4 以下，并在 event 1 的 summary 中保留「拟」「谈判中」。"
+    },
+    {
+      "article_id": "2026-12-18-6",
+      "severity": "high",
+      "problem": "event 3 的标签与 participants 把 WANDR 基准结果（1 到 4 个 agent 奖励从 65.5% 升至 80.6%）归入「Vals AI 独立评测」，并在 participants 中给 Vals AI 标为 subject。原文只说 Legal Research Bench v2（55.77%）是 Vals AI 独立评测，WANDR 的数字没有标注独立评测方，应视为报告方自测。relation Hydra 1 Flash --evaluated_on--> WANDR 也未注明口径。这把自测数字伪装成独立第三方结果。",
+      "fix": "把 event 3 拆成两个：(a) Vals AI 独立评测 Hydra 在 Legal Research Bench v2 取得 55.77%，participants 只保留 Vals AI、Hydra 1 Flash、Legal Research Bench v2；(b) 「Hydra 报告 WANDR 奖励随 agent 数量上升（未注明独立评测方，报告口径）」，participants 去掉 Vals AI，并在 summary 中写明口径。"
+    },
+    {
+      "article_id": "2026-12-18-0",
+      "severity": "medium",
+      "problem": "relation 晶盛机电 --supplies--> Tesla（weight 0.8）把 SMM 报道的订单与 Semianalysis 对买家的推断写成既定事实。原文「买家是谁推断为特斯拉为主」明确是推断，原句「SMM 报道晶盛拿下的特斯拉 10GW/年德州拉晶线订单」也是转述。",
+      "fix": "保留边但 weight 降到 0.5 左右，evidence 前加「据 SMM 报道」，label 或 summary 中注明「Semianalysis 推断买家为特斯拉」。"
+    },
+    {
+      "article_id": "2026-12-18-0",
+      "severity": "medium",
+      "problem": "event 2 的 summary 写「特斯拉备案 Project Crystal Sun 园区并在 2028 年底前部署 100GW 本土光伏制造」，把 Needville 招聘启事中的时间要求写成特斯拉的正式承诺。另，relation Elon Musk --affiliated_with--> Tesla 的 evidence 含「特斯拉在 Needville 的招聘把时间点具体化」，与马斯克和特斯拉的隶属关系无关，证据不支持该边。",
+      "fix": "summary 改为「特斯拉 Needville 招聘启事要求在 2028 年底前在美国本土部署 100GW 光伏制造」；Elon Musk affiliated_with Tesla 的 evidence 删除招聘句，只保留「SpaceX 和 Tesla 两个团队各自」这一条或补充 Musk 与 Tesla 的直接关系原文。"
+    },
+    {
+      "article_id": "2026-12-18-1",
+      "severity": "medium",
+      "problem": "relation Claude --developed_by--> Anthropic（weight 0.7）的 evidence 是「Anthropic 发布 Claude Conjectures」和「成千上万个 Claude 智能体被派去挖掘」，两句都不能支持「Anthropic 开发了 Claude 模型」，属于用行业常识补全公司归属，违反已有规则。",
+      "fix": "删除该边；若要保留，需要原文中出现 Anthropic 开发 Claude 的句子作为 evidence，否则不建边。"
+    },
+    {
+      "article_id": "2026-12-18-2",
+      "severity": "medium",
+      "problem": "(a) event 1 的标签「起诉并申请临时禁令约束前沿 AI 训练」把仅为请求的临时禁令写成对模型训练的约束，去掉了「请求」这一条件语气。(b) relation Hakeem Jeffries --affiliated_with--> 美国国会 错把众议院议长的候任身份连到整个国会，原文是「候任议长……众议院将在第 120 届国会开局时表决一项 AI 权利法案决议」。另外该拟议表决没有作为事件抽取。",
+      "fix": "(a) 标签改为「四州起诉并请求临时禁令，要求 OpenAI 等五家公司在独立机构认定安全前暂停训练或发布高风险模型」。(b) 把 Hakeem Jeffries 与「美国众议院」连接（不是美国国会），summary 注明「候任议长」；新增一条 policy 事件：「候任议长 Jeffries 表示众议院拟在第 120 届国会开局时表决 AI 权利法案决议」，标注「拟」。"
+    },
+    {
+      "article_id": "2026-12-18-5",
+      "severity": "medium",
+      "problem": "(a) relation Mistral 5 Flash --developed_by--> NVIDIA 把原文「由 Mistral 与 NVIDIA 的 Nemotron 团队共同预训练、Mistral 负责后训练」简化为 NVIDIA 为开发方，与 Mistral 的 released_by 和原文分工不符。(b) relation Mistral 5 Nano --runs_on--> NVIDIA Hopper GPU 丢失了原文「据称」限定。",
+      "fix": "(a) 把 Flash 与 NVIDIA 的关系改为 co_developed_with（或 partner_of），并在 evidence 中保留「Mistral 负责后训练」。(b) runs_on 的 weight 降到 0.4 左右，并在 label 或 evidence 中保留「据称可在单张 Hopper GPU 上运行」。"
+    },
+    {
+      "article_id": "2026-12-18-8",
+      "severity": "medium",
+      "problem": "event 2 标签「以 API 形式发布实时语音模型 Muse Realtime Voice（非开源权重）」采用了原文括注，却没有标注原文自相矛盾：同一段先写「Meta 还开源发布 Muse Realtime Voice」，又写「（非开源权重）」。图谱读者无法知道口径。",
+      "fix": "label 改为「Meta 发布实时语音模型 Muse Realtime Voice（原文称'开源发布'但括注'非开源权重'，口径存疑）」；summary 同步说明，不要只保留其中一种说法。"
+    },
+    {
+      "article_id": "2026-12-18-9",
+      "severity": "medium",
+      "problem": "relation EmbeddingGemma for Biomedicine --outperforms--> MedSigLIP（weight 0.75）是厂商自报的比较结果，直接使用 outperforms，且没有带「Google 称」和具体的 27 项中 26 项口径，违反已有规则「厂商自测比较不得直接用 outperforms」。",
+      "fix": "改为 compared_with，weight 降到 0.5，evidence 写「Google 称在 27 项医学影像与临床文本基准中的 26 项上超过 MedSigLIP」。"
+    },
+    {
+      "article_id": "2026-12-18-13",
+      "severity": "medium",
+      "problem": "(a) relation CODI --built_on--> Llama-3.2-1B 的 evidence 只说明「CODI 在 Llama-3.2-1B 上 41.56 vs 41.94」，这是评测数字，不支持「基于」关系。(b) relation Q-Latent --uses--> CODI 的 evidence 是「用向量量化干预 CODI/Coconut 等潜在推理模型」，并未说明 Q-Latent 作用于 CODI。(c) metric 名称「CODI 量化前后在 Llama-3.2-1B 精度」与原文顺序相反：原文是量化模型 41.56，连续版本 41.94，「量化前后」会让读者误以为前者是量化前。",
+      "fix": "(a) 删除 built_on 边，或换用原文明确的基座描述作为 evidence。(b) 删除 Q-Latent uses CODI，或在 evidence 中引用「对已验证塌缩的检查点」并注明具体模型。(c) metric 改名为「CODI 在 Llama-3.2-1B 上：量化版 41.56 vs 连续版 41.94」。"
+    },
+    {
+      "article_id": "2026-12-18-15",
+      "severity": "medium",
+      "problem": "(a) relation OpenAI --compared_with--> Anthropic 只因两者出现在同一段（原文是「与此同时，OpenAI……融资遭到银行抵触」）就建立比较边，原文并没有对二者作比较，属于共现不等于关系。(b) event 2 的 participants 把 Anthropic 标为 object，原文该事件没有提到 Anthropic。",
+      "fix": "删除 OpenAI compared_with Anthropic 边；event 2 的 participants 删除 Anthropic，只保留 OpenAI 为 subject；如需表达 Anthropic 的同类处境，只能在 summary 中用文字写，不建边。"
+    },
+    {
+      "article_id": "2026-12-18-16",
+      "severity": "low",
+      "problem": "relation Gemini Agent --part_of--> minis 方向与原文不一致。原文是 Google 同时「推出个人的/团队的『minis』同事智能体」，两者是并列发布的产品，原文没有说 Gemini Agent 包含 minis，也没有说 minis 是 Gemini Agent 的一部分。另外，原文中的竞争对手 Microsoft 没有作为实体抽出，只有 Copilot Cowork 产品名。",
+      "fix": "若原文不支持隶属关系，删除该边，改为 Google --launches--> minis（evidence 用「推出……『minis』同事智能体」）；新增 Microsoft（company），并把 Copilot Cowork --developed_by--> Microsoft 挂在 evidence 原句后，若 evidence 不足则不建边。"
+    },
+    {
+      "article_id": "2026-12-18-3",
+      "severity": "low",
+      "problem": "event 1 的标签「小规模实验显示 GPT-6.3 Astra 被指可从拇指移动视频推断部分手机 PIN 码」中的「显示」弱化了「被指」的口径；event 2 的研究主体 The Verge 没有作为 organization 实体抽出，虽然它是独立复现方。relation Astra --developed_by--> OpenAI 的 evidence 仅是「OpenAI GPT-6.3 Astra 被指……」，属于名称推断，可接受但需注意。",
+      "fix": "event 1 label 改为「GPT-6.3 Astra 被指可从拇指移动视频推断部分手机 PIN 码（小规模实验，The Register 报道）」；新增 The Verge（organization）作为 event 2 的 participant，role 为 subject。"
+    },
+    {
+      "article_id": "2026-12-18-11",
+      "severity": "low",
+      "problem": "relation 晶圆级微电极阵列 BCI 芯片 --runs_on--> 12 英寸硅片 语义不当：硅片是神经组织的培养底基与电极承载体，「运行于」意为计算平台，与原文不符。另外 event 的 label「在单张 12 英寸硅片上培养并互联 800 个人源神经细胞簇」把公司自述写成事实，只在 summary 中有「称」。",
+      "fix": "relation 改为 built_on 或 part_of（芯片是硅片之上的电极阵列），或删除该边；event label 加上「公司称」。"
+    },
+    {
+      "article_id": "2026-12-18-2",
+      "severity": "low",
+      "problem": "罗德岛、肯塔基、新墨西哥、新罕布什尔四州对五家公司共生成 20 条 targets 边，每条 evidence 都是同一句，图谱中大量重复边，信息量低，且 event 的 participants 已经表达了同样的关系。",
+      "fix": "保留 event 的 participants 作为主要结构，删除 20 条重复 targets 边，或只保留州到公司的 4 条汇总边（weight 0.6，evidence 为原句）。"
+    },
+    {
+      "article_id": "2026-12-18-14",
+      "severity": "low",
+      "problem": "relation OpenAI --targets--> Navier-Stokes 问题 的 targets 语义是攻击或针对对象，与「声称已解决」不符，且原文是未核验的声称。",
+      "fix": "relation 改为 claims_solved（或 claims），label 中保留「声称、尚未核验」。"
+    }
+  ],
+  "lessons": [
+    "同一段落或并列列表中出现的多个主体，只因共现不得建立 compared_with、competes_with 或 affiliated_with 边；只有原文明确写出比较、竞争或隶属关系时才建边。",
+    "原文注明为独立评测机构的结果（如 Vals AI）只能挂到该机构名下；同文中报告方自测或未注明来源的基准必须单列 event 并标注口径，不得并入独立评测事件。",
+    "原文带有「据称」「拟」「招聘要求」「谈判中」等限定的硬件运行、部署目标或供货关系，relation 的 type 与 label 必须保留该限定，不得写成既成事实。"
+  ]
+}
