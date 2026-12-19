@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-19",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 68,
+  "summary": "最主要的问题是两处高危的既成事实化：印度政府「计划传唤」Meta 被写成已传唤并附带 regulates 关系，富士康「据媒体报道」的芯片失窃被写成「富士康证实」，同时还多出一条无原文依据的 NVIDIA supplies 富士康关系。其次是共现即连边的竞争关系（Muse Glimmer 1.5 与 Mistral/DeepSeek/Qwen）、规范名不统一（Codex、GPT-Live-1、Muse、Muse Glimmer 1.0 的括号注释）以及关键限定语丢失（已尝试回答、理论进展、自报数据）。",
+  "findings": [
+    {
+      "article_id": "2026-12-19-13",
+      "severity": "high",
+      "problem": "事件「印度政府传唤 Meta 要求就 WhatsApp 切断第三方 AI 代理作解释」把原文的计划写成了已发生的事实；原文是「政府将要求/计划传唤」，据 IT 部长 Vaishnaw 表态。关系「印度政府 --regulates--> Meta」(0.8) 同样把计划写成既成的监管行为。",
+      "fix": "事件 label 改为「印度政府计划传唤 Meta 就 WhatsApp 切断第三方 AI 代理作说明」，summary 注明处于计划中、来源为 Vaishnaw 表态；删除 regulates 关系，或改为 type 为 summons_planned 且 weight 不超过 0.5，evidence 保留「将」「计划」字样。"
+    },
+    {
+      "article_id": "2026-12-19-14",
+      "severity": "high",
+      "problem": "事件「富士康证实配合调查员工窃取先进 Nvidia 芯片转售」与其 summary「富士康称其台湾工厂约 100 枚芯片被员工窃取并流入中国大陆与香港」，把媒体报道写成富士康的证实。原文只有富士康「同日表示正配合调查」，窃取与流向是「据媒体报道」。",
+      "fix": "label 改为「富士康配合调查据报道被员工窃取的约 100 枚 Nvidia 芯片」；summary 删除「证实」「富士康称」，改为「富士康表示正配合调查；据媒体报道，约 100 枚芯片被员工窃取并流入中国大陆与香港」。「已开除员工并报案」如需保留，须注明来源是媒体报道。"
+    },
+    {
+      "article_id": "2026-12-19-14",
+      "severity": "high",
+      "problem": "关系 NVIDIA --supplies--> 富士康 (0.6) 没有原文依据。原文只说被窃芯片出自富士康台湾工厂，并未描述供货关系，属于由共现臆造的商业关系。",
+      "fix": "删除该关系。若要保留事实，应以事件参与者的方式表达「芯片在富士康台湾工厂被窃」，不要建立 supplies 边。"
+    },
+    {
+      "article_id": "2026-12-19-14",
+      "severity": "medium",
+      "problem": "遗漏原文核心信息：美国商务部本周被曝正在起草要求 AI 芯片内置定位追踪软件、抵达中国即远程禁用的规则草案。整篇抽取里该主体与该草案都没有出现，而 trend 事件的主线恰恰依赖它。",
+      "fix": "新增事件（type 用 policy），label 写「美国商务部据报起草要求 AI 芯片内置定位追踪并远程禁用的规则」，明确标注为草案；参与者：美国商务部 subject，AI 芯片 object；与 trend 事件关联。"
+    },
+    {
+      "article_id": "2026-12-19-8",
+      "severity": "medium",
+      "problem": "事件「第三方核查 SXZ 指出 8 个声称 Lean 4 验证的结果中有 6 个代码未公开」的 subject 被写成 Google，而真正的核查方 SXZ.io 没有作为实体抽出。读者会以为是 Google 自己承认或被指控的主体关系被颠倒。",
+      "fix": "新增实体 SXZ.io（type organization）；该事件的 subject 改为 SXZ.io，Google 改为 object（被核查方）；relation 增加 SXZ.io --reviews--> Cogentic 结果，evidence 用原文「第三方核查（SXZ.io）」。"
+    },
+    {
+      "article_id": "2026-12-19-8",
+      "severity": "medium",
+      "problem": "metrics 中「整数分解算法指数 L_N[1/3]」丢掉了原文的限定：该算法实际速度远慢于现有方法，属理论进展；summary 也漏掉了「log-rank 等新界只在超大输入尺寸下才优于旧界」。读者会把它当成实用突破。",
+      "fix": "metric value 改为「L_N[1/3]（改进 1992 年 Lenstra-Pomerance 的 L_N[1/2] 下界；理论进展，实际速度远慢于现有方法）」；在相应事件 summary 中补充「log-rank 新界仅在超大输入尺寸下优于旧界」。"
+    },
+    {
+      "article_id": "2026-12-19-2",
+      "severity": "medium",
+      "problem": "基准事件的主体「Perplexity for Engineering」与原文的「Perplexity CLI」并未证明是同一对象。Artificial Analysis 60.2 分这一结果是对 Perplexity CLI 的评测，抽取把它挂到 Perplexity for Engineering 名下，身份关系没有声明。",
+      "fix": "若原文能确认 Perplexity CLI 即 Perplexity for Engineering 的 CLI 形态，则在该实体 aliases 中加入「Perplexity CLI」并在 evidence 中引用该句；否则新增实体 Perplexity CLI 作为基准事件的 subject，并把 evaluated_on 关系挂到它上面。"
+    },
+    {
+      "article_id": "2026-12-19-2",
+      "severity": "medium",
+      "problem": "规范名不一致：本条实体 OpenAI Codex（type product）与 GPT-Live-1.2 那篇、以及 OpenAI 测量那篇中的 Codex（alias 为 OpenAI Codex）是同一产品却是两个节点，跨文章无法连通。",
+      "fix": "将本条实体 OpenAI Codex 改为规范名 Codex，aliases 设为 [OpenAI Codex]；本条中所有 OpenAI Codex 引用同步改为 Codex。"
+    },
+    {
+      "article_id": "2026-12-19-2",
+      "severity": "low",
+      "problem": "（a）relation 中 Perplexity for Engineering --uses--> Gemini 4 Carbon 与 --uses--> Claude Opus 5.5 把「基准测评时的配置」写成了产品的长期依赖；（b）metrics「PR 占比 80%」「合并提升 3.7 倍」等是 Perplexity 自用数据，value 中没有注明自报。（c）competes_with 与 compared_with 对 Claude Code 重复。",
+      "fix": "（a）改为 type evaluated_with，evidence 注明「评测配置」；（b）value 前加「Perplexity 自报：」；（c）删除重复的 compared_with 或 competes_with 之一。"
+    },
+    {
+      "article_id": "2026-12-19-1",
+      "severity": "medium",
+      "problem": "规范名带版本注释括号：「GPT-Live-1（上一代）」作为实体名，而其他文章与后续抽取大概率写作 GPT-Live-1；该括号注释会让跨日连通失效。",
+      "fix": "实体名改为 GPT-Live-1，aliases 保持为空或 [GPT-Live-1]；「上一代」关系仍由 GPT-Live-1.2 --extends--> GPT-Live-1 表达。"
+    },
+    {
+      "article_id": "2026-12-19-1",
+      "severity": "low",
+      "problem": "Gemini Live Duplex 1 与 GPT-Live-1.2 之间存在两条几乎相同的边（compared_with 与 competes_with），evidence 也仅是同一句的重复。",
+      "fix": "保留 competes_with（原文「竞赛」已支持）并删除 compared_with 这条；Thinking Machines 与 Meta 的 competes_with 保持不变。"
+    },
+    {
+      "article_id": "2026-12-19-3",
+      "severity": "medium",
+      "problem": "Muse Glimmer 1.5 --competes_with--> Mistral 5 Nano / DeepSeek V4.1 Flash / Qwen4 三条关系，依据只是同一段里的并列提及（「在……之后」「白热化的一周」）。原文没有这些模型两两竞争的证据，属于共现冒充竞争关系。",
+      "fix": "删除这三条 competes_with；竞争叙事已在 trend 事件 summary 中，保留在事件层即可。如需保留图谱边，改为 contemporaneous_with，weight 不超过 0.3，evidence 注明「同期发布」。"
+    },
+    {
+      "article_id": "2026-12-19-3",
+      "severity": "medium",
+      "problem": "规范名带括号注释：「Muse Glimmer 1.0（前代）」。与 1.5 的前代关系应当只用 extends/built_on 表达，实体名本身不应带注释。",
+      "fix": "实体名改为 Muse Glimmer 1.0，aliases 留空；保留 Muse Glimmer 1.5 --built_on--> Muse Glimmer 1.0。"
+    },
+    {
+      "article_id": "2026-12-19-10",
+      "severity": "medium",
+      "problem": "事件「ORepE 证明社会印象表征能因果地改变模型行为（求助、审查、合谋）」的 evidence 只有「作者……提取了 170 个社会特质方向」，这句只支持提取，不支持因果结论。原文的因果句（操纵方向会改变求助对象、让代码审查者漏报 bug、维持或打破合谋）没有被当作证据。同时 why_it_matters 写「70% 方差由 valence/dominance 主导」，把两件事混在一起：原文是 70% 方差由 7–10 个主成分解释，几何结构由 valence 与 dominance 主导。",
+      "fix": "该事件 evidence 改为原文因果句「操纵这些方向，会改变模型在任务中向谁求助、让一个 LLM 代码审查者漏报 bug」等；why_it_matters 改为「70% 方差由 7–10 个主成分解释，其几何结构由 valence 与 dominance 主导」。"
+    },
+    {
+      "article_id": "2026-12-19-12",
+      "severity": "medium",
+      "problem": "关键数字未进 metrics：「Codex 在最终回复中只披露了不到一半的关键决策」在 summary 中出现，却没有作为 metric 或事件。「理解题答对率仅 45%」又漏掉了原文限定「对已尝试回答的理解题」，读者会把它当成全部题目的正确率。",
+      "fix": "新增 metric「Codex 最终回复披露的关键决策占比」value「不到一半」；将 45% 的 metric 名改为「已尝试回答的理解题答对率」。"
+    },
+    {
+      "article_id": "2026-12-19-11",
+      "severity": "medium",
+      "problem": "关系 Google DeepMind --subsidiary_of--> Google (0.7) 的 evidence 写的是「Google DeepMind 研究员 Neel Nanda 公开辞职」，并不支持隶属关系；这是背景知识而非原文断言。事件「Neel Nanda 公开辞职」被标为 policy 类型，辞职属于人事/声明，与 policy 不符。",
+      "fix": "subsidiary_of 的 evidence 改为「原文未直接陈述，背景知识」并把 weight 降到 0.4，或直接删除；辞职事件改为非 policy 的类型（如 statement；若体系中没有，则用 trend）。"
+    },
+    {
+      "article_id": "2026-12-19-13",
+      "severity": "medium",
+      "problem": "规范名冲突：Meta 个人 AI 代理的规范名「Muse」与「Meta Muse Realtime Voice」（GPT-Live-1.2 那篇）、「Muse Glimmer 1.5」（Meta 开源那篇）共享同一前缀，跨文章无法区分产品线。",
+      "fix": "规范名改为「Meta Muse 个人代理」，aliases 设为 [Muse, 个人 AI 代理 Muse, 主动式个人智能体 Muse]；所有引用同步更新。"
+    },
+    {
+      "article_id": "2026-12-19-13",
+      "severity": "low",
+      "problem": "关系 Meta --restricts--> Instinct 的动作主体是 WhatsApp（Meta 旗下产品），原文说的是「WhatsApp 限制了包括 Instinct 在内的第三方 AI 代理的接入」。",
+      "fix": "改为 WhatsApp --restricts--> Instinct，weight 保持 0.7；WhatsApp --part_of--> Meta 已经能表达归属。"
+    },
+    {
+      "article_id": "2026-12-19-5",
+      "severity": "low",
+      "problem": "（a）relation DeepSeek-V3.1 --runs_on--> Etched 与 Kimi-K3-2.8T --runs_on--> Etched：原文是对这些模型的 decode/prefill 性能做了内核优化，不是模型运行在 Etched 上，类型用错。（b）「Kimi-K3-2.8T」被标为 model，原文称其为「内核」优化对象。（c）Moonshot、DeepSeek 两个主体未抽出。",
+      "fix": "（a）改为 optimized_for，evidence 引用原文「对 DeepSeek-V3.1 671B，模型把 decode 性能……」；（b）核对 Kimi-K3-2.8T 在原文中是模型名还是内核名，按原文类型标注；（c）补充 Moonshot AI（company）与 DeepSeek（company）实体并连到对应模型。"
+    },
+    {
+      "article_id": "2026-12-19-4",
+      "severity": "low",
+      "problem": "Lean Mathlib 被标为 dataset，但原文语境中 Mathlib 是 Lean 的定理库，类型应为 library/tool。",
+      "fix": "将 Lean Mathlib 的 type 改为 tool，并保持 Lean Mathlib --part_of--> Lean 关系。"
+    },
+    {
+      "article_id": "2026-12-19-9",
+      "severity": "low",
+      "problem": "「危机中的聊天机器人」与「插入广告的 harness」是论文用来举例的假设场景，却被标为 tool，关系为 uses，与「论文以两个案例演示」的语义不符；实体名 arXiv:2612.29395 也应使用论文题目作为可读名。",
+      "fix": "两个案例改为 type scenario（或 topic），关系改为 illustrated_by；论文实体改为题目「论文：测量不够——智能体 AI 责任的外部验证需要因果知识」，arXiv 号放入 aliases。"
+    },
+    {
+      "article_id": "2026-12-19-0",
+      "severity": "low",
+      "problem": "why_it_matters 句子不通：「在 OpenRouter 日消耗前线上加注」把 OpenRouter 的消耗统计（本月首次超过 OpenAI 与 Anthropic）写得含糊，原文这一统计也没有进入 metrics。",
+      "fix": "改写为「OpenRouter 本月日消耗量首次超过 OpenAI 与 Anthropic，低价模型正是这场价格与吞吐竞争的前线」，并把该统计作为 metric 加入。"
+    }
+  ],
+  "lessons": [
+    "计划、传唤、拟议、据媒体报道等未落地的动作，事件 label 与关系必须保留原文的时态或来源限定（计划、将、据报道、称），不得写成已发生的既成事实；原文只说「配合调查」时不得写「证实」。",
+    "只有原文明确陈述的动作才可建立 supplies、competes_with、subsidiary_of、regulates 等关系；仅因同段或同一列表出现而共现的实体不得连边。",
+    "实体规范名不带版本注释括号（如「（上一代）」「（前代）」），版本关系用 extends 或 built_on 表达；同一产品全图只用一个规范名（如 Codex，而非 OpenAI Codex）。"
+  ]
+}

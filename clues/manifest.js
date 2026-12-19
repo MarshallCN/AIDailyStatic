@@ -1,6 +1,6 @@
 window.CLUE_MANIFEST = {
-  "version": "b1b6bd7ee5f6",
-  "latest_date": "2026-12-18",
+  "version": "09c056f5c889",
+  "latest_date": "2026-12-19",
   "min_items": 4,
   "topics": [
     {
@@ -10,11 +10,11 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "ok",
-      "items": 19,
-      "news": 12,
+      "items": 20,
+      "news": 13,
       "papers": 7,
       "first_date": "2026-03-17",
-      "last_date": "2026-12-13",
+      "last_date": "2026-12-19",
       "summary_excerpt": "KV cache 走向清晰：3 月起「压小」与「复用」两路并行，TurboQuant 用 PolarQuant+QJL 无损失压缩最多省 6 倍内存，RelayCaching 复用",
       "summary_date": "2026-12-14"
     },
@@ -40,11 +40,11 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "ok",
-      "items": 35,
-      "news": 28,
+      "items": 36,
+      "news": 29,
       "papers": 7,
       "first_date": "2026-03-16",
-      "last_date": "2026-12-18",
+      "last_date": "2026-12-19",
       "summary_excerpt": "量化从3月论文走到12月端侧落地，把低比特同时用作分发层与本地化手段。早期瓶颈在训练侧：矩阵算力提升约80倍而元素级归约仅数倍，MXNorm把归一化融进MXFP块尺度量化，同期Tu",
       "summary_date": "2026-12-14"
     },
@@ -55,11 +55,11 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "ok",
-      "items": 12,
-      "news": 5,
+      "items": 13,
+      "news": 6,
       "papers": 7,
       "first_date": "2026-03-16",
-      "last_date": "2026-12-17",
+      "last_date": "2026-12-19",
       "summary_excerpt": "脉络从「固定草稿模型不匹配目标分布」起步：3 月 OnlineSPEC 引在线学习让草稿动态适配目标，SpecForge 用生产级训练框架补高质量 drafter 供应缺口（端到端",
       "summary_date": "2026-12-11"
     },

@@ -1,0 +1,146 @@
+{
+  "date": "2026-12-19",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 70,
+  "summary": "最主要的问题有三类：一是 2026-12-19-4 把 Rattle 的性能目标（debug 构建快 10 倍、增量构建不到 100ms）写成已测得的 metric，属于把计划写成既成事实；二是多条关系的证据不支撑断言（Aravind Srinivas 隶属 Perplexity、Kimi KDA runs_on Etched、Google DeepMind subsidiary_of Google、Codex developed_by OpenAI），且 Cogentic uses Lean 忽略了第三方核查的争议；三是 2026-12-19-13 的 Muse 别名会与其他 Muse 产品混淆，并漏掉 WhatsApp 切断第三方代理这一核心事件。审计器建议合并 Muse Glimmer 1.0/1.5 与 GPT-Live-1/1.2，应当拒绝，这些是不同版本，关系本身是对的。",
+  "findings": [
+    {
+      "article_id": "2026-12-19-4",
+      "severity": "high",
+      "problem": "metrics 中「debug 构建速度对比：比 Rust 快 10 倍」与「增量构建耗时：编辑到出二进制不到 100ms」原文是 Rattle 的设计目标（「目标 debug 构建比 Rust 快 10 倍」「目标」语境），并非已测得结果。抽取把它们当成已验证指标，读者会误以为是实测数据。",
+      "fix": "将两条 metric 的 name 改为「目标：debug 构建速度（相对 Rust）」「目标：增量构建耗时」，value 改为「10 倍（设计目标，未经实测）」「<100ms（设计目标）」；events 的 summary 与 why_it_matters 中若出现这两项，同步加上「目标」二字。zlib 1.5 倍属于初步基准，可保留但需注明「初步」。"
+    },
+    {
+      "article_id": "2026-12-19-4",
+      "severity": "medium",
+      "problem": "relations 中 Rattle --uses--> AnTT 与 Rattle --uses--> x86-model 关系类型错配。原文是「仓库包含三个部分」：编译器本体、AnTT、x86-model，它们是 Rattle 仓库的组成部分，不是被调用的外部依赖。",
+      "fix": "将两条关系改为 AnTT --part_of--> Rattle 与 x86-model --part_of--> Rattle（或把 Rattle 的仓库组成写进 summary），weight 保持 0.7。"
+    },
+    {
+      "article_id": "2026-12-19-5",
+      "severity": "medium",
+      "problem": "relation Kimi KDA decode 内核 --runs_on--> Etched 的证据只写「同一手法还让 Kimi KDA decode 内核在并发 8 时提升 21.25%」，没有陈述它运行在 Etched 上。该断言是从语境推出的，证据不完全支撑。",
+      "fix": "若原文语境确认 KDA 内核是在 Etched 芯片上测得，则把证据改为「同一手法还让 Kimi KDA decode 内核在并发 8 时提升 21.25%」并在 summary 中写明测试平台为 Etched；否则删除该 relation，或将 weight 降至 0.4 并注明是推断。"
+    },
+    {
+      "article_id": "2026-12-19-5",
+      "severity": "low",
+      "problem": "DeepSeek-V3.1 作为实体被抽出并进入事件，但图中没有任何连接它与 OpenAI 或 Etched 的关系，成为孤立于事件之外的节点。",
+      "fix": "新增 DeepSeek-V3.1 --runs_on--> Etched（证据：「对 DeepSeek-V3.1 671B，模型把 decode 性能…」）以及 OpenAI --uses--> ... 视需要补充，使其与事件的主体关系成立。"
+    },
+    {
+      "article_id": "2026-12-19-2",
+      "severity": "medium",
+      "problem": "relations Perplexity for Engineering --uses--> Gemini 4 Carbon 与 --uses--> Claude Opus 5.5 的证据是「配置是 Gemini 4 Carbon 写码 + Claude Opus 5.5 审查」，这是 Artificial Analysis 基准测试所用的配置，不是产品架构或默认依赖。把它写成 uses 会让读者以为产品只绑定这两个模型。",
+      "fix": "将两条关系改为 evaluated_with（或在证据中注明「基准测试配置」）；若保留 uses，需要原文明确说产品默认使用这两个模型，否则删除。"
+    },
+    {
+      "article_id": "2026-12-19-2",
+      "severity": "medium",
+      "problem": "relation Aravind Srinivas --affiliated_with--> Perplexity 的证据只写「继承了秦延辉（Aravind Srinivas）自己先吃狗粮再发布的节奏」，并未陈述他与 Perplexity 的隶属关系。该关系来自外部常识，不在证据里。",
+      "fix": "删除该 relation，或在证据中引用原文直接体现其身份（如原文写明 Srinivas 为 Perplexity 的 CEO/创始人的句子）；若找不到直接证据则不要建边。"
+    },
+    {
+      "article_id": "2026-12-19-0",
+      "severity": "low",
+      "problem": "事件「Google 发布低成本工作马模型」的 metrics 中包含「OpenRouter 日消耗量对比：本月首次超过 OpenAI 与 Anthropic」，它是行业指标，不是 Google 发布的指标；同时 OpenRouter 本身没有作为实体抽出，导致该指标无处连接。",
+      "fix": "新增实体 OpenRouter（type: company 或 platform，evidence 取原文「OpenRouter 日消耗量本月首次超过 OpenAI 与 Anthropic」），并把该指标从 Google 的 launch 事件 metrics 中移出，改挂到 trend 事件或 why_it_matters 的说明里。"
+    },
+    {
+      "article_id": "2026-12-19-1",
+      "severity": "low",
+      "problem": "审计器把 GPT-Live-1 与 GPT-Live-1.2 标为疑似重复，建议合并。二者是不同版本：原文写的是 GPT-Live-1.2「将 GPT-Live-1 的全双工音频架构延伸到实时视频」，extends 关系是正确的。合并会丢掉这层版本关系。",
+      "fix": "保持两个实体不合并，不要照审计建议合并；把 GPT-Live-1 与 GPT-Live-1.2 的区分保留在 aliases 之外。审计器误报不改图谱。"
+    },
+    {
+      "article_id": "2026-12-19-3",
+      "severity": "low",
+      "problem": "审计器把 Muse Glimmer 1.5 与 Muse Glimmer 1.0 标为疑似重复，建议合并。它们是两个版本，原文写的是 1.5「沿用 1.0 的架构」，built_on 关系正确。合并会让 built_on 变成自环并丢失版本信息。",
+      "fix": "拒绝该合并建议，保留两个实体与 built_on 关系。"
+    },
+    {
+      "article_id": "2026-12-19-3",
+      "severity": "low",
+      "problem": "relations Muse Glimmer 1.5 --runs_on--> vLLM 与 --runs_on--> SGLang 的证据是「支持 llama.cpp、ExecuTorch、vLLM、SGLang 与 TorchTitan 微调生态」，原文表达的是兼容性支持，不是运行依赖。",
+      "fix": "将 relation 类型改为 compatible_with（若 schema 不支持，则 type 保持 runs_on 但证据须写明「支持」并把 weight 降到 0.3）。"
+    },
+    {
+      "article_id": "2026-12-19-6",
+      "severity": "low",
+      "problem": "事件「SIA 发声明称此为其美国半导体制造复兴关键一步」的类型标为 infra，但它是行业协会的表态，应归为 policy 或 trend。另外，relation Micron --funds--> Marcy 厂区 的 funds 用于企业与厂区之间，语义上更像是 Micron 投资建设该厂，类型不够精确。",
+      "fix": "将 SIA 事件类型改为 policy（或 trend）；将 Micron --funds--> Marcy 厂区 改为 Micron --builds--> Marcy 厂区（或 invests_in），证据保持不变。Micron --uses--> Wolfspeed 可改为 leases_from 并注明是租用洁净室。"
+    },
+    {
+      "article_id": "2026-12-19-7",
+      "severity": "medium",
+      "problem": "事件「Sam McCandlish 呼吁立法将训练等待期与叫停权力适用于所有前沿开发者」中把 Anthropic 标为 object，但原文呼吁的对象是所有前沿开发者，而非 Anthropic。这会把立法呼吁误读为针对 Anthropic 的提议。另外 relation Claude Opus 5.5 --developed_by--> Anthropic 的证据是「不要显著超越 Claude Opus 5.5」，这句话不支持开发关系。",
+      "fix": "把该事件 participants 中 Anthropic 的 role 删除，或改为 context；新增一个 organization 实体「所有前沿开发者」作为 object。把 Claude Opus 5.5 与 Claude Fable 5.2 的 developed_by 证据改为原文中出现「Anthropic」且指明这些是其模型的句子，否则删除这两条关系。"
+    },
+    {
+      "article_id": "2026-12-19-8",
+      "severity": "medium",
+      "problem": "relation Cogentic --uses--> Lean 的证据是「或在 Lean 4 中端到端机器核验」，这是 Google 的选择性表述，并非 Cogentic 必然使用 Lean。第三方核查（SXZ.io）指出 8 个声称 Lean 4 验证的结果中有 6 个对应的代码未公开。why_it_matters 把「每条结果都附带可核查路径」当作客观事实写入，没有提到争议，读者会得到比证据更强的结论。",
+      "fix": "relation Cogentic --uses--> Lean 的 weight 降到 0.5，证据后面加上「（Google 称）」；why_it_matters 改为「Google 称每条结果附带可核查路径，但第三方核查指出 8 个声称 Lean 4 验证的结果中有 6 个代码未公开」。"
+    },
+    {
+      "article_id": "2026-12-19-8",
+      "severity": "low",
+      "problem": "事件「Google 公布 Cogentic 多智能体系统数学成果」的 summary 含有断裂文本「……精确固定为 2。；log-rank 等新界……」，且把多个不同结果（5-torsion、L_N[1/3]、纳什近似）压进同一事件。relation SXZ.io --targets--> Cogentic 的类型也不贴切，核查方不是攻击目标。",
+      "fix": "删除 summary 中多余的「。；」并将结果拆为两三个事件，或在 summary 中分条列明；SXZ.io 与 Cogentic 的关系改为 audits 或 evaluates。"
+    },
+    {
+      "article_id": "2026-12-19-9",
+      "severity": "medium",
+      "problem": "「危机中的聊天机器人」与「插入广告的 harness」在 entities 中类型为 topic，但在两个事件的 participants 中被标为 tool，同一实体类型不一致，会让图谱在按类型过滤时漏掉它们。另外，论文实体的命名方式与 2026-12-19-8 的 arXiv:2609.40324 不统一（一个用标题作名，一个用 arXiv 号作名）。",
+      "fix": "把两个事件 participants 中这两个实体的 type 统一为 topic（它们是案例场景，不是工具）；论文实体的命名与其他论文统一，建议 name 用 arXiv 号，标题放进 aliases。"
+    },
+    {
+      "article_id": "2026-12-19-11",
+      "severity": "low",
+      "problem": "relation Google DeepMind --subsidiary_of--> Google 的证据只有「多家媒体报道将其列为…谷歌研究员」，它只说明 Nanda 是谷歌研究员，不足以支撑母子公司关系。另外，事件「安全叙事从论文与博客走向大众媒体议程」的 participants 是 Anthropic 与 Claude，而该事件的主体其实是 Nanda 的辞职，Nanda 没有被列为参与者。",
+      "fix": "把 subsidiary_of 改为 affiliated_with（Google DeepMind 的母公司关系若需保留，须有原文直接陈述）；该事件的 participants 加入 Neel Nanda 作为 subject，Anthropic/Claude 的 role 改为 context。"
+    },
+    {
+      "article_id": "2026-12-19-12",
+      "severity": "low",
+      "problem": "relation Codex --developed_by--> OpenAI 的证据是「Codex 在最终回复中只披露了不到一半的关键决策」，这句话描述 Codex 的行为，不是开发归属。",
+      "fix": "将证据改为能直接体现 OpenAI 与 Codex 关系的原文句子（例如 OpenAI 研究中使用 Codex 的句子），或删除 developed_by 关系，只保留 OpenAI --uses--> Codex。"
+    },
+    {
+      "article_id": "2026-12-19-13",
+      "severity": "medium",
+      "problem": "Meta Muse 个人代理的别名包含单字「Muse」。图中已有 2026-12-19-1 的 Meta Muse Realtime Voice 与 2026-12-19-3 的 Muse Glimmer 1.5，单字别名会让这些不同产品被错误合并或错误匹配，正是跨文章误连通的风险。",
+      "fix": "删除别名「Muse」，保留「个人 AI 代理 Muse」「主动式个人智能体 Muse」等带限定词的中文别名。"
+    },
+    {
+      "article_id": "2026-12-19-13",
+      "severity": "medium",
+      "problem": "原文核心事件「WhatsApp 于 12 月 14 日限制包括 Instinct 在内的第三方 AI 代理接入」没有抽成事件，只在 relation WhatsApp --restricts--> Instinct 中出现。政府传唤 Meta 的事件与之失去因果上下文，读者看不到被切断的起因。",
+      "fix": "新增一个 policy 事件：label「WhatsApp 限制第三方 AI 代理在印度及多数市场接入」，participants 为 WhatsApp（subject）与 Instinct（object），summary 写明 12 月 14 日的时间，evidence 取「WhatsApp 限制了包括 Instinct 在内的第三方 AI 代理在印度及多数市场的接入」。"
+    },
+    {
+      "article_id": "2026-12-19-13",
+      "severity": "low",
+      "problem": "relation WhatsApp --part_of--> Meta 的证据是「WhatsApp 断供第三方 AI 代理」，这句没有陈述 WhatsApp 归属于 Meta，该关系来自常识。",
+      "fix": "若原文中没有直接句子，删除该 relation；若保留，weight 降到 0.4 并在证据中注明是背景知识。"
+    },
+    {
+      "article_id": "2026-12-19-14",
+      "severity": "low",
+      "problem": "relation 美国商务部 --restricts--> Megaspeed 印尼子公司 的证据是「Megaspeed 印尼子公司被点名」，「被点名」并不等于受到限制。原文实际动作是「将 47 个实体加入贸易黑名单」，relation 的证据应指向这一动作。另外，富士康与 NVIDIA 之间在事件中有关联，但图中没有对应的边。",
+      "fix": "将 relation 证据改为「美国将 47 个实体加入贸易黑名单」并把 type 保留为 restricts（或改为 sanctions）；补一条 富士康 --involves--> NVIDIA（证据：「其台湾工厂约 100 枚先进 Nvidia 芯片被员工窃取」），让事件与实体连通。"
+    },
+    {
+      "article_id": "2026-12-19-10",
+      "severity": "low",
+      "problem": "原文明确列出「Qwen、Mistral、Llama」三个模型，但 Mistral 未抽取为实体，ORepE 的模型覆盖只得到两个。另外 ORepE 是一种方法（表征工程技术），被标为 tool 而不是更贴切的 method。",
+      "fix": "新增 Mistral（type: model，evidence 取「作者在 Qwen、Mistral、Llama 三个开源模型上提取」），并给 ORepE 与 Mistral 建立 uses 关系；ORepE 的 type 改为 method（若 schema 不支持，保留 tool 并注明）。"
+    }
+  ],
+  "lessons": [
+    "凡原文以目标、预期、宣称或据报道形式出现的数字与事实，抽取时必须标注为 target 或 claim，不得写成已测得的 metric 或既成事实。",
+    "关系必须由证据句直接陈述；母子公司、开发商、创始人等常识性隶属关系，若原文未直接写明，不得据此建边，或只给低 weight 并注明为背景知识。",
+    "同一产品的不同版本（如 1.0 与 1.5、GPT-Live-1 与 GPT-Live-1.2）各自独立成实体并用 extends 或 built_on 连接；不得把通用单字（如 Muse、Claude）作为别名。"
+  ]
+}
