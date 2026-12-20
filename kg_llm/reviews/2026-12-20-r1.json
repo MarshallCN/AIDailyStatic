@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-20",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 70,
+  "summary": "结构指标全部满分，但语义层有多处关系错误：把未生效的法案写成对 NVIDIA 的现行限制（2026-12-20-4），以及凭空加入 NVIDIA 向 OpenAI 供货的关系（2026-12-20-11），这两条属于 high 级误导。其余问题集中在把「同频、并列、共同出现」当成竞争或对比关系、用 develops 描述机房部署、证据不支撑的 funds/supplies/developed_by 边，以及个别限定条件（部分账号 4K、前员工）被省略。",
+  "findings": [
+    {
+      "article_id": "2026-12-20-4",
+      "severity": "high",
+      "problem": "关系 AI Overwatch Act --restricts--> NVIDIA 与 Chip Security Act --restricts--> NVIDIA 把尚未生效的法案写成对 NVIDIA 的现行限制。原文只说三法案已由参议院一致通过、众议院最快下周审议，且条文针对的是向中国、伊朗等对手国家出口芯片，并未点名 NVIDIA。事件 summary 也未写明法案阶段。",
+      "fix": "删除这两条 restricts 边。若要保留法案与对象的关系，改为指向原文明确的对象（如 中国 等对手国家），并使用非现行动词（如 targets）。在事件 summary 中明确写出「仅参议院通过，待众议院审议」。"
+    },
+    {
+      "article_id": "2026-12-20-11",
+      "severity": "high",
+      "problem": "关系 NVIDIA --supplies--> OpenAI（weight 0.4）原文没有任何 NVIDIA 向 OpenAI 供货的表述，证据只说明 OpenAI 有大规模算力采购与资本开支，不能支撑该断言。第二个事件 trend 的参与者 NVIDIA（object）同样没有原文依据，只是把本周出口管制与走私风波作为背景提到。",
+      "fix": "删除 NVIDIA --supplies--> OpenAI 这条关系。把第二个事件中的 NVIDIA 参与者移除，或仅在 why_it_matters 中以背景形式提及。"
+    },
+    {
+      "article_id": "2026-12-20-4",
+      "severity": "medium",
+      "problem": "关系 美国商务部 --regulates--> NVIDIA 的证据是「背景是 Nvidia 走私风波持续发酵」，并不支持商务部对 NVIDIA 进行监管。第二个事件（出口管制三线合围）把众议院列为 object，但原文中众议院只是审议主体，与该趋势没有对象关系。",
+      "fix": "删除 美国商务部 --regulates--> NVIDIA。若需要表达商务部与 NVIDIA 的关系，需引用原文中商务部针对 NVIDIA 相关企业执法的具体句子作为证据，否则删除。将众议院从该趋势事件的参与者中移除，或将其 role 改为 context。"
+    },
+    {
+      "article_id": "2026-12-20-2",
+      "severity": "medium",
+      "problem": "关系 Grok Build --competes_with--> OpenAI Codex 与 Grok Build --competes_with--> Claude Code 把原文的「与 OpenAI Codex、Claude Code 的云端执行路线同频」理解为竞争关系。原文只描述趋势并列，没有说 Grok Build 与这两者构成竞争。证据中的「编码代理的竞争已从」只是半句残句，也不能支撑该边。",
+      "fix": "删除这两条 competes_with 边。若保留，只在 trend 事件的 summary 中作为行业对照提及，不建实体间的边。"
+    },
+    {
+      "article_id": "2026-12-20-6",
+      "severity": "medium",
+      "problem": "关系 Zhipu AI --competes_with--> DeepSeek 仅因两者在同一趋势段落中被提到，原文没有竞争表述，属于共同出现被当成关系。另外，第一个事件（Nadella 警告）把 DeepSeek 列为 object 参与者，但 Nadella 的事件证据与 summary 都没有提到 DeepSeek。",
+      "fix": "删除 Zhipu AI --competes_with--> DeepSeek。从 2026-12-20-6 的第一个事件参与者中删除 DeepSeek，DeepSeek 只保留在第二个趋势事件中。"
+    },
+    {
+      "article_id": "2026-12-20-6",
+      "severity": "medium",
+      "problem": "实体类型错配：DeepSeek 是公司或实验室，被标为 model；它与 Zhipu AI（company）的类型不一致，会让图谱把厂商当成模型。",
+      "fix": "将实体 DeepSeek 的 type 改为 company（或 organization），与 Zhipu AI 保持一致；DeepSeek 发布的具体模型如有需要另建 model 实体。"
+    },
+    {
+      "article_id": "2026-12-20-0",
+      "severity": "medium",
+      "problem": "Huawei、Apple、Alibaba、ByteDance、中国电信与园区/集群之间使用 develops 关系。原文描述的是这些企业在园区开设机房、启用超节点或上线集群，即部署与运营，不是开发。例如 Huawei 与 Apple 对乌兰察布是「首批机房」「iCloud 机房」，用 develops 会让读者误解为研发关系。",
+      "fix": "把 Huawei --develops--> 乌兰察布、Apple --develops--> 乌兰察布、中国电信 --develops--> 和林格尔、ByteDance --develops--> 和林格尔、Alibaba --develops--> 乌兰察布 改为 hosts（或 operates_at）。关系 evidence 保持原句不变。"
+    },
+    {
+      "article_id": "2026-12-20-0",
+      "severity": "medium",
+      "problem": "关系 蒙西电网 --supplies--> 内蒙古数据中心群 的证据只说明蒙西电网是全国唯一的省级电网，并没有写它向数据中心供电。供电关系是推论，不是原文事实。",
+      "fix": "删除该关系，或改为原文可支撑的表述（如 蒙西电网 --operates--> 内蒙古电力市场），并补充原文中关于接入与电价规则的句子作为证据。"
+    },
+    {
+      "article_id": "2026-12-20-1",
+      "severity": "medium",
+      "problem": "关系 克雷数学研究所 --funds--> BSD 猜想 把千禧年难题的悬赏理解为资助。原文说的是克雷研究所为该难题悬赏一百万美元，不是资助研究，两者语义不同。另外，BSD 猜想弱形式证明 --part_of--> GitHub 的类型错误：证明是发布在 GitHub 上，不是 GitHub 的组成部分。",
+      "fix": "把 克雷数学研究所 --funds--> BSD 猜想 改为 offers_prize_for（或 prize_for），把 BSD 猜想弱形式证明 --part_of--> GitHub 改为 published_on。"
+    },
+    {
+      "article_id": "2026-12-20-9",
+      "severity": "medium",
+      "problem": "事件标题与 summary 写成「原生 4K」，省略了原文的限定条件「部分账号原生 4K」。读者会误以为所有创作者都能获得原生 4K 输出。",
+      "fix": "把事件 label 改为「Seedance 2.6 经 VideoGen 平台向创作者开放，最长 30 秒多镜头与部分账号原生 4K」，summary 中同样补上「部分账号」。"
+    },
+    {
+      "article_id": "2026-12-20-10",
+      "severity": "medium",
+      "problem": "两条 compared_with 把 Noetra-110B 对 gpt-oss-120b、Noetra-226B-A20B 对 Qwen3-235B 做一一配对。原文只说两模型在综合平均上小幅领先 gpt-oss-120b 与 Qwen3-235B，并未给出一一对应，这种配对会暗示原文没有的比较细节。",
+      "fix": "改为四条 compared_with：Noetra-110B 与 Noetra-226B-A20B 分别对 gpt-oss-120b 与 Qwen3-235B 各建一条，或只在事件 summary 中提及，不建一一配对的边。证据保持原句，并保留「Noetra 自报」的限定。"
+    },
+    {
+      "article_id": "2026-12-20-5",
+      "severity": "medium",
+      "problem": "关系 B300 --developed_by--> NVIDIA 的证据是「此后将难以获取 B300 等受控芯片」，原文没有说明 B300 由 NVIDIA 研发。这条边依赖外部常识，不能由给出的证据支撑。",
+      "fix": "删除该关系；如需保留，证据必须引用原文中把 B300 与 NVIDIA 联系起来的句子。否则只保留 B300 作为受控芯片的 hardware 实体。"
+    },
+    {
+      "article_id": "2026-12-20-10",
+      "severity": "low",
+      "problem": "FRONTia 被标为 policy，但原文是一个国家级研发项目（program），类型偏差。metric 名「FRONTia 全模态全盛时间」为笔误，原文含义是全模态模型推出时间。",
+      "fix": "将 FRONTia 的 type 改为 program 或 project；把 metric 名改为「FRONTia 全模态模型推出时间（2028 财年）」。"
+    },
+    {
+      "article_id": "2026-12-20-10",
+      "severity": "low",
+      "problem": "关系 NEDO --funds--> FRONTia 的证据只写了 NEDO 与 Noetra 发布首批模型，并未说明 NEDO 出资。",
+      "fix": "若原文没有出资表述，改用 administers（或 leads）并补充「NEDO 定于 12 月 22 日举行首年成果说明会」这类原文句子作为证据。"
+    },
+    {
+      "article_id": "2026-12-20-1",
+      "severity": "low",
+      "problem": "关系 Scott Aaronson --affiliated_with--> OpenAI 把「OpenAI 前员工」写成现任关系，时态丢失。",
+      "fix": "将关系类型改为 formerly_affiliated_with，或在 summary 中保留「前员工」。"
+    },
+    {
+      "article_id": "2026-12-20-11",
+      "severity": "low",
+      "problem": "实体「OpenAI 芯片融资报道」被标为 paper，它是一篇新闻报道而不是论文。第一个事件的 label 也去掉了「据 FT 报道」的归属，把二手报道写成了既成事实。",
+      "fix": "将该实体的 type 改为 article 或 document；事件 label 改为「FT 报道 OpenAI 芯片融资条款收紧，贷方要求三年期」，保留归属。"
+    },
+    {
+      "article_id": "2026-12-20-3",
+      "severity": "low",
+      "problem": "Muse 实体的证据「基于对话自动总结用户兴趣与购物偏好」描述的是 Interests 功能，不是 Muse 本身。另外，Facebook 作为被打通的平台没有被抽成实体，而 Interests 与 Facebook 的集成关系也缺失。",
+      "fix": "把 Muse 的证据改为原文中描述 Muse 的句子（如「Muse 12 月 16 日刚在印度上线」）。新增 Facebook（product）实体，并建 Interests --integrates--> Facebook。"
+    },
+    {
+      "article_id": "2026-12-20-3",
+      "severity": "low",
+      "problem": "第二个趋势事件的 summary 把「opt-out 设计几乎必然成为下一轮隐私监管焦点」写成确定判断，这是报道作者的推测，没有标注。",
+      "fix": "在 summary 中加上「报道认为」或「有观点认为」，避免把推测当事实。"
+    },
+    {
+      "article_id": "2026-12-20-0",
+      "severity": "low",
+      "problem": "metric 名「乌兰察布数据心用电占比」为笔误（应为数据中心）。原文提到的「2027 年预计偏紧」未作为 metric 或事件要点抽出。",
+      "fix": "把「数据心」改为「数据中心」，并补充 metric「2027 年供电预计偏紧」，证据引用原文相关句子。"
+    },
+    {
+      "article_id": "2026-12-20-8",
+      "severity": "low",
+      "problem": "SWE-sweep 2.35 的分值没有单位或量纲说明，读者无法判断它与 APEX-Agents 64.3 等分值是否可比。另外，prime-rl、verifiers、prime-agent、nano-rlm 等同时开源的配套组件没有抽成实体，RLM 范式也没有对应实体。",
+      "fix": "在 SWE-sweep 的 metric 中注明原文给出的量纲，或在 summary 中写出「原文未注明单位」。补充 prime-rl、verifiers 等为 tool 实体，并建 INTELLECT-4 或 Prime Intellect 与它们的 released_by/developed_by 关系。"
+    },
+    {
+      "article_id": "2026-12-20-7",
+      "severity": "low",
+      "problem": "Gemini 与 ChatGPT 被当作独立产品，但它们的母公司 Google 与 OpenAI 没有被抽成实体，跨文章时无法与 2026-12-20-1、2026-12-20-11 中的 OpenAI 连通。",
+      "fix": "新增 Google（company）实体，建 Gemini --developed_by--> Google；ChatGPT 的 developed_by 关系指向已有的 OpenAI 实体。"
+    }
+  ],
+  "lessons": [
+    "法案、提案或待审议事项只能用 targets、proposed_by 等非现行动词建边，并在 summary 中写明立法阶段；不要用 restricts、regulates 这类现行约束动词。",
+    "只有原文出现明确的竞争、对比、供货、投资或合作动词时才建边；同一段落中并列提及或共同出现在同一趋势中的主体不算关系。",
+    "每条关系的 evidence 必须包含支撑该断言的原句；若 evidence 只涉及一方实体或只是背景，删除该关系而不是保留。"
+  ]
+}
