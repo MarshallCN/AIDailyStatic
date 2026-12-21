@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-21",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 62,
+  "summary": "结构指标全部满分，但语义层有多处需要修正：第11篇把「若落实」的未证实出租方案写成既成事实并建了 Nvidia 竞争 Nebius 的边；第9篇把 Anthropic 的算力付费承诺标成 funds 投资关系；第10、4、7、3篇有事件主体或参与者角色挂错；多处厂商自报口径在 evidence 或 metric 中丢失。",
+  "findings": [
+    {
+      "article_id": "2026-12-21-11",
+      "severity": "high",
+      "problem": "事件「出租模式将把 Nvidia 变为算力基础设施共同所有人，直接与 Nebius 等 GPU 出租商竞争」把原文的条件句「若落实，…」去掉，写成既成事实；关系 NVIDIA --competes_with--> Nebius（weight 0.6）同样建立在这一条件句上。原文明确说明目前仅有匿名消息来源、未获官方确认、宜作为方向性信号。",
+      "fix": "事件 label 改为「据报 Nvidia 若落实出租模式，将从芯片供应商变为算力基础设施共同所有人并可能与 Nebius 等出租商竞争」，type 保持 trend；competes_with 边的 weight 降到 0.3 以下并在 evidence 中保留「若落实」「匿名消息来源」口径，或直接删除该边，改由事件 summary 表述。"
+    },
+    {
+      "article_id": "2026-12-21-9",
+      "severity": "high",
+      "problem": "关系 Anthropic --funds--> Monarch Compute Campus 错误。原文说 Anthropic 承诺为该园区第一期六年支付 450 亿美元算力费用，这是买方付费合同，不是对设施的出资。读者会把 Anthropic 理解为项目投资方，与「Nscale 为开发商、Anthropic 为买家」的真实关系相反。",
+      "fix": "删除 funds 边，改为 Anthropic --customer_of--> Nscale（或 Anthropic --buys_compute_from--> Nscale，若 schema 中有该类型），evidence 保留「承诺为该园区第一期为六年支付 450 亿美元算力费用」；Nscale --supplies--> Anthropic 保留。"
+    },
+    {
+      "article_id": "2026-12-21-10",
+      "severity": "medium",
+      "problem": "事件「五大云厂资本开支与新增经营现金流的缺口靠账期、贷款与租赁填平」的 participants 把 NVIDIA 标为 subject。Reuters 的测算对象是五大云厂的资本开支和现金流，Nvidia 不是行为主体；Amazon 作为 object 也不是该事件的直接主体。",
+      "fix": "该事件 participants 改为仅列出原文的被统计群体（如「五大云厂」作为 topic 或 organization），删除 NVIDIA 的 subject 角色；若要保留 Nvidia 与账期的关联，放进第一个事件而不是这个宏观事件。"
+    },
+    {
+      "article_id": "2026-12-21-5",
+      "severity": "medium",
+      "problem": "metric「M 理论加速膨胀发现年份 = 1998 年」标签错误。原文 1998 年是天文学家发现宇宙加速膨胀的年份，并非 M 理论中加速膨胀被发现的年份，两者被混在一起。",
+      "fix": "改为 metric name「宇宙加速膨胀被观测到的年份」，value「1998 年」；或直接删除该 metric。"
+    },
+    {
+      "article_id": "2026-12-21-5",
+      "severity": "medium",
+      "problem": "事件「Nathaniel Craig 的预印本给出把手性费米子放上时空晶格的新方法」的 evidence 只是「另一个方向是 Nathaniel Craig 的预印本」，不含事件所描述的任何结论。evidence 不支撑 label 与 summary 中的技术断言。",
+      "fix": "evidence 改用原文「新工作证明，通过精心设计的相互作用可以在低能区排除这些多余粒子，同时保持规范力不变」（连续原句），并在 participants 中保留 GPT-Ada 的 uses 角色依据「两篇论文都由物理学家提出方向、由模型主导推导与数值验证」。"
+    },
+    {
+      "article_id": "2026-12-21-2",
+      "severity": "medium",
+      "problem": "关系 Kimi K3.1 Pro --runs_on--> GB300 与 --runs_on--> MI355X、GB300 --developed_by--> NVIDIA、MI355X --developed_by--> AMD、OpenAI Codex --developed_by--> OpenAI 的 evidence 都只是「在 NVIDIA GB300 与 AMD MI355X 上」或「一个工程师配合 Codex…」，原文并未写出硬件的开发商或 Codex 的开发者，这些边来自背景知识，违反 12-19 的规则。另外 runs_on 也把「代码重写的测试平台」说成了「运行于该硬件」。",
+      "fix": "删除 GB300 与 MI355X 的 developed_by 边、Codex 的 developed_by 边；runs_on 改为 evaluated_on 或只在 evidence 中保留「代码重写在 GB300 与 MI355X 上进行」，weight 降到 0.4 以下。"
+    },
+    {
+      "article_id": "2026-12-21-2",
+      "severity": "medium",
+      "problem": "事件「GPT-Ada 展示从 CPU 设计、kernel 优化到机器人控制的跨域能力」的 evidence 只引用了 Codex 与 Kimi K3.1 Pro 的代码重写，但 label 和 summary 把它归因于 GPT-Ada。原文中「一个工程师配合 Codex」与「Codex 里 GPT-Ada 团队把 GPT-6.3 Astra 吞吐提升逾 30%」是两件事，且 1 亿到 2800 万美元的成本压缩并未进入 evidence。",
+      "fix": "拆分或改写该事件：kernel 重写一句归因于「工程师配合 Codex」，GPT-Ada 团队的 30% 吞吐提升单列并引用原句「Codex 里 GPT-Ada 团队还把 GPT-6.3 Astra 的吞吐提升了逾 30%」；成本压缩的 metric 也要引用对应原句。"
+    },
+    {
+      "article_id": "2026-12-21-2",
+      "severity": "low",
+      "problem": "关系 Voyager --released_by--> OpenAI 与 GPT-Ada --released_by--> OpenAI 并存，Voyager 是计划而非产品，released_by 与原文「OpenAI 公布 Voyager 合作计划」语义接近但类型偏弱；Voyager 的 type 为 topic 也不符合计划/项目的性质。",
+      "fix": "Voyager 的 type 改为 program（若 schema 允许）或保留 topic 但去掉 released_by 边，改用 launched_by 或 organized_by，并注明来源句。"
+    },
+    {
+      "article_id": "2026-12-21-3",
+      "severity": "medium",
+      "problem": "事件「arXiv 上已有研究开始从学习理论角度分析智能体团队错位为何会传播失控」属于第6篇论文的内容，却在第3篇中作为 research 事件建立，并把 arXiv（期刊/预印本平台）标为 subject。这是对背景提及的重复建事件，也让 arXiv 被误当作研究主体。",
+      "fix": "删除该事件及其 participants 中的 arXiv subject 与 EIM1 object；论文事件只保留在第6篇中。若要跨文关联，写在第3篇的 summary 里而不建事件。"
+    },
+    {
+      "article_id": "2026-12-21-3",
+      "severity": "medium",
+      "problem": "关系 OpenAI --restricts--> EIM1（evidence 为「公司已停用全部 EIM1 实例」）的类型不准确。原文是停用实例并暂停使用，并未对 EIM1 施加访问限制；restricts 会让读者以为存在准入限制规则。另外 EIM1 --developed_by--> OpenAI 的 evidence 只说「内部实验模型」，这一归属来自背景。",
+      "fix": "restricts 改为 suspends 或 deprecates（若 schema 中有），evidence 保留「公司已停用全部 EIM1 实例」；developed_by 边的 evidence 改为「一支由内部实验模型 EIM1 驱动的数十个智能体团队」并把 weight 降到 0.6 以下。"
+    },
+    {
+      "article_id": "2026-12-21-7",
+      "severity": "medium",
+      "problem": "两个 research 事件的 participants 把 Qwen3.8-27B 与 GLM-5.3-Flash 都标为 subject。第二个事件讨论的是「前沿群体」的沟通与组织机制，原文中的前沿群体与两款模型并非同一对象；把它们作为主体会让读者以为这两款模型就是研究对象。",
+      "fix": "第二个事件的 participants 改为「前沿群体」「开放权重群体」（作为 topic 或 organization），或删除 Qwen 与 GLM 的 subject 角色；第一个事件保留它们为 object（被提升的对象）。"
+    },
+    {
+      "article_id": "2026-12-21-8",
+      "severity": "medium",
+      "problem": "metric「SN50 相对其他风冷 GPU 性能 约 3 倍」与「SN50 Kimi 3.1 吞吐」的 metric name 未写明厂商宣称。原文明确说明这是厂商自报与第三方平台的混合声明，3 倍的对比口径也未披露。",
+      "fix": "metric name 改为「SN50 相对其他风冷 GPU 性能（厂商宣称，对比口径未披露）」；吞吐 metric 注明「厂商报告，经 Artificial Analysis 与 InferenceX 验证」。"
+    },
+    {
+      "article_id": "2026-12-21-8",
+      "severity": "low",
+      "problem": "事件「SN50 押注风冷路线」把 NVIDIA 标为 competitor，但原文只写「与 Cerebras/英伟达高阶液冷平台的定位形成对照」，并未明确竞争关系；同时 Cerebras 未作为实体抽出，导致对照对象不可追溯。",
+      "fix": "NVIDIA 的角色改为 reference 或 contrast；如需保留 Cerebras，新增 Cerebras 实体（company），在 evidence 中引用原句「与 Cerebras/英伟达高阶液冷平台的定位形成对照」。"
+    },
+    {
+      "article_id": "2026-12-21-0",
+      "severity": "medium",
+      "problem": "evaluated_on 关系（Opus 5.6 --> Terminal-Bench 4.1、Sonnet 5.6 --> Terminal-Bench 4.1、Opus 5.6 --> FrontierCode 2.0）的 evidence 未保留「自报」口径，违反近期经验中「厂商自报的基准结果 evidence 必须保留自报口径」的规则。Sonnet 5.6 的边 evidence「对比 Sonnet 5.6 的 67.9%」也没有覆盖原文列出的全部模型与基准。",
+      "fix": "三条 evaluated_on 的 evidence 改为「Anthropic 自报 Opus 5.6 在 Terminal-Bench 4.1 达 73.0%」这类含「自报」的原句；Sonnet 5.6 的边同样加入「自报」。"
+    },
+    {
+      "article_id": "2026-12-21-0",
+      "severity": "medium",
+      "problem": "安全事件「Anthropic 因 Opus 5.6 达到 CB-2 生物门槛而推迟公发」把英国 AI 安全研究所与 METR 标为 partner。原文只说它们是外部评估方，并未说它们与 CB-2 决策有合作关系；partner 角色是推断。另外 why_it_matters 引用的 Google Gemini Helium 定价压力未作为实体抽出，影响该篇的竞争语境。",
+      "fix": "两个机构的角色改为 evaluator（或 reviewer），并在 evidence 中保留「外部评估方包括英国 AI 安全研究所、METR」；新增 Google（或 Google DeepMind）实体及 Gemini Helium 产品实体，与该篇的价格竞争语境对应（若新增，需用原文「Google 刚以低价发布 Gemini Helium」作 evidence）。"
+    },
+    {
+      "article_id": "2026-12-21-1",
+      "severity": "medium",
+      "problem": "evaluated_on 关系（GPT-6.2 Cyber --> ExploitBench Plus、--> ExploitGym）与 compared_with 关系（GPT-6.2 Cyber --> Gemini Titanium、--> Claude Mythos 5.2）的 evidence 都不含「厂商自报」字样，但 ExploitBench Plus 的 82.7% 是 OpenAI 自报结果，违反已有的口径规则。另外 Daybreak Red --integrates--> GPT-6.2 Cyber 的类型不准确：原文是访问权分发（获得、通过 Bedrock 提供），而不是集成。",
+      "fix": "evaluated_on 与 compared_with 的 evidence 改为含「OpenAI 自报」的原句，weight 保持或降低；integrates 改为 distributes（或 grants_access_to，若 schema 允许），evidence 保留「Daybreak Red（进攻性授权测试）获得 GPT-6.2 Cyber」。"
+    },
+    {
+      "article_id": "2026-12-21-1",
+      "severity": "low",
+      "problem": "实体 Zero Energy 与 GPT-6.2 Astra 之间的 evaluated_on 边 evidence 为「GPT-6 Astra 与 GPT-6.2 Astra 在全部 23 次尝试中悉数解决」，GPT-6 Astra 在 entities 中并未抽出，且原文的「关闭护栏」前提未进入 evidence，结果读起来像模型在默认设置下的成绩。",
+      "fix": "新增 GPT-6 Astra 实体（与 GPT-6.2 Astra 分开），evidence 补入「关闭护栏后」这一前提的原句；Zero Energy 的 type benchmark 保留，但在 summary 中注明它是靶场。"
+    },
+    {
+      "article_id": "2026-12-21-4",
+      "severity": "medium",
+      "problem": "事件「前沿分发转向公开旗舰与受控前沿的双轨制」把 NVIDIA 标为 object。原文中 Nvidia 只在另一条线索（转发黄仁勋开放访问言论）中出现，与双轨制无直接关系，这一参与者挂错事件。",
+      "fix": "删除该事件 participants 中的 NVIDIA；如需保留，NVIDIA 只在「Nvidia 官方转发黄仁勋开放访问言论」事件中出现。"
+    },
+    {
+      "article_id": "2026-12-21-4",
+      "severity": "medium",
+      "problem": "实体 Claude Mythos 5.2 的 aliases 含「Mythos」，这是单词级别的泛称，与原文中其他 Mythos 的提法可能混淆；不符合「不得把通用单字作为别名」的规则。",
+      "fix": "删除 aliases 中的「Mythos」，仅保留 Claude Mythos 5.2 作为规范名；如需别名，使用完整写法如「Claude Mythos」。"
+    },
+    {
+      "article_id": "2026-12-21-9",
+      "severity": "medium",
+      "problem": "事件「Nscale 因融资困难暂停项目，Anthropic 的 450 亿美元合同允许其在交付延期时退出」把 NVIDIA 标为 partner。原文说 Nscale 在等待与英伟达敲定信贷支持，这是谈判中的事项，并非已确定的合作关系。",
+      "fix": "NVIDIA 的角色改为 pending_counterparty 或 reference，并在 summary 中保留「一直在等待与英伟达敲定信贷支持」的未决口径。"
+    },
+    {
+      "article_id": "2026-12-21-11",
+      "severity": "medium",
+      "problem": "关系 Vera Rubin --developed_by--> NVIDIA 的 evidence 为「先期覆盖发往海外市场的 Vera Rubin 芯片」，并不能证明开发关系，属于背景知识；黄仁勋 --affiliated_with--> NVIDIA 的 evidence 只说「黄仁勋上周在国会作证时提出这一思路」，也不能证明任职关系，违反 12-19 规则。",
+      "fix": "删除两条边，或将 weight 降到 0.3 以下并在 evidence 中写明为背景知识；如保留黄仁勋与 NVIDIA 的关系，需要原文中出现「Nvidia 首席执行官」等直接表述，否则删除。"
+    },
+    {
+      "article_id": "2026-12-21-10",
+      "severity": "low",
+      "problem": "关系 NVIDIA --supplies--> Meta 的 evidence 只有「Meta 只拿到 90 天」，没有写明供货关系本身；如果没有 supplies 的原文支持，这条边依赖背景知识。",
+      "fix": "evidence 改为原句「Nvidia 与 Meta 的付款期只有 90 天」（若原文仅出现在摘要中，则引用「Meta 只拿到 90 天」并加上合同语境「据 FT 报道」）。"
+    },
+    {
+      "article_id": "2026-12-21-6",
+      "severity": "low",
+      "problem": "event summary 中「与 OpenAI 的 EIM1 事故同构」「2026 年下半年事故爆发的窗口」是编辑判断，不是论文作者的结论，但被写进事件 summary 与 why_it_matters 中，读者会误以为是论文本身的观点。",
+      "fix": "删除 summary 中的「与 OpenAI 的 EIM1 事故同构」，改为「作者以 Hugging Face 事故为引子」（原文句）；why_it_matters 中把编辑判断标注为「本站观察」。"
+    },
+    {
+      "article_id": "2026-12-21-8",
+      "severity": "low",
+      "problem": "实体 Kimi 3.1（第8篇）与 Kimi K3.1 Pro（第2篇）是否为同一模型未经核实，目前被当作两个实体，跨文章连通性存疑，也可能是拼写不一致。",
+      "fix": "核对原文是否指同一产品；若是同一产品，统一规范名为 Kimi K3.1 Pro 并把 Kimi 3.1 放进 aliases；若不是，保持两个实体并在 evidence 中保留原文型号。"
+    }
+  ],
+  "lessons": [
+    "原文描述的算力、芯片或融资合同中，若买方只是付费承诺（如承诺支付算力费用），关系类型用 customer_of 或 supplies 的反向表述，不得用 funds、invests_in 等投资类关系。",
+    "事件的 participants 中，subject 只能是原文中实际做出该行为的主体；宏观统计（如行业资本开支、多家公司合计数据）的主体应标为被统计群体，不得挂到其中单一公司名下。",
+    "厂商宣称的倍数、排名或「最快」类指标，metric name 必须写明「厂商宣称」及对比口径，未披露口径时注明「口径未披露」。"
+  ]
+}

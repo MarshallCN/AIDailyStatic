@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-21",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 72,
+  "summary": "两处 high：2026-12-21-1 的 Daybreak Red 与 GPT-6.2 Cyber 关系方向写反（读成模型供应 Daybreak Red）；2026-12-21-11 把仅为假设的 Nvidia 与 Nebius 竞争写成确定关系。另有多处事件参与者超出原文（2026-12-21-4、-10）和若干遗漏。注意：kg-audit 建议把 GPT-6.2 Astra 与 GPT-6 Astra 合并是误报，原文明确把二者作为两个模型，应保持分开。",
+  "findings": [
+    {
+      "article_id": "2026-12-21-1",
+      "severity": "high",
+      "problem": "关系 \"Daybreak Red --supplies--> GPT-6.2 Cyber\" 方向反了。原文是 Daybreak Red 获得（使用）GPT-6.2 Cyber，读起来成了 Daybreak Red 向模型供货。",
+      "fix": "将该关系改为 \"Daybreak Red --uses--> GPT-6.2 Cyber\"（type 用 uses），或删除 supplies 边；同一篇中 Daybreak Red 获得 GPT-6.3 Astra 的表述也应按同样方向处理。"
+    },
+    {
+      "article_id": "2026-12-21-11",
+      "severity": "high",
+      "problem": "关系 \"NVIDIA --competes_with--> Nebius\"（weight 0.2）把原文的假设写成了既成事实。原文是“若落实，Nvidia 将…直接与 Nebius 等 GPU 出租商竞争”，且明确“未获官方确认”。图谱里这条边没有任何假设标记，读者会当作事实。",
+      "fix": "删除该 competes_with 边；竞争关系只保留在事件 \"据报 Nvidia 若落实出租模式…\" 的 label 与 summary 中，并保留“据报/若落实”限定语。另 \"Vera Rubin --developed_by--> NVIDIA\"（weight 0.2）的 evidence 只写“先期覆盖发往海外市场的 Vera Rubin 芯片”，并不支持研发归属，应删除或换成能支撑该关系的原文句子。"
+    },
+    {
+      "article_id": "2026-12-21-1",
+      "severity": "medium",
+      "problem": "事件 \"UK AISI 公布 Zero Energy 靶场结果\" 的 label 写成“GPT-6.2 Astra 在 23 次尝试中解决”，漏掉了原文同样明确的 GPT-6 Astra；而 summary 与 evidence 写的是两者都解决。label 与证据不一致，且只提 6.2 会让读者误以为只有 6.2 通过。",
+      "fix": "将 label 改为“GPT-6 Astra 与 GPT-6.2 Astra 在关闭护栏下 23 次尝试全部解出（GPT-5.6 Sol 为 0/12）”。"
+    },
+    {
+      "article_id": "2026-12-21-1",
+      "severity": "low",
+      "problem": "原文点名的 GPT-6.3 Astra（Daybreak Red 获得的少拒绝版）与 GPT-6.1 Sol（Daybreak Blue 测试的模型）未作为实体抽出；Daybreak Blue 事件的参与者也缺 GPT-6 Astra。Daybreak 双色计划的核心边因此不完整。",
+      "fix": "补充实体 GPT-6.3 Astra（model）与 GPT-6.1 Sol（model），并在 Daybreak Red 事件、Daybreak Blue 事件参与者中分别加入对应模型，关系用 uses。"
+    },
+    {
+      "article_id": "2026-12-21-4",
+      "severity": "medium",
+      "problem": "事件 \"Nvidia 官方转发黄仁勋开放访问言论…\" 的参与者把 OpenAI 列为 object。原文只说 Nvidia 的表态与 Anthropic 拦截预训练研究的立场形成对照，没有涉及 OpenAI。",
+      "fix": "从该事件 participants 中删除 OpenAI，保留 Anthropic 作为 object。"
+    },
+    {
+      "article_id": "2026-12-21-10",
+      "severity": "medium",
+      "problem": "事件 \"五大云厂资本开支与新增经营现金流的缺口…\" 把 Amazon 列为 object。原文的五大云厂没有被点名，Amazon 只在另一条事件中出现，此处的连接是推断而非原文事实。",
+      "fix": "删除该事件中的 Amazon 参与者；“五大云厂”保留为 organization 即可，不要与具体公司连边。"
+    },
+    {
+      "article_id": "2026-12-21-10",
+      "severity": "low",
+      "problem": "关系 \"NVIDIA --supplies--> Meta\" 的 evidence 只有 \"Meta 只拿到 90 天\"，不能支撑“供货”这一断言。原文的意思是 Nvidia 对 Meta 的付款账期为 90 天，供货关系需要另一句证据。",
+      "fix": "将 evidence 换成原文中能支撑供货关系的句子（如 Nvidia 向 Meta 的 GPU 账期为 90 天），或把 evidence 补为“Nvidia 与 Meta 的 GPU 采购账期为 90 天”。"
+    },
+    {
+      "article_id": "2026-12-21-7",
+      "severity": "low",
+      "problem": "\"前沿群体\" 与 \"开放权重群体\" 被标为 topic，实际指的是各 2 个前沿与开放权重模型组成的编码智能体群体，类型不准；原文中的 2 个前沿模型与 2 个开放权重模型也没有被抽成实体。",
+      "fix": "将两者类型改为 group 或 organization（若 schema 不允许，保持 topic 但在 summary 中写明“2 个前沿模型组成”），并补充原文 2 个前沿模型与 2 个开放权重模型的名称（若原文未给出名称则不抽）。"
+    },
+    {
+      "article_id": "2026-12-21-5",
+      "severity": "low",
+      "problem": "metrics 中的 \"天文学家发现宇宙加速膨胀的年份 1998\" 是背景知识，不是本文报道的指标。",
+      "fix": "删除该 metric。"
+    },
+    {
+      "article_id": "2026-12-21-9",
+      "severity": "low",
+      "problem": "事件参与者中 NVIDIA 的 role 为 \"pending_counterparty\"，不在通用角色集合内，下游无法按角色聚合。",
+      "fix": "改为 role \"counterparty\"，并在 summary 中保留“等待与英伟达敲定信贷支持”这一语义。"
+    },
+    {
+      "article_id": "2026-12-21-4",
+      "severity": "low",
+      "problem": "Jamie Dimon 与摩根大通是原文的引语比喻来源，不是新闻主体；关系 \"Jamie Dimon --affiliated_with--> 摩根大通\" 占用了图谱边，且与事件无关。",
+      "fix": "删除这两个实体及其关系，或仅在 summary 中以引语身份提及。"
+    }
+  ],
+  "lessons": [
+    "计划、拟议、传闻或匿名消息来源（如“据报”“拟”“考虑”“若落实”）的关系不得写成确定的关系边；要么不建边，要么只放在事件 label 中并保留限定语。",
+    "关系方向按“获得方作 source”核对：获得或使用类关系用 uses（如 Program --uses--> Model），不得用 supplies 把获得方写成提供方；写完后把每条关系念成一句话检查是否成立。",
+    "同名但版本号不同的模型（如 GPT-6 Astra 与 GPT-6.2 Astra）是不同实体，不得因名称相近合并；kg-audit 报出的疑似重复须先对照原文确认。"
+  ]
+}
