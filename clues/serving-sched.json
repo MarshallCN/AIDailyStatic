@@ -386,10 +386,10 @@
     }
   ],
   "summary": {
-    "text": "脉络沿着「拆分推理」展开：8 月路由先商业化（Stripe 收购 OpenRouter、Ramp 推 Router），9 月 Semianalysis 以「数据搬运」重框 MoE 推理，把瓶颈从算力移到存储、网络与调度，拆出 prefill/midfill/decode 各阶段。随后拆分成主流：Cerebras 与 Nvidia 让 GB300 做 prefill、晶圆级 CS-3 做 decode，Dynamo 编排；AWS 以 SRAM 的 Trainium3SR 专攻 decode；SiblingAttention 在单 GPU 内并行二者，vLLM 吞吐最高提升 15.4%。上周 Cloudflare 开源 Rust 引擎 Infire，用分离式 prefill/decode 经 RDMA 在 GPU 间搬运 KV，prefill 比 SGLang 快约 44%，把拆分下沉到开源引擎。趋势走向跨厂商与开源双轨的分阶段分工；待验证：prefill/decode 专用化能否靠统一编排（如 Dynamo）收敛。",
+    "text": "脉络沿着「拆分推理」展开：9 月起 Semianalysis 以「数据搬运」重框 MoE 推理，把瓶颈从算力移到存储、网络与调度，拆出 prefill/midfill/decode 各阶段。随后拆分成主流：Cerebras 与 Nvidia 让 GB300 做 prefill、晶圆级 CS-3 做 decode，由 Dynamo 统一编排；AWS 用 SRAM 的 Trainium3SR 专攻 decode，SiblingAttention 在单 GPU 内并行二者，Cloudflare 开源 Rust 引擎 Infire 把拆分下沉到开源层。本周 Gimlet Cloud 把这条判断真正落地到生产：单次请求的 prefill 跑 NVIDIA GB300、decode 跑 Cerebras CS-3，由自研软件统一协调两端，对私有开放权重模型峰值单用户约 1600 tok/s——跨厂商分阶段分工从「合作/开源参考」进入第三方生产验证。趋势走分阶段异构分工并交由统一编排收敛；待验证：这种拆分能否从峰值单用户扩展到稳定吞吐与多租户经济性。",
     "branch_notes": {
       "batching": "Google Cloud 以 GKE Inference Gateway 为 agentic 负载升级批处理与请求调度入口。",
-      "disagg": "9 月起拆出 prefill/midfill/decode，瓶颈转向数据搬运；拆分扩展至单 GPU 并行与开源引擎（SiblingAttention、Infire）。",
+      "disagg": "9 月起拆出 prefill/midfill/decode，瓶颈转向数据搬运；拆分从单 GPU 并行、开源引擎走向跨芯片生产落地（SiblingAttention、Infire、Gimlet Cloud）。",
       "routing": "8 月路由商业化成型（Stripe 收 OpenRouter、Ramp 推 Router），月末 OpenAI 停供 Cursor 暴露供应依赖风险。",
       "engines": "DeepSeek 开源 DeepInfer 支持华为昇腾 950，自研内核加结构化输出，重心转向生产推理基础设施与本土硬件。",
       "_other": "7 月 arXiv 以 Lean 验证语料研究 LLM 在机制选择中的路由失败，早期旁证路由的可靠性边界。"
@@ -414,15 +414,13 @@
       {
         "article_id": "2026-12-13-2",
         "note": "Cloudflare 开源 Rust 引擎 Infire，以 RDMA 搬运 KV 的分离式 prefill/decode 下沉到开源层。"
+      },
+      {
+        "article_id": "2026-12-17-7",
+        "note": "Gimlet Cloud 在生产把 prefill 放 NVIDIA、decode 放 Cerebras，峰值单用户约 1600 tok/s，拆分获第三方生产验证。"
       }
     ],
     "evidence": [
-      {
-        "article_id": "2026-08-19-0",
-        "title": "Stripe 收购 OpenRouter，模型路由成为支付基础设施入口",
-        "date": "2026-08-19",
-        "kind": "news"
-      },
       {
         "article_id": "2026-09-21-11",
         "title": "基础设施：Semianalysis 拆解推理\"token 工厂\"——MoE 时代瓶颈在数据搬运而非算力，KV 可移动性与调度成为竞争力来源",
@@ -452,12 +450,18 @@
         "title": "Cloudflare 开源 Rust 推理引擎 Infire：Apache 2.0 授权的研究参考实现，prefill 比 SGLang 快 44%",
         "date": "2026-12-13",
         "kind": "news"
+      },
+      {
+        "article_id": "2026-12-17-7",
+        "title": "Gimlet Cloud 把推理拆到两套芯片：NVIDIA 负责 prefill、Cerebras 负责 decode，峰值单用户 1600 tok/s",
+        "date": "2026-12-17",
+        "kind": "news"
       }
     ],
-    "generated_at": "2026-12-14",
-    "covers_until": "2026-12-13",
-    "new_items_since": 1,
-    "stale": true
+    "generated_at": "2026-12-21",
+    "covers_until": "2026-12-17",
+    "new_items_since": 0,
+    "stale": false
   },
   "summary_problems": []
 }

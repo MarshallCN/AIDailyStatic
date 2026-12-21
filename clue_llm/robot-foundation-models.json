@@ -1,11 +1,11 @@
 {
   "topic_id": "robot-foundation-models",
-  "generated_at": "2026-12-11",
-  "covers_until": "2026-12-08",
-  "item_count": 43,
-  "summary": "本轮脉络是从单一形态、面向具体任务的 VLA 策略，走向跨具身、同时预测视频与动作的通用基础模型。早期靠神经符号 VLA（训练能耗降至约 1%）与双手灵巧抓取数据集补效率与数据短板；9 月起基础模型爆炸式发布，宇树开源 6B 人形模型并连带开放约 2,500 小时真实机器人数据，Black Forest Labs 的 FLUX 3 Action、Runway 的 Praxis-1 相继以开源世界动作模型登顶 RoboLab-120，架构重心也从 VLA 转向“世界动作模型”。11 月中 NVIDIA 发布 GR00T 2 与 Isaac Lab 3.0 并开放 10 万小时人类视频，Gemini Robotics 2.5 则靠小数据把任务成功率提升 30%-100%；月底起分化出“统一物理世界模型”一路：小鹏 WorldGPT 让六类机器共享同一物理理解，Mistral 以 Crashtral 把整车碰撞仿真压到秒级，Amazon FAR-1 以 62B 参数驱动约 500 台生产机器人。瓶颈正从“仿真到真实的鸿沟”转向“数据规模/质量与模型一致性”，趋势是模型通用化与生产规模化并进，待验证的是真实部署的可靠性能否追平榜单上的成功率。",
+  "generated_at": "2026-12-21",
+  "covers_until": "2026-12-17",
+  "item_count": 44,
+  "summary": "本轮脉络是从单一形态、面向任务的 VLA 策略，走向跨具身、同时预测视频与动作的通用基础模型，并在 12 月转向“动作原生”。早期靠神经符号 VLA 补效率、灵巧抓取数据集补数据；9 月起基础模型爆发，宇树开源 6B 人形模型附带约 2,500 小时真实数据，BFL 的 FLUX 3 Action 与 Runway 的 Praxis-1 相继以开源“世界动作模型”登顶 RoboLab-120，架构重心由 VLA 转向 WAM。11 月 NVIDIA GR00T 2 开放 10 万小时人类视频，Gemini Robotics 2.5 以小数据把成功率提升 30%–100%；小鹏 WorldGPT 统一六类机器物理理解，Amazon FAR-1 以 62B 参数驱动约 500 台生产机器人。12 月 Spirit v1.8 用 500 小时数据胜过前代 5000 小时，瓶颈从数据规模转向数据质量；Physical Intelligence 的 pi1 丢弃感知-规划-执行拆分、直接做动作原生长链灵巧操作，任务时长冲到约 7 分钟。瓶颈正从数据规模转向真实部署可靠性，待验证的是动作原生长时域模型能否在生产规模追平榜单成功率。",
   "branch_notes": {
-    "foundation": "9月起开源/基础模型爆发：从宇树6B开源人形、BFL/Runway开源WAM，到Amazon 62B与Mistral物理基础模型，开源主导格局成型。",
+    "foundation": "9月起开源/基础模型爆发：从宇树6B、BFL/Runway开源WAM到Amazon 62B与Mistral物理模型；12月pi1转向动作原生、Spirit以500小时胜过5000小时。",
     "vla": "从神经符号VLA与灵巧数据起步，经Gemini Robotics 2.5、WALL-OSS向规模VLA/世界动作模型迁移。",
     "humanoid": "开源人形模型+真实数据、双手抓取数据集补数据缺口；Agility上市与单芯片Jetson Thor标志产业化与硬件收敛。",
     "world-sim": "从NVIDIA仿真栈、Genie 4到WorldGPT统一世界模型，Crashtral把物理仿真推进到秒级。",
@@ -17,17 +17,17 @@
     {"article_id": "2026-09-24-3", "note": "BFL以开源世界动作模型FLUX 3 Action登顶，架构重心从VLA转向WAM。"},
     {"article_id": "2026-11-10-6", "note": "NVIDIA GR00T 2与Isaac Lab 3.0开放10万小时人类视频，确立世界动作模型范式。"},
     {"article_id": "2026-11-11-0", "note": "Gemini Robotics 2.5靠小数据把成功率提升30%-100%，标志VLA规模化。"},
-    {"article_id": "2026-11-28-7", "note": "小鹏WorldGPT让六类机器共享统一物理世界模型，出现跨形态通用趋势。"},
-    {"article_id": "2026-12-07-7", "note": "Amazon FAR-1以62B参数驱动约500台生产机器人，验证规模化落地。"}
+    {"article_id": "2026-12-07-7", "note": "Amazon FAR-1以62B参数驱动约500台生产机器人，验证规模化落地。"},
+    {"article_id": "2026-12-17-2", "note": "pi1直接做动作原生长链灵巧操作，任务时长冲至约7分钟，标志向动作原生转向。"}
   ],
   "evidence_article_ids": [
     "2026-09-11-1",
     "2026-09-24-3",
     "2026-11-10-6",
     "2026-11-11-0",
-    "2026-11-13-6",
     "2026-11-28-7",
-    "2026-12-05-1",
-    "2026-12-07-7"
+    "2026-12-07-7",
+    "2026-12-08-9",
+    "2026-12-17-2"
   ]
 }

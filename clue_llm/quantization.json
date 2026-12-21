@@ -1,23 +1,42 @@
 {
   "topic_id": "quantization",
-  "generated_at": "2026-12-14",
-  "covers_until": "2026-12-12",
-  "item_count": 33,
-  "summary": "量化从3月论文走到12月端侧落地，把低比特同时用作分发层与本地化手段。早期瓶颈在训练侧：矩阵算力提升约80倍而元素级归约仅数倍，MXNorm把归一化融进MXFP块尺度量化，同期TurboQuant以PolarQuant+QJL做3-bit无损失KV（最多省6倍内存）。9月起硬件铺路：Vera Rubin与TPUv7在FP8单位美元性能上竞赛，RTX Spark用FP4堆出petaflop本地算力。开源界以DeepSeek上传生产FP8为标志，直接把FP8/MXFP4/NVFP4当分发层——Kimi K3.1（2.8T）以MXFP4发放、Beam与GigaChat 4同路，低比特撑起万亿级MoE单机运行与主权部署。另一主线是量化做本地搬迁：int4+SSD塞35B MoE进24GB桌面、1-bit上眼镜、MedGemma 2经PTQ离线4-5GB；12月又延伸到语音TranscribePsy2与扩散代码模型ZAYA，都以GGUF跑端侧。瓶颈从训练归约移到部署容量，稀疏化仍消不掉HBM配额。接下来值得验证：低比特在医疗/语音等端侧离线能否稳住精度，GGUF等格式能否继续托住参数规模与场景的扩张。",
+  "generated_at": "2026-12-21",
+  "covers_until": "2026-12-19",
+  "item_count": 36,
+  "summary": "量化从3月论文走到12月端侧落地，把低比特同时用作分发层与本地化手段。早期瓶颈在训练侧：矩阵算力提升约80倍而元素级归约仅数倍，MXNorm把归一化融进MXFP块尺度，同期TurboQuant用PolarQuant+QJL做3-bit无损失KV。9月起硬件铺路：Vera Rubin与TPUv7在FP8单位美元性能竞赛，RTX Spark用FP4堆出本地petaflop。开源以DeepSeek直发生产FP8为标志，把低比特当分发层——Kimi K3.1以MXFP4发放撑起2.8T，Hydra 1 Flash亦以GLM-5.3为基开放。另一主线是本地搬迁：int4+SSD塞35B MoE进24GB桌面、MedGemma 2经PTQ离线4-5GB；12月Muse Glimmer 1.5又以INT4/NVFP4加4-bit KV cache把1M上下文塞进单卡。一篇新论文用向量量化作探针发现潜伏推理模型码本塌缩后精度几乎不变，量化也成分析工具。瓶颈从训练归约移到部署容量与KV占用，稀疏化消不掉HBM配额；接下来值得验证4-bit KV在超长上下文下的精度能否稳住。",
   "branch_notes": {
-    "ptq": "SenseNova-Loop-9B 以4-bit权重+8-bit KV cache 落地PTQ端侧省内存。",
+    "ptq": "SenseNova-Loop-9B 以4-bit权重+8-bit KV落地PTQ端侧，Hydra 1 Flash以GLM-5.3为基开放。",
     "qat": "Kimi K3.1 Pro 以MXFP4、SenseNova U1.6 开源，趋向以压缩而非浮点原稿交付。",
     "formats": "FP8/MXFP4/NVFP4 成开源MoE分发标配，硬件按单位美元低精度推理性能竞争。",
-    "kv-act": "TurboQuant 以3-bit无损失压KV(省6倍)，但稀疏注意力消不掉HBM容量瓶颈。",
-    "edge": "int4+SSD流式、1-bit眼镜、GGUF/PTQ齐发力，12月延伸到语音与扩散代码端侧。"
+    "kv-act": "TurboQuant 以3-bit无损失压KV(省6倍)；Muse Glimmer 1.5用4-bit KV cache托1M上下文。",
+    "edge": "int4+SSD流式、1-bit眼镜、GGUF/PTQ齐发力，12月落到30B稠密单卡与语音端侧。",
+    "_other": "向量量化作探针揭示潜伏推理模型码本塌缩后精度几乎不变，量化成为分析工具。"
   },
   "milestones": [
-    {"article_id": "2026-03-16-11", "note": "低精度训练新瓶颈归一化，MXNorm将其融入MXFP量化。"},
-    {"article_id": "2026-09-21-8", "note": "int4+SSD把35B MoE塞进24GB桌面，量化开启本地部署。"},
-    {"article_id": "2026-10-21-10", "note": "DeepSeek直发生产FP8，低精度成为开源分发默认。"},
-    {"article_id": "2026-11-06-3", "note": "2.8T参数以MXFP4发放，量化撑起万亿级开源MoE。"},
-    {"article_id": "2026-12-08-5", "note": "MedGemma 2经PTQ离线4-5GB，量化落地端侧医疗场景。"},
-    {"article_id": "2026-12-12-8", "note": "ZAYA扩散代码模型以GGUF端侧部署，量化扩散到新形态模型。"}
+    {
+      "article_id": "2026-03-16-11",
+      "note": "低精度训练新瓶颈归一化，MXNorm将其融入MXFP量化。"
+    },
+    {
+      "article_id": "2026-09-21-8",
+      "note": "int4+SSD把35B MoE塞进24GB桌面，量化开启本地部署。"
+    },
+    {
+      "article_id": "2026-10-21-10",
+      "note": "DeepSeek直发生产FP8，低精度成为开源分发默认。"
+    },
+    {
+      "article_id": "2026-11-06-3",
+      "note": "2.8T参数以MXFP4发放，量化撑起万亿级开源MoE。"
+    },
+    {
+      "article_id": "2026-12-08-5",
+      "note": "MedGemma 2经PTQ离线4-5GB，量化落地端侧医疗场景。"
+    },
+    {
+      "article_id": "2026-12-19-3",
+      "note": "30B稠密配INT4/NVFP4+4-bit KV cache，量化把1M上下文塞进单卡。"
+    }
   ],
   "evidence_article_ids": [
     "2026-03-16-11",
@@ -26,7 +45,7 @@
     "2026-10-21-10",
     "2026-11-06-3",
     "2026-12-08-5",
-    "2026-12-11-8",
-    "2026-12-12-8"
+    "2026-12-18-13",
+    "2026-12-19-3"
   ]
 }

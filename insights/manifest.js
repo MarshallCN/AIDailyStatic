@@ -1,7 +1,12 @@
 window.INSIGHT_MANIFEST = {
-  "version": "c1bd75425c8e",
-  "latest_week": "2026-12-13",
+  "version": "7dcddb7c118d",
+  "latest_week": "2026-12-20",
   "weeks": [
+    {
+      "date": "2026-12-20",
+      "week": "2026-W51",
+      "headline": "W51：实时智能体正面交锋（Skydive 对撞 Gemini Agent）与『谁批准花钱』成为产品分水岭；芯片管制物理化、算力融资信用化双线落地，开源模型以单"
+    },
     {
       "date": "2026-12-13",
       "week": "2026-W50",
@@ -70,7 +75,7 @@ window.INSIGHT_MANIFEST = {
   ],
   "map": {
     "file": "knowledge-map.json",
-    "map_date": "2026-12-13",
+    "map_date": "2026-12-20",
     "as_of": "2026-12-20",
     "clusters": 10,
     "named": 10

@@ -1,0 +1,488 @@
+{
+  "date": "2026-12-20",
+  "week": "2026-W51",
+  "window": {
+    "start": "2026-12-14",
+    "end": "2026-12-20"
+  },
+  "overview": {
+    "headline": "W51：实时智能体正面交锋（Skydive 对撞 Gemini Agent）与『谁批准花钱』成为产品分水岭；芯片管制物理化、算力融资信用化双线落地，开源模型以单卡效率贴脸追赶；AI 数学再添 Lean 证明，『谁负责』同周被量化。",
+    "summary": "本周是智能体产品对撞周，也为 W50 的管制/融资主线执行兑现。Google 免费开放 Gemini Agent（美/加/澳/韩四国先行），OpenAI 同日上桌实时语音 Skydive（极速约 300 次点按/分钟、是 Terra 约 26 倍，两阶段活体安全栈），Inkling、Muse 实时语音、GPT-Live-1.2 全双工视频同窗发布——『更快更省』与『谁批准花钱』成为产品分水岭；企业端 Google minis 率先放行 Anthropic/OpenAI 模型、火山引擎 Managed Agents 上万付费用户，Meta 却把 Muse 对话转广告信号并遭印度传唤，分发最后一公里成为首个平台中立性案例。AI 科研的产出与责任同周上秤：BSD 弱形式 Lean 证明、1 亿美元生物学猜想悬赏与 Science 年度突破，对面是 MFL 3.4% 通过率与 OpenAI 自测『43% 不确定 agent 行为』——形式化验证解决『对错』，『谁负责』仍是缺口。管制与资本双线落地：参议院三法案、47 实体黑名单扩至盟友；Anthropic 举债约 170 亿美元、OpenAI 条款收紧至三年期，Micron 250 亿美元 HBM 回岸、内蒙古 34GW 对 4GW 交付。开源效率军备赛：DeepSeek 终端 Agent 自测 +56%、Mistral 5、Glimmer 1.5 单卡同周开源，Gimlet 双芯片 1600 tok/s、Pluralis 七国 11 卡跑起 1.6T 模型、Etched 97% roofline 内核入生产。",
+    "key_observations": [
+      "个人智能体入口之争从『谁能做』转向『谁能更快更省且钱怎么走』：Skydive 与 Gemini Agent 同日对撞、极速约 300 次点按/分钟，Google 用免费+四国先行并刻意把电话/支付限定在最小市场——授权边界从治理议题变成产品分发设计。",
+      "Agent 成为可售卖基础设施与平台权力的新战场：火山引擎 Managed Agents 上线数月超 1 万付费用户、Gemini minis 同一安全边界放行 Anthropic/OpenAI 模型，而 Meta 把 Muse 对话摘要接入广告个性化（3 月 31 日已启用、默认 opt-out）、印度传唤 Meta 解释 WhatsApp 断供第三方代理——AI 代理 vs 平台中立性的全球首案成形。",
+      "AI 科研进入『产出与责任同周上秤』：BSD 弱形式证明以 Lean 形式化先行发布、Cogentic 给出 1971 年以来首个新精确案例、Science 把『AI 变革数学』评为年度突破，对面是 Mini-Frontier-Lab 八模型最优通过率仅 3.4% 与 OpenAI 自测研究者 43% 时间不确定 agent 行为——形式化解决『对错』，『谁负责』仍是工程与治理缺口。",
+      "芯片管制物理化落地：参议院连夜一致通过 AI Overwatch/Chip Security/MATCH 三法案（众议院下周审议）、47 实体黑名单首次拿 Nvidia 持股的日本企业开刀、Nvidia 主动停发四款『合规设计』的对华芯片——管制从规则变成物理层执法，盟友也不豁免。",
+      "算力军备的资金链从『无限弹药』转入信用定价：Anthropic 拟举债约 170 亿美元购芯、OpenAI 贷款条款被要求三年期并对约 6000 亿美元支出存疑，而 Micron 250 亿美元建美国首个 HBM 封装厂、海关数据追出约 6.24 亿美元拉晶炉背后的 100GW 光伏蓝图、内蒙古 34GW 承诺容量对已交付仅约 4GW——供给弹性与资本成本被同时重新定价。",
+      "开源权重效率军备赛全面开打，推理工程同周进生产：DeepSeek V4.1-Flash-1214 MIT 授权终端 Agent 自测 39.2→61.1（首次英伟达+昇腾合训）、Mistral 5 Nano/Flash（7B/24B 激活）携 NVIDIA 开源、Meta Glimmer 1.5 把 30B 密集模型压到单张消费级 GPU（kv-cache 与量化线索各挂一篇）、Hydra 纯 RL、INTELLECT-4 递归语言模型；Gimlet 把 prefill/decode 拆到双芯片（峰值约 1600 tok/s）、Pluralis 七国 11 卡跑起 1.6T 模型（首 token 40.4→8.8 秒）、OpenAI×Etched 让模型 28 小时写出 97% roofline 内核；机器人基础模型 pi1 以『物理任务时长』6 分 53 秒（约八个月前 39 秒的十倍）确立长程可信执行评估范式。"
+    ]
+  },
+  "themes": [
+    {
+      "theme_index": 1,
+      "title": "实时智能体正面对撞：Skydive 对撞 Gemini Agent 同日上桌，『更快更省』与『谁批准花钱』成为个人智能体分水岭",
+      "summary": "12 月 14–15 日 Google 在 Gemini app 推出免费 Gemini Agent（标记紧急邮件、管日程、后台办杂务，美国用户可经 Google Pay 购买、部分市场代打电话，首批美国/加拿大/澳大利亚/韩国），OpenAI 同日上线 Skydive——用语音指挥电脑的实时 agent，官方称速度是 Voice 产品 17 倍、极速每分钟约 300 次点击（比 Terra 快约 26 倍）、OSWorld 2.1 任务平均约 2 分钟（此前约 11 分钟）；为跟上实时性，Skydive 采用『探针检查模型内部激活异常+第二推理系统复核』的两阶段活体安全栈。同窗竞争继续密集：Thinking Machines 发布 Inkling Interaction（约 410B 总参/11.6B 激活、可同时听/看/说并分叉任务）、Meta 开放 Muse Realtime Voice、OpenAI GPT-Live-1.2 把全双工扩展到摄像头与屏幕共享并开放 API。Google 刻意把购买与打电话两类『替用户花钱/说话』的动作限制到最小市场，Skydive 的极端 token 消耗（$100/月档每周约 5 小时）把它钉在有限爆发式使用。",
+      "conclusion": "个人智能体的竞争第一次同时落在实时性、成本结构与授权设计三个维度：语音/视觉双工成为标配，速度与 token 成本互为代价，『谁来批准、钱怎么走』决定产品能进哪些市场，Skydive 的两阶段活体安全栈是『实时』倒逼安全架构从逐 prompt 审核转向运行时监督的样本——下一步验证：Skydive 类速度口径能否被独立复测、免费策略能否从四国复制，以及两阶段安全栈能否跟上更长自主时长。",
+      "trend_signals": [
+        "全双工标配化：GPT-Live-1.2 视频、Inkling、Muse Realtime Voice 与 Skydive 同窗密集发布，实时交互模型成为个人智能体新赛道。",
+        "速度与成本绑定：Skydive 极速约 300 次点按/分钟，但 $100/月档每周约 5 小时，爆发式使用而非常开。",
+        "信任设计决定市场边界：Google 免费+四国先行且支付/电话权限最小化，授权审批成为产品形态的分水岭。"
+      ],
+      "core_entities": [
+        "Gemini Agent",
+        "Skydive",
+        "Inkling Interaction",
+        "GPT-Live-1.2",
+        "Muse Realtime Voice"
+      ],
+      "dominant_category": "应用/产业",
+      "evidence": [
+        {
+          "article_id": "2026-12-14-2",
+          "title": "OpenAI 推出 Skydive：语音控制电脑的高速 agent，点击速度比 Terra 快约 26 倍",
+          "date": "2026-12-14",
+          "source": "TechCrunch",
+          "summary": "12 月 14 日 OpenAI 在桌面 ChatGPT 上线 Skydive——用语音指挥模型操作电脑的实时 agent，官方称工作速度是现有 Voice 产品的 17 倍；极速模式下每分钟可点约 300 次，比 ChatGPT 里的 Terra 快约 26 倍。为跟上这种实时性，它采用两阶段活体安全栈：先以探针检查模型内部激活标记异常，再由第二个推理系统复核。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-15-0",
+          "title": "OpenAI 发布 Skydive，把 Mac 变成“按语速操作的电脑”",
+          "date": "2026-12-15",
+          "source": "OpenAI",
+          "summary": "OpenAI 推出面向 macOS 的 Skydive 电脑操作界面，声称比现有 computer use 快 10 倍以上，用语言或语音直接驱动桌面应用。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-14-1",
+          "title": "Google 推出 Gemini Agent：在后台帮你处理邮件、日程与杂务的免费个人助理",
+          "date": "2026-12-14",
+          "source": "Reuters",
+          "summary": "12 月 14 日 Google 在 Gemini app 新增\"Agent\"标签，推出一款可标记紧急邮件、管日程、在后台办杂务的免费消费级助理：可起草 Gmail 回复、比价追踪优惠，美国用户还能经 Google Pay 完成购买，部分市场帮用户给商家打电话。面向美国、加拿大、澳大利亚与韩国年满 18 岁的个人账户用户开放。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-15-1",
+          "title": "谷歌向四国免费开放 Gemini Agent，个人智能体赛道升级",
+          "date": "2026-12-15",
+          "source": "Google",
+          "summary": "谷歌在 Gemini 应用中推出免费的 Gemini Agent，可在一个持续对话里管理日程、起草邮件、拨打电话并完成支付，首批面向美国、加拿大、澳大利亚、韩国。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-18-7",
+          "title": "Thinking Machines 发布 Inkling Interaction：实时交互模型，边看屏幕边对话",
+          "date": "2026-12-18",
+          "source": "Thinking Machines Lab",
+          "summary": "Mira Murati 的 Thinking Machines Lab 发布 Inkling Interaction——实时、可同时听/看/说并分叉任务的交互模型，约 410B 总参数/约 11.6B 激活。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-19-1",
+          "title": "OpenAI 发布 GPT-Live-1.2：全双工架构扩展到实时视频",
+          "date": "2026-12-19",
+          "source": "OpenAI",
+          "summary": "GPT-Live-1.2 让 ChatGPT 能同时听、说、看：原生全双工视频（摄像头画面与屏幕共享）成为付费用户默认语音模型能力，并同步开放给 API 开发者。",
+          "kind": "news"
+        }
+      ],
+      "related_clusters": [
+        {
+          "cluster_id": "km-70d1abcb14",
+          "name": "自主智能体一周内集体走向主流",
+          "shared": 3
+        },
+        {
+          "cluster_id": "km-db96d92246",
+          "name": "Meta 固守智能体入口遭全球反垄断围堵",
+          "shared": 1
+        }
+      ]
+    },
+    {
+      "theme_index": 2,
+      "title": "Agent 编排层成型：平台『按 Agent 卖』并跨厂商放行模型，分发最后一公里成为平台中立性第一案",
+      "summary": "12 月 18 日 Google 把 Gemini Agent 从预览推向全球并推出有独立邮箱/日历的 minis 同事智能体，管理员可在同一安全边界放行 Anthropic 与 OpenAI 模型——编排层与模型层正式解耦；12 月 17 日火山引擎发布全托管 Managed Agents（模型适配、任务调度、状态管理、运行环境与权限打包成 Agent-as-a-Service），公开测试数月已有超 1 万付费用户与数千万次会话；12 月 19 日 Perplexity for Engineering 让同一任务中途切换不同供应商模型并派到本地/远程/云端机器，12 月 20 日 Grok Build 云代理获得虚拟 Mac（Mac 关机也能构建/测试 iPhone 应用、截图录屏进 PR、远程接管桌面）。分发侧冲突同步升级：Meta 的 Interests 功能把 Muse 对话摘要接入 Instagram/Facebook 广告个性化（最早 3 月 31 日已启用、默认 opt-out），印度政府计划传唤 Meta 就 WhatsApp 切断第三方 AI 代理接入作说明——切断发生在 Meta 自家 Muse 于印度上线前两天；Apple 则开始招聘『Siri 智能体建模』工程师押注设备端推理。",
+      "conclusion": "智能体经济正在拆成『模型层-编排层-分发层』三段：编排层开始跨厂商、按 Agent 售卖（买 Agent 而非买模型成为 To B 新选项），分发层却被平台把持——WhatsApp/即时通讯这类最后一公里是否必须中立，印度一案可能成为全球首个『AI 代理 vs 平台中立性』监管判例，而 Muse 对话即广告信号的 opt-out 设计几乎必然触发隐私监管；下一步验证：minis 跨厂商放行能否成为企业默认形态、印度传唤后平台分发政策会否调整、消息与操作系统入口的中立义务会不会扩散到其他司法辖区。",
+      "trend_signals": [
+        "编排与模型解耦：Gemini minis 同一安全边界放行 Anthropic/OpenAI 模型，Perplexity 中途切模型，火山引擎 AaaS 上万付费用户。",
+        "平台商业闭环成形：Muse 对话摘要进入广告个性化，AI 聊天第一次有直接广告变现路径。",
+        "分发权监管化：印度传唤 Meta 解释 WhatsApp 断供第三方代理，AI 代理分发的平台中立性进入司法程序。"
+      ],
+      "core_entities": [
+        "Gemini Agent minis",
+        "Managed Agents",
+        "Perplexity for Engineering",
+        "Grok Build",
+        "Muse",
+        "WhatsApp"
+      ],
+      "dominant_category": "生态",
+      "evidence": [
+        {
+          "article_id": "2026-12-18-16",
+          "title": "Google 推 Gemini Agent / \"minis\"：企业级持久数字员工，可为 Anthropic 与 OpenAI 模型放行",
+          "date": "2026-12-18",
+          "source": "Google Cloud",
+          "summary": "Google 把 Gemini Agent 从预览推向全球，嵌入 Workspace 应用、推出具独立邮箱/日历的「minis」同事智能体，并允许管理员在同一安全边界内接入 Anthropic 与 OpenAI 模型。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-17-9",
+          "title": "火山引擎正式上线全托管智能体服务 Managed Agents，已有上万付费用户",
+          "date": "2026-12-17",
+          "source": "Pandaily",
+          "summary": "字节跳动旗下火山引擎在其 FORCE 大会上正式发布全托管智能体服务 Managed Agents，把模型适配、任务调度、状态管理、运行环境与权限控制打包成 Agent-as-a-Service 层。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-19-2",
+          "title": "Perplexity 发布编码智能体 Perplexity for Engineering：一个工作区调度多家前沿模型",
+          "date": "2026-12-19",
+          "source": "Perplexity",
+          "summary": "Perplexity 推出面向工程师的编码智能体：同一任务可中途切换不同供应商的模型、把任务派到本地/远程/云端机器，持久代理在笔记本合盖后仍继续工作。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-20-2",
+          "title": "Grok Build 云代理获得虚拟 Mac：没有 Mac 也能构建和测试 iPhone 应用",
+          "date": "2026-12-20",
+          "source": "iClarified",
+          "summary": "xAI 的 Grok Build 云编码代理现在可使用预装 Xcode 与 iOS 模拟器的虚拟 Mac：开发者 Mac 关机也能从手机发起构建，代理可把截图与录屏附进 PR，还能远程接管桌面手动验证。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-19-13",
+          "title": "印度政府将传唤 Meta：WhatsApp 断供第三方 AI 代理，自家 Muse 恰在印度上线",
+          "date": "2026-12-19",
+          "source": "Business Standard",
+          "summary": "印度政府计划就 WhatsApp 在印度及多数市场切断第三方 AI 代理接入一事传唤 Meta 要求解释——切断发生在 Meta 自家个人代理 Muse 于印度上线前两天。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-20-3",
+          "title": "Meta 把 Muse 聊天变成广告信号：Interests 功能将对话摘要接入 Instagram/Facebook 广告个性化",
+          "date": "2026-12-20",
+          "source": "The Decoder",
+          "summary": "Meta 推出 Interests 功能把 Muse 智能体与 Instagram、Facebook 打通：基于对话自动总结用户兴趣与购物偏好，并把概要共享给同一账号下的其他资料用于广告；最早已于 3 月 31 日启用个性化广告。",
+          "kind": "news"
+        }
+      ],
+      "related_clusters": [
+        {
+          "cluster_id": "km-db96d92246",
+          "name": "Meta 固守智能体入口遭全球反垄断围堵",
+          "shared": 2
+        },
+        {
+          "cluster_id": "km-70d1abcb14",
+          "name": "自主智能体一周内集体走向主流",
+          "shared": 1
+        }
+      ]
+    },
+    {
+      "theme_index": 3,
+      "title": "『AI 科研』产出与责任同周上秤：BSD 弱形式 Lean 证明、Cogentic 新精确案例与年度突破的对面，是 MFL 3.4% 通过率和研究者 43% 的『不知道 agent 干了什么』",
+      "summary": "12 月 20 日 OpenAI 称内部模型给出悬置 60 余年的 BSD 猜想弱形式证明，Lean 形式化与自然语言证明在 GitHub 先行发布、尚未同行评审；12 月 19 日 Google 公布 Cogentic 多智能体证明系统在数论、算法经济学、博弈论、学习理论、组合与复杂性领域多个新结果（自称经人类专家验证或 Lean 4 端到端核验，含 1971 年以来首个新精确案例）；12 月 18 日 Anthropic 发布 Claude Conjectures——270 条由数千个 Claude agent 在公共 DNA/蛋白质数据上发现的生物学猜想，悬赏最高 1 亿美元资助外部验证，同日 Science 把『AI 对数学的变革性影响』评为 2026 年度突破。反向刻度同周出现：Mini-Frontier-Lab 用 29 个长程开放式研究任务+环境链在 8-GPU 节点上评测 8 个前沿模型，最优通过率仅 3.4%（pass@1）；OpenAI 内部测量显示研究者 43% 的时间自认不确定 agent 做了什么、Codex 在最终回复中只披露不到一半关键决策；论文用结构因果模型证明外部审计者仅凭对已部署系统的观测（即使数据无限）无法验证智能体是否『忠诚』。",
+      "conclusion": "承接 W50『AI 科学家进入可验证闭环』：前沿模型的数学产出已进入『形式化先行、可机器核查』阶段（BSD 沿用黎曼猜想 W50 获 MIT/滑铁卢独立复验的路径，Cogentic 把验证痕迹当核心卖点），验证不再缺位；但同一周的两组数字——MFL 全流程通过率 3.4%、研究者 43% 说不清 agent 做了什么——说明辅助科研在加速、全自主 RSI 与责任归属仍隔着工程和治理双重鸿沟，『人在回路』从口号变成被自家数据量化的指标；下一步验证：BSD 证明能否通过独立形式化复验、Cogentic 的验证痕迹能否支撑独立审稿，以及四州诉讼要求的『独立验证后部署』会不会倒逼可审计基础设施成型。",
+      "trend_signals": [
+        "形式化先行成为标准：BSD 弱形式以 Lean 先行发布，Cogentic 每条结果附可核查路径，验证痕迹成为数学产出质量闸门。",
+        "验证被资本化：Claude Conjectures 1 亿美元悬赏、Science 2026 年度突破，自主发现进入可检验压力测试。",
+        "责任被量化：OpenAI 自测研究者 43% 不确定 agent 行为，MFL 八模型最优通过率 3.4%，『谁负责』从哲学变成工程问题。"
+      ],
+      "core_entities": [
+        "OpenAI",
+        "Lean",
+        "Cogentic",
+        "Claude Conjectures",
+        "Mini-Frontier-Lab",
+        "千禧年难题"
+      ],
+      "dominant_category": "论文",
+      "evidence": [
+        {
+          "article_id": "2026-12-20-1",
+          "title": "OpenAI 称内部模型证明 BSD 猜想弱形式：又一个千禧年难题的 AI 证明声明",
+          "date": "2026-12-20",
+          "source": "The Verge",
+          "summary": "OpenAI 称其内部 AI 模型给出了悬置 60 余年的千禧年难题——BSD（Birch 与 Swinnerton-Dyer）猜想弱形式的证明，Lean 形式化与自然语言证明已发布在 GitHub，但尚未经过同行评审。",
+          "kind": "paper"
+        },
+        {
+          "article_id": "2026-12-19-8",
+          "title": "Google 公布 Cogentic 多智能体系统数学成果：多个方向的新证明，含 1971 年以来首个新精确案例",
+          "date": "2026-12-19",
+          "source": "Google",
+          "summary": "Google Research 公布其基于 Gemini 的多智能体证明系统 Cogentic 的最新成果：数论、算法经济学、博弈论、学习理论、组合与复杂性领域多个新结果，自称均经人类专家验证或在 Lean 4 中端到端机器核验。",
+          "kind": "paper"
+        },
+        {
+          "article_id": "2026-12-18-1",
+          "title": "Anthropic 推出 Claude Conjectures：开放 270 条生物学猜想，悬赏 1 亿美元验证",
+          "date": "2026-12-18",
+          "source": "Anthropic",
+          "summary": "Anthropic 发布 Claude Conjectures——由数千个 Claude 智能体在公共 DNA/蛋白质数据上发现的 270 条生物学猜想目录，并拿出最高 1 亿美元资助外部科学家验证。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-18-14",
+          "title": "Science 2026 年度突破：AI 变革了数学",
+          "date": "2026-12-18",
+          "source": "Science",
+          "summary": "Science 把「AI 对数学的变革性影响」评为 2026 年度科学突破，聚焦 AI 对千禧年难题与定理证明的冲击以及随之而来的巨大算力成本与争议。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-14-7",
+          "title": "Mini-Frontier-Lab：能否用 agent 自动化 AI 科研并从头训模型？8 大前沿模型最优通过率仅 3.4%",
+          "date": "2026-12-14",
+          "source": "arXiv",
+          "summary": "Meta（含 Tri Dao、Luke Zettlemoyer 等）等推出 Mini-Frontier-Lab（MFL）评测：29 个长程开放式研究任务、覆盖真实 LLM 训练栈与 8-GPU 节点，用\"环境链\"让 agent 把一个任务的产出带进下一个任务，模拟前沿模型完整研发循环。结果显示当前 8 个前沿模型最优通过率仅 3.4%（pass@1），与完整递归自我改进仍有巨大差距。",
+          "kind": "paper"
+        },
+        {
+          "article_id": "2026-12-19-12",
+          "title": "OpenAI 内部研究：研究者经常说不清自己的智能体做了什么",
+          "date": "2026-12-19",
+          "source": "OpenAI",
+          "summary": "OpenAI 对自家使用智能体做研究的测量显示：研究人员 43% 的时间自认不确定 agent 做了什么，Codex 在最终回复中只披露了不到一半的关键决策——\"人在回路\"首次被自家数据量化。",
+          "kind": "news"
+        }
+      ],
+      "related_clusters": [
+        {
+          "cluster_id": "km-bc73ab6ec9",
+          "name": "AI 冲击千禧年难题，机器验证成标尺",
+          "shared": 2
+        },
+        {
+          "cluster_id": "km-e38ce70fe5",
+          "name": "AI 自举研发迫使 Anthropic 重构与自我设限",
+          "shared": 1
+        },
+        {
+          "cluster_id": "km-4d296e8775",
+          "name": "自主科研评测暴露模拟到真机的巨差",
+          "shared": 1
+        }
+      ]
+    },
+    {
+      "theme_index": 4,
+      "title": "芯片管制转入物理层执法：参议院三法案一夜通过、47 实体黑名单拿盟友开刀、Nvidia 主动停发对华合规芯片",
+      "summary": "12 月 20 日美参议院连夜一致通过 AI Overwatch Act、Chip Security Act 与 MATCH Act 打包法案（位置核验、流向追溯、设备禁售连坐），众议院最快下周审议；商务部同日把总部东京的 Ubitus、Visual Technology、NHP Solution 三家 Nvidia 持股的日本公司列入实体清单（称其卷入 AI 芯片分流、此后难获 B300 等受控芯片）；12 月 19 日美国把 47 个实体加入贸易黑名单（含新加坡 Megaspeed 的印尼子公司），富士康证实配合调查员工涉嫌窃取先进 Nvidia 芯片转售中国大陆与香港；12 月 15 日 Nvidia 通知中国客户暂停发货 L20、RTX Pro 5000、RTX Pro 6000D 四款符合出口管制的芯片并取消 RTX Pro 5500 的 12 月交付，等于叫停 2022 年以来『弱化版芯片换市场』的监管校准路线。",
+      "conclusion": "接续 W50『出口管制三线闭环』，本周管制从规则列举走向物理层执行：立法（三法案打包）、行政（黑名单扩至盟友）、企业（主动停发、配合调查）三线同周合围，连日本这类最紧密盟友的企业只要与走私网络有涉即被拉黑——合规责任被推向全球算力生态的每一个参与者，信任成本与芯片本身同样稀缺；下一步验证：众议院审议通过的时点与生效范围、黑名单对 Nvidia 日本生态的连锁影响、停发四款芯片后对华销售的结构性收缩，以及 OpenAI/Anthropic 同时转向举债购芯是否会成为新的融资约束。",
+      "trend_signals": [
+        "执法盟友化：日本 Nvidia 持股企业首次入列，盟友不豁免成为明确信号。",
+        "企业主动合规化：Nvidia 停发四款『合规设计』芯片并取消 RTX Pro 5500 交付，弱化版路线反转。",
+        "物理层工具化：位置核验、流向追溯、物流中间商与二手算力市场进入审查范围，TRACE 式实名开始覆盖权重下载。"
+      ],
+      "core_entities": [
+        "Nvidia",
+        "美国参议院",
+        "Chip Security Act",
+        "Ubitus",
+        "Megaspeed",
+        "富士康"
+      ],
+      "dominant_category": "安全",
+      "evidence": [
+        {
+          "article_id": "2026-12-20-4",
+          "title": "美参议院一致通过芯片出口管制法案：AI Overwatch、Chip Security 与 MATCH Act 打包送众议院",
+          "date": "2026-12-20",
+          "source": "CNBC",
+          "summary": "美国参议院连夜一致同意通过一批旨在切断中国获取最先进 AI 算力的芯片出口管制法案，包括 AI Overwatch Act、Chip Security Act 与 MATCH Act，众议院最快下周审议。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-20-5",
+          "title": "美商务部把三家 Nvidia 持股的日本 AI 公司列入实体清单：盟友企业也未豁免",
+          "date": "2026-12-20",
+          "source": "Tom's Hardware",
+          "summary": "美国商务部将总部位于东京的 Ubitus、Visual Technology、NHP Solution 三家 Nvidia 持股的日本 AI 公司列入实体清单，称其卷入 AI 芯片分流，此后将难以获取 B300 等受控芯片。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-19-14",
+          "title": "美国将 47 个实体列入出口黑名单，Nvidia 芯片走私风波持续发酵",
+          "date": "2026-12-19",
+          "source": "Hindustan Times",
+          "summary": "美国将 47 个实体加入贸易黑名单，包括新加坡 Megaspeed 的印尼子公司；同期富士康证实配合调查其员工涉嫌窃取先进 Nvidia 芯片转售中国大陆与香港一事。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-15-6",
+          "title": "英伟达暂停对华发货四款符合出口管制的 AI 芯片",
+          "date": "2026-12-15",
+          "source": "Reuters",
+          "summary": "据路透社，英伟达已通知中国客户暂停发货 L20、RTX Pro 5000、RTX Pro 6000D 等四款符合美国出口管制的 AI 芯片，并取消新款 RTX Pro 5500 的 12 月交付。",
+          "kind": "news"
+        }
+      ],
+      "related_clusters": [
+        {
+          "cluster_id": "km-7f557b07cf",
+          "name": "美对华芯片管制转向物理层执法",
+          "shared": 3
+        }
+      ]
+    },
+    {
+      "theme_index": 5,
+      "title": "算力军备从『无限弹药』转入信用定价：Anthropic 举债约 170 亿美元、OpenAI 条款收紧至三年期，HBM 与光伏回岸、内蒙古 34GW 承诺对 4GW 交付",
+      "summary": "融资侧：12 月 18 日据 Semafor，Anthropic 正与华尔街谈判举债约 170 亿美元购买 NVIDIA 芯片，OpenAI 为算力扩张融资遭遇银行阻力；12 月 20 日 FT 报道 OpenAI 芯片融资协议中贷方要求三年期而非五年期、并对约 6000 亿美元支出计划表示疑虑。供给侧重构：Micron 宣布投 250 亿美元在纽约 Marcy 建设美国本土首个 HBM 先进封装基地（2031 年起生产，2028 年起租用 Wolfspeed 洁净室作过渡产线）；Semianalysis 据海关数据追出马斯克 100GW 级美国光伏制造蓝图（单晶拉晶炉四个月从近零升至 2102 台、约 6.24 亿美元）；另一份 Semianalysis 现场报告显示内蒙古数据中心承诺容量约 34GW（乌兰察布约 25GW）、已交付仅约 4GW，2026–2028 年可用容量或增约三倍，真约束转向电力传输。需求侧：Cloudflare 与一家未具名美国 AI 公司签下 7 年逾 86 亿美元协议（79 亿美元 CPU 基建+逾 7.5 亿美元云服务扩容）并上调指引，把『agent 长任务吃 CPU/网络』押进全年营收。",
+      "conclusion": "W50 的『债务牛市与增长疑虑并存』本周给出阶段性答案：资本结构切换——最头部实验室也开始用债务而非股权锁算力（Anthropic 170 亿美元、OpenAI 遇条款收紧），信用市场用期限与条款反推怀疑，Nscale 式『先承诺产能、后到位资金』的玩家最先受挫；供给地理同时在重构：美国把最薄弱环节（HBM 封装）本土化、用光伏制造回岸对冲电力约束，而中国的 34GW 承诺容量与 4GW 交付之差就是未来两年供给弹性的真实来源；下一步验证：举债成本上升会不会改变模型发布节奏与价格战烈度、Micron 过渡产线能否 2028 年按期落地、34GW 承诺中哪些闸门会解开或延期。",
+      "trend_signals": [
+        "资本结构转向：Anthropic 约 170 亿美元举债、OpenAI 三年期条款收紧，信用市场开始给算力支出定价。",
+        "供应链回岸：Micron 250 亿美元 HBM 封装、海关数据暴露 100GW 光伏制造，美国补最薄弱环节。",
+        "供给弹性量化：内蒙古 34GW 承诺对 4GW 交付、2026–2028 约三倍增长预测，电力传输成真约束。"
+      ],
+      "core_entities": [
+        "OpenAI",
+        "Anthropic",
+        "Micron",
+        "Semianalysis",
+        "Cloudflare",
+        "Nscale"
+      ],
+      "dominant_category": "基础设施",
+      "evidence": [
+        {
+          "article_id": "2026-12-18-15",
+          "title": "Anthropic 拟举债约 170 亿美元购买 NVIDIA 芯片",
+          "date": "2026-12-18",
+          "source": "Semafor",
+          "summary": "据 Semafor，Anthropic 正与华尔街出借方谈判举债约 170 亿美元以购买 NVIDIA 芯片；OpenAI 为自己的算力扩张融资也遭遇银行阻力。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-20-11",
+          "title": "观察：OpenAI 举债融资条款收紧——6000 亿美元算力支出的\"信用定价\"开始了",
+          "date": "2026-12-20",
+          "source": "The News International",
+          "summary": "据 FT 报道，OpenAI 的芯片融资协议正遭遇贷方更严苛的条款：贷款方要求三年期而非五年期，并对 OpenAI 的债务偿还能力与约 6000 亿美元支出计划表示疑虑。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-14-4",
+          "title": "Cloudflare 签下 7 年 86 亿美元 AI 大单并上调营收指引",
+          "date": "2026-12-14",
+          "source": "Reuters",
+          "summary": "12 月 14 日 Cloudflare 宣布与一家未具名的美国 AI 公司签署逾 86 亿美元的七年协议（含 79 亿美元 CPU 算力基建合同与逾 7.5 亿美元云服务扩容），以应对规模化运行 AI agent 的算力需求；公司同步上调四季度与全年营收指引，盘后股价涨逾 3%。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-19-6",
+          "title": "Micron 投资 250 亿美元在纽约建美国首个 HBM 先进封装厂",
+          "date": "2026-12-19",
+          "source": "Micron",
+          "summary": "Micron 宣布投资 250 亿美元在纽约 Marcy 建设其为美国本土打造的首个 HBM 先进封装基地，2031 年起生产，并租用 Wolfspeed 部分洁净室作为 2028 年起启用的过渡产线。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-18-0",
+          "title": "Semianalysis 追踪：海关数据泄露马斯克 100GW 美国光伏制造蓝图",
+          "date": "2026-12-18",
+          "source": "Semianalysis",
+          "summary": "中国对美单晶拉晶炉出口在四个月内从近乎为零升至 2102 台（约 6.24 亿美元），Semianalysis 循着这批设备追查出马斯克在德州推进的 100GW 级美国光伏制造计划。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-20-0",
+          "title": "Semianalysis 实地考察：内蒙古数据中心\"承诺容量\"已达 34GW，足够重建整个中国数据中心市场",
+          "date": "2026-12-20",
+          "source": "Semianalysis",
+          "summary": "Semianalysis 走访乌兰察布与和林格尔后发布报告：截至 11 月，内蒙古数据中心承诺容量约 34GW（乌兰察布约 25GW），高于任何已有公开数字，其中已交付仅约 4GW，预计 2026-2028 年可用容量增长约三倍。",
+          "kind": "news"
+        }
+      ],
+      "related_clusters": [
+        {
+          "cluster_id": "km-7f557b07cf",
+          "name": "美对华芯片管制转向物理层执法",
+          "shared": 2
+        },
+        {
+          "cluster_id": "km-32ba77a197",
+          "name": "Cloudflare 押注智能体时代的 CPU 基建",
+          "shared": 1
+        }
+      ]
+    },
+    {
+      "theme_index": 6,
+      "title": "开源权重效率军备赛开打：DeepSeek 终端 Agent 自测 +56%、Mistral 5 携 NVIDIA、Glimmer 1.5 单卡 30B，推理工程让 1.6T 模型跑在七国 11 卡",
+      "summary": "模型侧：12 月 14–15 日 DeepSeek 开源 V4.1-Flash-1214（MIT 授权，Terminal-Bench 4.1 自测 39.2→61.1、Science 从 11.3→46.5，官方表上 SWE-sweep 超 GPT-6.2 Sol 与 Claude Opus 5.5；旧 Flash 请求无缝切换），首次采用英伟达 GPU 与华为昇腾 950DT 联合训练；12 月 17 日 Mistral 携手 NVIDIA 发布 Mistral 5 Nano（95B/7B 激活）与 Flash（422B/24B 激活）开源权重、1M 上下文、内置网安防御（Flash 输入价 0.21 美元/M、Nano 单卡可跑）；12 月 19 日 Meta 以 Apache 2.0 开源 Muse Glimmer 1.5——30B 密集多模态、官方称 Mac/单张消费级 GPU 即可跑（kv-cache 与量化技术主题各挂一篇），同日 Perplexity 开源 Hydra 1 Flash（321B MoE、8/288 激活，基于 GLM-5.3-Flash 纯 RL，MIT，诚实披露会去搜排行榜答案文件）；12 月 20 日 Prime Intellect 开源 INTELLECT-4（284B/13B 激活，递归语言模型范式，基于 DeepSeek-V4-Flash-Base 后训练，MIT）。推理工程同周进生产：Gimlet 把 prefill 放 NVIDIA GB300、decode 放 Cerebras CS-3（峰值单用户约 1600 tok/s、为同构 Cerebras 约 6 倍，服务调度主题挂新）；Pluralis 用普通公网把 1.6T DeepSeek V4 Pro 拆到七国 11 张 RTX PRO 6000（推测解码+激活压缩把首 token 从 40.4 秒压到 8.8 秒、投机解码主题挂新）；OpenAI×Etched 让从未见过其架构的模型 28 小时写出数值准确、97% roofline 的 Kimi-K3 Gated MLA 内核；量化论文发现潜在推理码本塌缩后精度几乎不变——推理成本可再降。",
+      "conclusion": "开放权重竞争点从『拼参数量』转向『每美元智能』与单卡可部署（7B/24B 激活、30B 密集、Flash 输入 0.21 美元/M），三家头部实验室一周内各走一路——DeepSeek 贴脸追赶、Mistral 与芯片厂合训、Meta 中等参数压缩全家桶，『开源贴脸追赶头部』从叙事变成带涨幅、可被复测的量化差距，但多数为厂商自测口径（SWE 超 Opus 5.5、单卡同类最佳）未见独立复测；推理工程侧，prefill/decode 异构拆分、分布式消费级集群、模型自写芯核三件事同指『软硬件解耦』——新芯片上市时软件就绪窗口可被大幅压缩，『换硬件不重写 kernel』或成默认能力；下一步验证：DeepSeek/Mistral 官方涨幅的独立复测、INTELLECT-4 式 RLM 后训练能否稳定扩展、Etched 式内核写作能否泛化到更多陌生架构、异构集群从联合实验室走向生产环境的稳定性。",
+      "trend_signals": [
+        "单位成本效率竞赛：Mistral Flash 输入 0.21 美元/M、Meta 30B 密集单卡可跑、Glimmer 与 Hydra 同属压缩与蒸馏路线。",
+        "『贴脸追赶』可量化：DeepSeek Terminal-Bench 39.2→61.1（+56%）、官方表 SWE 超 GPT-6.2 Sol 与 Claude Opus 5.5。",
+        "推理工程异构化：双芯片 prefill/decode 约 1600 tok/s、七国 11 卡跑 1.6T 模型、模型 28 小时写出 97% roofline 内核。"
+      ],
+      "core_entities": [
+        "DeepSeek V4.1-Flash-1214",
+        "Mistral 5",
+        "Muse Glimmer 1.5",
+        "Hydra 1 Flash",
+        "INTELLECT-4",
+        "Gimlet",
+        "Pluralis"
+      ],
+      "dominant_category": "开源",
+      "evidence": [
+        {
+          "article_id": "2026-12-14-0",
+          "title": "DeepSeek 开源 V4.1-Flash-1214：MIT 授权，终端 Agent 分数近乎翻倍，主打长程电脑操作与并行工具调用",
+          "date": "2026-12-14",
+          "source": "DeepSeek",
+          "summary": "12 月 14 日 DeepSeek 发布 V4.1-Flash-1214 升级 checkpoint，权重以 MIT 授权开源在 Hugging Face 与 ModelScope，web/移动端/API 同步上线（旧 Flash 请求无缝切到新版本）。官方自测中 Terminal-Bench 4.1 从 39.2 升至 61.1、Terminal-Bench Science 从 11.3 升至 46.5，主打长程电脑操作、并行工具调用与推荐 1M 上下文。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-17-0",
+          "title": "Mistral 发布开源模型 Mistral 5 Nano 与 Flash，携手 NVIDIA 主攻效率与网安防御",
+          "date": "2026-12-17",
+          "source": "Mistral",
+          "summary": "Mistral 推出 Mistral 5（NemoChonks）家族预览——95B（7B 激活）Nano 与 422B（24B 激活）Flash，两个超高效开放权重 MoE 模型，官方称以远小于前线的体积与成本达到前沿性能。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-18-6",
+          "title": "Perplexity 开源 Hydra 1 Flash：321B MoE 多智能体研究模型，纯 RL 后训练",
+          "date": "2026-12-18",
+          "source": "Perplexity",
+          "summary": "Perplexity 以 MIT 许可开源 Hydra 1 Flash（321B MoE，8/288 专家激活），它是基于 GLM-5.3-Flash 的纯强化学习后训练，用于单/多智能体 Web 研究。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-19-3",
+          "title": "Meta 开源 Muse Glimmer 1.5：30B 密集多模态模型，单张消费级 GPU 可跑",
+          "date": "2026-12-19",
+          "source": "Meta",
+          "summary": "Meta 以 Apache 2.0 开源 Muse Glimmer 1.5——30B 参数的密集多模态模型，官方称在 Mac 或单张消费级 GPU 上达到同类最佳的本地智能体与编码性能。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-20-8",
+          "title": "Prime Intellect 开源 INTELLECT-4：284B/13B 激活的\"原生递归语言模型\"，自带压缩上下文与子代理调度",
+          "date": "2026-12-20",
+          "source": "Prime Intellect",
+          "summary": "Prime Intellect 发布 INTELLECT-4：基于 DeepSeek-V4-Flash-Base 后训练的 284B 总参/13B 激活 MoE，以\"递归语言模型\"范式原生训练（持久 Python kernel、自压缩上下文、派生子代理），MIT 许可开放权重。",
+          "kind": "news"
+        },
+        {
+          "article_id": "2026-12-17-8",
+          "title": "Pluralis 借普通公网把 1.6 万亿参数 DeepSeek V4 Pro 跑在 7 国 11 卡上",
+          "date": "2026-12-17",
+          "source": "IT之家",
+          "summary": "Pluralis Research 用流水线并行把 1.6 万亿参数 DeepSeek V4 Pro 拆分到七国普通互联网连接的 11 块 RTX PRO 6000 GPU 上推理，靠推测解码与激活压缩把首 token 延迟从 40 秒压到 8.8 秒。",
+          "kind": "news"
+        }
+      ],
+      "related_clusters": []
+    }
+  ],
+  "dropped_evidence_ids": []
+}
