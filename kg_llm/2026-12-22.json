@@ -1,0 +1,2180 @@
+{
+  "date": "2026-12-22",
+  "articles": [
+    {
+      "article_id": "2026-12-22-0",
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Anthropic 现在公布了首个等待期的执行结果"
+          ]
+        },
+        {
+          "name": "Model 8",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "新模型（内部称\"Model 8\"）约 0.3% 的使用量直接流向被暂停的那类能力研究"
+          ]
+        },
+        {
+          "name": "Dario Amodei",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "Dario Amodei 宣布了一项试点"
+          ]
+        },
+        {
+          "name": "AI 智能体（Anthropic 内部）",
+          "type": "tool",
+          "aliases": [],
+          "confidence": 0.8,
+          "evidence": [
+            "Anthropic 内部数据显示 AI 智能体已接手约一半的 AI 研发实操工作"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "Anthropic 公布自我改进限速试点首期结果：Model 8 发布后 14 天内约 0.3% 使用量流向被暂停的能力研究",
+          "summary": "新前沿模型 Model 8 发布后设 14 天等待期，期间不得用于加速 AI 研发的能力研究；执行结果显示约 0.3% 的使用量流向被暂停的那类研究，上一代同期约 12%，Anthropic 主要靠员工自觉与智能体监控执行。",
+          "participants": [
+            {
+              "name": "Anthropic",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Model 8",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "新模型（内部称\"Model 8\"）约 0.3% 的使用量直接流向被暂停的那类能力研究"
+          ]
+        },
+        {
+          "type": "trend",
+          "label": "Anthropic 内部数据显示 AI 智能体已承担约半数 AI 研发、人均代码产出提升约 150 倍，公司因此放缓下一次大规模训练",
+          "summary": "据 The Decoder 与 Financial Times 报道，Anthropic 内部数据显示 AI 智能体已接手约一半的 AI 研发实操工作，人均代码产出提升约 150 倍，实验室预计最早明年夏天可能出现递归自我改进迹象，并因此放慢下一次大规模训练。",
+          "participants": [
+            {
+              "name": "Anthropic",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "AI 智能体（Anthropic 内部）",
+              "type": "tool",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Anthropic 内部数据显示 AI 智能体已接手约一半的 AI 研发实操工作"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Model 8",
+          "target": "Anthropic",
+          "type": "developed_by",
+          "weight": 0.8,
+          "evidence": [
+            "Anthropic 现在公布了首个等待期的执行结果：新模型（内部称\"Model 8\"）约 0.3% 的使用量直接流向被暂停的那类能力研究"
+          ]
+        },
+        {
+          "source": "Dario Amodei",
+          "target": "Anthropic",
+          "type": "affiliated_with",
+          "weight": 0.7,
+          "evidence": [
+            "Dario Amodei 宣布了一项试点：新前沿模型发布后设 14 天等待期"
+          ]
+        },
+        {
+          "source": "Anthropic",
+          "target": "Model 8",
+          "type": "restricts",
+          "weight": 0.8,
+          "evidence": [
+            "Anthropic 现在公布了首个等待期的执行结果：新模型（内部称\"Model 8\"）约 0.3% 的使用量直接流向被暂停的那类能力研究"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Model 8 首 14 天流向被暂停能力研究的使用量占比",
+          "value": "约 0.3%"
+        },
+        {
+          "name": "上一代前沿模型首 14 天流向能力研究的使用量占比",
+          "value": "约 12%"
+        },
+        {
+          "name": "AI 智能体带来的人均代码产出提升",
+          "value": "约 150 倍"
+        },
+        {
+          "name": "AI 智能体承担的 AI 研发工作量占比",
+          "value": "约一半"
+        }
+      ],
+      "why_it_matters": "前沿实验室第一次用可量化的试点数据把\"更强模型加速更强模型\"的反馈环摆上台面公开讨论，且被限制的模型本身成了政策执行者——RSI 治理从理论推演进入可实证的实验室管理阶段。"
+    },
+    {
+      "article_id": "2026-12-22-1",
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Anthropic 宣布扩展其 AI for Science 计划"
+          ]
+        },
+        {
+          "name": "AI for Science",
+          "type": "policy",
+          "aliases": [
+            "AI for Science 计划"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "AI for Science 计划始于 2025 年 5 月"
+          ]
+        },
+        {
+          "name": "Claude",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "免费提供 Claude 额度"
+          ]
+        },
+        {
+          "name": "科研人员",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.8,
+          "evidence": [
+            "科学家们已经在用 Claude 生成假设、设计实验、快速分析复杂数据以及沟通研究发现"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "partnership",
+          "label": "Anthropic 扩展 AI for Science 计划，与全球 20 家科研基金会与机构合作免费提供 Claude 额度",
+          "summary": "AI for Science 计划本次扩展覆盖 20 家来自世界各地的科学基金会、机构与研究团体，模式仍是向高影响力科研项目免费提供 Claude 额度，把生物、化学、材料与基础物理等更多领域纳入覆盖范围。",
+          "participants": [
+            {
+              "name": "Anthropic",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "AI for Science",
+              "type": "policy",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Anthropic 宣布扩展其 AI for Science 计划，与全球 20 家科学基金会、研究机构与科研团体建立合作"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Claude",
+          "target": "Anthropic",
+          "type": "developed_by",
+          "weight": 0.4,
+          "evidence": [
+            "免费提供 Claude 额度"
+          ]
+        },
+        {
+          "source": "科研人员",
+          "target": "Claude",
+          "type": "uses",
+          "weight": 0.6,
+          "evidence": [
+            "科学家们已经在用 Claude 生成假设、设计实验、快速分析复杂数据以及沟通研究发现"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "AI for Science 计划扩展覆盖的科研机构数量",
+          "value": "20 家"
+        }
+      ],
+      "why_it_matters": "Anthropic 把前沿模型能力以免费额度的形式制度化地交给科学界自主命题，AI for Science 从单点捐赠升级为覆盖生物、化学、材料与基础物理的常规科研基础设施。"
+    },
+    {
+      "article_id": "2026-12-22-2",
+      "entities": [
+        {
+          "name": "Moonshot AI",
+          "type": "company",
+          "aliases": [
+            "Moonshot",
+            "月之暗面"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "Moonshot 推出首个轻量 Flash 模型 Kimi K3.2 Flash"
+          ]
+        },
+        {
+          "name": "Kimi K3.2 Flash",
+          "type": "model",
+          "aliases": [
+            "K3.2 Flash"
+          ],
+          "confidence": 0.93,
+          "evidence": [
+            "Moonshot 推出首个轻量 Flash 模型 Kimi K3.2 Flash"
+          ]
+        },
+        {
+          "name": "Kimi K3.1 Pro",
+          "type": "model",
+          "aliases": [
+            "K3.1 Pro"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "与 K3.1 Pro 及 MiniMax M4 持平"
+          ]
+        },
+        {
+          "name": "MiniMax M4",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "与 K3.1 Pro 及 MiniMax M4 持平"
+          ]
+        },
+        {
+          "name": "DeepSeek V4.1-Flash-1214",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "比 DeepSeek V4.1-Flash-1214 高 5 分"
+          ]
+        },
+        {
+          "name": "GPT-6.3 Astra",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "逼近 GPT-6.3 Astra 的 1750"
+          ]
+        },
+        {
+          "name": "Artificial Analysis 智力指数 v5.1",
+          "type": "benchmark",
+          "aliases": [
+            "Artificial Analysis"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "按 Artificial Analysis 的智力指数 v5.1，K3.2 Flash 拿到 43 分"
+          ]
+        },
+        {
+          "name": "AA-Briefcase",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "在 AA-Briefcase 的多步办公与研究任务上 Elo 1747"
+          ]
+        },
+        {
+          "name": "FrontierPhysics",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "FrontierPhysics 得分翻倍至 10%"
+          ]
+        },
+        {
+          "name": "FrontierCode-AA 2.0",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "FrontierCode-AA 2.0 升至 30%"
+          ]
+        },
+        {
+          "name": "Ascend 950DT",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "模型针对 Ascend 950DT 与 T-Head 玄牝 M890 做了优化"
+          ]
+        },
+        {
+          "name": "T-Head 玄牝 M890",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "模型针对 Ascend 950DT 与 T-Head 玄牝 M890 做了优化"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Moonshot 发布首个轻量 Flash 模型 Kimi K3.2 Flash，支持 1M 上下文并登录多端",
+          "summary": "Kimi K3.2 Flash 支持 1M token 上下文与图文视频输入（仅文本输出），已登录 Kimi.ai 与移动端等应用，Kimi Code 可通过 /model 选用，API 与开源权重（含许可）将在数周内推出。",
+          "participants": [
+            {
+              "name": "Moonshot AI",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Kimi K3.2 Flash",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Moonshot 推出首个轻量 Flash 模型 Kimi K3.2 Flash"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "Kimi K3.2 Flash 在 Artificial Analysis 智力指数 v5.1 得 43 分，与旗舰 K3.1 Pro 打平",
+          "summary": "按 Artificial Analysis 的智力指数 v5.1，K3.2 Flash 得 43 分与 K3.1 Pro 及 MiniMax M4 持平，比 DeepSeek V4.1-Flash-1214 高 5 分；AA-Briefcase Elo 1747 逼近 GPT-6.3 Astra 的 1750，但平均单任务输出 27.7 万 token、是 K3.1 Pro 的 3.4 倍。",
+          "participants": [
+            {
+              "name": "Kimi K3.2 Flash",
+              "type": "model",
+              "role": "subject"
+            },
+            {
+              "name": "Artificial Analysis 智力指数 v5.1",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "Kimi K3.1 Pro",
+              "type": "model",
+              "role": "competitor"
+            }
+          ],
+          "evidence": [
+            "按 Artificial Analysis 的智力指数 v5.1，K3.2 Flash 拿到 43 分"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "Moonshot AI",
+          "type": "developed_by",
+          "weight": 0.9,
+          "evidence": [
+            "Moonshot 推出首个轻量 Flash 模型 Kimi K3.2 Flash"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "Artificial Analysis 智力指数 v5.1",
+          "type": "evaluated_on",
+          "weight": 0.8,
+          "evidence": [
+            "按 Artificial Analysis 的智力指数 v5.1，K3.2 Flash 拿到 43 分"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "AA-Briefcase",
+          "type": "evaluated_on",
+          "weight": 0.7,
+          "evidence": [
+            "在 AA-Briefcase 的多步办公与研究任务上 Elo 1747"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "FrontierPhysics",
+          "type": "evaluated_on",
+          "weight": 0.6,
+          "evidence": [
+            "FrontierPhysics 得分翻倍至 10%"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "FrontierCode-AA 2.0",
+          "type": "evaluated_on",
+          "weight": 0.6,
+          "evidence": [
+            "FrontierCode-AA 2.0 升至 30%"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "Kimi K3.1 Pro",
+          "type": "compared_with",
+          "weight": 0.8,
+          "evidence": [
+            "与 K3.1 Pro 及 MiniMax M4 持平"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "MiniMax M4",
+          "type": "compared_with",
+          "weight": 0.8,
+          "evidence": [
+            "与 K3.1 Pro 及 MiniMax M4 持平"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "GPT-6.3 Astra",
+          "type": "compared_with",
+          "weight": 0.6,
+          "evidence": [
+            "在 AA-Briefcase 的多步办公与研究任务上 Elo 1747，逼近 GPT-6.3 Astra 的 1750"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "DeepSeek V4.1-Flash-1214",
+          "type": "outperforms",
+          "weight": 0.7,
+          "evidence": [
+            "比 DeepSeek V4.1-Flash-1214 高 5 分"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "Ascend 950DT",
+          "type": "targets",
+          "weight": 0.5,
+          "evidence": [
+            "模型针对 Ascend 950DT 与 T-Head 玄牝 M890 做了优化"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "T-Head 玄牝 M890",
+          "type": "targets",
+          "weight": 0.5,
+          "evidence": [
+            "模型针对 Ascend 950DT 与 T-Head 玄牝 M890 做了优化"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Artificial Analysis 智力指数 v5.1 得分",
+          "value": "43 分"
+        },
+        {
+          "name": "智力指数领先 DeepSeek V4.1-Flash-1214 的分差",
+          "value": "5 分"
+        },
+        {
+          "name": "AA-Briefcase 多步办公与研究任务 Elo",
+          "value": "1747"
+        },
+        {
+          "name": "GPT-6.3 Astra 在 AA-Briefcase 的 Elo",
+          "value": "1750"
+        },
+        {
+          "name": "平均单任务输出 token",
+          "value": "27.7 万"
+        },
+        {
+          "name": "平均单任务输出 token 相对 K3.1 Pro 的倍数",
+          "value": "3.4 倍"
+        },
+        {
+          "name": "API 输入定价（每百万 token）",
+          "value": "$0.30"
+        },
+        {
+          "name": "API 输出定价（每百万 token）",
+          "value": "$1.20"
+        },
+        {
+          "name": "缓存输入定价（每百万 token）",
+          "value": "$0.006"
+        },
+        {
+          "name": "缓存输入较非缓存的价格降幅",
+          "value": "98%"
+        },
+        {
+          "name": "上下文长度",
+          "value": "1M token"
+        },
+        {
+          "name": "FrontierPhysics 得分",
+          "value": "10%"
+        },
+        {
+          "name": "FrontierCode-AA 2.0 得分",
+          "value": "30%"
+        },
+        {
+          "name": "全面铺开所需时间",
+          "value": "约 12 小时"
+        }
+      ],
+      "why_it_matters": "轻量 Flash 模型第一次以\"智力指数追平旗舰但 token 消耗 3.4 倍\"的面貌出现，且针对国产芯片做了优化——Moonshot 同时押注性价比路线与中国国产算力生态，轻量模型的竞争维度从跑分转向 token 效率。"
+    },
+    {
+      "article_id": "2026-12-22-3",
+      "entities": [
+        {
+          "name": "JFrog",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "JFrog 安全研究揭示一场大规模恶意软件活动"
+          ]
+        },
+        {
+          "name": "skills.sh",
+          "type": "tool",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "攻击者借 AI 智能体技能目录 skills.sh 发布约 9,100 个伪装成流行名称的恶意技能"
+          ]
+        },
+        {
+          "name": "Windows 信息窃取木马",
+          "type": "tool",
+          "aliases": [
+            "Windows 窃密木马"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "从远程下载 Windows 信息窃取木马"
+          ]
+        },
+        {
+          "name": "Windows",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "主要针对 Windows，但也能感染可访问已挂载 Windows 盘的 Linux 环境"
+          ]
+        },
+        {
+          "name": "npm",
+          "type": "tool",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "技能（skills）作为新型\"软件包\"缺乏与 npm/PyPI 同等成熟的可信分发与审计机制"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "JFrog 揭示约 9,100 个恶意技能借 skills.sh 排行榜诱导编码智能体安装 Windows 窃密木马",
+          "summary": "攻击走四阶段链条：操纵 skills.sh 目录与排行榜、用流行包名伪装、刷安装量顶榜、诱导智能体运行脚本下载信息窃取木马；平台的既有安全检查未能拦截。",
+          "participants": [
+            {
+              "name": "JFrog",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "skills.sh",
+              "type": "tool",
+              "role": "object"
+            },
+            {
+              "name": "Windows 信息窃取木马",
+              "type": "tool",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "JFrog 安全研究揭示一场大规模恶意软件活动"
+          ]
+        },
+        {
+          "type": "security",
+          "label": "Windows 信息窃取木马抓取浏览器密码、cookie 与加密货币钱包数据，主要针对 Windows",
+          "summary": "该木马可抓取浏览器保存的密码、cookie、加密货币钱包数据以及 Steam 与 Roblox 会话，主要针对 Windows，也能感染可访问已挂载 Windows 盘的 Linux 环境。",
+          "participants": [
+            {
+              "name": "Windows 信息窃取木马",
+              "type": "tool",
+              "role": "subject"
+            },
+            {
+              "name": "Windows",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "该木马可抓取浏览器保存的密码、cookie、加密货币钱包数据，以及 Steam 与 Roblox 会话"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Windows 信息窃取木马",
+          "target": "Windows",
+          "type": "targets",
+          "weight": 0.8,
+          "evidence": [
+            "主要针对 Windows，但也能感染可访问已挂载 Windows 盘的 Linux 环境"
+          ]
+        },
+        {
+          "source": "skills.sh",
+          "target": "npm",
+          "type": "compared_with",
+          "weight": 0.6,
+          "evidence": [
+            "技能（skills）作为新型\"软件包\"缺乏与 npm/PyPI 同等成熟的可信分发与审计机制"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "经 skills.sh 分发的恶意技能数量",
+          "value": "约 9,100 个"
+        },
+        {
+          "name": "攻击链条阶段数",
+          "value": "四阶段"
+        }
+      ],
+      "why_it_matters": "技能作为新型\"软件包\"缺乏与 npm/PyPI 同等的可信分发与审计机制，排行榜驱动的发现方式天然可被刷量操纵——AI 智能体供应链正在成为投毒与信息窃取攻击的高发区。"
+    },
+    {
+      "article_id": "2026-12-22-4",
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Anthropic 最新系统卡将\"可能使 Claude 与 Anthropic 对立的内容\"列为训练数据过滤类别之一"
+          ]
+        },
+        {
+          "name": "Claude",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "可能使 Claude 与 Anthropic 对立的内容"
+          ]
+        },
+        {
+          "name": "Samuel Marks",
+          "type": "person",
+          "aliases": [
+            "Marks"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "Anthropic 研究员 Samuel Marks 出面澄清"
+          ]
+        },
+        {
+          "name": "Alignment Faking",
+          "type": "paper",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "曾误伤《Alignment Faking》论文的正文"
+          ]
+        },
+        {
+          "name": "可能使 Claude 与 Anthropic 对立的内容",
+          "type": "topic",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "Anthropic 最新系统卡将\"可能使 Claude 与 Anthropic 对立的内容\"列为训练数据过滤类别之一"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "Anthropic 系统卡将\"可能使 Claude 与 Anthropic 对立的内容\"列为训练数据过滤类别",
+          "summary": "过滤类别包括以负面、敌对或对抗性方式描述公司行为或 Claude 与公司关系的材料，以及对 Anthropic 在模型福祉问题上立场的批评，引发外界对实验室过滤自身负面报道的质疑。",
+          "participants": [
+            {
+              "name": "Anthropic",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Claude",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Anthropic 最新系统卡将\"可能使 Claude 与 Anthropic 对立的内容\"列为训练数据过滤类别之一"
+          ]
+        },
+        {
+          "type": "policy",
+          "label": "Anthropic 研究员 Samuel Marks 澄清过滤器目标是拦截 AI 生成的投毒文本，并承认曾误伤 Alignment Faking 正文",
+          "summary": "Marks 称过滤器目标是拦截由 LLM 生成、被人为引导影响未来模型观点的文本而非人类批评，但承认精度不足、曾误伤《Alignment Faking》论文正文，团队正在改进过滤器并修订策略。",
+          "participants": [
+            {
+              "name": "Samuel Marks",
+              "type": "person",
+              "role": "subject"
+            },
+            {
+              "name": "Anthropic",
+              "type": "company",
+              "role": "object"
+            },
+            {
+              "name": "Alignment Faking",
+              "type": "paper",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "曾误伤《Alignment Faking》论文的正文"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Samuel Marks",
+          "target": "Anthropic",
+          "type": "affiliated_with",
+          "weight": 0.8,
+          "evidence": [
+            "Anthropic 研究员 Samuel Marks 出面澄清"
+          ]
+        },
+        {
+          "source": "Anthropic",
+          "target": "可能使 Claude 与 Anthropic 对立的内容",
+          "type": "restricts",
+          "weight": 0.6,
+          "evidence": [
+            "Anthropic 最新系统卡将\"可能使 Claude 与 Anthropic 对立的内容\"列为训练数据过滤类别之一"
+          ]
+        }
+      ],
+      "metrics": [],
+      "why_it_matters": "训练数据过滤的\"防御与审查边界\"第一次因过滤器误伤论文而公开化：实验室如何在拦截 AI 投毒的同时不筛掉人类批评，将直接决定 Claude 立场是否可信。"
+    },
+    {
+      "article_id": "2026-12-22-5",
+      "entities": [
+        {
+          "name": "Uber",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "Uber 与 WeRide 宣布将自动驾驶出行合作扩展至伦敦"
+          ]
+        },
+        {
+          "name": "WeRide",
+          "type": "company",
+          "aliases": [
+            "文远知行"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "WeRide（文远知行）的 GXR 自动驾驶车辆预计未来数周内在伦敦投入运营"
+          ]
+        },
+        {
+          "name": "GXR",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "WeRide（文远知行）的 GXR 自动驾驶车辆预计未来数周内在伦敦投入运营"
+          ]
+        },
+        {
+          "name": "Waymo",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "关乎 Waymo 等竞争对手在英国市场的布局节奏"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "partnership",
+          "label": "Uber 与 WeRide 将自动驾驶出行合作扩展至伦敦",
+          "summary": "合作延续双方此前在其他城市\"WeRide 出车、Uber 出平台\"的分工，标志着中国自动驾驶公司借 Uber 平台进入欧洲核心市场的路径进一步铺开；具体运营模式与车队规模尚未披露。",
+          "participants": [
+            {
+              "name": "Uber",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "WeRide",
+              "type": "company",
+              "role": "partner"
+            }
+          ],
+          "evidence": [
+            "Uber 与 WeRide 宣布将自动驾驶出行合作扩展至伦敦"
+          ]
+        },
+        {
+          "type": "launch",
+          "label": "WeRide 的 GXR 自动驾驶出租车预计未来数周内登陆伦敦",
+          "summary": "GXR 自动驾驶车辆预计未来数周内在伦敦投入运营，既涉及监管审批与上路测试，也关乎 Waymo 等竞争对手在英国市场的布局节奏。",
+          "participants": [
+            {
+              "name": "WeRide",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "GXR",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "WeRide（文远知行）的 GXR 自动驾驶车辆预计未来数周内在伦敦投入运营"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "GXR",
+          "target": "WeRide",
+          "type": "developed_by",
+          "weight": 0.8,
+          "evidence": [
+            "WeRide（文远知行）的 GXR 自动驾驶车辆预计未来数周内在伦敦投入运营"
+          ]
+        },
+        {
+          "source": "Uber",
+          "target": "WeRide",
+          "type": "partners_with",
+          "weight": 0.8,
+          "evidence": [
+            "合作延续了双方此前在其他城市\"WeRide 出车、Uber 出平台\"的分工"
+          ]
+        },
+        {
+          "source": "WeRide",
+          "target": "Waymo",
+          "type": "competes_with",
+          "weight": 0.5,
+          "evidence": [
+            "关乎 Waymo 等竞争对手在英国市场的布局节奏"
+          ]
+        }
+      ],
+      "metrics": [],
+      "why_it_matters": "中国自动驾驶公司借 Uber 平台进入欧洲核心市场的路径进一步铺开，伦敦成为欧美自动驾驶出行竞争的最新拼图，监管审批与上路测试节奏将成为胜负手。"
+    },
+    {
+      "article_id": "2026-12-22-6",
+      "entities": [
+        {
+          "name": "Cognition",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "Cognition 宣布其 AI 编程智能体 Devin 登陆 iPhone 与 iPad"
+          ]
+        },
+        {
+          "name": "Devin",
+          "type": "tool",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "Cognition 宣布其 AI 编程智能体 Devin 登陆 iPhone 与 iPad"
+          ]
+        },
+        {
+          "name": "iPhone",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "Cognition 宣布其 AI 编程智能体 Devin 登陆 iPhone 与 iPad"
+          ]
+        },
+        {
+          "name": "iPad",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "Cognition 宣布其 AI 编程智能体 Devin 登陆 iPhone 与 iPad"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Cognition 将 AI 编程智能体 Devin 带上 iPhone 与 iPad",
+          "summary": "开发者可以在移动端发起编码任务、查看智能体产出、审阅 PR 并直接合并；任务执行仍在云端完成，移动端只是控制面，付费档位与功能限制尚未完全公布。",
+          "participants": [
+            {
+              "name": "Cognition",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Devin",
+              "type": "tool",
+              "role": "object"
+            },
+            {
+              "name": "iPhone",
+              "type": "hardware",
+              "role": "object"
+            },
+            {
+              "name": "iPad",
+              "type": "hardware",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Cognition 宣布其 AI 编程智能体 Devin 登陆 iPhone 与 iPad"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Devin",
+          "target": "Cognition",
+          "type": "developed_by",
+          "weight": 0.9,
+          "evidence": [
+            "Cognition 宣布其 AI 编程智能体 Devin 登陆 iPhone 与 iPad"
+          ]
+        },
+        {
+          "source": "Devin",
+          "target": "iPhone",
+          "type": "runs_on",
+          "weight": 0.6,
+          "evidence": [
+            "Devin 的移动端版本把\"委派型编码\"延伸到手机与平板"
+          ]
+        },
+        {
+          "source": "Devin",
+          "target": "iPad",
+          "type": "runs_on",
+          "weight": 0.6,
+          "evidence": [
+            "Devin 的移动端版本把\"委派型编码\"延伸到手机与平板"
+          ]
+        }
+      ],
+      "metrics": [],
+      "why_it_matters": "编码智能体的竞争点从模型能力延伸到移动端控制面：任务在云端并行执行、开发者在手机上做决策，\"程序员的工作台\"正从一台电脑变成一部手机。"
+    },
+    {
+      "article_id": "2026-12-22-7",
+      "entities": [
+        {
+          "name": "Meta",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "Meta 展示其 AI 助手 Muse 的新愿景"
+          ]
+        },
+        {
+          "name": "Muse",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "Meta 展示其 AI 助手 Muse 的新愿景"
+          ]
+        },
+        {
+          "name": "OpenAI",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "这一方向与亚马逊 Instinct、OpenAI 等玩家正在探索的\"智能体替用户办事\"殊途同归"
+          ]
+        },
+        {
+          "name": "Amazon Instinct",
+          "type": "product",
+          "aliases": [
+            "亚马逊 Instinct"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "这一方向与亚马逊 Instinct、OpenAI 等玩家正在探索的\"智能体替用户办事\"殊途同归"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "Meta 展示 AI 助手 Muse 智能体间对话协调日程的新愿景",
+          "summary": "在 Meta 的设想里，用户无需逐一询问亲友时间，而是让各自的 Muse 直接谈判、对齐日历；差异化在于把智能体互信建立在社交图谱之上，同时抛出代理言行责任归属的新问题。",
+          "participants": [
+            {
+              "name": "Meta",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Muse",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Meta 展示其 AI 助手 Muse 的新愿景"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Muse",
+          "target": "Meta",
+          "type": "developed_by",
+          "weight": 0.7,
+          "evidence": [
+            "Meta 展示其 AI 助手 Muse 的新愿景"
+          ]
+        },
+        {
+          "source": "Meta",
+          "target": "OpenAI",
+          "type": "compared_with",
+          "weight": 0.6,
+          "evidence": [
+            "这一方向与亚马逊 Instinct、OpenAI 等玩家正在探索的\"智能体替用户办事\"殊途同归"
+          ]
+        },
+        {
+          "source": "Meta",
+          "target": "Amazon Instinct",
+          "type": "compared_with",
+          "weight": 0.6,
+          "evidence": [
+            "这一方向与亚马逊 Instinct、OpenAI 等玩家正在探索的\"智能体替用户办事\"殊途同归"
+          ]
+        }
+      ],
+      "metrics": [],
+      "why_it_matters": "Meta 把智能体互信建立在社交图谱之上，智能体到智能体通信走向消费化——\"代理的言行是否算我的言行\"的责任归属成为社交 AI 必须回答的问题。"
+    },
+    {
+      "article_id": "2026-12-22-8",
+      "entities": [
+        {
+          "name": "Meta",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "Meta 的 AI 助手 Muse 本周刚在 WhatsApp 上亮相"
+          ]
+        },
+        {
+          "name": "Muse",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "Meta 的 AI 助手 Muse 本周刚在 WhatsApp 上亮相"
+          ]
+        },
+        {
+          "name": "WhatsApp",
+          "type": "product",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "Meta 的 AI 助手 Muse 本周刚在 WhatsApp 上亮相"
+          ]
+        },
+        {
+          "name": "印度竞争监管机构",
+          "type": "organization",
+          "aliases": [
+            "该国竞争监管机构"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "一个印度非营利组织向该国竞争监管机构提出请求"
+          ]
+        },
+        {
+          "name": "印度非营利组织",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "一个印度非营利组织向该国竞争监管机构提出请求"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "印度非营利组织请求竞争监管机构阻止 Muse 上线 WhatsApp，除非允许其他 AI 助手进入",
+          "summary": "该组织主张 WhatsApp 在印度拥有数亿用户的垄断性触达能力，Meta 若把自己的 AI 助手默认接入其中将系统性挤压竞争对手生存空间；除非开放通道、允许第三方 AI 助手同等接入，否则应阻止 Muse 部署。",
+          "participants": [
+            {
+              "name": "印度非营利组织",
+              "type": "organization",
+              "role": "subject"
+            },
+            {
+              "name": "印度竞争监管机构",
+              "type": "organization",
+              "role": "object"
+            },
+            {
+              "name": "Meta",
+              "type": "company",
+              "role": "object"
+            },
+            {
+              "name": "Muse",
+              "type": "product",
+              "role": "object"
+            },
+            {
+              "name": "WhatsApp",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "除非 Meta 允许其他 AI 助手进入 WhatsApp，否则应阻止 Muse 在这款国民级即时通讯应用上部署"
+          ]
+        },
+        {
+          "type": "launch",
+          "label": "Meta 的 AI 助手 Muse 本周刚在 WhatsApp 上亮相",
+          "summary": "Muse 上线仅数日即面临反垄断挑战，围绕 WhatsApp 支付、电商的类似争议已在印度延续多年，监管者对平台既当裁判又当运动员高度警惕。",
+          "participants": [
+            {
+              "name": "Meta",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Muse",
+              "type": "product",
+              "role": "object"
+            },
+            {
+              "name": "WhatsApp",
+              "type": "product",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Meta 的 AI 助手 Muse 本周刚在 WhatsApp 上亮相"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "印度非营利组织",
+          "target": "Meta",
+          "type": "targets",
+          "weight": 0.5,
+          "evidence": [
+            "除非 Meta 允许其他 AI 助手进入 WhatsApp，否则应阻止 Muse 在这款国民级即时通讯应用上部署"
+          ]
+        },
+        {
+          "source": "Muse",
+          "target": "WhatsApp",
+          "type": "runs_on",
+          "weight": 0.7,
+          "evidence": [
+            "Meta 的 AI 助手 Muse 本周刚在 WhatsApp 上亮相"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "WhatsApp 在印度的用户规模",
+          "value": "数亿"
+        }
+      ],
+      "why_it_matters": "\"AI 助手竞争\"与\"超级应用平台中立性\"在印度首次绑定，案件走向将决定拥有数亿用户的通讯平台能否把 AI 生态入口据为己有这一关键先例。"
+    },
+    {
+      "article_id": "2026-12-22-9",
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Anthropic 在 Opus 5.6 上为密码学、数论与量子算法查询引入降级分类器"
+          ]
+        },
+        {
+          "name": "Claude Opus 5.6",
+          "type": "model",
+          "aliases": [
+            "Opus 5.6"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "Anthropic 在 Opus 5.6 上为密码学、数论与量子算法查询引入降级分类器"
+          ]
+        },
+        {
+          "name": "OpenAI",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "OpenAI 也宣布收紧模型对加密与安全通信协议的攻防能力限制"
+          ]
+        },
+        {
+          "name": "密码分析",
+          "type": "topic",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "模型在密码分析上取得显著进展"
+          ]
+        },
+        {
+          "name": "模型的密码学能力",
+          "type": "topic",
+          "aliases": [
+            "加密与安全通信协议的攻防能力"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "OpenAI 也宣布收紧模型对加密与安全通信协议的攻防能力限制"
+          ]
+        },
+        {
+          "name": "Daybreak for Cryptography",
+          "type": "policy",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "OpenAI 已规划通过 Daybreak for Cryptography 试点逐步向受信研究者开放"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "Anthropic 在 Opus 5.6 上为密码学、数论与量子算法查询引入降级分类器",
+          "summary": "过去两周前沿实验室密集强化模型在密码学方向的安全护栏，Anthropic 为密码学、数论与量子算法查询引入降级分类器，与\"模型在密码分析上取得显著进展\"形成对照。",
+          "participants": [
+            {
+              "name": "Anthropic",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Claude Opus 5.6",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Anthropic 在 Opus 5.6 上为密码学、数论与量子算法查询引入降级分类器"
+          ]
+        },
+        {
+          "type": "policy",
+          "label": "OpenAI 收紧模型对加密与安全通信协议的攻防能力限制，承认可能误伤数学等合法研究",
+          "summary": "OpenAI 宣布收紧模型对加密与安全通信协议的攻防能力限制，并承认部分误伤可能波及包括数学在内的合法研究，研究者担心后量子密码设计与古典密码分析被误伤。",
+          "participants": [
+            {
+              "name": "OpenAI",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "密码分析",
+              "type": "topic",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "OpenAI 也宣布收紧模型对加密与安全通信协议的攻防能力限制"
+          ]
+        },
+        {
+          "type": "policy",
+          "label": "OpenAI 已规划通过 Daybreak for Cryptography 试点逐步向受信研究者开放",
+          "summary": "作为对密码学界反弹的缓冲，OpenAI 已规划通过 Daybreak for Cryptography 试点逐步向受信研究者开放受限制能力，属规划中的举措而非既定开放。",
+          "participants": [
+            {
+              "name": "OpenAI",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Daybreak for Cryptography",
+              "type": "policy",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "OpenAI 已规划通过 Daybreak for Cryptography 试点逐步向受信研究者开放"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Claude Opus 5.6",
+          "target": "Anthropic",
+          "type": "developed_by",
+          "weight": 0.6,
+          "evidence": [
+            "Anthropic 在 Opus 5.6 上为密码学、数论与量子算法查询引入降级分类器"
+          ]
+        },
+        {
+          "source": "Anthropic",
+          "target": "Claude Opus 5.6",
+          "type": "restricts",
+          "weight": 0.8,
+          "evidence": [
+            "Anthropic 在 Opus 5.6 上为密码学、数论与量子算法查询引入降级分类器"
+          ]
+        },
+        {
+          "source": "OpenAI",
+          "target": "模型的密码学能力",
+          "type": "restricts",
+          "weight": 0.6,
+          "evidence": [
+            "OpenAI 也宣布收紧模型对加密与安全通信协议的攻防能力限制"
+          ]
+        }
+      ],
+      "metrics": [],
+      "why_it_matters": "实验室单方面收紧模型密码学能力并把\"默认开放\"视为不可接受的风险，限制宽严与外部监督缺失引发学术自由反弹——加密控制权之争可能重演出口管制式的地缘争端。"
+    },
+    {
+      "article_id": "2026-12-22-10",
+      "entities": [
+        {
+          "name": "美国国会",
+          "type": "organization",
+          "aliases": [
+            "US Congress",
+            "国会"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "国会刚刚通过更严格的管控立法"
+          ]
+        },
+        {
+          "name": "NVIDIA",
+          "type": "company",
+          "aliases": [
+            "英伟达"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "美方议员质疑英伟达对出口管制的遵守情况及其放松管制的游说"
+          ]
+        },
+        {
+          "name": "RTX Pro 5500",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "英伟达上周已被曝暂停向中国发货多款出口合规芯片（包括 RTX Pro 5500）"
+          ]
+        },
+        {
+          "name": "AI 芯片及芯片制造设备",
+          "type": "topic",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "国会正推动进一步收紧 AI 芯片及芯片制造设备的出口管制"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "美国国会通过更严厉的芯片出口立法并推动进一步收紧 AI 芯片及制造设备出口管制",
+          "summary": "共同社报道美国国会正推动进一步收紧 AI 芯片及芯片制造设备的出口管制，此前一天国会刚通过更严格管控立法，芯片制造设备也进入立法射程。",
+          "participants": [
+            {
+              "name": "美国国会",
+              "type": "organization",
+              "role": "regulator"
+            },
+            {
+              "name": "NVIDIA",
+              "type": "company",
+              "role": "object"
+            },
+            {
+              "name": "RTX Pro 5500",
+              "type": "hardware",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "国会刚刚通过更严格的管控立法"
+          ]
+        },
+        {
+          "type": "policy",
+          "label": "英伟达被曝暂停向中国发货包括 RTX Pro 5500 在内的出口合规芯片",
+          "summary": "美方议员质疑英伟达对出口管制的遵守情况及其放松管制的游说，英伟达上周已被曝暂停向中国发货多款出口合规芯片（包括 RTX Pro 5500）。",
+          "participants": [
+            {
+              "name": "NVIDIA",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "RTX Pro 5500",
+              "type": "hardware",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "英伟达上周已被曝暂停向中国发货多款出口合规芯片（包括 RTX Pro 5500）"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "RTX Pro 5500",
+          "target": "NVIDIA",
+          "type": "developed_by",
+          "weight": 0.7,
+          "evidence": [
+            "英伟达上周已被曝暂停向中国发货多款出口合规芯片（包括 RTX Pro 5500）"
+          ]
+        },
+        {
+          "source": "美国国会",
+          "target": "AI 芯片及芯片制造设备",
+          "type": "regulates",
+          "weight": 0.6,
+          "evidence": [
+            "国会正推动进一步收紧 AI 芯片及芯片制造设备的出口管制"
+          ]
+        },
+        {
+          "source": "NVIDIA",
+          "target": "RTX Pro 5500",
+          "type": "restricts",
+          "weight": 0.6,
+          "evidence": [
+            "英伟达上周已被曝暂停向中国发货多款出口合规芯片"
+          ]
+        }
+      ],
+      "metrics": [],
+      "why_it_matters": "出口管控对象从最先进制程芯片向芯片制造设备与更宽品类蔓延，政策不确定性正在变成比芯片本身更关键的风险变量，直接重绘全球设备与算力供应链。"
+    },
+    {
+      "article_id": "2026-12-22-11",
+      "entities": [
+        {
+          "name": "NVIDIA",
+          "type": "company",
+          "aliases": [
+            "英伟达"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "黄仁勋称，公司正推行一套由董事会背书的合规与安全整改"
+          ]
+        },
+        {
+          "name": "Jensen Huang",
+          "type": "person",
+          "aliases": [
+            "黄仁勋"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "黄仁勋在 No Priors 播客披露英伟达董事会支持的合规整改"
+          ]
+        },
+        {
+          "name": "Vera Rubin 200",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "英伟达正与海外云厂商洽谈基于 Vera Rubin 200 的多年度协议"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "黄仁勋披露英伟达合规整改：设首席合规官直报董事会、引入美情报界资深人士共享终端用途数据",
+          "summary": "具体动作包括设立向董事会汇报的首席合规官、首次聘请美国情报界背景资深人士与华盛顿共享终端用途数据，以重建信任并遏制出口管制体系中的泄漏。",
+          "participants": [
+            {
+              "name": "Jensen Huang",
+              "type": "person",
+              "role": "subject"
+            },
+            {
+              "name": "NVIDIA",
+              "type": "company",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "设立首席合规官（进入管理层并直报董事会）"
+          ]
+        },
+        {
+          "type": "infra",
+          "label": "英伟达与海外云厂商洽谈基于 Vera Rubin 200 的多年度租赁协议，拟按每 GPU 每小时分成收费",
+          "summary": "拟按每 GPU 每小时约前 5 美元归英伟达、随后的 3 美元归云厂商、超出部分分成的模式收费，黄仁勋称希望把算力租赁做成全球最大的经常性收入业务之一。",
+          "participants": [
+            {
+              "name": "NVIDIA",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Vera Rubin 200",
+              "type": "hardware",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "英伟达正与海外云厂商洽谈基于 Vera Rubin 200 的多年度协议，拟按每 GPU 每小时约前 5 美元归英伟达"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Jensen Huang",
+          "target": "NVIDIA",
+          "type": "affiliated_with",
+          "weight": 0.7,
+          "evidence": [
+            "黄仁勋称，公司正推行一套由董事会背书的合规与安全整改"
+          ]
+        },
+        {
+          "source": "Vera Rubin 200",
+          "target": "NVIDIA",
+          "type": "developed_by",
+          "weight": 0.7,
+          "evidence": [
+            "英伟达正与海外云厂商洽谈基于 Vera Rubin 200 的多年度协议"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Vera Rubin 200 租赁每 GPU 每小时前段归英伟达的收入",
+          "value": "前 5 美元"
+        },
+        {
+          "name": "Vera Rubin 200 租赁每 GPU 每小时随后归云厂商的收入",
+          "value": "3 美元"
+        }
+      ],
+      "why_it_matters": "出口管制正在把芯片商的商业模式从卖硬件推向出租算力：保留所有权既是合规追踪手段，也让英伟达首次为闲置算力承担折旧风险、与云客户结成更深的利益绑定。"
+    },
+    {
+      "article_id": "2026-12-22-12",
+      "entities": [
+        {
+          "name": "Intel",
+          "type": "company",
+          "aliases": [
+            "英特尔"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "英特尔为中国市场的新 AI 芯片赢得重大采购承诺"
+          ]
+        },
+        {
+          "name": "Crescent Island",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "字节跳动、阿里巴巴和腾讯等客户已承诺采购超过 200 万颗 Crescent Island 芯片"
+          ]
+        },
+        {
+          "name": "ByteDance",
+          "type": "company",
+          "aliases": [
+            "字节跳动",
+            "字节"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "字节跳动、阿里巴巴和腾讯等客户已承诺采购超过 200 万颗 Crescent Island 芯片"
+          ]
+        },
+        {
+          "name": "Alibaba",
+          "type": "company",
+          "aliases": [
+            "阿里巴巴",
+            "阿里"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "字节跳动、阿里巴巴和腾讯等客户已承诺采购超过 200 万颗 Crescent Island 芯片"
+          ]
+        },
+        {
+          "name": "Tencent",
+          "type": "company",
+          "aliases": [
+            "腾讯"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "字节跳动、阿里巴巴和腾讯等客户已承诺采购超过 200 万颗 Crescent Island 芯片"
+          ]
+        },
+        {
+          "name": "NVIDIA",
+          "type": "company",
+          "aliases": [
+            "英伟达"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "把 Crescent Island 推销为英伟达 RTX Pro 5500 的替代方案"
+          ]
+        },
+        {
+          "name": "RTX Pro 5500",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "把 Crescent Island 推销为英伟达 RTX Pro 5500 的替代方案"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "partnership",
+          "label": "字节跳动、阿里巴巴与腾讯承诺向英特尔采购逾 200 万颗 Crescent Island 芯片（尚未转为正式订单）",
+          "summary": "据路透社援引三名知情人士，客户已承诺采购超过 200 万颗 Crescent Island 芯片、潜在价值超 200 亿美元，但承诺尚未转化为正式订单；芯片被推销为英伟达 RTX Pro 5500 的替代品。",
+          "participants": [
+            {
+              "name": "Intel",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "ByteDance",
+              "type": "company",
+              "role": "partner"
+            },
+            {
+              "name": "Alibaba",
+              "type": "company",
+              "role": "partner"
+            },
+            {
+              "name": "Tencent",
+              "type": "company",
+              "role": "partner"
+            },
+            {
+              "name": "Crescent Island",
+              "type": "hardware",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "字节跳动、阿里巴巴和腾讯等客户已承诺采购超过 200 万颗 Crescent Island 芯片"
+          ]
+        },
+        {
+          "type": "policy",
+          "label": "英伟达因出口合规审查升级暂停对华发货 RTX Pro 5500",
+          "summary": "Crescent Island 被推销为出口合规产品 RTX Pro 5500 的替代方案，后者因英伟达出口合规审查升级对华发货已被暂停，这一窗口正是英特尔抢下承诺的关键。",
+          "participants": [
+            {
+              "name": "NVIDIA",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "RTX Pro 5500",
+              "type": "hardware",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "英伟达出口合规审查升级，对华发货已被暂停"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Crescent Island",
+          "target": "Intel",
+          "type": "developed_by",
+          "weight": 0.8,
+          "evidence": [
+            "英特尔为中国市场的新 AI 芯片赢得重大采购承诺"
+          ]
+        },
+        {
+          "source": "Intel",
+          "target": "NVIDIA",
+          "type": "competes_with",
+          "weight": 0.6,
+          "evidence": [
+            "把 Crescent Island 推销为英伟达 RTX Pro 5500 的替代方案"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "中国客户承诺采购 Crescent Island 芯片数量",
+          "value": "逾 200 万颗"
+        },
+        {
+          "name": "Crescent Island 潜在合同价值",
+          "value": "超 200 亿美元"
+        }
+      ],
+      "why_it_matters": "英伟达的合规不确定性为替代供应商打开窗口：一旦中国头部云厂商转向英特尔或国产芯片建立替代供应链，恢复对英伟达需求将变得更加困难。"
+    },
+    {
+      "article_id": "2026-12-22-13",
+      "entities": [
+        {
+          "name": "以色列",
+          "type": "organization",
+          "aliases": [
+            "以色列政府"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "以色列政府与荷兰 AI 云厂商 Nebius 签署六年期协议"
+          ]
+        },
+        {
+          "name": "Nebius",
+          "type": "company",
+          "aliases": [
+            "荷兰 AI 云厂商 Nebius"
+          ],
+          "confidence": 0.88,
+          "evidence": [
+            "六年内向 Nebius 支付约 25.9 亿谢克尔"
+          ]
+        },
+        {
+          "name": "NVIDIA",
+          "type": "company",
+          "aliases": [
+            "英伟达",
+            "Nvidia"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "换取基于英伟达先进加速器的算力接入"
+          ]
+        },
+        {
+          "name": "以色列国家 AI 管理局",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "协议由以色列总理办公室下属的国家 AI 管理局与财政部共同签署"
+          ]
+        },
+        {
+          "name": "以色列财政部",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "协议由以色列总理办公室下属的国家 AI 管理局与财政部共同签署"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "partnership",
+          "label": "以色列政府与 Nebius 签署六年期协议，采购基于英伟达先进加速器的 AI 算力",
+          "summary": "协议由以色列总理办公室下属的国家 AI 管理局与财政部共同签署，六年内向 Nebius 支付约 25.9 亿谢克尔换取算力接入，服务对象涵盖学术界、公共部门与工业界，预计 2027 年 11 月启用。",
+          "participants": [
+            {
+              "name": "以色列国家 AI 管理局",
+              "type": "organization",
+              "role": "subject"
+            },
+            {
+              "name": "以色列财政部",
+              "type": "organization",
+              "role": "subject"
+            },
+            {
+              "name": "以色列",
+              "type": "organization",
+              "role": "subject"
+            },
+            {
+              "name": "Nebius",
+              "type": "company",
+              "role": "partner"
+            },
+            {
+              "name": "NVIDIA",
+              "type": "company",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "六年内向 Nebius 支付约 25.9 亿谢克尔，换取基于英伟达先进加速器的算力接入"
+          ]
+        },
+        {
+          "type": "infra",
+          "label": "Nebius 拟到 2030 年在以色列上线逾 20 万颗 GPU 的 AI 工厂",
+          "summary": "Nebius 被列为到 2030 年在以色列上线超过 20 万颗 Nvidia GPU（含网络与软件）的 AI 工厂运营商之一，与以色列国家 AI 计划设定的 10 万颗先进 GPU 目标直接挂钩。",
+          "participants": [
+            {
+              "name": "Nebius",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "以色列",
+              "type": "organization",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Nebius 被列为到 2030 年在以色列上线超过 20 万颗 Nvidia GPU 的 AI 工厂运营商之一"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "NVIDIA",
+          "target": "Nebius",
+          "type": "supplies",
+          "weight": 0.6,
+          "evidence": [
+            "到 2030 年在以色列上线超过 20 万颗 Nvidia GPU"
+          ]
+        },
+        {
+          "source": "以色列",
+          "target": "Nebius",
+          "type": "partners_with",
+          "weight": 0.7,
+          "evidence": [
+            "以色列政府与荷兰 AI 云厂商 Nebius 签署六年期协议"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "以色列向 Nebius 支付的六年期合同金额",
+          "value": "约 25.9 亿谢克尔"
+        },
+        {
+          "name": "以色列向 Nebius 支付的六年期合同金额（美元）",
+          "value": "7.8 亿美元"
+        },
+        {
+          "name": "合同期限",
+          "value": "六年"
+        },
+        {
+          "name": "Nebius 拟在以色列上线的 GPU 数量",
+          "value": "逾 20 万颗"
+        },
+        {
+          "name": "以色列国家 AI 计划先进 GPU 目标",
+          "value": "10 万颗"
+        }
+      ],
+      "why_it_matters": "主权国家开始像采购军备一样采购 GPU 与云服务，\"中立算力中间商\"正成为各国绕开对单一云厂商依赖的标配选项——算力正式成为国家安全资产。"
+    },
+    {
+      "article_id": "2026-12-22-14",
+      "entities": [
+        {
+          "name": "R³",
+          "type": "paper",
+          "aliases": [
+            "R-cubed"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "新 arXiv 论文提出 R³ 框架"
+          ]
+        },
+        {
+          "name": "Qwen3.8-27B",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.88,
+          "evidence": [
+            "作者用 Qwen3.8-27B 完成了三角色的全栈实例化"
+          ]
+        },
+        {
+          "name": "权重空间编程",
+          "type": "topic",
+          "aliases": [
+            "weight-space programming"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "其中\"改进器\"的生成方式是权重空间编程（weight-space programming）"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "新 arXiv 论文提出 R³ 框架，让同一模型嵌套扮演求解者、改进者与改进改进者",
+          "summary": "R³ 的核心设计是让一个模型同时承担 solver、editor 与 meta-editor 三层嵌套角色，\"改进器\"的生成方式是权重空间编程，作者用 Qwen3.8-27B 完成三角色的全栈实例化，把 RSI 从讨论层面拉到可实验框架层面。",
+          "participants": [
+            {
+              "name": "R³",
+              "type": "paper",
+              "role": "object"
+            },
+            {
+              "name": "Qwen3.8-27B",
+              "type": "model",
+              "role": "object"
+            },
+            {
+              "name": "权重空间编程",
+              "type": "topic",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "新 arXiv 论文提出 R³ 框架"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "R³",
+          "target": "Qwen3.8-27B",
+          "type": "uses",
+          "weight": 0.8,
+          "evidence": [
+            "作者用 Qwen3.8-27B 完成了三角色的全栈实例化"
+          ]
+        },
+        {
+          "source": "R³",
+          "target": "权重空间编程",
+          "type": "uses",
+          "weight": 0.7,
+          "evidence": [
+            "其中\"改进器\"的生成方式是权重空间编程（weight-space programming）"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "R³ 实例化所用基座模型 Qwen3.8-27B 参数量",
+          "value": "27B"
+        }
+      ],
+      "why_it_matters": "R³ 把\"改进改进器\"的回路做成可实验框架并用 27B 参数的 Qwen3.8-27B 实例化，RSI 从讨论进入实验议程，实验室关于等待期与人类监督的讨论需以\"模型能改进自己的改进器\"为事实重新校准。"
+    },
+    {
+      "article_id": "2026-12-22-15",
+      "entities": [
+        {
+          "name": "BeyondDRC",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "新 arXiv 论文提出 BeyondDRC 基准"
+          ]
+        },
+        {
+          "name": "DRC",
+          "type": "tool",
+          "aliases": [
+            "设计规则检查"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "设计规则检查（DRC），但它只查几何规则、不查物理可靠性"
+          ]
+        },
+        {
+          "name": "LLM 智能体",
+          "type": "tool",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "对 LLM 智能体与人类专家设计的版图做公平对比"
+          ]
+        },
+        {
+          "name": "人类专家",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "对 LLM 智能体与人类专家设计的版图做公平对比"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "新 arXiv 论文提出 BeyondDRC 基准，用五类物理应力测试压力检验 LLM 智能体的模拟 IC 版图设计",
+          "summary": "BeyondDRC 按 via 冗余、电迁移、电阻性衬底耦合、工艺梯度与阱邻近效应五类一阶物理应力测试打分，用应激胜率（Stress-Win%）这一严格帕累托胜率指标对 LLM 智能体与人类专家设计的版图做公平对比。",
+          "participants": [
+            {
+              "name": "BeyondDRC",
+              "type": "benchmark",
+              "role": "subject"
+            },
+            {
+              "name": "DRC",
+              "type": "tool",
+              "role": "object"
+            },
+            {
+              "name": "LLM 智能体",
+              "type": "tool",
+              "role": "object"
+            },
+            {
+              "name": "人类专家",
+              "type": "person",
+              "role": "competitor"
+            }
+          ],
+          "evidence": [
+            "新 arXiv 论文提出 BeyondDRC 基准"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "BeyondDRC",
+          "target": "DRC",
+          "type": "extends",
+          "weight": 0.7,
+          "evidence": [
+            "BeyondDRC 把检验标准从\"规则是否违规\"升级为\"物理上是否扛得住\""
+          ]
+        },
+        {
+          "source": "LLM 智能体",
+          "target": "BeyondDRC",
+          "type": "evaluated_on",
+          "weight": 0.8,
+          "evidence": [
+            "对 LLM 智能体与人类专家设计的版图做公平对比"
+          ]
+        },
+        {
+          "source": "LLM 智能体",
+          "target": "人类专家",
+          "type": "compared_with",
+          "weight": 0.7,
+          "evidence": [
+            "对 LLM 智能体与人类专家设计的版图做公平对比"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "BeyondDRC 的应激胜率指标",
+          "value": "Stress-Win%"
+        }
+      ],
+      "why_it_matters": "当 AI 智能体成为芯片设计主力，验证标准必须从几何规则升级到物理可信度——BeyondDRC 这类基准正是把 agent 从\"demo 级\"推向\"流片级\"的必要环节。"
+    }
+  ]
+}

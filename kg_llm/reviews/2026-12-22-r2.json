@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-22",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 72,
+  "summary": "结构指标满分，但语义上有两处会误导读者：2026-12-22-6 把 Devin 的 runs_on 写成运行在 iPhone/iPad 上，与原文“任务在云端执行、移动端只是控制面”相反；2026-12-22-11 的 why_it_matters 把尚在洽谈中的 Vera Rubin 200 租赁模式写成已实现的事实。另有若干关系类型与证据支撑不匹配（政府采购写成 partners_with、developed_by 证据不支撑、采购数字归属人数被扩大）。",
+  "findings": [
+    {
+      "article_id": "2026-12-22-6",
+      "severity": "high",
+      "problem": "关系 \"Devin --runs_on--> iPhone\" 与 \"Devin --runs_on--> iPad\" 错误。原文明确任务在云端执行，移动端只是控制面，读者会理解为 Devin 本地运行在手机上。",
+      "fix": "删除这两条 runs_on 关系；如需保留，改为表达“通过 iPhone/iPad 访问/控制”的关系（若 schema 无对应类型，则只保留事件 participants 中的 iPhone/iPad 角色，不建边）。"
+    },
+    {
+      "article_id": "2026-12-22-11",
+      "severity": "high",
+      "problem": "why_it_matters 写“英伟达首次为闲置算力承担折旧风险”，把原文的条件句（“若租赁模式落地”）写成既成事实。原文仅称英伟达“正与海外云厂商洽谈”该多年度协议，拟按每 GPU 每小时分成，未落地。event 2 的 label 虽写对了“洽谈”，但 why_it_matters 与之矛盾。",
+      "fix": "把 why_it_matters 改为条件句，例如：“若与海外云厂商的 Vera Rubin 200 租赁协议落地，英伟达将首次为闲置算力承担部分折旧风险”。"
+    },
+    {
+      "article_id": "2026-12-22-13",
+      "severity": "medium",
+      "problem": "关系 \"以色列 --partners_with--> Nebius\" 类型用错。这是政府向供应商采购算力的买卖合同，不是合作关系；同一篇中“协议由国家 AI 管理局与财政部签署”也说明买方是政府。",
+      "fix": "改为买方到卖方的采购/合同类关系（如 purchases_from 或 contracts_with，以 schema 现有类型为准），方向为 以色列 -> Nebius；不要用 partners_with。"
+    },
+    {
+      "article_id": "2026-12-22-13",
+      "severity": "medium",
+      "problem": "“Nebius 拟到 2030 年在以色列上线逾 20 万颗 GPU 的 AI 工厂”的事件与 infra 描述漏掉原文限定：原文说 Nebius 是“预计上线超过 20 万颗 Nvidia GPU 的 AI 工厂运营商之一”，20 万颗是多家运营商的合计语境，不是 Nebius 单独的量。另外服务由以色列境外基础设施提供、境内临时站点兜底的细节未抽出。",
+      "fix": "event 2 的 label 与 summary 改为“Nebius 为到 2030 年在以色列上线逾 20 万颗 Nvidia GPU 的运营商之一”；补充 metric 或 summary 中的“境外设施、境内临时站点”。"
+    },
+    {
+      "article_id": "2026-12-22-12",
+      "severity": "medium",
+      "problem": "事件 label “字节跳动、阿里巴巴与腾讯承诺向英特尔采购逾 200 万颗” 把原文的“等客户”收窄成三家，并把 200 万颗总量全部归到这三家名下。原文是“字节跳动、阿里巴巴和腾讯等客户已承诺采购超过 200 万颗”，“等”意味着还有其他客户。",
+      "fix": "label 改为“字节跳动、阿里巴巴、腾讯等中国客户承诺采购逾 200 万颗 Crescent Island（尚未转为正式订单）”；relations 中补充 Intel 与三家客户的采购承诺关系，避免三家客户在图上只以事件参与者出现、无边相连。"
+    },
+    {
+      "article_id": "2026-12-22-1",
+      "severity": "medium",
+      "problem": "关系 \"Claude --developed_by--> Anthropic\"（weight 0.4）的证据只有“免费提供 Claude 额度”，并不支撑“开发者是 Anthropic”这一断言。事实上虽然正确，但证据与断言脱节，属于证据不支撑。",
+      "fix": "若保留，证据改用原文能支撑归属的句子（如“Anthropic 宣布扩展其 AI for Science 计划……提供 Claude 额度”）；否则删除该关系，因为本篇主题是 Anthropic 的计划而非模型归属。"
+    },
+    {
+      "article_id": "2026-12-22-1",
+      "severity": "low",
+      "problem": "event 的 label 写“与全球 20 家科研基金会与机构合作”，但 20 家机构没有任何实体抽出，图上 Anthropic 与这些合作方无边相连。",
+      "fix": "若原文给出了机构名则逐一抽为 organization 实体并与 Anthropic 建 partners_with/supports 关系；若未给出名单，在 metrics 与 summary 中保持“20 家”即可，不要在 label 中暗示已知名单。"
+    },
+    {
+      "article_id": "2026-12-22-10",
+      "severity": "medium",
+      "problem": "关系 \"NVIDIA --restricts--> RTX Pro 5500\" 的类型与原文不符。原文是英伟达“暂停向中国发货”（被曝），这是出货行为层面的暂停，而非对芯片本身施加限制；读者会把它理解成英伟达对自身产品施加的技术限制。",
+      "fix": "改为表达暂停发货的关系（如 suspends_shipments_to 指向中国市场或保留事件描述），或删除该边，仅保留事件 label 中的“暂停对华发货”。"
+    },
+    {
+      "article_id": "2026-12-22-8",
+      "severity": "low",
+      "problem": "关系 \"印度非营利组织 --targets--> Meta\"：原文诉求的目标是阻止 Muse 在 WhatsApp 上部署，并非针对 Meta 公司本身，方向和对象都偏了。",
+      "fix": "改为 \"印度非营利组织 --targets--> Muse\"（或 targets WhatsApp 上的 Muse 部署），并保留事件层面的 Meta 作为 object。"
+    },
+    {
+      "article_id": "2026-12-22-3",
+      "severity": "low",
+      "problem": "\"Windows 信息窃取木马\" 类型标为 tool，恶意软件作为“工具”类型会让图谱丢失威胁对象的语义；\"skills.sh --compared_with--> npm\" 是原文的类比论述，但关系本身信息量低，且 npm 并非本篇的核心主体。",
+      "fix": "若 schema 有 malware/threat 类型则改用；compared_with 边可删，改为在 why_it_matters 中表达类比，不要占用图边。"
+    },
+    {
+      "article_id": "2026-12-22-5",
+      "severity": "low",
+      "problem": "关系 \"WeRide --competes_with--> Waymo\" 的证据是“关乎 Waymo 等竞争对手在英国市场的布局节奏”，它是文章背景论述，并未直接陈述 WeRide 与 Waymo 之间的竞争关系。",
+      "fix": "降低 weight（如 0.3）或删除该边；如保留，证据应注明“文中以 Waymo 为竞争对手”。"
+    },
+    {
+      "article_id": "2026-12-22-13",
+      "severity": "low",
+      "problem": "实体 \"以色列\" 类型标为 organization，但它是国家/政府实体，与 \"以色列政府\"、\"以色列国家 AI 管理局\" 的层级关系未体现。",
+      "fix": "类型改为 country/government（若 schema 有），并在 aliases 中保留 \"以色列政府\"，使其与下属机构的关系可连通。"
+    },
+    {
+      "article_id": "2026-12-22-2",
+      "severity": "low",
+      "problem": "why_it_matters 写“轻量模型第一次以……出现”，“第一次”是原文没有的断言。原文只说这是 Moonshot 首次尝试 Flash 路线。",
+      "fix": "删掉“第一次”，改为“Moonshot 首次以……的面貌推出 Flash 路线”。"
+    },
+    {
+      "article_id": "2026-12-22-15",
+      "severity": "low",
+      "problem": "metric \"BeyondDRC 的应激胜率指标\" 的 value 填的是指标名 \"Stress-Win%\"，没有实际数值；这条 metric 对读者没有信息量。",
+      "fix": "删除该 metric；如原文有具体的胜率数字则填入数值，否则不要为指标名单独建 metric。"
+    }
+  ],
+  "lessons": [
+    "原文用“洽谈、拟、计划、已承诺未转订单”等条件性措辞时，event 的 label、summary 与 why_it_matters 必须保留该条件语，不得写成既成事实。",
+    "云端执行、终端仅作控制入口的产品，不要用 runs_on 连接到终端设备；只有软件/模型确实在该硬件上运行时才用 runs_on。",
+    "政府或企业向供应商采购、签订合同的关系使用采购/合同类关系（买方指向卖方），不要用 partners_with 兜底。"
+  ]
+}

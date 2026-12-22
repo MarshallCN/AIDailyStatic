@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-22",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 68,
+  "summary": "抽取覆盖面和证据可验证性都不错，但有一处 high 级问题：2026-12-22-12 把英特尔与字节、阿里、腾讯的「承诺采购、尚未转为正式订单」写成了 supplies 既成供货关系。另有多处中等问题：项目与使用者归属错位、假设句被写成事实关系、restricts 与 runs_on 等关系语义用错，以及 2026-12-22-8 漏抽请求方。",
+  "findings": [
+    {
+      "article_id": "2026-12-22-12",
+      "severity": "high",
+      "problem": "关系 Intel --supplies--> ByteDance、Intel --supplies--> Alibaba、Intel --supplies--> Tencent 把传闻中的采购承诺写成既成供货。原文（路透社三名知情人士）明确说这些是「承诺」，「尚未转化为正式订单」，本条抽取自己的事件 label 也写了这一点，关系却与之矛盾。",
+      "fix": "删除这三条 supplies 关系。若要保留，改为带状态的关系，如 type 用 committed_to_purchase（承诺采购，未成正式订单），weight 降到 0.4 左右，source 为客户、target 为 Intel 或 Crescent Island，并在 summary 中保留「未转为正式订单」。"
+    },
+    {
+      "article_id": "2026-12-22-12",
+      "severity": "medium",
+      "problem": "关系 Crescent Island --replaces--> RTX Pro 5500 把英特尔的营销定位写成了替代关系。原文是「被推销为替代方案」，不是已经替代。",
+      "fix": "type 改为 positioned_as_alternative_to，summary 注明这是销售推销而非市场替代已发生。"
+    },
+    {
+      "article_id": "2026-12-22-1",
+      "severity": "medium",
+      "problem": "关系 AI for Science --uses--> Claude 的使用者是「科学家们」，原文说的是科学家在用 Claude 生成假设、设计实验等，计划本身不是使用者。另外 AI for Science --developed_by--> Anthropic 把项目写成了 developed_by，developed_by 只应用于模型、产品或工具。",
+      "fix": "新增实体「科研人员」（type: person 或 organization），关系改为 科研人员 --uses--> Claude。把 AI for Science --developed_by--> Anthropic 改为 AI for Science --launched_by--> Anthropic，或直接删除。"
+    },
+    {
+      "article_id": "2026-12-22-0",
+      "severity": "medium",
+      "problem": "趋势事件「AI 智能体已承担约半数 AI 研发、人均代码产出提升约 150 倍」的 participants 把 Model 8 列为 object。原文这组数据指的是 Anthropic 内部 AI 智能体整体，并不是 Model 8。",
+      "fix": "新增实体「AI 智能体（Anthropic 内部）」（type: tool 或 product），把它作为该事件的 object，并从该事件 participants 中移除 Model 8。"
+    },
+    {
+      "article_id": "2026-12-22-8",
+      "severity": "medium",
+      "problem": "事件「印度非营利组织请求竞争监管机构阻止 Muse 上线 WhatsApp」漏抽请求方（印度非营利组织），却把「印度竞争监管机构」标成 regulator 角色。原文中监管机构尚未采取任何行动，只是被请求对象。",
+      "fix": "新增实体「印度非营利组织」（type: organization，role: subject），并把「印度竞争监管机构」的角色从 regulator 改为 target 或 addressee。"
+    },
+    {
+      "article_id": "2026-12-22-8",
+      "severity": "medium",
+      "problem": "关系 Meta --integrates--> Muse 的证据是「若 Meta 把自己的 AI 助手默认接入其中」，这是假设句，却被写成了事实关系。Muse 已在 WhatsApp 上亮相这一事实已经由 Muse --runs_on--> WhatsApp 表达。",
+      "fix": "删除 Meta --integrates--> Muse 这条关系。如需保留该假设，只能写在事件 summary 里，不能进入关系表。"
+    },
+    {
+      "article_id": "2026-12-22-4",
+      "severity": "medium",
+      "problem": "关系 Anthropic --restricts--> Claude 把训练数据过滤类别写成了对 Claude 本身的限制。原文讲的是对训练数据的过滤，「可能使 Claude 与 Anthropic 对立的内容」被剔除，并不是限制 Claude 的行为。",
+      "fix": "把 target 改为训练数据，或改用 filters 关系：Anthropic --filters--> 「可能使 Claude 与 Anthropic 对立的内容」（新增 type 为 topic 或 dataset 的实体）。"
+    },
+    {
+      "article_id": "2026-12-22-10",
+      "severity": "medium",
+      "problem": "关系 美国国会 --restricts--> NVIDIA 的证据只支撑「美方议员质疑英伟达的合规情况和游说」，并不能证明国会已经限制英伟达。国会通过的是出口管控立法，管控对象是 AI 芯片和制造设备。",
+      "fix": "删除 美国国会 --restricts--> NVIDIA。改为 美国国会 --regulates_exports_of--> AI 芯片及芯片制造设备（新增 type 为 topic 的实体），并保留 NVIDIA 只在 events 里作为受影响方出现。"
+    },
+    {
+      "article_id": "2026-12-22-9",
+      "severity": "medium",
+      "problem": "关系 OpenAI --targets--> 密码分析 语义不通。原文是 OpenAI 收紧了模型的密码学能力，应是限制关系，而不是「针对」密码分析这个学科。",
+      "fix": "改为 OpenAI --restricts--> 模型的密码学能力（topic，建议 aliases 写「加密与安全通信协议的攻防能力」）。"
+    },
+    {
+      "article_id": "2026-12-22-2",
+      "severity": "medium",
+      "problem": "关系 Kimi K3.2 Flash --runs_on--> Ascend 950DT 和 Kimi K3.2 Flash --runs_on--> T-Head 玄牝 M890 与原文不符。原文说模型「针对 Ascend 950DT 与 T-Head 玄牝 M890 做了优化」，并没有说运行在这两款芯片上，也没有说已部署。",
+      "fix": "两条关系的 type 都改为 optimized_for，weight 保持 0.6 左右，summary 里注明是优化适配而非已部署。"
+    },
+    {
+      "article_id": "2026-12-22-5",
+      "severity": "medium",
+      "problem": "关系 GXR --runs_on--> Uber 语义错误。车辆并不运行在 Uber 上，原文的分工是「WeRide 出车、Uber 出平台」，即 Uber 作为平台分发。",
+      "fix": "删除 GXR --runs_on--> Uber，改为 WeRide 的 GXR --offered_via--> Uber（weight 0.4），或直接删除。"
+    },
+    {
+      "article_id": "2026-12-22-13",
+      "severity": "low",
+      "problem": "签约主体「国家 AI 管理局」和「财政部」在原文中是明确的签约方，但没有抽成实体。Nebius --supplies--> 以色列 把预计 2027 年 11 月才启用的服务写成了现在时的既成供应，没有体现计划状态。",
+      "fix": "新增「以色列国家 AI 管理局」和「以色列财政部」两个 organization 实体，作为签约方，并把 Nebius --supplies--> 以色列 的 type 改为 contracted_to_supply，在 summary 中注明预计 2027 年 11 月启用。"
+    },
+    {
+      "article_id": "2026-12-22-6",
+      "severity": "low",
+      "problem": "关系 Devin --runs_on--> iPhone 和 Devin --runs_on--> iPad 的证据句是「把委派型编码延伸到手机与平板」。原文说的是可在移动端使用（控制面），任务执行仍在云端，runs_on 会让人误以为是本地运行。",
+      "fix": "type 改为 available_on，并在 summary 中注明执行在云端、移动端是控制面。"
+    },
+    {
+      "article_id": "2026-12-22-7",
+      "severity": "low",
+      "problem": "实体 Meta 的 aliases 写了「Meta AI」，而「Meta AI」在多数语境中指 Meta 的 AI 产品线，与公司实体混淆。同一主体在 2026-12-22-8 中 Meta 没有这个别名，跨文章规范名不一致。",
+      "fix": "删除 aliases 中的「Meta AI」，两篇文章统一以 Meta 为规范名。"
+    },
+    {
+      "article_id": "2026-12-22-14",
+      "severity": "low",
+      "problem": "why_it_matters 写「用 27B 开源模型实例化」，但原文只写了 Qwen3.8-27B 的参数量，没有说明它是开源模型。这是抽取代理自行加入的事实。",
+      "fix": "删除「开源」二字，改为「用 27B 参数的 Qwen3.8-27B 实例化」。"
+    },
+    {
+      "article_id": "2026-12-22-15",
+      "severity": "low",
+      "problem": "OpenAI 与 GPT-Ada 在原文里只是背景例子，却进入了关系表（GPT-Ada --developed_by--> OpenAI）。LLM 智能体与人类专家的对比是本文的核心，却没有抽成任何实体或关系。",
+      "fix": "保留 GPT-Ada 与 OpenAI 的实体即可，但删除这条背景关系。新增「LLM 智能体」和「人类专家」两个实体，并建立 BeyondDRC --evaluates--> LLM 智能体 与 BeyondDRC --compares_with--> 人类专家。"
+    }
+  ],
+  "lessons": [
+    "新闻中出现「承诺采购」「洽谈」「拟」「规划」「据称」等未成事实的表述时，关系类型必须带状态（如 committed_to_purchase、negotiating_with、planned），不得写 supplies、partners_with 等既成事实关系，且事件 label 与关系状态保持一致。",
+    "关系的 source 必须是原文中的实际行为者：使用类关系指向使用者而非项目本身；「若……则」类假设句不得转为事实关系；营销定位写 positioned_as_alternative_to，不写 replaces。",
+    "restricts 的 target 必须是被限制的对象（品类、数据或能力），请求或质疑方须单独作为 actor 抽取；developed_by 只用于模型、产品和工具的开发者，项目与计划用 launched_by。"
+  ]
+}

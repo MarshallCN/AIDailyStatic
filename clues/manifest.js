@@ -1,6 +1,6 @@
 window.CLUE_MANIFEST = {
-  "version": "2775e829d32d",
-  "latest_date": "2026-12-21",
+  "version": "614b61251c06",
+  "latest_date": "2026-12-22",
   "min_items": 4,
   "topics": [
     {
