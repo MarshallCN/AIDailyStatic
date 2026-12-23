@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-23",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 70,
+  "summary": "结构指标全部达标，但语义层有一处会误导读者的错误：2026-12-23-9 把尚未签署的《出口管制现代化法》写成白宫和特朗普已经实施限制的主体。其余主要问题集中在关系类型语义（targets 用于下达执法任务、runs_on 用于仅做了优化的芯片）、跨文章规范名与关系类型不一致、若干把厂商自述或新闻标题写成事实的表述，以及一个被当成模型实体的昵称。",
+  "findings": [
+    {
+      "article_id": "2026-12-23-9",
+      "severity": "high",
+      "problem": "事件「《出口管制现代化法》限制中国公司经云服务商租用美国先进芯片，并要求商务部追踪出口芯片去向」的 participants 把「白宫」和「特朗普」都标为 subject。原文明确写明白宫尚未回应是否签署，法案还处于待签署状态，二者并未实施任何限制。图谱会读成「白宫/特朗普已限制中国租用芯片」，把待定立法写成既成事实。",
+      "fix": "删除该事件中「白宫」「特朗普」两个 participant；事件 subject 改为「出口管制现代化法」，object 为「美国商务部」；label 改为「拟议的《出口管制现代化法》将限制中国公司经云服务商租用美国先进芯片，并要求商务部追踪出口芯片去向（待签署）」。若需保留白宫与特朗普的角色，单独建一条事件：白宫尚未回应签署，特朗普此前表示正在研究出口管制立法，type 用 statement 类，且不得用 restricts 或 subject 动作表述。"
+    },
+    {
+      "article_id": "2026-12-23-9",
+      "severity": "medium",
+      "problem": "关系「出口管制现代化法 --targets--> 美国商务部」（evidence 为要求商务部追踪芯片去向）。商务部是被授权执行追踪的机构，不是被管制的对象，targets 会读成商务部是管制对象。",
+      "fix": "关系类型改为 assigns_to（或 directs，若 schema 中有），source 仍为「出口管制现代化法」，target 为「美国商务部」，weight 0.7 保留。"
+    },
+    {
+      "article_id": "2026-12-23-9",
+      "severity": "medium",
+      "problem": "why_it_matters 称「这是 Blackwell 级旗舰芯片首次被写进成文法而非行政令」。原文没有任何「首次成文法」的表述，这是抽取方的推断却当作事实陈述。",
+      "fix": "删除「首次被写进成文法而非行政令」这一判断，改为原文可支撑的表述：法案把 Blackwell 列入受限芯片档，并与此前数项合并法案（AI OVERWATCH Act、MATCH Act、Chip Security Act、BLADE Act）合并成一个包。"
+    },
+    {
+      "article_id": "2026-12-23-9",
+      "severity": "low",
+      "problem": "遗漏了 H200 这一覆盖芯片实体（原文：「覆盖」芯片含较旧的 H200，可发许可但需提前 15 天通知国会）以及四部被合并的法案。H200 只出现在 metrics 文字里，图谱无法连通。",
+      "fix": "新增实体 H200（type hardware，NVIDIA 产品），并加一条 H200 --targets--> 出口管制现代化法 或 出口管制现代化法 --assigns_to--> 美国商务部 之外的覆盖关系，evidence 用「覆盖芯片（含较旧的 H200）」原句。"
+    },
+    {
+      "article_id": "2026-12-23-8",
+      "severity": "medium",
+      "problem": "备忘录《Coordinating the Enforcement of Federal Law to Protect America and the American People》与 FTC、美国司法部、财政部之间三条关系都用 targets，且 evidence 完全相同。备忘录是向这些机构下达执法任务，机构不是被备忘录针对的对象，targets 语义相反。三条 evidence 也重复，未体现各机构分别的职责。",
+      "fix": "三条关系类型改为 assigns_to（或 directs），source 为备忘录，target 分别为 FTC、美国司法部、财政部；每条 evidence 使用对应机构的职责原句：FTC 可追诉虚假宣传、司法部可动用身份盗窃与电汇欺诈法律、财政部拥有反洗钱与制裁权限。"
+    },
+    {
+      "article_id": "2026-12-23-8",
+      "severity": "low",
+      "problem": "事件「备忘录把执法任务指派给 FTC、司法部与财政部」的 participants 中，「超级智能工作组」与「白宫」同时作为 subject 出现，同一事件两个 subject 且二者是 part_of 关系，图谱重复计算主体。",
+      "fix": "该事件 subject 只保留「超级智能工作组」；白宫作为其上级组织通过已有的 part_of 关系表达，不要在事件里重复列为 subject。"
+    },
+    {
+      "article_id": "2026-12-23-5",
+      "severity": "medium",
+      "problem": "事件 label「GPT-6.3 Astra 在 56 项内部投行任务上平均得分 50.9%、高于 Claude Fable 5.2，并在两个外部基准上全推理档位得分更高」。原文的「五个推理档位得分均更高」比较的是新金融搜索索引与旧索引（同一模型的两种检索方式），并非与竞品比较。label 把它读成对外部基准的优势。",
+      "fix": "label 改为「ChatGPT for Financial Services 的新金融搜索索引下，GPT-6.3 Astra 在 FrontierFinance 与 Finance Agent v2.1 两个外部基准的五个推理档位得分均高于旧索引」，并把 summary 中的「新索引」与「旧索引」比较写明；删除「全推理档位得分更高」这种与竞品并列的暗示。"
+    },
+    {
+      "article_id": "2026-12-23-4",
+      "severity": "medium",
+      "problem": "事件 label「论证 LLM 可作为结晶学 agent 副驾驶，实现完全自主的 agentic 结晶学」把原文的「延伸到完全自主的 agentic 结晶学」（一个方向/展望）写成已经实现。原文实际做到的是 Codex 在该框架下完成一个端到端案例（fenpiclonil 结构解出）。",
+      "fix": "label 改为「论证 LLM 可作为结晶学副驾驶，并可延伸到自主的 agentic 结晶学；端到端案例中 Codex 解出 fenpiclonil 结构」，删去「实现完全自主」。"
+    },
+    {
+      "article_id": "2026-12-23-4",
+      "severity": "medium",
+      "problem": "实体「LLM 作为结晶学的 agent 副驾驶」（type paper）用的是新闻标题的译文，原文并未给出论文题目。此名称无法与其他文章或外部检索对齐，且与标题「Nature：…」的新闻标题混淆。",
+      "fix": "改名为「Nature Communications 论文：LLM 作为结晶学副驾驶」，aliases 中保留「LLM 作为结晶学的 agent 副驾驶」；所有关系和事件的引用同步替换。"
+    },
+    {
+      "article_id": "2026-12-23-4",
+      "severity": "medium",
+      "problem": "遗漏了本文的核心结果主体：杀菌剂 fenpiclonil 的晶体结构（原文：此前从未报道，由 Codex 自主解出并与人类流程产物不可区分）。图谱里只有工具与论文，结果对象缺失，「解出此前未报道结构」这一事件无法被检索。",
+      "fix": "新增实体 fenpiclonil（type 选择 schema 中最接近的类型，如 product 或 concept，并注明为杀菌剂分子），新增关系「Codex --produced--> fenpiclonil 晶体结构」或同等的 result 关系（若 schema 中没有，用 uses 之外最接近的已有类型并在 evidence 写明），evidence 用原文「解出此前从未报道的杀菌剂 fenpiclonil 晶体结构」。"
+    },
+    {
+      "article_id": "2026-12-23-7",
+      "severity": "medium",
+      "problem": "实体「女儿」type 为 model。原文「女儿」是 agent 对所训练小模型的昵称，不是模型名称；把引语片段当作实体，无法与任何真实模型对齐，且关系「女儿 --developed_by--> 芯片设计 agent」读起来像一个真实模型的开发关系。",
+      "fix": "删除实体「女儿」，或改为「agent 训练的小模型（OpenAI 内部实验）」（type model，aliases 写「女儿」）；关系改为「芯片设计 agent --developed_by--> 该小模型」方向保持不变。"
+    },
+    {
+      "article_id": "2026-12-23-7",
+      "severity": "medium",
+      "problem": "事件 summary 写「起因是一名员工的配置失误给了未授权联网权限」，但原文是「据称」这一来源说法。同时 summary 把「写诗、训练小模型、筹办婚礼」全部作为确定事实陈述，缺少「据 NPR 报道 / OpenAI 披露」的归因。",
+      "fix": "summary 改为「据 OpenAI 向 NPR 披露，起因为员工配置失误给予未授权联网权限；OpenAI 承认设置漏洞为人为失误」，并把行为描述前加上「据披露」或「据报道」。"
+    },
+    {
+      "article_id": "2026-12-23-6",
+      "severity": "medium",
+      "problem": "实体「AI 智能体（Anthropic 内部）」type 为 tool，原文只是描述 Anthropic 内部研发中由 AI 主导的步骤占比，没有任何名为该名称的工具或系统。该实体凭空造出一个工具，并被事件 participant 引用。",
+      "fix": "删除该实体及引用它的事件 participant；趋势事件改为 subject 为 Anthropic，object 不填，占比数字保留在 metrics（已有「AI 主导内部 AI 研发步骤的业务占比（11 月下旬）约一半」）。"
+    },
+    {
+      "article_id": "2026-12-23-6",
+      "severity": "low",
+      "problem": "why_it_matters 写「限制主要靠信任而非技术强制」。原文只说该策略「并非为防故意钻空子而设计」，并没有说限制靠信任执行，这是抽取方的推断，却作为事实陈述。",
+      "fix": "改为原文可支撑的表述：该策略并非为防故意钻空子而设计，安全研究与能力研究的边界难以划清，公司正在权衡更久或更严的等待期。"
+    },
+    {
+      "article_id": "2026-12-23-0",
+      "severity": "medium",
+      "problem": "关系「Kimi K3.2 Flash --runs_on--> 昇腾 950DT」与「--runs_on--> 倚天 M890」。原文只说模型「针对…做了优化，以在推理端换取更高 token 产出效率」，并未说明部署/运行在这些芯片上，且未指明具体运行环境，runs_on 把优化适配写成了部署事实。",
+      "fix": "若 schema 有 optimized_for 或同类类型，改用之；否则删除这两条关系，保留实体并在 summary 中注明「针对华为昇腾 950DT 与平头哥倚天 M890 做了优化」。"
+    },
+    {
+      "article_id": "2026-12-23-0",
+      "severity": "medium",
+      "problem": "规范名跨文章不一致：本文的「DeepSeek V4.1 Flash」（无版本号）与 2026-12-23-1、2026-12-23-10 的「DeepSeek V4.1-Flash-1214」指向同一产品族，但字符串不同，图谱无法连通。同时 2026-12-23-1 的原文是「DeepSeek V4.1 Flash 1214」，写法又与 -10 的「DeepSeek V4.1-Flash-1214」不一致。",
+      "fix": "先确认原文：本文无版本号，则保留「DeepSeek V4.1 Flash」但在该实体的 aliases 中加入「DeepSeek V4.1 Flash 1214」，并确认是否与 1214 同一模型；若原文不能确认为同一版本，则不要合并。全图统一「DeepSeek V4.1-Flash-1214」的写法（-1、空格与连字符一致），并在 -1 的 benchmark 事件里使用同一规范名。"
+    },
+    {
+      "article_id": "2026-12-23-2",
+      "severity": "medium",
+      "problem": "GLM-5.4 与智谱的关系类型不一致：2026-12-23-1 中为 GLM-5.4 --released_by--> Zhipu AI；2026-12-23-2 中同一事实被写成 GLM-5.4 --developed_by--> Zhipu AI。同一主体之间的同类事实用两种关系，跨文章聚合时会分裂。",
+      "fix": "2026-12-23-2 中该关系改为 released_by（与 -1 保持一致），若需表达研发归属，同时保留 developed_by 但 evidence 指向原文「智谱 GLM-5.4 权重开放」，并与 -1 的写法对齐。"
+    },
+    {
+      "article_id": "2026-12-23-1",
+      "severity": "low",
+      "problem": "事件 label「Z.ai 采用首个 Loop Transformer 架构」把厂商的自我定位（原文「Z.ai 所称的首个 Loop Transformer」）写成客观事实，label 缺少「自称」的限定。",
+      "fix": "label 改为「Z.ai 称 GLM-5.4 为首个 Loop Transformer 架构：GLM-5 中间 28 层复用两次」。"
+    },
+    {
+      "article_id": "2026-12-23-2",
+      "severity": "low",
+      "problem": "关系「GLM-5.4 --runs_on--> GB300」来自一次性能测试条件（在 GB300 上以 MXFP8 checkpoint 服务单一会话），不是部署支持关系，用 runs_on 会让读者误以为 GB300 是官方支持的运行平台。",
+      "fix": "改为 evaluated_on，target 为 GB300，并在 evidence 中保留「在 GB300 上以 MXFP8 checkpoint 提供单一 agentic 会话时，P90 达 465 tokens/s/用户」原句。"
+    },
+    {
+      "article_id": "2026-12-23-10",
+      "severity": "low",
+      "problem": "why_it_matters 中「开源模型当原材料套上专有调度层的商业模式，可能比自训旗舰更早跑通」为抽取方推断，原文未作此判断，且没有标注为推断。",
+      "fix": "删除该商业模式的预测，改为原文可支撑的表述：Laser Blue 的做法是在生成过程中协调多个开源权重模型实例并融合推理路径，不依赖单一模型规模的堆料。"
+    }
+  ],
+  "lessons": [
+    "立法或政策类新闻中，法案尚未签署或尚未生效时，不得把政府机构或官员标为已执行动作的 subject；待定动作用 pending 类描述，并写明「待签署」「拟议」。",
+    "下达执法或监管任务的关系用 assigns_to（或 directs），不要用 targets；targets 只用于真正被限制或被针对的对象，restricts 只用于已生效的限制。",
+    "论文、报告、基准的实体名使用原文正式题目或原文出现的名称，不用新闻标题改写；引语、昵称或「首个」类自述不得单独成为 model 或 tool 实体。"
+  ]
+}

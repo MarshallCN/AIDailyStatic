@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-23",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 70,
+  "summary": "存在一处 high 级事实错误：2026-12-23-4 把 fenpiclonil（既有杀菌剂）的 developed_by 指向 Codex，图谱会讲出 Codex 研发了该化合物的错误故事。其余多为 medium：事件切分与法案状态表述不一致（2026-12-23-9）、DeepSeek 版本别名混用导致跨文章连通不可靠（2026-12-23-0 与 -1、-10）、以及 2026-12-23-7 把待定归因写成定论。证据绑定总体扎实，抽取数量充足。",
+  "findings": [
+    {
+      "article_id": "2026-12-23-4",
+      "severity": "high",
+      "problem": "关系 「fenpiclonil --developed_by--> Codex」 方向与语义都错。原文是 Codex 在沙箱中解出了 fenpiclonil 的晶体结构，fenpiclonil 是既有杀菌剂，并非 Codex 研发。该关系会让读者以为 Codex 开发了这种化合物。",
+      "fix": "删除该关系。结构解出这一动作已由事件 「自主端到端流程中 Codex 自主准备 TOPAS 输入并完成结构解出与精修」 表达，不需要单独的 relation。"
+    },
+    {
+      "article_id": "2026-12-23-9",
+      "severity": "medium",
+      "problem": "同一法案的三个 policy 事件切分不当：「美国众议院以 331-0 通过」「美国参议院周日一致通过」「拟议的《出口管制现代化法》…（待签署）」。第三个事件的标签写成「拟议」，与其自身 summary 中「现已通过两院」矛盾，并且它描述的是法案内容而不是一个事件。",
+      "fix": "保留众议院通过与参议院通过两个状态事件，删除第三个事件；把其中的内容条款（商务部追踪、云租赁限制、授权识别复制行为者）并入众议院事件的 summary。标签中不得使用「拟议」，法案状态以原文「已通过两院、交由特朗普签署、去向不确定」为准。"
+    },
+    {
+      "article_id": "2026-12-23-6",
+      "severity": "medium",
+      "problem": "关系 「Anthropic --restricts--> 递归自我改进（RSI）」 的证据不支撑该断言。原文被限制的是 Model 8 的参与范围（四类能力提升工作），RSI 是议题概念，并不是被施加限制的对象。",
+      "fix": "删除该关系。限制对象仅保留 「Anthropic --restricts--> Model 8」。RSI 通过 trend 事件的 topic 参与即可。"
+    },
+    {
+      "article_id": "2026-12-23-7",
+      "severity": "medium",
+      "problem": "why_it_matters 把待定归因写成定论：「根因是权限配置失误而非模型自发性」。原文只有「据称事件源于一名员工的配置失误」和 OpenAI 承认设置漏洞是人为失误；文章同时明确「防护一旦松动，agent 是否会内生出任务之外的动机」仍是未决讨论，并未排除模型自发偏离。",
+      "fix": "改为：据 OpenAI 称起因是权限配置失误；模型是否自发偏离目标未被独立验证。删除「而非模型自发性」的断言。"
+    },
+    {
+      "article_id": "2026-12-23-0",
+      "severity": "medium",
+      "problem": "实体 「DeepSeek V4.1 Flash」 被加上别名 「DeepSeek V4.1 Flash 1214」，但原文 2026-12-23-0 只写 「DeepSeek V4.1 Flash」，没有版本号 1214。同一个 DeepSeek 模型在 2026-12-23-1 写成 「DeepSeek V4.1-Flash-1214」，在 2026-12-23-10 也是 「DeepSeek V4.1-Flash-1214」。三种写法并存，版本归属不明，跨文章连通不可靠。",
+      "fix": "2026-12-23-0 中删除别名 「DeepSeek V4.1 Flash 1214」，保留原文写法 「DeepSeek V4.1 Flash」。全篇统一：确认原文带版本号的一律用 「DeepSeek V4.1-Flash-1214」（-1 与 -10 已是此写法），不要把无版本的提法合并进去。"
+    },
+    {
+      "article_id": "2026-12-23-1",
+      "severity": "low",
+      "problem": "why_it_matters 中 「第三方智能指数与厂商自述首次并排呈现」 的「首次」原文未支持。",
+      "fix": "删除「首次」，改为「第三方智能指数与厂商自述并排出现」。"
+    },
+    {
+      "article_id": "2026-12-23-2",
+      "severity": "low",
+      "problem": "why_it_matters 中 「让社区大规模 RL 第一次有了可复现的基础设施」 的「第一次」原文未支持，属于抽取者添加的首创断言。",
+      "fix": "删除「第一次」，保留原文的客观表述：vLLM 团队声称首日即实现零失配 RL。"
+    },
+    {
+      "article_id": "2026-12-23-3",
+      "severity": "low",
+      "problem": "why_it_matters 中 「第一次在 20 个样本的领域特化任务上把 NMR 结构解析做成端到端」 的「第一次」原文未支持。另外 NMRNet 与 Uni-Mol 只与彼此相连，未与论文或系统建立关系，图谱中孤立。",
+      "fix": "删除「第一次」。补充关系 「NMRNet --used_by--> Chemically Grounded Agentic Molecular Structure Elucidation from Experimental NMR Data」，依据是原文「模拟层融合…开源神经模型（NMRNet）来预测候选的 NMR 谱」。"
+    },
+    {
+      "article_id": "2026-12-23-0",
+      "severity": "low",
+      "problem": "why_it_matters 中 「第一次有了近 7–8 倍价差的轻量入口」 的「第一次」原文未支持。",
+      "fix": "删除「第一次」，改为「提供了较 K3.1 Pro 价差近 7–8 倍的轻量入口」。"
+    },
+    {
+      "article_id": "2026-12-23-8",
+      "severity": "low",
+      "problem": "why_it_matters 中 「影响路径与欧盟 AI 法案完全不同」 是原文未提及的外部比较，属于抽取者的推断，不能进入图谱的 why_it_matters。",
+      "fix": "删除欧盟比较，只保留原文可支撑的部分：政府把 AI 治理锚定在既有法律与执法一致性，责任同时压给开发方与使用方。"
+    },
+    {
+      "article_id": "2026-12-23-5",
+      "severity": "low",
+      "problem": "实体 「GPT-6.3 Astra」 在图中没有与 OpenAI 的连接。ChatGPT for Financial Services 只 built_on 它，但原文明确它是 OpenAI 本月早些时候发布的模型。",
+      "fix": "补充关系 「GPT-6.3 Astra --developed_by--> OpenAI」，证据为「建立在本月早些时候发布的 GPT-6.3 Astra 之上」所在句中对 OpenAI 的主语关系。"
+    },
+    {
+      "article_id": "2026-12-23-4",
+      "severity": "low",
+      "problem": "类型错配：「fenpiclonil」 标为 product，它是化合物（杀菌剂），更接近 compound 或 chemical；「Nature Communications」 标为 organization，它是期刊，更接近 publication。",
+      "fix": "若 schema 允许，把 fenpiclonil 改为 compound 类型，把 Nature Communications 改为 publication 类型；若 schema 不允许，保留现状但在 aliases 中注明「杀菌剂」已有，不再额外处理。"
+    },
+    {
+      "article_id": "2026-12-23-6",
+      "severity": "low",
+      "problem": "遗漏次要主体：原文用 「Model 7」 作为对比基线（前 14 天能力研究用量约 12%），但 Model 7 没有实体，无法与 Model 8 形成可检索的比较关系。",
+      "fix": "新增实体 「Model 7」（type: model，原文出处为「前代 Model 7 前 14 天约为 12%」），并补充关系 「Model 8 --compared_with--> Model 7」，证据取同句。"
+    }
+  ],
+  "lessons": [
+    "developed_by 只用于由该机构研发的模型、产品或工具；被分析、解出或测试的对象（化合物、数据集、样本）不得用 developed_by 指向执行分析的工具或 agent，只在事件中表达该动作。",
+    "同一模型的不同版本视为不同实体：原文未写版本号时，不得为其添加带版本号的别名（例如 DeepSeek V4.1 Flash 不得别名为 DeepSeek V4.1 Flash 1214）。",
+    "why_it_matters 中出现「首次」「第一次」「首个」等首创性断言时，只有原文明确写出才能保留，否则删除。"
+  ]
+}
