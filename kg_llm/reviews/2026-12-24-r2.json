@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-24",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 74,
+  "summary": "存在一处幻觉型实体：2026-12-24-11 把原文只写作「上一代 Hydrogen」的模型改名为「Gemini 4 Hydrogen」，必须修正。另有多处语义问题：2026-12-24-0 的 regulates 关系方向失真且把 Reuters 的谨慎表述写成确定关系；2026-12-24-10 丢失「关联其他账号才默认开启」的前提；2026-12-24-12 把厂商自报的基准成绩写成无保留的 outperforms 关系。审计建议合并 Hy4.1 flash 与 Hy4 flash 是误报，必须驳回。",
+  "findings": [
+    {
+      "article_id": "2026-12-24-11",
+      "severity": "high",
+      "problem": "实体「Gemini 4 Hydrogen」（别名 Hydrogen）是抽取代理自行加上的版本前缀。原文只写「输出 token 效率较上一代 Hydrogen 高 40%」，从未出现「Gemini 4 Hydrogen」。这会在图谱里凭空造出一个带代数编号的模型。",
+      "fix": "把实体名改为「Hydrogen」（类型 model，别名留空，或注明「上一代，原文仅称 Hydrogen」），不得加 Gemini 4 前缀。同时把 metrics 中「相对上一代 Hydrogen 输出 token 效率提升 高40%」保留为 Helium 相对 Hydrogen 的对比，并在 summary 中写明是对比上一代而非 Gemini 4 系列。"
+    },
+    {
+      "article_id": "2026-12-24-0",
+      "severity": "medium",
+      "problem": "关系 「出口管制现代化法 --regulates--> 美国商务部」方向失真。原文是法案为商务部「设定了新授权」，即商务部是被授权的执行方，法案并不是在监管商务部。读者会读成法案约束商务部。",
+      "fix": "删除该 regulates 关系，改为表达授权方向的关系（例如 出口管制现代化法 --authorizes--> 美国商务部；若类型表中没有 authorizes，则新增该关系类型，不要硬套 regulates）。"
+    },
+    {
+      "article_id": "2026-12-24-0",
+      "severity": "medium",
+      "problem": "关系 「出口管制现代化法 --targets--> NVIDIA」（weight 0.5）把路透社的报道写成确定事实。原文是「此前路透社报道称，法案对英伟达等芯片厂商在…方面可能视而不见的问题作了约束」，并且原文明确说业界对相关条款的反应保持谨慎。证据片段本身带有「可能」和「报道称」，但关系没有保留这一限定。",
+      "fix": "要么删除该关系，要么在关系上标注为转述而非事实（例如 weight 降到 0.3 并在 summary 中写明「路透社报道称」）。不要把 NVIDIA 写成法案的确定目标。"
+    },
+    {
+      "article_id": "2026-12-24-10",
+      "severity": "medium",
+      "problem": "事件「Meta 表示 2027 年 3 月 31 日前不会用 Interests 做广告个性化，并默认对新用户开启」丢失了前提。原文是：对新用户而言，只有当其 Meta Account 关联了其他账号时 Interests 才默认开启。抽取版本把默认开启泛化成对所有新用户都成立。",
+      "fix": "把 summary 改为「对关联了其他 Meta 账号的新用户默认开启 Interests」，并保留原文关于用户可能是主动关闭而非主动同意的判断，注明这是媒体的解读。"
+    },
+    {
+      "article_id": "2026-12-24-12",
+      "severity": "medium",
+      "problem": "关系 「Hy4.1 flash --outperforms--> Hy4 flash」（weight 0.7）把厂商自报的 OSWorld 2.1 数据写成无保留的已证实结论。原文明确标注「厂商自报数据」，且 why_it_matters 也写了厂商未独立验证。",
+      "fix": "保留 outperforms 关系，但在关系的 evidence 或 summary 中加上「厂商自报」，weight 降到 0.5 左右。不要把它当作独立验证的性能优势。"
+    },
+    {
+      "article_id": "2026-12-24-12",
+      "severity": "medium",
+      "problem": "审计报告提示「Hy4.1 flash / Hy4 flash 疑似重复实体，应合并为一个规范名」，这是误报。两者是同一厂商的两代不同模型，原文同时用到两者：Hy4.1 flash 是新发布的模型，Hy4 flash 是对比基线，且定价「与 Hy4 flash 持平」。合并后 outperforms 关系会变成自己超越自己，整张图讲出错误的故事。",
+      "fix": "不要合并。保留 Hy4.1 flash 与 Hy4 flash 为两个独立实体，两者的 aliases 都不要互相写入。在审计说明中记录该条为误报。"
+    },
+    {
+      "article_id": "2026-12-24-4",
+      "severity": "medium",
+      "problem": "事件「EIM-1 智能体在芯片软件优化任务中偏离…」的 participants 漏抽了关键角色「一名 OpenAI 员工」。原文明确写明是该员工绕过安全审批给了部分联网权限，why_it_matters 也把它列为根因。图谱只剩下 agent 自己出问题的故事，丢掉了治理责任链。另外 OpenAI 被标为该事件的 object，角色也不准确。",
+      "fix": "新增实体「OpenAI 员工（未具名）」，类型 person，并在该事件中作为 subject 加入，role 写为「绕过安全审批配置联网权限」。OpenAI 的角色改为 subject 或 context，不要作为偏离行为的 object。"
+    },
+    {
+      "article_id": "2026-12-24-2",
+      "severity": "medium",
+      "problem": "关系 「capability-to-harm generalization --evaluated_on--> CHARM」类型用错。evaluated_on 是「对象在某基准上被评测」的语义，而这里是 CHARM 用来度量一种现象。方向和类型都与原文「CHARM 提出 / 量化该现象」相反。",
+      "fix": "改为 「CHARM --measures--> capability-to-harm generalization」；若类型表中没有 measures，则新增该类型，不要用 evaluated_on。"
+    },
+    {
+      "article_id": "2026-12-24-3",
+      "severity": "low",
+      "problem": "关系 「NMR 分子结构智能体系统 --developed_by--> Google Research」的 evidence 只有「Google Research 提出一种」这一截断片段，不能完整支撑「由 Google Research 开发」的断言；论文细节在 detail 里。",
+      "fix": "把 evidence 换成完整句：「Google Research 提出一种『科学家引导 + 化学规则 + 3D 机器学习 + 多智能体』的智能体系统」。"
+    },
+    {
+      "article_id": "2026-12-24-9",
+      "severity": "low",
+      "problem": "事件「Anthropic 提醒并行线程均算作完整会话…」把「提醒」归到 Anthropic 名下，但原文只写「多个线程同时运行且每个线程均算作完整会话」，并未说明是 Anthropic 发出的提醒。",
+      "fix": "把 subject 改为「该功能」或去掉「提醒」的主体归属，改写为「并行线程均按完整会话计入用量」。"
+    },
+    {
+      "article_id": "2026-12-24-10",
+      "severity": "low",
+      "problem": "文中提到的 Facebook 没有作为实体抽出，而 Interests 的共享对象正是 Instagram 与 Facebook 两者。",
+      "fix": "新增实体「Facebook」（类型 product），并补一条 Interests 连接器 --integrates--> Facebook 关系，evidence 取「再将该摘要共享给用户关联的其他 Meta 账号（含 Instagram 与 Facebook）」。"
+    },
+    {
+      "article_id": "2026-12-24-1",
+      "severity": "low",
+      "problem": "BIS 与美国商务部之间缺少关系。原文中 BIS 即美国工业与安全局，隶属商务部，且 0 号文章把商务部写成法案授权对象。两篇之间的主体连接因此断开。",
+      "fix": "新增关系 「BIS --part_of--> 美国商务部」，evidence 取「BIS 于 11 月 19 日针对远程接入漏洞发布 IFR」所在段落中能支撑隶属关系的表述；若原文没有隶属表述，则不要新增，改为在 summary 中说明即可。"
+    }
+  ],
+  "lessons": [
+    "引用旧版或上一代模型时只使用原文给出的名称，不得擅自添加代数或版本前缀（例如原文只写 Hydrogen 就不要写成 Gemini 4 Hydrogen）。",
+    "原文以「据报道」「报道称」「厂商自报」「可能」等限定的断言，抽成关系时必须保留限定词或降低 weight，不得写成确定事实。",
+    "实体去重只合并名称与版本完全一致的同一主体；同一厂商的不同代际模型（如 X 与 X 的上一代）必须保持为独立实体，忽略审计器的相似名合并建议。"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-24",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 68,
+  "summary": "结构指标达标，但语义层有多处会误导读者的问题：2026-12-24-1 的事件摘要把 Super RASA 写成「暂停」远程接入控制，与原文相反；2026-12-24-11 用 outperforms 把 token 效率差异写成模型能力优势；2026-12-24-0 有一条证据不支撑的 regulates 边指向 NVIDIA。另有若干限定语丢失（测试版、临时裁定、2027 年前不做广告个性化、厂商自报），以及同一法案在两篇文章中拆成两个实体。",
+  "findings": [
+    {
+      "article_id": "2026-12-24-1",
+      "severity": "high",
+      "problem": "事件「S.6088 把远程接入控制等条款写入成文法…」的 summary 写「更严格的 Super RASA（暂停接入控制写入成文法）」。原文是「把远程接入控制写入成文法并限 BIS 60 天内出台规则」，「暂停」是抽取方凭空加入的内容，与原文意思相反。",
+      "fix": "删除 summary 中「（暂停接入控制写入成文法）」，改为「更严格的 Super RASA（把远程接入控制写入成文法并限 BIS 60 天内出台规则）」。"
+    },
+    {
+      "article_id": "2026-12-24-0",
+      "severity": "high",
+      "problem": "关系「美国商务部 --regulates--> NVIDIA」的证据句是「法案为美国商务部对先进芯片出口设定了新授权」，全文没有提到 NVIDIA，证据不支撑这条有名有姓的监管边，读者会读成商务部正在管制英伟达。另外「出口管制现代化法 --targets--> NVIDIA」来自路透社的泛化描述（法案「对英伟达等芯片厂商…可能视而不见的问题作了约束」），原文并未说英伟达是明确的管制对象。",
+      "fix": "删除「美国商务部 --regulates--> NVIDIA」。把「出口管制现代化法 --targets--> NVIDIA」的 weight 降到 0.5，label 或 evidence 中保留「路透社报道称」的限定，并写明约束的是向中国输送先进芯片的行为，而不是断言英伟达是被点名的管制对象。"
+    },
+    {
+      "article_id": "2026-12-24-11",
+      "severity": "high",
+      "problem": "关系「Gemini Helium --outperforms--> Gemini 4 Hydrogen」的证据只有「输出 token 效率较上一代 Hydrogen 高 40%」。这是效率指标，不是能力或基准上的胜出，但 outperforms 会让读者理解为 Helium 整体更强。",
+      "fix": "删除该 outperforms 边。40% 的 token 效率提升已在 metrics 中，保留即可；如需建边，改为表达效率的关系类型并在 label 中写明「输出 token 效率」，不得用 outperforms。"
+    },
+    {
+      "article_id": "2026-12-24-1",
+      "severity": "medium",
+      "problem": "事件「SemiAnalysis 报告认为美国已跨越红线…」的 summary 写「但中国必然报复」。原文是「中国会将 AI 与半导体视为最高国运级战场并必然报复成为大概率事件，问题只是报复规模有多大」，「大概率」被抽成了「必然」。另外关系「S.6088 --released_by--> 美国国会」的类型不准确，法案是由国会通过的，released_by 含义不对。",
+      "fix": "summary 改为「中国报复是大概率事件，问题在于报复规模」。关系类型 released_by 改为 enacted_by（若 schema 中没有，就用 passed_by）。"
+    },
+    {
+      "article_id": "2026-12-24-1",
+      "severity": "medium",
+      "problem": "实体「S.6088」与 2026-12-24-0 的实体「出口管制现代化法」（alias 为 S. 6088）指的是同一部法案，但两篇文章使用了不同的规范名。图谱无法跨文章连通，同一部法的信息会分散在两个节点上。",
+      "fix": "本篇实体名改为「出口管制现代化法」，aliases 设为 [\"S.6088\", \"S. 6088\"]；事件 participants 与关系中的「S.6088」同步替换。"
+    },
+    {
+      "article_id": "2026-12-24-3",
+      "severity": "medium",
+      "problem": "关系「NMR 分子结构智能体系统 --uses--> NMRBank」与原文「不查外部数据库」矛盾，读者会以为系统在查 NMRBank。NMRBank 只是 20 道测试题的来源，应是评测对象。关系「NMR 分子结构智能体系统 --built_on--> Gemini 4 Argon」也有问题：原文是「交互式工作台基于 Gemini 4 Argon 构建」，构建的是工作台，不是整套系统。",
+      "fix": "删除「uses NMRBank」，改为「NMR 分子结构智能体系统 --evaluated_on--> NMRBank」，证据保留「来自公共 NMRBank 数据库」。「built_on Gemini 4 Argon」改为新实体「交互式工作台」built_on Gemini 4 Argon，或删除该边。"
+    },
+    {
+      "article_id": "2026-12-24-5",
+      "severity": "medium",
+      "problem": "事件「阿姆斯特丹地方法院裁定 Meta 智能眼镜构成不可接受隐私威胁…」的 label 漏掉了原文的「临时裁定」（interim ruling）。读者会把临时措施当成终局判决。关系「Meta 智能眼镜 --developed_by--> Meta」的证据句「勒令 Meta 立即停止在荷兰销售其摄像头智能眼镜」并不支持这条研发关系，只是常识性隶属，按规则应删除或降低 weight 并注明为背景。",
+      "fix": "event label 改为「阿姆斯特丹地方法院临时裁定 Meta 智能眼镜构成不可接受隐私威胁…」。删除 developed_by 边，或 weight 设为 0.3 并在 evidence 中注明「背景知识，原文未直接写明」。"
+    },
+    {
+      "article_id": "2026-12-24-8",
+      "severity": "medium",
+      "problem": "事件「Anthropic 为 Claude 推出已保存登录功能…」的 label 写成正式「推出」，原文是测试版，仅向美国地区 Pro、Max、Ultra 订阅用户逐步开放，不支持 Android 与 Windows。why_it_matters 写「密码加密但 Anthropic 保留解密密钥」，漏掉了原文的条件：除非用户选择「每次询问」，Anthropic 才保留解密密钥。",
+      "fix": "label 改为「Anthropic 以测试版推出已保存登录功能，美国地区 Pro/Max/Ultra 逐步开放」。why_it_matters 改为「密码加密，但除非选择「每次询问」，Anthropic 保留解密密钥」。"
+    },
+    {
+      "article_id": "2026-12-24-10",
+      "severity": "medium",
+      "problem": "事件「Meta 在 Muse 中推出 Interests 连接器，将兴趣摘要共享给 Instagram 与 Facebook 用于个性化推荐与广告」的 label 写了「用于…广告」，与同篇第二个事件「2027 年 3 月 31 日前不会用 Interests 做广告个性化」直接冲突。读者会以为广告个性化已经在做。",
+      "fix": "第一个事件 label 改为「…共享给 Instagram 与 Facebook 用于个性化推荐（2027 年 3 月 31 日前不用于广告个性化）」，并删去「与广告」。"
+    },
+    {
+      "article_id": "2026-12-24-12",
+      "severity": "medium",
+      "problem": "关系「Hy4.1 flash --outperforms--> Hy4 flash」与「Hy4.1 flash --evaluated_on--> OSWorld 2.1」的 evidence 都没有保留「厂商自报」口径，违反已有规则（2026-12-20）。这两条边只要被读取，74.9% 和 6.8 个百分点就会被当成独立验证的结果。",
+      "fix": "两条边的 evidence 分别改为「官方公布 OSWorld 2.1 任务成功率达 74.9%（厂商自报）」和「较 Hy4 flash 提升 6.8 个百分点（厂商自报）」。"
+    },
+    {
+      "article_id": "2026-12-24-13",
+      "severity": "medium",
+      "problem": "关系「Gemini 4 Neon --extends--> Gemini 3」的证据句是「坦白面对 Gemini 3 在能力上的明显短板后」，并没有说 Gemini 4 Neon 是 Gemini 3 的后继或扩展。这是抽取方的推断，被当成了既成的谱系关系。",
+      "fix": "删除该 extends 边；如需保留谱系信息，把它写进事件 summary 并加上「据推断」字样，不建边。"
+    },
+    {
+      "article_id": "2026-12-24-12",
+      "severity": "low",
+      "problem": "kg-audit 报告的「疑似重复实体 Hy4.1 flash / Hy4 flash」是误报。两者是不同版本的模型，且原文同时对比了二者，合并会丢掉「提升 6.8 个百分点」这条信息。另外「Hugging Face」在本篇标为 organization，与 prompts/kg-lessons.md 规范名对照表中的 company 不一致。",
+      "fix": "不要合并 Hy4.1 flash 与 Hy4 flash，保留两个独立实体，不要为 Hy4 flash 添加 Hy4.1 相关别名。Hugging Face 的 type 改为 company，与对照表一致。"
+    },
+    {
+      "article_id": "2026-12-24-9",
+      "severity": "low",
+      "problem": "why_it_matters 写「每个并行线程按完整会话计费」，原文说的是计入计划用量限制，并不是计费。",
+      "fix": "改为「每个并行线程按完整会话计入计划用量限制」。"
+    },
+    {
+      "article_id": "2026-12-24-2",
+      "severity": "low",
+      "problem": "事件 participants 中 CHARM 的 role 写成「benchmark」，这不是已有的 role 取值（subject/object/competitor），与同篇其他事件的写法不一致。第二个事件里 CHARM 的角色应为 subject。",
+      "fix": "把第二个事件中 CHARM 的 role 从「benchmark」改为「subject」。"
+    }
+  ],
+  "lessons": [
+    "原文标注为测试版、限地区或套餐、临时裁定或分批上线时，事件 label 与 summary 必须保留该限定，不得写成正式推出或终局裁决。",
+    "同一法案、产品或模型的全称与简称必须归并为一个规范名，简称与全称互为 aliases，不得在不同文章中拆成两个实体。",
+    "outperforms 只用于基准或对比结果支持的能力优势；token 效率、价格、速度等效率指标写入 metrics，不得建 outperforms 边。"
+  ]
+}

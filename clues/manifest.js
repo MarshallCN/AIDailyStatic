@@ -1,6 +1,6 @@
 window.CLUE_MANIFEST = {
-  "version": "18b0ab865cc9",
-  "latest_date": "2026-12-23",
+  "version": "f4f351c87ae4",
+  "latest_date": "2026-12-24",
   "min_items": 4,
   "topics": [
     {
@@ -40,11 +40,11 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "ok",
-      "items": 37,
-      "news": 30,
+      "items": 38,
+      "news": 31,
       "papers": 7,
       "first_date": "2026-03-16",
-      "last_date": "2026-12-23",
+      "last_date": "2026-12-24",
       "summary_excerpt": "量化从3月论文走到12月端侧落地，把低比特同时用作分发层与本地化手段。早期瓶颈在训练侧：矩阵算力提升约80倍而元素级归约仅数倍，MXNorm把归一化融进MXFP块尺度，同期Turb",
       "summary_date": "2026-12-21"
     },
@@ -85,11 +85,11 @@ window.CLUE_MANIFEST = {
       "added_by": "hermes",
       "added_at": "2026-12-10",
       "status": "ok",
-      "items": 44,
+      "items": 45,
       "news": 32,
-      "papers": 12,
+      "papers": 13,
       "first_date": "2026-03-18",
-      "last_date": "2026-12-17",
+      "last_date": "2026-12-24",
       "summary_excerpt": "本轮脉络是从单一形态、面向任务的 VLA 策略，走向跨具身、同时预测视频与动作的通用基础模型，并在 12 月转向“动作原生”。早期靠神经符号 VLA 补效率、灵巧抓取数据集补数据；",
       "summary_date": "2026-12-21"
     }
