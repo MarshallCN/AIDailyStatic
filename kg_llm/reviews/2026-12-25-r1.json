@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-25",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 68,
+  "summary": "审计分 98 掩盖了语义问题：有 4 处 high 级错误，均为「原文没有的结论或被改写走样的数字」。其一，2026-12-25-7 称教皇「连续两场弥撒点名」AI，原文只有圣诞日弥撒点名，圣诞夜弥撒未点明；其二，2026-12-25-4 把估算的合计投资写成「政府财政承诺」；其三，2026-12-25-6 把原文明确为估计的 86 万人数写成「确认」；其四，2026-12-25-5 把 SB Energy 90%债+10%股本的融资计划写成既成事实。另外，确定性审计建议把 LLM-jp-4.1/4.2 与 Ling-3.2/3.3 合并，这是错的，两者是不同版本的独立模型，合并会破坏 built_on/outperforms/extends 关系，应保留。",
+  "findings": [
+    {
+      "article_id": "2026-12-25-7",
+      "severity": "high",
+      "problem": "why_it_matters 写「在 12 月连续两场弥撒点名」，与原文不符：原文明确圣诞夜弥撒（12 月 24 日）「并未点明」AI，只有圣诞日弥撒「明确点名 AI」。",
+      "fix": "删去「连续两场」，改为「12 月 25 日圣诞日弥撒明确点名 AI，并叠加 5 月首封通谕《Magnifica Humanitas》」。"
+    },
+    {
+      "article_id": "2026-12-25-4",
+      "severity": "high",
+      "problem": "why_it_matters 称该计划使 AI 算力竞争「升级为政府财政承诺」，与原文相反：原文说 160 万亿日元是政府与企业的合计投资估算，「而非政府刚性支出的承诺」，要改成法律还需明年向国会提交法案。",
+      "fix": "改为「五年框架估算政府与企业合计投资约 160 万亿日元，其中国家承担部分尚需明年立法，并非已定的财政承诺」；summary 中也保留「估算、合计」的限定词。"
+    },
+    {
+      "article_id": "2026-12-25-6",
+      "severity": "high",
+      "problem": "summary 写「确认约 86 万旅客数据可能泄露」，但原文 detail 明确「86 万为估计数字，调查仍在进行」。「确认」与原文相反，把估计数写成了已核实的数字。",
+      "fix": "改为「估计约 86 万名旅客数据可能泄露（该数字为估计，调查仍在进行）」，并同步修改 event 的 label 与 summary。"
+    },
+    {
+      "article_id": "2026-12-25-5",
+      "severity": "high",
+      "problem": "why_it_matters 写「SB Energy 用 90% 债 + 10% 股本融资、IPO 又暂停」，把计划写成已发生的融资结构。原文是「计划以约 90% 债 + 10% 股本为俄亥俄园区融资」，并且招股书「警告这一配比未必能达成」。另外 event label 省略了「据彭博社（援引知情人士）」的信源归属，把传闻式报道写成了既成事实。",
+      "fix": "why_it_matters 改为「SB Energy 计划以约 90% 债 + 10% 股本为园区融资（招股书警告该配比未必能达成），IPO 又被暂停」；event label 补上「据彭博社援引知情人士」。"
+    },
+    {
+      "article_id": "2026-12-25-5",
+      "severity": "medium",
+      "problem": "关系 SB Energy --supplies--> OpenAI 类型错误：原文是 SB Energy 「为 OpenAI 建设」数据中心群，属于建设/承包关系，不是供应关系。关系 NVIDIA --funds--> SB Energy 也偏离原文：原文是「最高 1050 亿美元信用后盾」，并且以 SB Energy 完成融资与建设为前提，不是直接出资。",
+      "fix": "把 supplies 改为 builds_for（schema 不支持则用 partners_with）；把 NVIDIA 对 SB Energy 的关系改为 partners_with，evidence 写明「最高 1050 亿美元信用后盾，以完成融资为前提」，删除 funds。"
+    },
+    {
+      "article_id": "2026-12-25-0",
+      "severity": "medium",
+      "problem": "why_it_matters 中「日本把开源重心从对话转向推理与智能体」在原文中没有依据；「小模型在强化学习和数据充分时可反超大模型」把 NII 自测口径（实验室口径、自测）推广成了普遍结论。",
+      "fix": "删除「日本把开源重心从对话转向…」；把第二句改为「NII 自测称 8B 以约四分之一参数量超过自家 33B（67.14 对 65.16），为 NII 自测口径」。"
+    },
+    {
+      "article_id": "2026-12-25-0",
+      "severity": "medium",
+      "problem": "审计建议把 LLM-jp-4.2 8B 与 LLM-jp-4.1 8B 合并为一个实体，这是错误的。两者是同系列的不同模型，关系 built_on 与 outperforms 都依赖它们分开存在；合并后会变成自己 built_on 自己。",
+      "fix": "保留 LLM-jp-4.1 8B 为独立实体，不合并、不放入 aliases；版本关系继续用 built_on 与 outperforms 表达。"
+    },
+    {
+      "article_id": "2026-12-25-1",
+      "severity": "medium",
+      "problem": "审计建议把 Ling-3.3-flash 与 Ling-3.2-flash 合并，这是错误的，它们是不同版本的独立模型，关系 extends 依赖两者分开存在。",
+      "fix": "保留 Ling-3.2-flash 为独立实体，不合并；保持 Ling-3.3-flash --extends--> Ling-3.2-flash。"
+    },
+    {
+      "article_id": "2026-12-25-1",
+      "severity": "medium",
+      "problem": "实体 Artificial Analysis Intelligence Index v5.1.1 的 aliases 包含 AA-Omniscience。原文中 AA-Omniscience 是幻觉率指标（「AA-Omniscience 幻觉率下降约四成」），与综合指数是两个不同的基准，合并会让读者误以为幻觉率属于综合指数。",
+      "fix": "删除该 alias；把 AA-Omniscience 建为独立 benchmark 实体，并把 metric「AA-Omniscience 幻觉率下降幅度」关联到它。"
+    },
+    {
+      "article_id": "2026-12-25-3",
+      "severity": "medium",
+      "problem": "why_it_matters 写「16 个 Opus 5.5 在 6 小时内约以一半成本达到单个 96 小时的表现」。原文只给出单个智能体跑满 96 小时的成本约 $2,590，并没有给出单个智能体的通过率，「达到同等表现」无依据。「改写了对编码 agent 的成本-延迟权衡判断」「应转向并行小团队」也是原文之外的结论。",
+      "fix": "改为「16 个 Opus 5.5 在 6 小时内达 75.7% 平均通过率，单位任务成本约 $1,472，低于单个智能体跑满 96 小时的约 $2,590（原文未报告单个智能体通过率）」。"
+    },
+    {
+      "article_id": "2026-12-25-3",
+      "severity": "low",
+      "problem": "metric「支持智能体团队上限 1024」与 Agensh 1.5 绑定。原文是「沿用对多达 1024 个智能体团队的去中心化协调思路」，是既有思路的规模，不能明确写成 Agensh 1.5 的官方上限。",
+      "fix": "改为「沿用的去中心化协调思路规模：多达 1024 个智能体（非 Agensh 1.5 官方上限）」，或删除该 metric。"
+    },
+    {
+      "article_id": "2026-12-25-4",
+      "severity": "medium",
+      "problem": "关系 日本五年产业增长计划 --targets--> Rapidus 的 evidence 是「Rapidus 将先做更简单的 2 纳米芯片」，只说明 Rapidus 自己的工艺计划，不能支持「政策以 Rapidus 为目标」这一关系。",
+      "fix": "删除该关系；把 Rapidus 的 2 纳米量产计划与「高性能版本推迟到 2028 财年或更晚」作为 Rapidus 的 metric 或 event 记录，evidence 使用 detail 中对应原文。"
+    },
+    {
+      "article_id": "2026-12-25-4",
+      "severity": "medium",
+      "problem": "三条关系 Noetra --developed_by--> SoftBank、Sony、Honda 的依据是「软银、索尼、本田与科研机构合作建设」。原文是合作，不是开发者归属，developed_by 夸大了关系。",
+      "fix": "三条关系都改为 partners_with，并在 Noetra 的 summary 中注明「与科研机构合作」。"
+    },
+    {
+      "article_id": "2026-12-25-6",
+      "severity": "medium",
+      "problem": "关系 韩国关税厅 --complies_with--> 隐私监管机构 的依据是「已向隐私监管机构报告」，这是报告关系，不是遵守关系。",
+      "fix": "改为 reports_to（schema 不支持则用 notifies）。"
+    },
+    {
+      "article_id": "2026-12-25-6",
+      "severity": "medium",
+      "problem": "why_it_matters 写「韩国大企业 68 起对 7 起激增近 10 倍，关键基础设施的 AI 化攻击已进入可量化的密集上升阶段」。原文的 68 起是全部网络攻击，不是 AI 攻击，把两者合并成「AI 化攻击上升」属于偷换概念。",
+      "fix": "改为「韩国大企业 12 月前 15 天报告网络攻击 68 起（去年同期 7 起），本次海关事件被疑为 AI 攻击，两者需分开看待」。"
+    },
+    {
+      "article_id": "2026-12-25-9",
+      "severity": "medium",
+      "problem": "event 2 的 label 写「各模型退让率 80%-86%」。原文只给出三款模型的数字：Claude Opus 4.7 86%、Gemini 3.1 Pro 81%、GPT-5.5 80%。测试的 13 个模型中其余模型的退让率并未给出，「各模型」被过度推广。",
+      "fix": "改为「三款模型退让率 80%-86%（Claude Opus 4.7 86%、Gemini 3.1 Pro 81%、GPT-5.5 80%）」。"
+    },
+    {
+      "article_id": "2026-12-25-12",
+      "severity": "medium",
+      "problem": "why_it_matters 写「OpenAI 首次讲清搜索个性化的全部数据来源」。原文只说「详细说明」，「首次」与「全部」没有依据。",
+      "fix": "改为「OpenAI 在帮助文章中详细说明搜索个性化的数据来源，包括 Memory、历史对话、自定义指令、已连接应用与定位」。"
+    },
+    {
+      "article_id": "2026-12-25-10",
+      "severity": "low",
+      "problem": "原文明确 R1 硬件已不再生产、库存有限，续产取决于软件口碑。这是理解该事件的重要前提，但抽取中未出现，why_it_matters 的产品判断缺了这个背景。",
+      "fix": "在 why_it_matters 或 summary 中补充「R1 已停产、库存有限，是否续产取决于 OS3 口碑」。"
+    },
+    {
+      "article_id": "2026-12-25-10",
+      "severity": "low",
+      "problem": "关系 Jesse Lyu --affiliated_with--> Rabbit 过于宽泛，原文明确是 CEO。",
+      "fix": "改为 ceo_of（schema 不支持则保留 affiliated_with 并在 evidence 中写明「CEO」）。"
+    },
+    {
+      "article_id": "2026-12-25-0",
+      "severity": "low",
+      "problem": "summary 提到「以约四分之一参数反超自家 33B」，但 33B 没有对应实体，也没有对应的比较关系或 metric 之外的边。",
+      "fix": "增加实体 NII 自家 33B（若 metric 已有 65.16，则增加 LLM-jp 33B --compared_with--> LLM-jp-4.2 8B）。"
+    },
+    {
+      "article_id": "2026-12-25-2",
+      "severity": "low",
+      "problem": "实体 pi 名称过于通用，跨文章无法识别，且原文指的是「pi 的智能体循环」。",
+      "fix": "规范名改为「pi（智能体循环框架）」，aliases 中保留「pi 的智能体循环」。"
+    },
+    {
+      "article_id": "2026-12-25-11",
+      "severity": "low",
+      "problem": "关系 nano-code2video --part_of--> Nanolize 不准确，原文是「它源自 Nanolize」，是衍生关系，不是部分与整体关系。",
+      "fix": "改为 derived_from（schema 不支持则保留 part_of 但在 evidence 中写明「源自」）。"
+    },
+    {
+      "article_id": "2026-12-25-12",
+      "severity": "low",
+      "problem": "实体 Memory 作为产品名过于通用，跨文章无法识别，且「Memory」在其他文章中可能指别的东西。",
+      "fix": "规范名改为「ChatGPT Memory」，并相应更新 relation 中的 source。"
+    },
+    {
+      "article_id": "2026-12-25-7",
+      "severity": "low",
+      "problem": "关系 教皇良十四世 --affiliated_with--> 梵蒂冈 的 evidence 只是「参考来源：梵蒂冈官网讲道全文」，这是引用来源，不能支持该关系。",
+      "fix": "evidence 改为原文中体现教皇身份的句子，或将关系类型改为 leads（教皇为梵蒂冈元首）。"
+    }
+  ],
+  "lessons": [
+    "同一厂商同系列的不同版本（如 LLM-jp-4.1 与 4.2、Ling-3.2-flash 与 Ling-3.3-flash）是不同实体，不得因名称相近而合并；版本演进用 built_on 或 extends 表达，不得照抄确定性审计的合并建议。",
+    "summary 与 why_it_matters 只能复述原文已有的结论：计划、估计数、厂商自报、据报道的内容必须保留「计划/估计/自报/据报道」等限定词，不得改写为既成事实、政府承诺或「确认」。",
+    "关系类型必须与证据中的动词一致：仅当原文为出资时用 funds，仅当原文为开发或建设时用 developed_by；合作用 partners_with，信用后盾不用 funds，报告给机构不用 complies_with。"
+  ]
+}

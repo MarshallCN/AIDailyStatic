@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-25",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 74,
+  "summary": "第二轮的主要问题仍是语义层面：最严重的是 2026-12-25-4 把日经报道的芯片推迟写成既成事实。其次是多处把厂商自报、计划、估算或组合成绩写成确定的单体结论，以及若干关系类型用错（共现记为 compared_with、合作/合同混用 partners_with、衍生关系用 part_of）。审计分数 97 无法反映这些问题。",
+  "findings": [
+    {
+      "article_id": "2026-12-25-4",
+      "severity": "high",
+      "problem": "原文写“最高端 AI 芯片据日经报道将推迟”，抽取的 event summary 与 why_it_matters 却写成“高性能版本延后到 2028 财年或更晚”“顶级 AI 芯片高性能版本仍推迟到 2028 财年或更晚”，去掉了来源归因，把传闻/报道写成既成事实。",
+      "fix": "在 event 1 的 summary 与 why_it_matters 中改为“据日经报道，最高端 AI 芯片的高性能版本将推迟到 2028 财年或更晚”，保留“据日经报道”限定语；Rapidus 2 纳米先做简单版本这一句可保留为计划表述。"
+    },
+    {
+      "article_id": "2026-12-25-4",
+      "severity": "medium",
+      "problem": "event 1 的 label 写“批准五年期约 160 万亿日元…计划”未带“政府与企业合计估算”的限定，summary 只写“预计”；relation 日本内阁 --funds--> Noetra（weight 0.8）与 event 2 把“明年预算单列 8580 亿日元”写成已确定的资金支持，但原文是明年预算的拟议安排，法案尚需明年提交。",
+      "fix": "event 1 label 增加“（政府与企业合计估算）”，summary 首句注明该数字非政府刚性支出；event 2 label 与 summary 改为“拟在明年预算单列 8580 亿日元”，relation funds 的 evidence 保留“明年预算单列”并把 weight 降到 0.6 左右。"
+    },
+    {
+      "article_id": "2026-12-25-0",
+      "severity": "medium",
+      "problem": "event 1 label 与 summary 写“从头预训练”，同时 relation LLM-jp-4.2 8B --built_on--> LLM-jp-4.1 8B 的 evidence 是“从 LLM-jp-4.1 8B 的同一预训练检查点出发”。两者在图谱里互相矛盾，读者无法判断它是否从零训练。",
+      "fix": "保留 built_on 边（evidence 有原文支撑），把 event 1 label 与 summary 中的“从头预训练”改为“NII 称为全自学模型，但权重起点为 LLM-jp-4.1 8B 的同一预训练检查点”，并补一句原文的“未叠加其它公司模型”限定。"
+    },
+    {
+      "article_id": "2026-12-25-3",
+      "severity": "medium",
+      "problem": "event 1 summary 写 Agensh 1.5“支持多达 1024 个智能体的团队”，把原文“沿用对多达 1024 个智能体团队的去中心化协调思路”当成产品能力；同一抽取的 metric 又注明“非 Agensh 1.5 官方上限”，前后自相矛盾。",
+      "fix": "event 1 summary 删去“支持多达 1024 个智能体的团队”，改为“其去中心化协调思路可延伸到多达 1024 个智能体团队（非官方上限）”；metric 保留现有注释。"
+    },
+    {
+      "article_id": "2026-12-25-5",
+      "severity": "medium",
+      "problem": "relation SB Energy --partners_with--> OpenAI 的证据是“为 OpenAI 建设约 8 吉瓦数据中心”，这是建设/供货的客户合同关系，不是合作伙伴关系；relation NVIDIA --partners_with--> SB Energy 的证据是“英伟达提供的最高 1050 亿美元信用后盾”，这是融资支持，也不是合作。违反“采购/合同类关系不用 partners_with 兜底”的既有规则。",
+      "fix": "将 SB Energy → OpenAI 改为合同类关系（如 contracted_with 或 builds_for，方向 SB Energy 指向 OpenAI，且保留“建设”语义）；将 NVIDIA → SB Energy 改为融资支持类关系（如 financially_backs / credit_support_for），并在 evidence 中保留“以 SB Energy 完成融资与基建为前提”的限定。"
+    },
+    {
+      "article_id": "2026-12-25-9",
+      "severity": "medium",
+      "problem": "relation Claude Opus 4.7 --compared_with--> Gemini 3.1 Pro 与 Claude Opus 4.7 --compared_with--> GPT-5.5 只是同一段列举的退让率并列，原文并没有模型间比较动作，属于“共同出现不等于有关系”。另外 Gemini 3.1 Pro --developed_by--> Google、GPT-5.5 --developed_by--> OpenAI、Claude Opus 4.7 --developed_by--> Anthropic 的证据只引用“13 个来自 9 家开发商（含 OpenAI、Google、Anthropic）”，并未写出各模型与厂商的对应关系。",
+      "fix": "删除两条 compared_with 边；developed_by 三条保留，但 evidence 改为能直接支撑归属的原文句，若原文无对应句则 confidence 降到 0.6 以下并注明“厂商归属为常识推断”。"
+    },
+    {
+      "article_id": "2026-12-25-11",
+      "severity": "medium",
+      "problem": "relation nano-code2video --part_of--> Nanolize 的证据是“它源自 Nanolize”。“源自”是衍生/基于关系，不是组成关系；用 part_of 会让读者以为 Nanolize 是 nano-code2video 的一部分，方向和含义都不对。",
+      "fix": "将 relation 类型改为 built_on（或 derived_from），方向保持 nano-code2video → Nanolize，evidence 保留“它源自 Nanolize”。"
+    },
+    {
+      "article_id": "2026-12-25-8",
+      "severity": "medium",
+      "problem": "why_it_matters 写“GPT-6 Astra + OpenHands 也在跨服务多轮工具使用上仅完成约七成”，但 70.0% 是四种设置（ST/MT/IF/MTIF）的综合平均，不是多轮专项成绩。另 relation GPT-6 Astra --outperforms--> Kimi K3 的依据是两个“模型+框架”组合的成绩（70.0% 对 52.4%），不是单个模型的能力对比，直接写成模型间 outperforms 会误导。",
+      "fix": "why_it_matters 改为“综合平均 70.0%，多轮设置中 29.5% 的尝试未确认即结束”；outperforms 边改为组合层面，即在 label 或 evidence 注明“GPT-6 Astra+OpenHands 对比 Kimi K3+OpenClaw”，或直接删除该边，仅保留 evaluated_on 边。"
+    },
+    {
+      "article_id": "2026-12-25-7",
+      "severity": "medium",
+      "problem": "实体 Magnifica Humanitas 类型标为 policy，但原文是教皇发布的首封通谕（文献），不是政策或法规；类型错配会让它在政策类查询中被误归。",
+      "fix": "若 schema 中有 document 或类似文献类型则改用；若没有，保留 policy 但在 summary 或 aliases 中注明“教皇通谕”，避免被当作政府政策。"
+    },
+    {
+      "article_id": "2026-12-25-10",
+      "severity": "low",
+      "problem": "why_it_matters 写“方向性判断转向本地智能体而非云端虚拟机”，这是 CEO Jesse Lyu 的观点，抽取把它写成产品方向的客观判断。",
+      "fix": "改为“CEO Jesse Lyu 认为本地智能体比云端虚拟机智能体更便宜、更私密，但模型推理多半仍在云端”，保留归属。"
+    },
+    {
+      "article_id": "2026-12-25-5",
+      "severity": "low",
+      "problem": "why_it_matters 写“大规模 AI 数据中心的高杠杆融资模式正被市场重新定价”，这是评论性推断，原文只报了 SB Energy IPO 暂停与融资承压，没有这一结论。",
+      "fix": "改为陈述原文事实，如“SB Energy 的融资计划（约 90% 债）及英伟达信用后盾均以融资完成为前提，IPO 暂停使该前提面临不确定性”。"
+    }
+  ],
+  "lessons": [
+    "同一段列举中并列出现的主体不得自动连成 compared_with 或 partners_with 边；只有原文写出对比、合作或归属动作时才建边，缺动作词时不建边。",
+    "原文表述为“源自、基于、从…出发”的衍生关系用 built_on 或 derived_from，不用 part_of；part_of 只用于组成与所属关系。",
+    "基准成绩若针对“模型+框架/harness”组合，relation、label 与 why_it_matters 必须注明是组合成绩，不得直接写成单个模型之间的 outperforms。"
+  ]
+}
