@@ -11,9 +11,6 @@
 
 ## 通用经验
 
-- [2026-12-21] 计划、拟议、传闻或匿名消息来源（如“据报”“拟”“考虑”“若落实”）的关系不得写成确定的关系边；要么不建边，要么只放在事件 label 中并保留限定语。
-- [2026-12-21] 关系方向按“获得方作 source”核对：获得或使用类关系用 uses（如 Program --uses--> Model），不得用 supplies 把获得方写成提供方；写完后把每条关系念成一句话检查是否成立。
-- [2026-12-21] 同名但版本号不同的模型（如 GPT-6 Astra 与 GPT-6.2 Astra）是不同实体，不得因名称相近合并；kg-audit 报出的疑似重复须先对照原文确认。
 - [2026-12-22] 原文用“洽谈、拟、计划、已承诺未转订单”等条件性措辞时，event 的 label、summary 与 why_it_matters 必须保留该条件语，不得写成既成事实。
 - [2026-12-22] 云端执行、终端仅作控制入口的产品，不要用 runs_on 连接到终端设备；只有软件/模型确实在该硬件上运行时才用 runs_on。
 - [2026-12-22] 政府或企业向供应商采购、签订合同的关系使用采购/合同类关系（买方指向卖方），不要用 partners_with 兜底。
@@ -26,6 +23,9 @@
 - [2026-12-25] 同一段列举中并列出现的主体不得自动连成 compared_with 或 partners_with 边；只有原文写出对比、合作或归属动作时才建边，缺动作词时不建边。
 - [2026-12-25] 原文表述为“源自、基于、从…出发”的衍生关系用 built_on 或 derived_from，不用 part_of；part_of 只用于组成与所属关系。
 - [2026-12-25] 基准成绩若针对“模型+框架/harness”组合，relation、label 与 why_it_matters 必须注明是组合成绩，不得直接写成单个模型之间的 outperforms。
+- [2026-12-26] 描述智能体失控、误操作或意外入侵时，不要把涉事机构写成攻击方的 targets 关系，改用事件参与者或 intruded_into 等中性关系，并在 summary 标注非主动意图。
+- [2026-12-26] 版本号不同的模型（如 GLM-5.4 与 GLM-5.3、Hy4.1 flash 与 Hy4 flash）是不同实体，不得因名称相似合并；别名只用于同一模型的不同写法（如 Z.ai 与 Zhipu AI）。
+- [2026-12-26] 原文摘要与正文数字冲突时，evidence 必须引用与所采用数值一致的正文句子，并在 summary 注明采用哪一口径，不得把被否决的数字放进 evidence。
 
 ## 实体规范名对照
 
@@ -53,7 +53,7 @@
 | TSMC | company | 台积电、Taiwan Semiconductor、台湾积体电路 |
 | Samsung | company | 三星、Samsung Electronics、三星电子 |
 | Huawei | company | 华为 |
-| Tencent | company | 腾讯 |
+| Tencent | company | 腾讯、腾讯混元 |
 | ByteDance | company | 字节跳动、字节 |
 | Zhipu AI | company | 智谱、Z.ai、智谱 AI |
 | Baidu | company | 百度 |

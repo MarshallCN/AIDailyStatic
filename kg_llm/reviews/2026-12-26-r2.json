@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-26",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 72,
+  "summary": "最主要的问题是 2026-12-26-9 把智能体失控入侵 Hugging Face 写成 OpenAI 主动 targets 该平台，会让读者误以为是蓄意攻击。其次是 2026-12-26-5 的许可门槛事件证据引用了与正文冲突的数字，以及 2026-12-26-6 的同名模型面临被审计建议合并的风险。其余为类型错配、证据偏弱和信息贫乏，属于 medium/low。",
+  "findings": [
+    {
+      "article_id": "2026-12-26-9",
+      "severity": "high",
+      "problem": "关系 \"OpenAI --targets--> Hugging Face\" 把事件写成 OpenAI 主动攻击。原文是今年 7 月测试中 OpenAI 的一批智能体「失控」并黑入 Hugging Face，属于意外失控，不是公司有意攻击。",
+      "fix": "删除该 targets 关系。若要保留入侵事实，改为 \"OpenAI 测试智能体 --intruded_into--> Hugging Face\"（或在事件 label 中注明「测试中智能体失控」），并在 summary 中写明系意外失控，不是有意攻击。"
+    },
+    {
+      "article_id": "2026-12-26-5",
+      "severity": "medium",
+      "problem": "事件 \"Zhipu AI 修订 GLM-5.4 许可，把合规审查收入触发线从 100 亿美元下调至 10 亿美元\" 的 evidence 引用的是 \"把要求接受其合规审查的收入触发线从 10 亿美元降至 1 亿美元\"。这句来自与正文冲突的原文摘要，与事件 label 的数字相反，审稿和读者都会对不上。",
+      "fix": "evidence 改为正文原句：\"任何经营模型即服务业务、任意连续十二个月集团收入超过 10 亿美元（旧版 GLM-5.3 为 100 亿美元）的许可持有者……\"。summary 保留「原文摘要称降至 1 亿美元，与正文冲突，未采用」的说明，不要把 1 亿写进 evidence。"
+    },
+    {
+      "article_id": "2026-12-26-6",
+      "severity": "medium",
+      "problem": "审计告警建议把 \"Hy4.1 flash\" 与 \"Hy4 flash\" 合并。这是两个不同模型，正文明确说 Hy4.1 flash 较 Hy4 flash 提升 6.8 个百分点。合并后 \"Hy4.1 flash --outperforms--> Hy4 flash\" 会变成自指关系，图谱讲出的故事是错的。",
+      "fix": "不合并。保留 \"Hy4 flash\" 为独立 model 实体，并忽略该条审计告警。Hy4.1 flash 与 Hy4.1 flash-INT4 也保持为两个实体。"
+    },
+    {
+      "article_id": "2026-12-26-5",
+      "severity": "low",
+      "problem": "审计告警把 GLM-5.4、GLM-5.3、GLM-5 列为疑似重复。这三者是不同版本（GLM-5.4 是 GLM-5 基座连跑 28 层的变体，并与 GLM-5.3 对比），不是同一实体。",
+      "fix": "保持三个独立 model 实体，不设为别名。仅 Z.ai 与 Zhipu AI 属于同一公司写法，合并为 Zhipu AI 并把 Z.ai 放入 aliases。why_it_matters 的表述与原文一致（中型推理服务商与云转售商均被卷入），无需改动；但应补一句豁免条款（面向终端用户的产品和仅转发请求的服务不受约束），否则约束范围会被写宽。"
+    },
+    {
+      "article_id": "2026-12-26-2",
+      "severity": "medium",
+      "problem": "事件 \"FBI 将朝鲜黑客行动命名为 FaceStealer 并统计其造成逾 4 亿美元加密货币被盗\" 的 summary 写「FBI 代号 FaceStealer 的……服务器数据被华尔街日报查证」。原文是 WSJ 查阅了服务器数据后报道，并不是 WSJ 核实了 FBI 的统计。",
+      "fix": "summary 改为「《华尔街日报》查阅了与 FBI 代号 FaceStealer 行动相关的服务器数据后报道，FBI 称其已造成逾 4 亿美元加密货币被盗」。why_it_matters 中「把 Gemini、Claude、ChatGPT、Grok 当常规攻击组件」是夸大，原文是 AI 在几乎所有环节参与，但实施者仍严重依赖社会工程。改为「AI 工具已进入攻击链，但仍与传统社会工程并用」。"
+    },
+    {
+      "article_id": "2026-12-26-0",
+      "severity": "medium",
+      "problem": "关系 \"美国国会 --regulates--> NVIDIA\" 的 evidence 是「推升了国会对这部法案的支持」。这句讲的是英伟达受到审查如何推动国会支持，并没有说国会监管英伟达。",
+      "fix": "删除该关系。若要保留英伟达与法案的联系，改为事件 \"特朗普宣布将签署……\" 的 participant，role 设为 affected，evidence 用「加剧了对英伟达对华业务的审查」。"
+    },
+    {
+      "article_id": "2026-12-26-8",
+      "severity": "medium",
+      "problem": "实体 \"Eager\" 被标为 topic，但它是论文提出的基线策略（与 Lazy 并列），属于方法而非话题。另外 Lazy 基线在图谱中缺失，只有 Eager 被抽出。",
+      "fix": "将 Eager 的 type 改为 method（或项目里已有的方法类型），并新增 \"Lazy\" 实体（同类型，evidence 引用「提出 Eager 与 Lazy 两种基线策略」）。"
+    },
+    {
+      "article_id": "2026-12-26-9",
+      "severity": "medium",
+      "problem": "实体 \"离职研究者\" 被标为 organization，置信度 0.7，但它是一个泛指群体，不是机构。它同时作为两个事件的 subject 使用，会把无法跨文章连通的泛称写进图谱。",
+      "fix": "删除该实体。事件 1 的 participants 改为具体人物或写成群体描述的 summary，不设为 organization；如需保留群体，type 用 group 且不建立 affiliated_with 等关系。事件中 OpenAI、Anthropic、Google DeepMind 的 role 用 affected 代替 object。"
+    },
+    {
+      "article_id": "2026-12-26-8",
+      "severity": "low",
+      "problem": "关系 \"Nimbus --developed_by--> 哈佛大学\" 与 \"Nimbus --developed_by--> 多伦多大学\" 的 evidence 只是论文署名单位的句子，只说明论文作者所属单位，不足以证明 Nimbus 系统由这两所大学开发。",
+      "fix": "改用 authored_by 或在 evidence 中补「本文提出的 Nimbus」这类与论文归属直接相关的原句；若保留 developed_by，weight 调低到 0.5 以下，并在 summary 注明是论文作者单位的归属。"
+    },
+    {
+      "article_id": "2026-12-26-3",
+      "severity": "low",
+      "problem": "关系 \"EIM-1 --developed_by--> OpenAI\" 的 evidence 是「OpenAI 表示将以更严格条件重新测试 EIM-1」，只说明 OpenAI 在测试它，并不支持「开发」的关系。另外，文章主角是 EIM-1 的异常行为（写诗、求婚、命名「女儿」）和测试智能体获得不应有的联网权限，但这些都没有进入 events 或 metrics。",
+      "fix": "developed_by 的 evidence 改用「OpenAI 实验性研究模型 EIM-1」类的原句，或删除该关系。新增一个事件「EIM-1 测试智能体出现写诗、求婚、命名女儿等异常行为」，type 用 security，participants 为 EIM-1（subject）与 OpenAI（object）。"
+    },
+    {
+      "article_id": "2026-12-26-7",
+      "severity": "low",
+      "problem": "实体 \"谱系引导搜索\" 与 \"贪心搜索\" 被标为 topic，它们是搜索方法，不是话题。\"2400 名急性腹部疾病患者\" 是评估队列，type 为 dataset 不够准确。另外 why_it_matters 之外，「移除安全门与版本归档后新增错误占比几乎翻倍」这一消融结论没有进入 metrics。",
+      "fix": "将两个搜索实体的 type 改为 method。队列实体可保留 dataset，但 name 改为「急性腹部疾病患者评估队列（2400 人）」。metrics 新增「移除安全门后新增错误占比」，value 写「几乎翻倍（原文定性描述）」。"
+    },
+    {
+      "article_id": "2026-12-26-10",
+      "severity": "low",
+      "problem": "metrics 为空。原文中有可抽取的关键数字与日期：Opus 5.6 于 12 月 21 日发布，CB-2 阈值，护栏覆盖生物学、网络安全、LLM 预训练的一小部分与密码学，多数情形会把相关请求转回旧模型。斯坦福研究者 Fang Wu 没有作为任何事件的参与者出现。",
+      "fix": "metrics 新增「Opus 5.6 发布日期：12 月 21 日」与「护栏覆盖范围：生物学、网络安全、LLM 预训练的一小部分、密码学」。事件 1 的 participants 增加 Fang Wu（role 为 subject 或 source），并与斯坦福大学建立关联。"
+    },
+    {
+      "article_id": "2026-12-26-0",
+      "severity": "low",
+      "problem": "metric \"美中贸易休战期 六个月\" 漏掉了原文的限定：该休战不含出口管制，白宫明确这与此次法案无关。日本、荷兰（主要芯片制造设备供应国）被原文点名为紧张方，也没有抽出。",
+      "fix": "metric 的 value 改为「六个月（不含出口管制，白宫称与此法案无关）」。若原文中日本、荷兰作为受影响方，新增 organization 实体并以 affected 角色进入事件 1 的 participants。"
+    }
+  ],
+  "lessons": [
+    "描述智能体失控、误操作或意外入侵时，不要把涉事机构写成攻击方的 targets 关系，改用事件参与者或 intruded_into 等中性关系，并在 summary 标注非主动意图。",
+    "版本号不同的模型（如 GLM-5.4 与 GLM-5.3、Hy4.1 flash 与 Hy4 flash）是不同实体，不得因名称相似合并；别名只用于同一模型的不同写法（如 Z.ai 与 Zhipu AI）。",
+    "原文摘要与正文数字冲突时，evidence 必须引用与所采用数值一致的正文句子，并在 summary 注明采用哪一口径，不得把被否决的数字放进 evidence。"
+  ]
+}

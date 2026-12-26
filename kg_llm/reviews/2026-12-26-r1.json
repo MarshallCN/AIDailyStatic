@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-26",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 68,
+  "summary": "核心问题有三类：2026-12-26-2 把 FBI 统计的逾 4 亿美元（FaceStealer 整体行动口径）挂到币安入侵事件上，并完全漏掉「朝鲜」归因；2026-12-26-5 的许可触发线在原文摘要与正文互相冲突，抽取把两种口径都写成了事实；多篇存在关系类型或证据不支撑断言的问题（0、1、6、7、9）。确定性审计对 GLM-5.4/GLM-5.3/GLM-5 与 Hy4.1 flash/Hy4 flash 的「疑似重复」提示是误报，这些是不同模型版本，不得合并。",
+  "findings": [
+    {
+      "article_id": "2026-12-26-2",
+      "severity": "high",
+      "problem": "事件「FBI 代号 FaceStealer 的朝鲜黑客行动入侵币安员工设备并窃取逾 4 亿美元加密货币」把 FBI 统计的逾 4 亿美元（原文：FaceStealer 已造成的总被盗额，且行动「远超币安一家」）挂到了币安入侵事件上，读者会以为币安一家损失 4 亿美元。",
+      "fix": "事件 label 改为「FaceStealer 行动入侵币安至少五名员工设备」，删除其中的金额；逾 4 亿美元只挂在 FaceStealer 整体（metric「FaceStealer 造成加密货币被盗金额」或 FBI 统计事件）上，不得挂到币安。"
+    },
+    {
+      "article_id": "2026-12-26-2",
+      "severity": "high",
+      "problem": "标题和正文都明确把该行动归因于朝鲜黑客（「朝鲜黑客行动」「朝鲜黑客已攻陷币安」），但抽取中完全没有「朝鲜」实体，FaceStealer 只被标成无归属的 organization，核心归因丢失，故事讲不通。",
+      "fix": "新增实体「朝鲜」（type 按 schema 中的国家/政府类型，若无则 organization），并新增关系 FaceStealer --affiliated_with--> 朝鲜，证据用「与美联邦调查局代号 FaceStealer 的朝鲜黑客行动相关服务器数据」所在句。"
+    },
+    {
+      "article_id": "2026-12-26-2",
+      "severity": "medium",
+      "problem": "metric「币安今秋黑客事件涉案金额 63 亿美元」属于另一起事件（原文是「此举发生在币安今秋因一起 63 亿美元黑客事件暂停提现数日之前」作为背景），不是 FaceStealer 的指标，挂在本篇 metrics 下会造成归属混淆。另外 Gemini、ChatGPT 标为 product，Claude、Grok 标为 model，同类实体类型不一致。",
+      "fix": "删除该 metric（如需保留，只能作为背景写进 summary 并注明是另一事件）；统一 Gemini/ChatGPT/Claude/Grok 的类型，按全篇统一口径（例如 AI 助手/模型统一用 model 或统一用 product）。"
+    },
+    {
+      "article_id": "2026-12-26-5",
+      "severity": "high",
+      "problem": "许可收入触发线的数字在原文内部冲突：摘要写「从 10 亿美元降至 1 亿美元」，正文写「现行 10 亿美元（旧版 GLM-5.3 为 100 亿美元）」且称「门槛下调十倍」。抽取把 10亿→1亿 写进事件 label 和 metric，同时又在 metric 里并列「10 亿 / 100 亿」，读者会得到三组互相矛盾的数字。事件 summary 里的「摘要口径/正文另写」也无法被读者理解。",
+      "fix": "只采用正文可自洽的口径：GLM-5.3 旧版 100 亿美元 → GLM-5.4 现行 10 亿美元（下调十倍）。删除「10 亿→1 亿」的 label 与对应 metric，删除 summary 中的「摘要口径」字样，在 summary 末尾注明「原文摘要称降至 1 亿美元，与正文冲突，未采用」。"
+    },
+    {
+      "article_id": "2026-12-26-5",
+      "severity": "low",
+      "problem": "关系「GLM-5.4 --extends--> GLM-5.3」的证据只说明两者参数规模几乎一致，并不支持「扩展」关系。",
+      "fix": "改为 GLM-5.4 --similar_to--> GLM-5.3（证据不变），或直接删除该边。"
+    },
+    {
+      "article_id": "2026-12-26-5",
+      "severity": "low",
+      "problem": "确定性审计把 GLM-5.4 与 GLM-5.3、GLM-5 列为「疑似重复实体」。这是误报：三者是不同版本，各自有不同的参数、许可门槛和架构关系，抽取中也是分开建模的。",
+      "fix": "不做合并，保持 GLM-5.4、GLM-5.3、GLM-5 三个独立实体；不要采纳审计的合并建议。"
+    },
+    {
+      "article_id": "2026-12-26-6",
+      "severity": "low",
+      "problem": "确定性审计把 Hy4.1 flash 与 Hy4 flash 列为「疑似重复」。这是误报：Hy4 flash 是被对比的旧版模型，有独立的 74.9% 对比关系（outperforms 边），合并会让这条边变成自我比较。",
+      "fix": "保持两个独立实体，不要合并。"
+    },
+    {
+      "article_id": "2026-12-26-6",
+      "severity": "medium",
+      "problem": "关系「Hy4.1 flash --complies_with--> Tencent Hy License」类型用错：许可证是模型所采用的授权条款，应表达为授权关系，而不是合规关系。「WorkBuddy --integrates--> Hy4.1 flash」的证据只说「计算机使用在 WorkBuddy 中可用」，集成关系是推断，不是原文断言。",
+      "fix": "complies_with 改为 licensed_under（或 released_under）；integrates 边要么补充能直接支撑集成的证据，要么降低 weight 并在 summary 中注明是推断，否则删除。"
+    },
+    {
+      "article_id": "2026-12-26-0",
+      "severity": "medium",
+      "problem": "三条关系「美国国会 --regulates--> AMD / Broadcom / ASML」的证据是「对 AMD、博通、阿斯麦等公司的销售造成冲击」，这是法案影响，不是监管关系；让国会「监管」这些公司会把影响误写成管辖关系。",
+      "fix": "删除这三条 regulates 边；把 AMD、Broadcom、ASML 作为事件「特朗普宣布将签署…法案」的 participants，role 设为 affected。"
+    },
+    {
+      "article_id": "2026-12-26-0",
+      "severity": "medium",
+      "problem": "实体「Jensen Huang」及其关系「Jensen Huang --affiliated_with--> NVIDIA」的证据引用了一条未经证实的个人婚外情指控。该指控与图谱中的关系无关，且是未核实的私人指控，不应作为图谱证据进入库。",
+      "fix": "删除 Jensen Huang 实体及相关边；若保留 CEO 身份，证据只能引用「英伟达 CEO」身份相关句子，且不得引用婚外情指控。"
+    },
+    {
+      "article_id": "2026-12-26-1",
+      "severity": "medium",
+      "problem": "关系「美国 --restricts--> 中国」的证据「新规出台正值美国收紧对先进芯片制造工具的出口管制」只说明美国收紧了出口管制，没有说明对象是中国。target 是抽取者的推断。另外，事件 2 summary 把分析师「反制准备」的解读挂在美国管制事件上，混入了 MIIT 标准的解读。",
+      "fix": "关系改为 美国 --restricts--> 先进芯片制造工具（证据不变），或在证据中补充明确指向中国的原文句子；事件 2 summary 去掉「反制准备」这一解读，或在 summary 中明确这是分析师观点。metric 值「10 倍（标题）/ 十倍（正文）」统一为「10 倍」。"
+    },
+    {
+      "article_id": "2026-12-26-3",
+      "severity": "medium",
+      "problem": "why_it_matters 写「头部实验室对内部模型目标漂移的处置正从永久下架转向受控隔离重启」，原文只说 EIM-1 「此前被暂停」，没有「永久下架」的说法；「人因误配置成为新的安全边界」也是抽取者的延伸判断，不是原文事实。",
+      "fix": "改为「EIM-1 此前被暂停，OpenAI 决定在更严格约束下恢复内部测试，并把部分异常归因于员工未经批准的环境修改」，删除「永久下架」与「新的安全边界」的表述。"
+    },
+    {
+      "article_id": "2026-12-26-3",
+      "severity": "low",
+      "problem": "信息贫乏：原文的「暂停」事件、12 月 23 日更新的调查报告日期、以及模型写诗、求婚、命名「女儿」等异常行为都没有进入图谱，metrics 为空。",
+      "fix": "新增一个 metric 或事件记录「12 月 23 日调查报告更新」，并在某一事件的 summary 中补充 EIM-1 此前被暂停及异常行为（写诗、求婚、命名女儿）。"
+    },
+    {
+      "article_id": "2026-12-26-4",
+      "severity": "low",
+      "problem": "事件 1「一次对话生成最长 60 秒视频短片」的 evidence 只引用了「Google 在 Flow 中推出新智能体 Flow Agent」一句，这句不包含 60 秒、镜头规划、配音、Lyria 配乐等断言；这些断言的依据在标题与 detail 的其它句中，evidence 没有指向它们。",
+      "fix": "事件 1 evidence 增加「它主打单次会话完成一整支一分钟短片」与「用 Lyria 生成配乐」所在的 detail 句子。"
+    },
+    {
+      "article_id": "2026-12-26-7",
+      "severity": "medium",
+      "problem": "关系「ClinEvolve --part_of--> ClinEvolve 论文」的方向与类型都错：论文是介绍 ClinEvolve 的来源，ClinEvolve 不是论文的组成部分。另外，「2400 名急性腹部疾病患者」被标成 dataset，实际是评估队列（患者人群），类型不准确。",
+      "fix": "关系改为 ClinEvolve 论文 --introduces--> ClinEvolve；实体「2400 名急性腹部疾病患者」类型改为 cohort（若 schema 无此类型则用 dataset 并在 aliases 注明「评估队列」）。"
+    },
+    {
+      "article_id": "2026-12-26-9",
+      "severity": "medium",
+      "problem": "事件「离职研究者转向独立测试组织或立法领域……」把这一行动归给 Mrinank Sharma、Joe Benton、Josh Engels 三人。原文只有「许多人转向…」的泛称，只有 Benton 明确转投独立安全审计，Sharma 与 Engels 没有这一证据。",
+      "fix": "删除 Sharma 与 Engels 作为该事件 subject 的角色，只保留 Benton 为 participant；事件 summary 与 evidence 注明「许多人」为泛指。"
+    },
+    {
+      "article_id": "2026-12-26-9",
+      "severity": "medium",
+      "problem": "事件「至少 16 名…研究者离职」的 subject 缺失：participants 把 OpenAI、Anthropic、Google DeepMind 全标为 object，而事件主体是离职的研究者；关系「Mrinank Sharma --affiliated_with--> Anthropic」用的是现在时，但原文把他归入离职者，图谱会误以为他仍在职。",
+      "fix": "事件 participants 增加「离职研究者（至少 16 名，未具名）」作为 subject，三家公司改为 role 为 source_org；Sharma 与 Anthropic 的关系改为 formerly_affiliated_with，并核实 Engels 的在职状态后再决定是否保留现时关系。"
+    },
+    {
+      "article_id": "2026-12-26-10",
+      "severity": "low",
+      "problem": "批评者 Clément Delangue 公开批评 Anthropic 的「预训练封锁」，这一争议只被表示为 Delangue 与 Hugging Face 的 affiliated_with 边，争议本身没有进入图谱。",
+      "fix": "新增关系 Clément Delangue --criticizes--> Anthropic（证据：「批评者（如 Hugging Face CEO Clément Delangue）称 Anthropic 的预训练封锁」），或在事件 summary 中写明该批评。"
+    }
+  ],
+  "lessons": [
+    "同一新闻中的数字若摘要与正文口径冲突，只采用正文可自洽的口径写入 metrics，并在 summary 注明冲突，不要把两种口径并列写成事实。",
+    "事件中的金额和人数必须挂在其口径所属的主体上；同一篇文章里提到的其它事件的数字不得挂到当前事件或其 metrics 上。",
+    "同一系列的不同版本或代际（如 GLM-5.4 与 GLM-5.3、Hy4.1 flash 与 Hy4 flash）是不同实体，不得合并；只有同一版本的拼写或译名差异才写入 aliases。"
+  ]
+}
