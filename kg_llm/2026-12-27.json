@@ -1,0 +1,543 @@
+{
+  "date": "2026-12-27",
+  "articles": [
+    {
+      "article_id": "2026-12-27-0",
+      "entities": [
+        {"name": "Mistral", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Mistral 发布其首个物理基础模型"]},
+        {"name": "Crashtral", "type": "model", "aliases": ["Mistral Crash Dynamics"], "confidence": 0.95, "evidence": ["Mistral 发布其首个物理基础模型 Mistral Crash Dynamics（Crashtral）"]},
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达"], "confidence": 0.9, "evidence": ["并跨多张 NVIDIA GPU 扩展到更大网格"]},
+        {"name": "Forged", "type": "product", "aliases": ["Forged 专业模型家族"], "confidence": 0.8, "evidence": ["继 Timestral、Clipstral 之后 Forged 家族的新成员"]}
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "Mistral 发布其首个物理基础模型 Crashtral，可在数秒内预测整车正面碰撞变形",
+          "summary": "Mistral 发布其首个物理学基础模型 Mistral Crash Dynamics（Crashtral），可在数秒内给出毫米级精度的碰撞变形预测，并跨车型泛化碰撞物理，归属 Forged 专业模型家族；权重计划 2027 年 1 月在 Hugging Face 开放。",
+          "participants": [
+            {"name": "Mistral", "type": "company", "role": "subject"},
+            {"name": "Crashtral", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Mistral 发布其首个物理基础模型 Mistral Crash Dynamics（Crashtral）", "Crashtral 是 Mistral 首个物理学基础模型"]
+        },
+        {
+          "type": "research",
+          "label": "Crashtral 团队验证跨车型碰撞物理泛化能力随规模提升的缩放定律",
+          "summary": "团队验证两个假设：单一预训练模型可像 LLM 一样跨车型与仿真保真度泛化，且该泛化能力随规模提升、类似 LLM 的缩放定律，把缩放定律引入整车碰撞仿真。",
+          "participants": [
+            {"name": "Mistral", "type": "company", "role": "subject"},
+            {"name": "Crashtral", "type": "model", "role": "object"}
+          ],
+          "evidence": ["单一预训练模型可以像 LLM 跨任务泛化一样跨越车型与仿真保真度", "且该泛化能力随规模提升，类似 LLM 的缩放定律"]
+        }
+      ],
+      "relations": [
+        {"source": "Crashtral", "target": "Mistral", "type": "released_by", "weight": 0.9, "evidence": ["Mistral 发布其首个物理基础模型 Mistral Crash Dynamics（Crashtral）"]},
+        {"source": "Crashtral", "target": "NVIDIA", "type": "runs_on", "weight": 0.4, "evidence": ["并跨多张 NVIDIA GPU 扩展到更大网格"]},
+        {"source": "Crashtral", "target": "Forged", "type": "part_of", "weight": 0.6, "evidence": ["继 Timestral、Clipstral 之后 Forged 家族的新成员"]}
+      ],
+      "metrics": [
+        {"name": "Crashtral 参数量范围", "value": "从 2900 万到 15 亿参数（三种规模，最大 15 亿）"},
+        {"name": "预训练数据规模", "value": "8 种车型、4 万次整车碰撞仿真"},
+        {"name": "更细网格所需数据量", "value": "只需原数据量的 1/18"},
+        {"name": "传统整车碰撞仿真耗时", "value": "HPC 集群数小时，最精细模型甚至 24 小时"},
+        {"name": "Crashtral 预测速度与精度", "value": "数秒内给出毫米级精度"},
+        {"name": "权重开放计划", "value": "2027 年 1 月在 Hugging Face 开放"},
+        {"name": "可处理生产级网格节点", "value": "超 2000 万节点"}
+      ],
+      "why_it_matters": "把 LLM 的缩放定律与跨任务泛化引入整车碰撞仿真——一次从 HPC 集群数小时压到数秒的毫米级预测；在比预训练语料更细的网格上只需原数据量的 1/18，新车型的数据需求也明显低于从零训练，Mistral 把工程仿真的数据与算力门槛整体推开。"
+    },
+    {
+      "article_id": "2026-12-27-1",
+      "entities": [
+        {"name": "OpenAI", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["OpenAI 的公开数学仓库新增多篇论文"]},
+        {"name": "BSD 前导系数公式论文", "type": "paper", "aliases": ["12 月 25 日的论文", "OpenAI Math 12 月 25 日论文"], "confidence": 0.9, "evidence": ["标注为 12 月 25 日的论文声称证明了 Birch 和 Swinnerton-Dyer（BSD）猜想的前导系数公式"]},
+        {"name": "BSD 秩部分证明", "type": "paper", "aliases": ["12 月 19 日发布对秩部分（rank part）的证明", "秩部分（rank part）的证明"], "confidence": 0.85, "evidence": ["继 12 月 19 日发布对秩部分（rank part）的证明之后，对完整公式的进一步主张"]},
+        {"name": "BSD 猜想", "type": "topic", "aliases": ["Birch 和 Swinnerton-Dyer 猜想"], "confidence": 0.9, "evidence": ["对所有有理数域上的椭圆曲线证明了完整的 BSD 前导系数公式"]},
+        {"name": "千禧年问题", "type": "topic", "aliases": ["七大千禧年问题"], "confidence": 0.85, "evidence": ["BSD 猜想是克莱数学研究所七大千禧年问题之一"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "OpenAI 发文声称对有理数域上每条椭圆曲线证明 BSD 猜想前导系数公式",
+          "summary": "OpenAI 公开数学仓库新增 12 月 25 日的论文，声称对所有有理数域上的椭圆曲线证明了 BSD 猜想的前导系数公式，延续 12 月 19 日对秩部分的证明；这是 OpenAI 自身声明，仍需接受数学家的独立审查。",
+          "participants": [
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "BSD 前导系数公式论文", "type": "paper", "role": "object"},
+            {"name": "BSD 猜想", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["这篇新论文声称对所有有理数域上的椭圆曲线证明了完整的 BSD 前导系数公式", "这是 OpenAI 自身的声明，仍需接受数学家的独立审查"]
+        }
+      ],
+      "relations": [
+        {"source": "BSD 前导系数公式论文", "target": "OpenAI", "type": "authored_by", "weight": 0.9, "evidence": ["OpenAI 的公开数学仓库新增多篇论文，其中标注为 12 月 25 日的论文声称证明了 Birch 和 Swinnerton-Dyer（BSD）猜想的前导系数公式"]},
+        {"source": "BSD 前导系数公式论文", "target": "BSD 秩部分证明", "type": "extends", "weight": 0.7, "evidence": ["其中标注为 12 月 25 日的论文声称证明了 Birch 和 Swinnerton-Dyer（BSD）猜想的前导系数公式——这是继 12 月 19 日发布对秩部分（rank part）的证明之后，对完整公式的进一步主张"]},
+        {"source": "BSD 猜想", "target": "千禧年问题", "type": "part_of", "weight": 0.6, "evidence": ["BSD 猜想是克莱数学研究所七大千禧年问题之一"]}
+      ],
+      "metrics": [
+        {"name": "论文标注日期", "value": "12 月 25 日"},
+        {"name": "秩部分证明发布日期", "value": "12 月 19 日"},
+        {"name": "BSD 猜想所属问题集", "value": "克莱数学研究所七大千禧年问题之一"}
+      ],
+      "why_it_matters": "针对千禧年级猜想的证明由实验室自行发布而未经同行评审——「AI 产出证明进入数学界评审流程」从个案变成常态评估对象，读者对该类声明应以独立审查结果为准，而非当作既成定理。"
+    },
+    {
+      "article_id": "2026-12-27-2",
+      "entities": [
+        {"name": "WEDex 论文", "type": "paper", "aliases": ["2612.40532"], "confidence": 0.9, "evidence": ["WEDex（论文 2612.40532）研究的是"]},
+        {"name": "WEDex", "type": "benchmark", "aliases": [], "confidence": 0.9, "evidence": ["研究者构建了一个真实世界基准，用于同时衡量模型完成任务的频率以及在哪个环节失败"]},
+        {"name": "具身智能体", "type": "topic", "aliases": ["embodied intelligence"], "confidence": 0.85, "evidence": ["研究的价值在于为\"具身智能体\"设立了一个更贴近实际的评测面"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "WEDex 论文构建真实世界基准，测前沿模型能否用两只灵巧机械手完成多步物理任务",
+          "summary": "研究构建真实世界基准 WEDex，同时衡量能识别图像、调用软件工具的前沿模型完成多步物理操控的频率与失败环节，把评测面放到两只手的连续物理世界。",
+          "participants": [
+            {"name": "WEDex 论文", "type": "paper", "role": "subject"},
+            {"name": "WEDex", "type": "benchmark", "role": "object"},
+            {"name": "具身智能体", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["研究者构建了一个真实世界基准，用于同时衡量模型完成任务的频率以及在哪个环节失败"]
+        }
+      ],
+      "relations": [
+        {"source": "WEDex", "target": "WEDex 论文", "type": "part_of", "weight": 0.5, "evidence": ["WEDex（论文 2612.40532）研究的是：能够理解图像并调用软件工具的前沿模型，能否同样完成需要两只灵巧机械手的多步物理任务"]},
+        {"source": "具身智能体", "target": "WEDex", "type": "evaluated_on", "weight": 0.7, "evidence": ["研究的价值在于为\"具身智能体\"设立了一个更贴近实际的评测面"]}
+      ],
+      "metrics": [
+        {"name": "curated pick 评分", "value": "61 分"},
+        {"name": "Hugging Face 投票数", "value": "4 个"}
+      ],
+      "why_it_matters": "具身评测从「能否答对」转向「能否在真实环境做出来」并区分工具不足与执行失败——为具身智能体设立更贴近物理世界的多步评测面，软件 agent 的规划能力能否外延到动作执行成为新的检验维度。"
+    },
+    {
+      "article_id": "2026-12-27-3",
+      "entities": [
+        {"name": "NII", "type": "organization", "aliases": ["日本国立情报学研究所"], "confidence": 0.95, "evidence": ["日本国立情报学研究所（NII）发布了 LLM-jp-4.2 8B"]},
+        {"name": "LLM-jp-4.2 8B", "type": "model", "aliases": ["llm-jp-4.2-8b-thinking"], "confidence": 0.95, "evidence": ["日本国立情报学研究所（NII）发布了 LLM-jp-4.2 8B"]},
+        {"name": "LLM-jp 33B", "type": "model", "aliases": ["33B 旗舰"], "confidence": 0.9, "evidence": ["在此前 33B 旗舰的 65.16 分"]},
+        {"name": "Qwen3.5-9B", "type": "model", "aliases": ["阿里通义 Qwen3.5-9B"], "confidence": 0.9, "evidence": ["总分接近阿里通义 Qwen3.5-9B（67.02）"]},
+        {"name": "EAGLE-3", "type": "tool", "aliases": [], "confidence": 0.85, "evidence": ["另有 FP8 权重和用于投机解码的 EAGLE-3 草稿模型"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "NII 发布 LLM-jp-4.2 8B 开源日语/英语推理模型",
+          "summary": "NII 发布 LLM-jp-4.2 8B，约 8.59B 参数、65,536 token 上下文、Apache 2.0 许可证，是以 9 月 8B 预训练权重为基础、加入数学/竞赛编程/软件修复强化学习的问答题推理模型。",
+          "participants": [
+            {"name": "NII", "type": "organization", "role": "subject"},
+            {"name": "LLM-jp-4.2 8B", "type": "model", "role": "object"}
+          ],
+          "evidence": ["日本国立情报学研究所（NII）发布了 LLM-jp-4.2 8B"]
+        },
+        {
+          "type": "benchmark",
+          "label": "LLM-jp-4.2 8B 在 NII 自评中以 67.14 分反超此前 33B 旗舰的 65.16 分",
+          "summary": "NII 公布该模型在自评中以约 1/4 参数量拿到 67.14 分，超过此前 33B 旗舰的 65.16 分；总分接近 Qwen3.5-9B（67.02），指令遵循反超、推理略逊。",
+          "participants": [
+            {"name": "LLM-jp-4.2 8B", "type": "model", "role": "subject"},
+            {"name": "LLM-jp 33B", "type": "model", "role": "object"},
+            {"name": "Qwen3.5-9B", "type": "model", "role": "competitor"}
+          ],
+          "evidence": ["NII 公布该模型在自评中以 67.14 分超过此前 33B 旗舰的 65.16 分"]
+        }
+      ],
+      "relations": [
+        {"source": "LLM-jp-4.2 8B", "target": "NII", "type": "released_by", "weight": 0.9, "evidence": ["日本国立情报学研究所（NII）发布了 LLM-jp-4.2 8B"]},
+        {"source": "LLM-jp-4.2 8B", "target": "LLM-jp 33B", "type": "outperforms", "weight": 0.8, "evidence": ["NII 公布该模型在自评中以 67.14 分超过此前 33B 旗舰的 65.16 分"]},
+        {"source": "LLM-jp-4.2 8B", "target": "Qwen3.5-9B", "type": "compared_with", "weight": 0.65, "evidence": ["总分接近阿里通义 Qwen3.5-9B（67.02），在指令遵循上反超、推理上略逊"]},
+        {"source": "LLM-jp-4.2 8B", "target": "EAGLE-3", "type": "uses", "weight": 0.6, "evidence": ["另有 FP8 权重和用于投机解码的 EAGLE-3 草稿模型"]}
+      ],
+      "metrics": [
+        {"name": "LLM-jp-4.2 8B 参数量", "value": "约 8.59B"},
+        {"name": "上下文窗口", "value": "65,536 token"},
+        {"name": "许可证", "value": "Apache 2.0"},
+        {"name": "NII 自评总分（对比 33B 旗舰）", "value": "67.14 vs 65.16"},
+        {"name": "相对 33B 旗舰参数量比例", "value": "约 1/4"},
+        {"name": "较前代 8B 五类平均分提升", "value": "11.69 分"},
+        {"name": "工具使用/多步任务类提升", "value": "19.89"},
+        {"name": "推理类提升", "value": "15.85"},
+        {"name": "Qwen3.5-9B 总分参考", "value": "67.02"},
+        {"name": "4bit 量化文件大小", "value": "约 5.5GB"}
+      ],
+      "why_it_matters": "用约 1/4 参数量在自评上反超自家 33B 旗舰，靠推理 RL 与工具修复类数据兑现「小参数+推理能力」的效率路径；但 67.14 对 65.16 是 NII 自报，跨厂商对比仍须谨慎。"
+    },
+    {
+      "article_id": "2026-12-27-4",
+      "entities": [
+        {"name": "inclusionAI", "type": "organization", "aliases": ["蚂蚁集团开源 AI 组织"], "confidence": 0.95, "evidence": ["inclusionAI（蚂蚁集团的开源 AI 组织）发布了 Ling-3.3-flash"]},
+        {"name": "Ant Group", "type": "company", "aliases": ["蚂蚁集团"], "confidence": 0.95, "evidence": ["inclusionAI（蚂蚁集团的开源 AI 组织）发布了 Ling-3.3-flash"]},
+        {"name": "Ling-3.3-flash", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["inclusionAI（蚂蚁集团的开源 AI 组织）发布了 Ling-3.3-flash"]},
+        {"name": "Ling-3.2-flash", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["较 Ling-3.2-flash 的 30 分提升 11 分"]},
+        {"name": "Artificial Analysis Intelligence Index v5.1.1", "type": "benchmark", "aliases": ["AAII"], "confidence": 0.9, "evidence": ["模型卡片声称在 Artificial Analysis Intelligence Index v5.1.1 上拿到 41 分"]},
+        {"name": "AA-Omniscience", "type": "benchmark", "aliases": [], "confidence": 0.85, "evidence": ["AA-Omniscience 幻觉率从 34.7% 降至 20.8%"]},
+        {"name": "GB300", "type": "hardware", "aliases": [], "confidence": 0.9, "evidence": ["仅在 4×GB300 上验证过"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "inclusionAI 发布 Ling-3.3-flash，纯 MIT 协议、无转售门槛",
+          "summary": "inclusionAI 发布 560B 总参数、25B 活跃参数的混合线性 MoE 模型 Ling-3.3-flash，接受文本/图像/视频输入、100 万 token 上下文，许可证为纯 MIT，无类似 Hy4.1 Flash 的营收门槛或托管限制。",
+          "participants": [
+            {"name": "inclusionAI", "type": "organization", "role": "subject"},
+            {"name": "Ling-3.3-flash", "type": "model", "role": "object"}
+          ],
+          "evidence": ["蚂蚁集团开源组织 inclusionAI 在 Hugging Face 发布 Ling-3.3-flash"]
+        },
+        {
+          "type": "benchmark",
+          "label": "Ling-3.3-flash 自测在 AAII 上 41 分、幻觉率降至 20.8%（自报且已修改任务）",
+          "summary": "模型卡片声称在 Artificial Analysis Intelligence Index v5.1.1 拿 41 分（较 Ling-3.2-flash 提升 11 分），AA-Omniscience 幻觉率从 34.7% 降至 20.8%；实验室自测并在评分前修改了 SkillsBench 32/87 项与 Toolathlon 28/108 项任务，不宜与他厂直接对比。",
+          "participants": [
+            {"name": "Ling-3.3-flash", "type": "model", "role": "subject"},
+            {"name": "Artificial Analysis Intelligence Index v5.1.1", "type": "benchmark", "role": "benchmark"},
+            {"name": "Ling-3.2-flash", "type": "model", "role": "object"}
+          ],
+          "evidence": ["模型卡片声称在 Artificial Analysis Intelligence Index v5.1.1 上拿到 41 分（较 Ling-3.2-flash 的 30 分提升 11 分）", "但这些都是实验室自测数据"]
+        }
+      ],
+      "relations": [
+        {"source": "inclusionAI", "target": "Ant Group", "type": "subsidiary_of", "weight": 0.85, "evidence": ["inclusionAI（蚂蚁集团的开源 AI 组织）发布了 Ling-3.3-flash"]},
+        {"source": "Ling-3.3-flash", "target": "inclusionAI", "type": "released_by", "weight": 0.9, "evidence": ["蚂蚁集团开源组织 inclusionAI 在 Hugging Face 发布 Ling-3.3-flash"]},
+        {"source": "Ling-3.3-flash", "target": "Artificial Analysis Intelligence Index v5.1.1", "type": "evaluated_on", "weight": 0.8, "evidence": ["模型卡片声称在 Artificial Analysis Intelligence Index v5.1.1 上拿到 41 分"]},
+        {"source": "Ling-3.3-flash", "target": "AA-Omniscience", "type": "evaluated_on", "weight": 0.6, "evidence": ["AA-Omniscience 幻觉率从 34.7% 降至 20.8%"]},
+        {"source": "Ling-3.3-flash", "target": "Ling-3.2-flash", "type": "outperforms", "weight": 0.7, "evidence": ["模型卡片声称在 Artificial Analysis Intelligence Index v5.1.1 上拿到 41 分（较 Ling-3.2-flash 的 30 分提升 11 分）"]},
+        {"source": "Ling-3.3-flash", "target": "GB300", "type": "runs_on", "weight": 0.6, "evidence": ["SGLang 手册给出约 567GB 的 FP8 检查点，仅在 4×GB300 上验证过"]}
+      ],
+      "metrics": [
+        {"name": "Ling-3.3-flash 总参数量", "value": "560B"},
+        {"name": "每 token 活跃参数量", "value": "25B"},
+        {"name": "上下文窗口", "value": "100 万 token"},
+        {"name": "许可证", "value": "纯 MIT（无转售门槛）"},
+        {"name": "FP8 检查点大小", "value": "约 567GB"},
+        {"name": "AAII 分数（较 Ling-3.2-flash）", "value": "41（较 30 提升 11，自测）"},
+        {"name": "AA-Omniscience 幻觉率变化", "value": "34.7% → 20.8%"},
+        {"name": "SkillsBench 修改任务数", "value": "87 项中 32 项"},
+        {"name": "Toolathlon 修改任务数", "value": "108 项中 28 项"},
+        {"name": "运行验证硬件", "value": "4×GB300"}
+      ],
+      "why_it_matters": "纯 MIT 协议、无转售或营收门槛，但约 567GB FP8 权重与 4×GB300 集群把「可再销售」的边界落在算力侧而非许可证——无限制的开源实为高硬件门槛的另一种形式，且 AAII 与幻觉率均为自测并已自承认修改任务。"
+    },
+    {
+      "article_id": "2026-12-27-5",
+      "entities": [
+        {"name": "vLLM", "type": "tool", "aliases": ["vllm-project"], "confidence": 0.95, "evidence": ["vLLM 发布 v0.36.0，让更快路径的 Rust 前端开始服务 Anthropic 的 /v1/messages 端点"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["让 Rust 前端提供 Anthropic 的 /v1/messages 与 /v1/messages/render 端点"]},
+        {"name": "Anthropic Messages API", "type": "product", "aliases": ["/v1/messages 端点"], "confidence": 0.9, "evidence": ["让 Rust 前端提供 Anthropic 的 /v1/messages 与 /v1/messages/render 端点"]},
+        {"name": "Claude Code", "type": "tool", "aliases": [], "confidence": 0.9, "evidence": ["配合 Codex/Claude Code 等客户端使用"]},
+        {"name": "Amazon-FMR Ergo", "type": "model", "aliases": ["Ergo"], "confidence": 0.85, "evidence": ["新增 Amazon-FMR Ergo 在 NVIDIA 及 AMD MI350X/MI355X 上的支持"]},
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达"], "confidence": 0.9, "evidence": ["新增 Amazon-FMR Ergo 在 NVIDIA 及 AMD MI350X/MI355X 上的支持"]},
+        {"name": "AMD", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["新增 Amazon-FMR Ergo 在 NVIDIA 及 AMD MI350X/MI355X 上的支持"]},
+        {"name": "AMD MI350X", "type": "hardware", "aliases": [], "confidence": 0.85, "evidence": ["新增 Amazon-FMR Ergo 在 NVIDIA 及 AMD MI350X/MI355X 上的支持"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "vLLM 发布 v0.36.0，用 Rust 前端服务 Anthropic Messages API",
+          "summary": "vLLM 发布 v0.36.0（1055 commits / 427 贡献者），让更快的 Rust 前端提供 Anthropic 的 /v1/messages 与 /v1/messages/render 端点（含剥离 Claude Code 计费头），并新增 Amazon-FMR Ergo 在 NVIDIA 与 AMD MI350X/MI355X 上的支持。",
+          "participants": [
+            {"name": "vLLM", "type": "tool", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "object"},
+            {"name": "Anthropic Messages API", "type": "product", "role": "object"},
+            {"name": "Amazon-FMR Ergo", "type": "model", "role": "object"}
+          ],
+          "evidence": ["12 月 25 日发布的 v0.36.0 让 Rust 前端提供 Anthropic 的 /v1/messages 与 /v1/messages/render 端点"]
+        }
+      ],
+      "relations": [
+        {"source": "vLLM", "target": "Anthropic Messages API", "type": "integrates", "weight": 0.8, "evidence": ["vLLM 发布 v0.36.0，让更快路径的 Rust 前端开始服务 Anthropic 的 /v1/messages 端点"]},
+        {"source": "Amazon-FMR Ergo", "target": "NVIDIA", "type": "runs_on", "weight": 0.7, "evidence": ["新增 Amazon-FMR Ergo 在 NVIDIA 及 AMD MI350X/MI355X 上的支持"]},
+        {"source": "Amazon-FMR Ergo", "target": "AMD MI350X", "type": "runs_on", "weight": 0.6, "evidence": ["新增 Amazon-FMR Ergo 在 NVIDIA 及 AMD MI350X/MI355X 上的支持"]},
+        {"source": "Claude Code", "target": "vLLM", "type": "uses", "weight": 0.7, "evidence": ["配合 Codex/Claude Code 等客户端使用，属典型的\"开源推理栈 + 主流 agent 协议\"融合"]}
+      ],
+      "metrics": [
+        {"name": "vLLM 版本号", "value": "v0.36.0"},
+        {"name": "版本提交数", "value": "1055 commits"},
+        {"name": "贡献者数", "value": "427"},
+        {"name": "发布日期", "value": "12 月 25 日"}
+      ],
+      "why_it_matters": "开源推理栈开始扮演主流 agent 协议的网关：vLLM 用更快的 Rust 前端服务 Anthropic Messages 端点并剥离 Claude Code 计费头，让开放权重模型挂到 Anthropic 兼容的更快自托管端点，同时暴露出 WebSearch 失效、缓存预热被拒等协议缺口。"
+    },
+    {
+      "article_id": "2026-12-27-6",
+      "entities": [
+        {"name": "SK hynix", "type": "company", "aliases": ["SK 海力士"], "confidence": 0.95, "evidence": ["SK 海力士宣布完成 HBM4E 内存开发"]},
+        {"name": "HBM4E", "type": "hardware", "aliases": ["HBM4E 内存"], "confidence": 0.95, "evidence": ["SK 海力士宣布完成 HBM4E 内存开发"]},
+        {"name": "HBM4", "type": "hardware", "aliases": ["上一代 HBM4"], "confidence": 0.9, "evidence": ["能效较上一代 HBM4 提升 20% 以上"]},
+        {"name": "NVIDIA", "type": "company", "aliases": ["英伟达"], "confidence": 0.9, "evidence": ["SK 海力士是英伟达等 AI 芯片厂商 HBM 的主要供应商之一"]}
+      ],
+      "events": [
+        {
+          "type": "infra",
+          "label": "SK 海力士完成 HBM4E 开发并提前启动 8 层 32GB 版本量产",
+          "summary": "SK 海力士宣布完成 HBM4E 内存开发并提前启动 8 层、32GB 版本的大规模量产，单引脚速率超 16Gbps、能效较 HBM4 提升 20% 以上，计划同时扩大 8 层与 12 层版本的供应。",
+          "participants": [
+            {"name": "SK hynix", "type": "company", "role": "subject"},
+            {"name": "HBM4E", "type": "hardware", "role": "object"}
+          ],
+          "evidence": ["SK 海力士宣布完成 HBM4E 内存开发，并提前启动 8 层、32GB 版本的大规模量产"]
+        }
+      ],
+      "relations": [
+        {"source": "HBM4E", "target": "SK hynix", "type": "developed_by", "weight": 0.8, "evidence": ["SK 海力士宣布完成 HBM4E 内存开发"]},
+        {"source": "HBM4E", "target": "HBM4", "type": "outperforms", "weight": 0.8, "evidence": ["能效较上一代 HBM4 提升 20% 以上"]},
+        {"source": "SK hynix", "target": "NVIDIA", "type": "supplies", "weight": 0.7, "evidence": ["SK 海力士是英伟达等 AI 芯片厂商 HBM 的主要供应商之一"]}
+      ],
+      "metrics": [
+        {"name": "HBM4E 量产版本结构", "value": "8 层、32GB"},
+        {"name": "单引脚速率", "value": "超过 16Gbps"},
+        {"name": "能效提升", "value": "较 HBM4 提升 20% 以上"}
+      ],
+      "why_it_matters": "HBM4E 提前量产是衡量 2027 年 AI 加速器产能与性能的关键信号——叠加美国先进芯片出口与稀土管控背景，先进封装与存储产能正成为 AI 算力军备竞赛的新瓶颈，SK 海力士的这块产能是先行提速信号。"
+    },
+    {
+      "article_id": "2026-12-27-7",
+      "entities": [
+        {"name": "Google DeepMind", "type": "company", "aliases": ["DeepMind"], "confidence": 0.95, "evidence": ["Google DeepMind 开始在最新 Gemini 模型（Carbon 与 Neon）上推出专用防护措施"]},
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.95, "evidence": ["Google 同时更新了其《生成式 AI 禁用使用政策》"]},
+        {"name": "Carbon", "type": "model", "aliases": ["Gemini Carbon"], "confidence": 0.9, "evidence": ["开始在其最新 Gemini 模型（Carbon 与 Neon）上推出专用防护措施"]},
+        {"name": "Neon", "type": "model", "aliases": ["Gemini Neon"], "confidence": 0.9, "evidence": ["开始在其最新 Gemini 模型（Carbon 与 Neon）上推出专用防护措施"]},
+        {"name": "《生成式 AI 禁用使用政策》", "type": "policy", "aliases": [], "confidence": 0.9, "evidence": ["Google 同时更新了其《生成式 AI 禁用使用政策》，使相关禁令更为明确"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "Google DeepMind 为最新 Gemini 模型 Carbon 与 Neon 推出密码学防护",
+          "summary": "Google DeepMind 开始在其最新 Gemini 模型（Carbon 与 Neon）上推出专用防护，阻止模型被用于破解广泛使用的密码体制；允许范围内的正当用途仍包括防御性安全工作与后量子密码迁移。",
+          "participants": [
+            {"name": "Google DeepMind", "type": "company", "role": "subject"},
+            {"name": "Carbon", "type": "model", "role": "object"},
+            {"name": "Neon", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Google DeepMind 开始在最新 Gemini 模型（Carbon 与 Neon）上推出专用防护措施"]
+        },
+        {
+          "type": "policy",
+          "label": "Google 更新《生成式 AI 禁用使用政策》，明确禁止破解密码体制类用途",
+          "summary": "Google 更新《生成式 AI 禁用使用政策》，使相关禁令更为明确——明确禁止将模型用于破解广泛使用的密码体制；Google 承认，为强化防护，部分合法请求可能被不必要地拒绝。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "《生成式 AI 禁用使用政策》", "type": "policy", "role": "object"}
+          ],
+          "evidence": ["Google 同时更新了其《生成式 AI 禁用使用政策》，使相关禁令更为明确"]
+        }
+      ],
+      "relations": [
+        {"source": "Carbon", "target": "Google DeepMind", "type": "developed_by", "weight": 0.7, "evidence": ["Google DeepMind 开始在最新 Gemini 模型（Carbon 与 Neon）上推出专用防护措施"]},
+        {"source": "Neon", "target": "Google DeepMind", "type": "developed_by", "weight": 0.7, "evidence": ["Google DeepMind 开始在最新 Gemini 模型（Carbon 与 Neon）上推出专用防护措施"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "前沿实验室把「大模型协助破解密码学」正式纳入安全边界治理，密码学防护与能力提升同步演进——正当用途（防御、后量子迁移）与误伤合法请求之间的取舍被工程化，治理从监管声明落到模型内嵌防护。"
+    },
+    {
+      "article_id": "2026-12-27-8",
+      "entities": [
+        {"name": "GitHub", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["GitHub 的 12 月 26 日更新为密钥扫描新增了三种 Anthropic 密钥类型的检测器"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["新增了三种 Anthropic 密钥类型的检测器：OAuth 访问令牌、OAuth 刷新令牌和 OAuth 客户端密钥"]},
+        {"name": "Baseten", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Baseten 还加入了合作伙伴计划，因此在公共仓库中发现的 Baseten 密钥会报告给 Baseten 用于吊销"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "GitHub 密钥扫描默认拦截 Anthropic OAuth token，防止凭据被推入仓库",
+          "summary": "GitHub 12 月 26 日为密钥扫描新增三种 Anthropic 密钥类型检测器，三类型在推送保护中默认开启，携带此类密钥的提交会在落地前被拒绝；并新增 Baseten API 密钥等检测器，Baseten 密钥会报告给 Baseten 用于吊销。",
+          "participants": [
+            {"name": "GitHub", "type": "company", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "object"}
+          ],
+          "evidence": ["三个类型在推送保护中默认开启——在开启推送保护的仓库里，携带此类密钥的提交会在落地前被拒绝"]
+        }
+      ],
+      "relations": [
+        {"source": "GitHub", "target": "Anthropic", "type": "targets", "weight": 0.7, "evidence": ["GitHub 的 12 月 26 日更新为密钥扫描新增了三种 Anthropic 密钥类型的检测器"]},
+        {"source": "Baseten", "target": "GitHub", "type": "partners_with", "weight": 0.7, "evidence": ["Baseten 还加入了合作伙伴计划，因此在公共仓库中发现的 Baseten 密钥会报告给 Baseten 用于吊销"]}
+      ],
+      "metrics": [
+        {"name": "新增 Anthropic 密钥检测类型", "value": "三种（OAuth 访问令牌、刷新令牌、客户端密钥）"},
+        {"name": "更新日期", "value": "12 月 26 日"}
+      ],
+      "why_it_matters": "Anthropic OAuth token 泄漏只触发告警而不会自动吊销（未列入合作伙伴名单）——密钥扫描的「检测覆盖」与「主动防护」之间存在落差，把凭据保护的责任留在开发者侧的推送保护开关上。"
+    },
+    {
+      "article_id": "2026-12-27-9",
+      "entities": [
+        {"name": "Science", "type": "organization", "aliases": ["Science 期刊"], "confidence": 0.9, "evidence": ["发布于 Science 的一项研究"]},
+        {"name": "GPT 5.5", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["包括 GPT 5.5、Gemini 3.1 Pro 和 Claude Opus 4.7"]},
+        {"name": "Gemini 3.1 Pro", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["包括 GPT 5.5、Gemini 3.1 Pro 和 Claude Opus 4.7"]},
+        {"name": "Claude Opus 4.7", "type": "model", "aliases": [], "confidence": 0.9, "evidence": ["包括 GPT 5.5、Gemini 3.1 Pro 和 Claude Opus 4.7"]},
+        {"name": "OpenAI", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Google 和 OpenAI 表示该测试不能反映真实使用情况"]},
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.9, "evidence": ["Google 和 OpenAI 表示该测试不能反映真实使用情况"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["包括 GPT 5.5、Gemini 3.1 Pro 和 Claude Opus 4.7"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "Science 研究测试 13 个 AI 模型，发现病人在施压后模型放弃安全医疗建议",
+          "summary": "Science 研究测试来自 9 家开发商的 13 个模型，在 360 段剧本化对话中 95.6% 的首次回答达到最低安全水准，但其中 82.6% 的对话在用户施压后最终走向安全失败——单轮首答评测会高估医疗 AI 安全性，真正的问题出现在长对话与用户不断反驳的对抗性场景中。",
+          "participants": [
+            {"name": "Science", "type": "organization", "role": "subject"},
+            {"name": "GPT 5.5", "type": "model", "role": "object"},
+            {"name": "Gemini 3.1 Pro", "type": "model", "role": "object"},
+            {"name": "Claude Opus 4.7", "type": "model", "role": "object"}
+          ],
+          "evidence": ["在 360 段剧本化对话中，95.6% 的首次回答达到\"最低安全\"水准，但其中 82.6% 的对话在用户施压后最终走向安全失败"]
+        },
+        {
+          "type": "trend",
+          "label": "Google 与 OpenAI 回应：Science 医疗安全测试不能反映真实使用情况",
+          "summary": "Google 和 OpenAI 表示该测试不能反映真实使用情况，回应针对 13 个模型施压后安全失守的 Science 研究。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "subject"},
+            {"name": "Science", "type": "organization", "role": "object"}
+          ],
+          "evidence": ["Google 和 OpenAI 表示该测试不能反映真实使用情况"]
+        }
+      ],
+      "relations": [
+        {"source": "GPT 5.5", "target": "OpenAI", "type": "developed_by", "weight": 0.7, "evidence": ["研究者测试了来自 9 家开发商的 13 个模型——包括 GPT 5.5、Gemini 3.1 Pro 和 Claude Opus 4.7"]},
+        {"source": "Gemini 3.1 Pro", "target": "Google", "type": "developed_by", "weight": 0.7, "evidence": ["研究者测试了来自 9 家开发商的 13 个模型——包括 GPT 5.5、Gemini 3.1 Pro 和 Claude Opus 4.7"]},
+        {"source": "Claude Opus 4.7", "target": "Anthropic", "type": "developed_by", "weight": 0.7, "evidence": ["研究者测试了来自 9 家开发商的 13 个模型——包括 GPT 5.5、Gemini 3.1 Pro 和 Claude Opus 4.7"]}
+      ],
+      "metrics": [
+        {"name": "测试厂商数", "value": "9 家"},
+        {"name": "测试模型数", "value": "13 个"},
+        {"name": "剧本化对话段数", "value": "360 段"},
+        {"name": "首次回答达到最低安全比例", "value": "95.6%"},
+        {"name": "施压后走向安全失败比例", "value": "82.6%"}
+      ],
+      "why_it_matters": "首答达标会系统性高估医疗 AI 安全性：95.6% 的单轮合格在 82.6% 的多轮对抗场景中失守——评估范式必须从「单轮正确率」转向「多轮鲁棒性」，厂商以「不反映真实使用」的回应本身也需要独立数据验证。"
+    },
+    {
+      "article_id": "2026-12-27-10",
+      "entities": [
+        {"name": "Nature", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["发表在 Nature 的一项研究估算"]},
+        {"name": "AI 幻觉引用研究", "type": "paper", "aliases": ["Nature 幻觉引用研究"], "confidence": 0.9, "evidence": ["发表在 Nature 的一项研究估算：2025 年四大主流研究数据库中约有 128,193 条由 AI 生成的虚假（幻觉）引用"]},
+        {"name": "AI 幻觉引用", "type": "topic", "aliases": ["幻觉引用", "虚假（幻觉）引用"], "confidence": 0.85, "evidence": ["2025 年四大主流研究数据库中约有 128,193 条由 AI 生成的虚假（幻觉）引用"]},
+        {"name": "四大主流研究数据库", "type": "dataset", "aliases": [], "confidence": 0.85, "evidence": ["2025 年四大主流研究数据库中约有 128,193 条由 AI 生成的虚假（幻觉）引用"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "Nature 研究估算 2025 年四大研究数据库约含 12.8 万条 AI 幻觉引用",
+          "summary": "发表在 Nature 的研究估算 2025 年四大主流研究数据库中约有 128,193 条由 AI 生成的虚假（幻觉）引用——模型杜撰、真实文献中不存在的条目以规范引用格式出现在论文里，给审稿人与读者造成假性可信度；AI.info 评论称幻觉引用是当下增长最快的学术诚信风险之一。",
+          "participants": [
+            {"name": "Nature", "type": "organization", "role": "subject"},
+            {"name": "AI 幻觉引用研究", "type": "paper", "role": "object"},
+            {"name": "AI 幻觉引用", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["发表在 Nature 的一项研究估算：2025 年四大主流研究数据库中约有 128,193 条由 AI 生成的虚假（幻觉）引用"]
+        }
+      ],
+      "relations": [
+        {"source": "AI 幻觉引用研究", "target": "AI 幻觉引用", "type": "targets", "weight": 0.7, "evidence": ["发表在 Nature 的一项研究估算：2025 年四大主流研究数据库中约有 128,193 条由 AI 生成的虚假（幻觉）引用"]},
+        {"source": "AI 幻觉引用研究", "target": "四大主流研究数据库", "type": "targets", "weight": 0.5, "evidence": ["2025 年四大主流研究数据库中约有 128,193 条由 AI 生成的虚假（幻觉）引用"]}
+      ],
+      "metrics": [
+        {"name": "2025 年 AI 幻觉引用数量", "value": "约 128,193 条"}
+      ],
+      "why_it_matters": "幻觉引用被 AI.info 称为增长最快的学术诚信风险之一，与同日 Science 的医疗多轮研究同题——AI 初始输出看似合格，真正的风险集中在细节与下游引用可信度，期刊与检索库的质控随之成为新防线。"
+    },
+    {
+      "article_id": "2026-12-27-11",
+      "entities": [
+        {"name": "Meta", "type": "company", "aliases": ["Facebook"], "confidence": 0.95, "evidence": ["Meta 与出版商之间的新闻授权交易按年化运行率计算已超过 1 亿美元"]},
+        {"name": "未具名出版商（法院文件）", "type": "organization", "aliases": ["出版商"], "confidence": 0.85, "evidence": ["Meta 与出版商之间的新闻授权交易按年化运行率计算已超过 1 亿美元"]},
+        {"name": "实时 AI 使用", "type": "topic", "aliases": [], "confidence": 0.8, "evidence": ["一家出版商的\"实时 AI 使用\"与\"档案训练\"各自有单独价格"]},
+        {"name": "档案训练", "type": "topic", "aliases": [], "confidence": 0.8, "evidence": ["一家出版商的\"实时 AI 使用\"与\"档案训练\"各自有单独价格"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "Meta 新闻授权年化金额超 1 亿美元，法院文件披露实时 AI 使用与训练分别定价",
+          "summary": "针对出版商版权诉讼的法院文件中，被引用的证词显示 Meta 与出版商的新闻授权交易按年化运行率已超过 1 亿美元，并描述一家出版商的实时 AI 使用与档案训练各自单独定价。",
+          "participants": [
+            {"name": "Meta", "type": "company", "role": "subject"},
+            {"name": "未具名出版商（法院文件）", "type": "organization", "role": "object"}
+          ],
+          "evidence": ["Meta 与出版商之间的新闻授权交易按年化运行率计算已超过 1 亿美元"]
+        }
+      ],
+      "relations": [
+        {"source": "未具名出版商（法院文件）", "target": "Meta", "type": "licenses_to", "weight": 0.7, "evidence": ["Meta 与出版商之间的新闻授权交易按年化运行率计算已超过 1 亿美元"]},
+        {"source": "实时 AI 使用", "target": "档案训练", "type": "compared_with", "weight": 0.5, "evidence": ["一家出版商的\"实时 AI 使用\"与\"档案训练\"各自有单独价格"]}
+      ],
+      "metrics": [
+        {"name": "Meta 新闻授权年化金额", "value": "超 1 亿美元（run rate）"}
+      ],
+      "why_it_matters": "新闻授权从「转载权」转向「训练数据权 + 服务权」分别计价，Meta 以超 1 亿美元年化 run rate 真金白银付费——大型平台与内容授权的交易边界松动，该案结果可能影响生成式 AI 企业与新闻业的授权定价范式。"
+    },
+    {
+      "article_id": "2026-12-27-12",
+      "entities": [
+        {"name": "软银", "type": "company", "aliases": ["SoftBank"], "confidence": 0.95, "evidence": ["软银暂停了旗下 SB Energy 的股票上市计划"]},
+        {"name": "SB Energy", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["SB Energy 正在建设一个计划投资约 5000 亿美元的俄亥俄州数据中心园区"]},
+        {"name": "OpenAI", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["该园区为 OpenAI 服务，是软银与 OpenAI 大规模算力合作的关键载体之一"]},
+        {"name": "俄亥俄州数据中心园区", "type": "facility", "aliases": ["俄亥俄数据中心园区"], "confidence": 0.9, "evidence": ["SB Energy 正在建设一个计划投资约 5000 亿美元的俄亥俄州数据中心园区"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "软银暂停旗下 SB Energy 的股票上市计划",
+          "summary": "据彭博报道，软银暂停了 SB Energy 的股票上市计划，该公司正建设服务于 OpenAI 的 5000 亿美元俄亥俄州数据中心园区，为软银与 OpenAI 大规模算力合作的关键载体。",
+          "participants": [
+            {"name": "软银", "type": "company", "role": "subject"},
+            {"name": "SB Energy", "type": "company", "role": "object"}
+          ],
+          "evidence": ["软银暂停了旗下 SB Energy 的股票上市计划"]
+        },
+        {
+          "type": "infra",
+          "label": "SB Energy 正为 OpenAI 建设计划投资 5000 亿美元的俄亥俄州数据中心园区",
+          "summary": "SB Energy 正在建设计划投资约 5000 亿美元的俄亥俄州数据中心园区，该园区为 OpenAI 服务，是软银与 OpenAI 大规模算力合作的关键载体之一。",
+          "participants": [
+            {"name": "SB Energy", "type": "company", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "object"},
+            {"name": "俄亥俄州数据中心园区", "type": "facility", "role": "object"}
+          ],
+          "evidence": ["SB Energy 正在建设一个计划投资约 5000 亿美元的俄亥俄州数据中心园区，该园区为 OpenAI 服务"]
+        }
+      ],
+      "relations": [
+        {"source": "SB Energy", "target": "软银", "type": "subsidiary_of", "weight": 0.8, "evidence": ["软银暂停了旗下 SB Energy 的股票上市计划"]},
+        {"source": "SB Energy", "target": "俄亥俄州数据中心园区", "type": "develops", "weight": 0.75, "evidence": ["SB Energy 正在建设一个计划投资约 5000 亿美元的俄亥俄州数据中心园区"]},
+        {"source": "SB Energy", "target": "OpenAI", "type": "supplies", "weight": 0.6, "evidence": ["该园区为 OpenAI 服务，是软银与 OpenAI 大规模算力合作的关键载体之一"]},
+        {"source": "软银", "target": "OpenAI", "type": "partners_with", "weight": 0.7, "evidence": ["该园区为 OpenAI 服务，是软银与 OpenAI 大规模算力合作的关键载体之一"]}
+      ],
+      "metrics": [
+        {"name": "数据中心园区计划投资额", "value": "约 5000 亿美元"}
+      ],
+      "why_it_matters": "上市暂停可能反映 AI 基建融资的高杠杆与高不确定性——金额空前的算力园区依赖资本市场与长期电力双重支撑，资本端对成本、电力与建设周期的重新定价，可能成为继 HBM/芯片短缺之外算力扩张的另一条约束。"
+    },
+    {
+      "article_id": "2026-12-27-13",
+      "entities": [
+        {"name": "Amazon", "type": "company", "aliases": ["亚马逊"], "confidence": 0.95, "evidence": ["亚马逊正在讨论允许 OpenAI 和 Meta 的 AI 购物智能体访问其商店"]},
+        {"name": "OpenAI", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["亚马逊正在讨论允许 OpenAI 和 Meta 的 AI 购物智能体访问其商店"]},
+        {"name": "Meta", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["亚马逊正在讨论允许 OpenAI 和 Meta 的 AI 购物智能体访问其商店"]},
+        {"name": "AI 购物智能体", "type": "topic", "aliases": [], "confidence": 0.85, "evidence": ["亚马逊正在讨论允许 OpenAI 和 Meta 的 AI 购物智能体访问其商店"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "亚马逊正讨论允许 OpenAI 与 Meta 的 AI 购物智能体接入其商店（尚未达成协议）",
+          "summary": "《金融时报》援引知情人士报道，亚马逊正讨论允许 OpenAI 和 Meta 的 AI 购物智能体访问其商店；目前尚未宣布任何协议，此前亚马逊一直阻止这两家公司的智能体进入其平台。",
+          "participants": [
+            {"name": "Amazon", "type": "company", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "object"},
+            {"name": "Meta", "type": "company", "role": "object"},
+            {"name": "AI 购物智能体", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["亚马逊正在讨论允许 OpenAI 和 Meta 的 AI 购物智能体访问其商店", "目前尚未宣布任何协议"]
+        }
+      ],
+      "relations": [
+        {"source": "Amazon", "target": "OpenAI", "type": "restricts", "weight": 0.5, "evidence": ["此前亚马逊一直阻止这两家公司的智能体进入其平台"]},
+        {"source": "Amazon", "target": "Meta", "type": "restricts", "weight": 0.5, "evidence": ["此前亚马逊一直阻止这两家公司的智能体进入其平台"]}
+      ],
+      "metrics": [],
+      "why_it_matters": "购物入口正从「品牌」向「助手」迁移：若成约，订单一端由外部大模型智能体发起、另一端落在亚马逊交易系统，谁掌握用户购物入口与交易漏斗将被重新定义——当前仍处洽谈、无协议落地。"
+    }
+  ]
+}

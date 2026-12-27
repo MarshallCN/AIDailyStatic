@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-27",
+  "round": 2,
+  "verdict": "accept",
+  "quality_score": 78,
+  "summary": "第 2 轮未发现 high 级错误：实体、数字和主要事件都能回到原文。残留问题集中在关系类型用错（部署与供应、part_of 与 introduced_in、compared_with 用于定价维度）、厂商自报对比边缺少归属标记、以及泛称实体「未具名出版商」无法跨文章连通。第 1 轮的 Gemini 4 幻觉、政策 restricts 模型、IPO 暂停标成 funding 等问题在当前版本中已修正。审计建议合并 LLM-jp 8B/33B 与 Ling 3.3/3.2 属于误报，应保持分开。",
+  "findings": [
+    {
+      "article_id": "2026-12-27-0",
+      "severity": "medium",
+      "problem": "关系 Crashtral --runs_on--> NVIDIA（weight 0.4）的证据是「跨多张 NVIDIA GPU 扩展到更大网格」，描述的是多卡扩展方式，不是运行平台，类型错配。",
+      "fix": "关系类型改为 scales_on（或 scaled_across），证据保持原文不变；若不改类型，则删除该边。"
+    },
+    {
+      "article_id": "2026-12-27-2",
+      "severity": "medium",
+      "problem": "关系 WEDex --part_of--> WEDex 论文 类型不准。论文是提出基准的文献，基准不是论文的组成部分，读成「WEDex 属于该论文」会误导检索。",
+      "fix": "改为 WEDex --introduced_in--> WEDex 论文，weight 保持 0.5 左右。"
+    },
+    {
+      "article_id": "2026-12-27-3",
+      "severity": "medium",
+      "problem": "关系 LLM-jp-4.2 8B --outperforms--> LLM-jp 33B（weight 0.8）是 NII 的自评数据（67.14 对 65.16），图谱边上没有任何自报标记，读者只能从事件 summary 里才能看出归属。",
+      "fix": "在该关系的证据里保留「NII 自评」或「声称」字样（例如证据写「NII 公布的自评中以 67.14 分超过 65.16 分」），或把 weight 降到 0.6 以下；不要删除归属。"
+    },
+    {
+      "article_id": "2026-12-27-4",
+      "severity": "medium",
+      "problem": "关系 Ling-3.3-flash --outperforms--> Ling-3.2-flash（weight 0.7）同样是实验室自测结论，且 SkillsBench 与 Toolathlon 的任务已被修改，图谱边上没有自报或不可比标记。",
+      "fix": "在该关系证据中加入「模型卡片自报」字样，并在 summary 或 why_it_matters 中保留「不宜与他厂直接对比」的限定；weight 降到 0.6 左右。"
+    },
+    {
+      "article_id": "2026-12-27-11",
+      "severity": "medium",
+      "problem": "关系 实时 AI 使用 --compared_with--> 档案训练 类型用错。两者是同一出版商的两种定价维度，原文并没有把它们作为两个对象进行比较，共同出现不等于比较关系。",
+      "fix": "删除该边，把「实时 AI 使用与档案训练分别定价」写进事件 summary；如必须建边，改用 priced_separately_as 之类的非比较关系。"
+    },
+    {
+      "article_id": "2026-12-27-11",
+      "severity": "medium",
+      "problem": "实体「未具名出版商（法院文件）」是泛称（原文只说「一家出版商」「出版商」），没有规范名，无法跨文章连通，也无法指向具体主体。",
+      "fix": "删除该实体及 licenses_to 关系；把「未具名出版商向 Meta 授权新闻内容」写进事件 summary 的文字描述中。"
+    },
+    {
+      "article_id": "2026-12-27-12",
+      "severity": "medium",
+      "problem": "关系 SB Energy --supplies--> OpenAI（weight 0.6）的证据只说「该园区为 OpenAI 服务」，原文没有说 SB Energy 向 OpenAI 供应什么，supplies 是推断过度。",
+      "fix": "改为 SB Energy --develops_for--> OpenAI 或 serves，证据保持原文；或删除，由已有的软银 --partners_with--> OpenAI 承担合作关系。"
+    },
+    {
+      "article_id": "2026-12-27-7",
+      "severity": "low",
+      "problem": "关系 Carbon --developed_by--> Google DeepMind 与 Neon --developed_by--> Google DeepMind 的证据是「Google DeepMind 开始在 Carbon 与 Neon 上推出专用防护」，支撑的是防护部署，不是开发归属；开发归属属于背景推断。",
+      "fix": "若保留，将关系改为 safeguarded_by（或 deploys_safeguard_for），证据保持原文；不要把它写成开发关系。"
+    },
+    {
+      "article_id": "2026-12-27-7",
+      "severity": "low",
+      "problem": "遗漏了 detail 中的背景：Anthropic 与 OpenAI 此前发布联合声明，称两家研究人员在测试未发布模型时发现部分互联网密码学存在弱点，并决定迁移到后量子标准。这是与本新闻直接相关的主体，图谱里完全没有 Anthropic 与 OpenAI 在本篇的节点。",
+      "fix": "新增一条 trend 事件「Anthropic 与 OpenAI 联合声明：测试中发现部分互联网密码学存在弱点，计划推进后量子迁移」，participants 为 Anthropic 与 OpenAI，evidence 引用「Anthropic 与 OpenAI 发布联合声明」原文。"
+    },
+    {
+      "article_id": "2026-12-27-9",
+      "severity": "low",
+      "problem": "实体 Anthropic 的证据只写「包括 GPT 5.5、Gemini 3.1 Pro 和 Claude Opus 4.7」，原文没有出现 Anthropic 一词；关系 GPT 5.5 --developed_by--> OpenAI 等也只是由模型名推断厂商，证据不直接支撑。",
+      "fix": "Anthropic 的证据改为原文中 Claude Opus 4.7 所在句，并在 summary 中写明它是被测模型之一；厂商归属关系若保留，证据注明「模型名推断」，否则删除。"
+    },
+    {
+      "article_id": "2026-12-27-5",
+      "severity": "low",
+      "problem": "Amazon-FMR Ergo 的 NVIDIA、AMD MI350X 支持只写在 relations 里，没有进入 vLLM v0.36.0 事件的 participants，事件与其支持关系之间断开。",
+      "fix": "把 Amazon-FMR Ergo 加入 vLLM v0.36.0 事件的 participants，role 设为 supported_model。"
+    },
+    {
+      "article_id": "2026-12-27-8",
+      "severity": "low",
+      "problem": "关系 GitHub --targets--> Anthropic 语义模糊，targets 没有说明 GitHub 做了什么；原文动作是为密钥扫描新增 Anthropic 密钥类型的检测器。",
+      "fix": "改为 GitHub --adds_detector_for--> Anthropic，证据保持不变。"
+    },
+    {
+      "article_id": "2026-12-27-4",
+      "severity": "low",
+      "problem": "关系 Ling-3.3-flash --runs_on--> GB300 的证据是「仅在 4×GB300 上验证过」，说明的是验证环境，不是唯一可运行平台；4×B300、8×B200、8×H200 配方同样存在但标注为未验证。",
+      "fix": "关系类型改为 validated_on，weight 降到 0.5 左右，证据保持原文。"
+    },
+    {
+      "article_id": "2026-12-27-12",
+      "severity": "low",
+      "problem": "why_it_matters 写「金额空前的算力园区」，原文没有「空前」的比较，属于超出来源的修饰。",
+      "fix": "删去「金额空前的」，改为「约 5000 亿美元的算力园区」。"
+    }
+  ],
+  "lessons": [
+    "关系类型必须对应证据中的动作本身：部署、扩展、验证用 runs_on 之外的专门类型（如 scales_on、validated_on）；只说「服务于」不得写成 supplies 或 runs_on。",
+    "厂商自报的基准对比或能力声称建 outperforms 等边时，证据必须保留「自报」「声称」或「实验室自测」等归属字样；没有归属字样的，weight 不超过 0.6。",
+    "泛称主体（如「一家出版商」「某公司」）和同一主体的不同定价或维度不建实体与比较边，只写进事件 summary；比较类关系（compared_with）仅用于原文明确比较的两个对象。"
+  ]
+}

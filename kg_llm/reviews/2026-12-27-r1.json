@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-27",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 70,
+  "summary": "抽取覆盖面和结构都完整，但有一处幻觉实体：2026-12-27-7 把原文只写的 Carbon、Neon 写成了 Gemini 4 Carbon / Gemini 4 Neon，原文无版本号。另有关系语义错配（政策 restricts 模型、论文 released_by、幻觉引用 part_of 数据库）、同一研究拆成重复事件、以及把 IPO 暂停标成 funding。审计建议把 LLM-jp 8B/33B 与 Ling 3.3/3.2 合并，这是误报，不应执行。",
+  "findings": [
+    {
+      "article_id": "2026-12-27-7",
+      "severity": "high",
+      "problem": "实体 Gemini 4 Carbon（别名 Carbon）与 Gemini 4 Neon（别名 Neon）凭空加了版本号「4」。原文只写「最新 Gemini 模型（Carbon 与 Neon）」，标题、摘要、正文均无 Gemini 4。该错误同时出现在 entities、event participants 和 relations 中。",
+      "fix": "把名称改为原文字面：name 用 Carbon 和 Neon，aliases 可加 Gemini Carbon、Gemini Neon；删去所有 Gemini 4 字样，同步修改 participants 与 relations 中的引用。"
+    },
+    {
+      "article_id": "2026-12-27-7",
+      "severity": "medium",
+      "problem": "关系《生成式 AI 禁用使用政策》--restricts-->Gemini 4 Carbon/Neon 语义错误。政策约束的是用户的使用行为（禁止用于破解密码），不是模型本身；证据「使相关禁令更为明确」并不支持「限制模型」。",
+      "fix": "删除两条 restricts 边。若要表达，改为 Google --updated--> 《生成式 AI 禁用使用政策》，并把政策的约束对象写进 summary，例如「禁止用于破解广泛使用的密码体制」。"
+    },
+    {
+      "article_id": "2026-12-27-7",
+      "severity": "medium",
+      "problem": "关系 Google DeepMind--subsidiary_of-->Google 的证据不支持该断言。引用的证据只说明 DeepMind 推出了防护，没有提到隶属关系，属于证据存在但支撑的是另一件事。",
+      "fix": "若保留，需要把该边标注为背景知识而非原文事实，或换成原文能支持的关系；否则删除。"
+    },
+    {
+      "article_id": "2026-12-27-0",
+      "severity": "medium",
+      "problem": "why_it_matters 写「跨车型迁移把新车型与更细网格的数据需求压到 1/18」。原文的 1/18 只对应「在比预训练语料更细的网格上」，并没有给新车型的数字。把具体数字套到了另一种条件上。",
+      "fix": "改为「在更细网格上只需原数据量的 1/18，新车型的数据需求也明显低于从零训练」，去掉把 1/18 同时套在新车型上的写法。"
+    },
+    {
+      "article_id": "2026-12-27-0",
+      "severity": "low",
+      "problem": "关系 Crashtral--runs_on-->NVIDIA 的证据只说「跨多张 NVIDIA GPU 扩展到更大网格」，这是扩展方式，不等于部署运行平台。weight 0.6 偏高。",
+      "fix": "关系类型改为 scales_on，或降低 weight 至 0.4 左右；证据保持原文。"
+    },
+    {
+      "article_id": "2026-12-27-0",
+      "severity": "low",
+      "problem": "漏掉了原文明确给出的发布计划：权重计划 2027 年 1 月在 Hugging Face 开放。这对读者判断可用性很关键，但 metrics、events 和 why_it_matters 都没有提到。",
+      "fix": "在 metrics 中加入 {name: 权重开放计划, value: 2027 年 1 月在 Hugging Face 开放}，并在 Crashtral 的 launch 事件 summary 中注明「权重计划 2027 年 1 月开放」。"
+    },
+    {
+      "article_id": "2026-12-27-1",
+      "severity": "medium",
+      "problem": "第二个事件「Math 界对 OpenAI 的 BSD 证明保持审慎，声明仍需独立审查」不是一个发生的事件，只是原文的编辑评论和立场。把评论当事件会让图谱凭空多出一条「学界回应」。",
+      "fix": "删除该事件，把「仍需独立审查」这一点并入第一个事件的 summary。"
+    },
+    {
+      "article_id": "2026-12-27-2",
+      "severity": "medium",
+      "problem": "关系 WEDex--released_by-->WEDex 论文 方向和语义不对。论文是提出基准的文献，并不是基准的发布方，读作「WEDex 由该论文发布」不通。",
+      "fix": "改为 WEDex--introduced_in-->WEDex 论文（或 described_in），weight 保持 0.6 左右。"
+    },
+    {
+      "article_id": "2026-12-27-3",
+      "severity": "low",
+      "problem": "审计建议把 LLM-jp-4.2 8B 与 LLM-jp 33B 合并为一个规范名，这是误报。两者参数量和身份不同（8B 与前代 33B 旗舰），合并会让「8B 超过 33B」这条关系变成自指。",
+      "fix": "保持两个实体分开，不要按审计建议合并；LLM-jp 33B 的别名只保留「33B 旗舰」。"
+    },
+    {
+      "article_id": "2026-12-27-4",
+      "severity": "low",
+      "problem": "审计建议把 Ling-3.3-flash 与 Ling-3.2-flash 合并，同样是误报。这是两个不同的模型版本，正文里 Ling-3.2-flash 恰恰是比较对象。",
+      "fix": "保持分开，不要按审计建议合并。"
+    },
+    {
+      "article_id": "2026-12-27-9",
+      "severity": "medium",
+      "problem": "两个事件描述的是同一项研究，参与者完全相同，第二个事件「研究指出单轮首答评测会高估医疗 AI 安全性」只是对第一个事件结论的重述，属于同一动作被拆成重复事件。",
+      "fix": "合并为一个事件：「Science 研究测试 13 个模型，首答 95.6% 合格但 82.6% 的对话在施压后失守，说明单轮评测会高估医疗 AI 安全性」。"
+    },
+    {
+      "article_id": "2026-12-27-9",
+      "severity": "low",
+      "problem": "实体 Anthropic 的证据写的是「来自 9 家开发商的 13 个模型」，原文没有提到 Anthropic。Anthropic 只是通过 Claude Opus 4.7 间接出现，证据不支撑该实体。",
+      "fix": "证据改为「Claude Opus 4.7」这段原文，并在 summary 或关系里写明它是被测模型之一。"
+    },
+    {
+      "article_id": "2026-12-27-9",
+      "severity": "low",
+      "problem": "原文明确写了 Google 和 OpenAI 回应「该测试不能反映真实使用情况」，但图谱里 Google 与 OpenAI 只作为模型开发商出现，回应这个关键立场没有任何关系边。",
+      "fix": "增加 OpenAI--disputes-->该研究、Google--disputes-->该研究 两条关系，证据引用原文「Google 和 OpenAI 表示该测试不能反映真实使用情况」。"
+    },
+    {
+      "article_id": "2026-12-27-10",
+      "severity": "medium",
+      "problem": "事件 summary 写「这类杜撰的文献条目……是增长最快的学术诚信风险之一」，把它当成 Nature 研究的结论。原文中这句话是 AI.info 的编辑评论，不是研究发现。",
+      "fix": "删除 summary 中「是增长最快的学术诚信风险之一」的表述，或注明「AI.info 评论认为」。why_it_matters 同样要避免把它当成研究结论。"
+    },
+    {
+      "article_id": "2026-12-27-10",
+      "severity": "low",
+      "problem": "关系 AI 幻觉引用--part_of-->四大主流研究数据库 类型不准。幻觉引用是出现在数据库里的条目，并不是数据库的组成部分。",
+      "fix": "改为 found_in（或 located_in）：AI 幻觉引用--found_in-->四大主流研究数据库。"
+    },
+    {
+      "article_id": "2026-12-27-11",
+      "severity": "medium",
+      "problem": "实体「出版商」是泛称，原文说的是「一家出版商」「出版商」，并没有具名。这个实体无法跨文章连通，也无法指向具体主体，是规范名问题。",
+      "fix": "若原文没有具名，就用「未具名出版商（法院文件）」这样的明确标识，或删掉该实体，把授权关系直接写在事件描述里。"
+    },
+    {
+      "article_id": "2026-12-27-11",
+      "severity": "low",
+      "problem": "关系 实时 AI 使用--compared_with-->档案训练 类型不准。这两者是同一出版商的两种定价维度，并不是被对比的两个对象。",
+      "fix": "改为 pricing_dimension_of 或 priced_separately_as 之类的关系，或直接放在事件 summary 里，不单独建边。"
+    },
+    {
+      "article_id": "2026-12-27-11",
+      "severity": "low",
+      "problem": "why_it_matters 写「该案判将直接塑造生成式企业与新闻业的定价范式」，把尚未裁决的诉讼写成了确定结果。原文只说其结果「将影响」。",
+      "fix": "改为「该案结果可能影响生成式 AI 企业与新闻业的授权定价」。"
+    },
+    {
+      "article_id": "2026-12-27-12",
+      "severity": "medium",
+      "problem": "事件「软银暂停旗下 SB Energy 的股票上市计划」被标为 funding。暂停上市不是融资事件，类型错配会让按 funding 检索的读者误判。",
+      "fix": "事件类型改为 trend（或其他非融资类型），summary 保持不变。"
+    },
+    {
+      "article_id": "2026-12-27-12",
+      "severity": "low",
+      "problem": "原文明确写了「软银与 OpenAI 大规模算力合作」，但图谱里没有软银与 OpenAI 之间的直接关系边，只能通过 SB Energy 间接连到。",
+      "fix": "增加 软银--partners_with-->OpenAI，证据引用「是软银与 OpenAI 大规模算力合作的关键载体之一」，weight 约 0.7。"
+    },
+    {
+      "article_id": "2026-12-27-12",
+      "severity": "low",
+      "problem": "why_it_matters 把「上市暂停暴露 AI 基建融资的高杠杆与高不确定性」写成确定结论。原文用的是「可能反映」，原因并未得到证实。",
+      "fix": "把「暴露」改为「可能反映」，并注明原因为推测。"
+    },
+    {
+      "article_id": "2026-12-27-6",
+      "severity": "low",
+      "problem": "why_it_matters 写「HBM4E 提前量产直接决定 2027 年 AI 加速器的供给节奏」。原文只说 HBM4E 进度是「衡量 2027 年 AI 加速器产能与性能的关键信号」，「直接决定」超出了原文。",
+      "fix": "改为「HBM4E 提前量产是 2027 年 AI 加速器产能的关键信号」。"
+    },
+    {
+      "article_id": "2026-12-27-13",
+      "severity": "low",
+      "problem": "关系 Amazon--restricts-->OpenAI 与 Amazon--restricts-->Meta 把过去的阻止写成了现在的状态，但原文同时说明亚马逊正在讨论放开，两者处于转变之中。",
+      "fix": "改为表达历史状态的关系，例如 previously_blocked，并在 summary 中注明当前处于讨论阶段。"
+    },
+    {
+      "article_id": "2026-12-27-8",
+      "severity": "low",
+      "problem": "关系 GitHub--targets-->Anthropic 语义模糊，targets 没有说清 GitHub 做了什么。原文的动作是为密钥扫描新增 Anthropic 密钥类型的检测器。",
+      "fix": "改为 adds_detector_for，证据保持不变。"
+    },
+    {
+      "article_id": "2026-12-27-5",
+      "severity": "low",
+      "problem": "Amazon-FMR Ergo 在 NVIDIA 与 AMD MI350X 上的支持只写在 relations 里，没有进入任何事件的 participants，事件的 summary 也没有把它与 vLLM 发布之间建立关联。",
+      "fix": "把 Amazon-FMR Ergo 加入 vLLM v0.36.0 事件的 participants（role 为 supported_model），或将其单独写成一条 open_source 事件。"
+    }
+  ],
+  "lessons": [
+    "实体名严格取原文字面出现的名称和版本号；原文没有的版本号或型号后缀一律不加，例如原文写 Carbon 就不要写成 Gemini 4 Carbon。",
+    "关系的语义必须符合对象的性质：政策、法规只能 restricts 行为或用途，不能 restrict 模型；论文或数据集应使用 introduced_in / described_in，不用 released_by；泛称（如「一家出版商」）不作为规范实体。",
+    "事件类型按动作本身选择，上市暂停不是融资事件；同一研究的结论重述、编辑评论和立场不单独成事件，只写进 summary 或 why_it_matters。"
+  ]
+}
