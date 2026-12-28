@@ -355,12 +355,12 @@
     }
   ],
   "summary": {
-    "text": "脉络由「固定草稿模型不匹配目标分布」入手：3月 OnlineSPEC 把草稿适配化为在线学习，SpecForge 以生产级训练框架补高质量 drafter 的供应缺口（端到端最高 4.48x），PicoSpec 用异步流水消解边缘-云带宽瓶颈。9月焦点转向通用化与规模化：Osprey 证明与目标无关的预训练小模型可复用为 drafter、负载变化不再崩，小米 MiMo-V2.6 把五层多 token 预测做成开源旗舰标配。随后策略成新战场：AMTP 把预测跨度当作在线控制问题、免重训练自适配（最高 4.1x），AgentSpec 直面智能体大批量下的加速退化。生产集成自此常态化，12月投机解码更被推向部署谱系两端当延迟抓手：Pluralis Lampas 借它在跨普通公网的分片推理中把首 token 延迟从 40 秒压到 8.8 秒，Meta Muse Glimmer 1.5 内置 DFlash-2 草稿模型、把能力压缩进单张消费级 GPU。趋势：投机解码已由可选提速技巧升格为生产推理的标准加速件，待验证的是「目标无关 drafter + 自适应跨度」这套机制能否在分布式与边缘两端同时收敛为通用默认配置。",
+    "text": "脉络从「固定草稿模型不匹配目标分布」入手：3月 OnlineSPEC 把草稿适配化为在线学习，SpecForge 以生产级训练框架补高质量 drafter 的供应缺口（端到端最高 4.48x），PicoSpec 用异步流水消解边缘-云带宽瓶颈。9月焦点转向通用化与规模化：Osprey 证明与目标无关的预训练小模型可复用为 drafter、负载变化不再崩，小米 MiMo-V2.6 把五层多 token 预测做成开源旗舰标配。随后策略成新战场：AMTP 把预测跨度当作在线控制问题、免重训练自适配（最高 4.1x），AgentSpec 直面智能体大批量下的加速退化。生产集成自此常态化：12月投机解码被推向部署谱系两端当延迟抓手，Pluralis Lampas 借它在跨普通公网的分片推理中把首 token 延迟从 40 秒压到 8.8 秒，Meta Muse Glimmer 1.5 内置 DFlash-2 草稿模型把能力压缩进单张消费级 GPU；vLLM 在 GLM-5.4 发布首日即提供含投机解码的服务支持，系统工具对它的接入渐成默认项。趋势：投机解码已由可选提速技巧升格为标准加速件，小参数高效推理模型（LLM-jp-4.2 8B 以约 1/4 参数量反超 33B 旗舰）与 drafter 复用正在收敛，待验证的是「目标无关 drafter + 自适应跨度」机制能否在分布式与边缘两端同时沉淀为通用默认配置。",
     "branch_notes": {
-      "drafter": "SpecForge 补高质量 drafter 缺口，Osprey 用与目标无关预训练做通用 drafter，转为可复用资产。",
+      "drafter": "SpecForge 补高质量 drafter 缺口，Osprey 用与目标无关预训练做可复用 drafter，turn 向小参数高效模型。",
       "self-spec": "MiMo-V2.6 以五层多 token 预测，把 MTP 规模化铺进开源旗舰模型。",
-      "adaptive": "OnlineSPEC 以在线学习动态适配草稿，AMTP 把推测跨度当作在线控制自适用（最高 4.1x）。",
-      "system": "PicoSpec/AgentSpec 解边缘-云与智能体退化，12月 Lampas 跨公网分片、Glimmer 1.5 内置草稿模型推向部署两端。"
+      "adaptive": "OnlineSPEC 在线学习动态适配草稿，AMTP 把推测跨度当作在线控制自适用（最高 4.1x）。",
+      "system": "PicoSpec/AgentSpec 解边缘-云与智能体退化，12月 Lampas 跨公网分片、Glimmer 内置草稿、vLLM Day-0 接入推向两端。"
     },
     "milestones": [
       {
@@ -380,8 +380,8 @@
         "note": "投机解码用于跨普通公网的分片推理，把首 token 延迟压到 8.8 秒。"
       },
       {
-        "article_id": "2026-12-19-3",
-        "note": "内置投机解码草稿模型，把能力压缩进单张消费级 GPU。"
+        "article_id": "2026-12-23-2",
+        "note": "vLLM 发布首日默认支持投机解码，接入系统工具成为标配。"
       }
     ],
     "evidence": [
@@ -420,12 +420,24 @@
         "title": "Meta 开源 Muse Glimmer 1.5：30B 密集多模态模型，单张消费级 GPU 可跑",
         "date": "2026-12-19",
         "kind": "news"
+      },
+      {
+        "article_id": "2026-12-23-2",
+        "title": "vLLM 提供 GLM-5.4 首发日支持：循环中间块与 P90 465 tokens/s 的服务细节",
+        "date": "2026-12-23",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-12-27-3",
+        "title": "日本 NII 开源 LLM-jp-4.2 8B：问答型推理模型，约 1/4 参数量超过前代 33B 旗舰",
+        "date": "2026-12-27",
+        "kind": "news"
       }
     ],
-    "generated_at": "2026-12-21",
-    "covers_until": "2026-12-19",
-    "new_items_since": 2,
-    "stale": true
+    "generated_at": "2026-12-28",
+    "covers_until": "2026-12-27",
+    "new_items_since": 0,
+    "stale": false
   },
   "summary_problems": []
 }

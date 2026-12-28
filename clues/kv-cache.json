@@ -454,10 +454,10 @@
     }
   ],
   "summary": {
-    "text": "KV cache 走向清晰：3 月起「压小」与「复用」两路并行，TurboQuant 用 PolarQuant+QJL 无损失压缩最多省 6 倍内存，RelayCaching 复用解码期 KV 给下游预填充、首 token 延迟最高降 4.7 倍。8–9 月容量瓶颈被重新审视：OasisKV 只留稀疏工作集在 HBM、整份 KV 卸到 CPU DRAM 或远程内存；GLM-5.3 拆解点明稀疏化只改善访存比、不消除 HBM 容量瓶颈，真效率来自 HBM↔DRAM 层级卸载。重心随之转向「移出去并让它可复用、可持久」：Galahad-KV 加密落盘、免重算恢复，50M token 比重算快 2.8–4.3 倍；MemOnce 把 1M 上下文缓存削到约 25MB。生产侧 DeepInfer / FlashMLA 内核落地昇腾 950，Infire 以分离式 prefill/decode 经 RDMA 在 GPU 服务器间搬运 KV。到 12 月底「压小」向本地化收敛：Muse Glimmer 1.5 用 4-bit KV 量化把百万 token 上下文装进单张消费级 GPU 的 32GB 内存。当前主线是把缓存当作可分页、可迁移、可落盘复用的系统级资产，且压缩已能把长上下文推到单机；值得验证的是稀疏工作集在变化前缀前的预取准确性，以及量化在单机长上下文上的质量损失。",
+    "text": "KV cache 治理主线清晰：3 月「压小」与「复用」并进，TurboQuant 以 PolarQuant+QJL 无损失压缩省最多 6 倍内存，RelayCaching 复用解码期 KV 于下游预填充、首 token 延迟最多降 4.7 倍。8–9 月容量瓶颈被重审：OasisKV 把整份 KV 卸出 HBM、只留稀疏工作集；GLM-5.3 点明稀疏化只改善访存比、不消容量瓶颈，真效率在 HBM↔DRAM 层级卸载。重心随之转向「移出并让它可复用、可持久」：Galahad-KV 加密落盘免重算恢复，50M token 比重算快 2.8–4.3 倍；MemOnce 把 1M 上下文缓存削到约 25MB。生产侧 DeepInfer/FlashMLA 内核落地昇腾 950，Infire 以分离式 prefill/decode 经 RDMA 跨服务器搬运 KV。12 月「压小」向本地化收敛：Muse Glimmer 1.5 用 4-bit KV 量化把百万 token 上下文装进单卡 32GB；最新 GLM-5.4 则把循环中间层算两次（总参 754B、激活约 32B、1M 上下文）与稀疏注意结合，vLLM 当日即供 Day-0 服务。当前主线是把缓存当作可分页、可迁移、可落盘复用的系统级资产，且压缩已把长上下文推到单机，循环层则进一步改写每 token 的注意密度；值得验证的是稀疏工作集在变化前缀前的预取准确性，以及循环层复用之下 KV 的真正省法。",
     "branch_notes": {
-      "compression": "「压小」主线：量化压缩起步，Muse Glimmer 1.5 以 4-bit KV 量化把长上下文推到单机 32GB。",
-      "sparse": "稀疏只改善访存比、不解容量；OasisKV/MemOnce 只留稀疏工作集加预取与记忆编码。",
+      "compression": "「压小」主线：量化压缩起步，4-bit KV 量化把百万 token 长上下文推到单机 32GB。",
+      "sparse": "稀疏只改善访存比、不解容量；OasisKV/MemOnce 只留稀疏工作集，GLM-5.4 把循环层与稀疏注意结合。",
       "offload": "KV 卸出 HBM：CPU DRAM、加密落盘，到 Infire 跨服务器 RDMA 搬运。",
       "reuse": "复用解码期 KV 给下游预填充降延迟，工具 schema 按需加载削减输入 token。"
     },
@@ -479,12 +479,12 @@
         "note": "Galahad-KV 落盘可免重算恢复，缓存从耗品变可复用资产。"
       },
       {
-        "article_id": "2026-12-13-2",
-        "note": "Infire 经 RDMA 跨服务器搬运 KV，prefill/decode 解耦进入开源实现。"
+        "article_id": "2026-12-19-3",
+        "note": "Muse Glimmer 1.5 以 4-bit KV 量化把百万 token 装进单卡 32GB。"
       },
       {
-        "article_id": "2026-12-19-3",
-        "note": "Muse Glimmer 1.5 以 4-bit KV 量化装下 100 万 token，压缩落地单机。"
+        "article_id": "2026-12-23-2",
+        "note": "GLM-5.4 循环中间层配稀疏注意，vLLM 当日支持，重写注意密度。"
       }
     ],
     "evidence": [
@@ -525,22 +525,22 @@
         "kind": "paper"
       },
       {
-        "article_id": "2026-12-13-2",
-        "title": "Cloudflare 开源 Rust 推理引擎 Infire：Apache 2.0 授权的研究参考实现，prefill 比 SGLang 快 44%",
-        "date": "2026-12-13",
-        "kind": "news"
-      },
-      {
         "article_id": "2026-12-19-3",
         "title": "Meta 开源 Muse Glimmer 1.5：30B 密集多模态模型，单张消费级 GPU 可跑",
         "date": "2026-12-19",
         "kind": "news"
+      },
+      {
+        "article_id": "2026-12-23-2",
+        "title": "vLLM 提供 GLM-5.4 首发日支持：循环中间块与 P90 465 tokens/s 的服务细节",
+        "date": "2026-12-23",
+        "kind": "news"
       }
     ],
-    "generated_at": "2026-12-21",
-    "covers_until": "2026-12-19",
-    "new_items_since": 1,
-    "stale": true
+    "generated_at": "2026-12-28",
+    "covers_until": "2026-12-23",
+    "new_items_since": 0,
+    "stale": false
   },
   "summary_problems": []
 }

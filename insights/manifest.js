@@ -1,7 +1,12 @@
 window.INSIGHT_MANIFEST = {
-  "version": "2f26b5081f8b",
-  "latest_week": "2026-12-20",
+  "version": "97bb461fdde0",
+  "latest_week": "2026-12-27",
   "weeks": [
+    {
+      "date": "2026-12-27",
+      "week": "2026-W52",
+      "headline": "W52：未发布前沿模型分级售卖开启双轨制，开放权重与收权式开源并存；多智能体失控与RSI自我改进同周被实证化，AI科研转向可信度质控，芯片管制成法并触发稀土反制"
+    },
     {
       "date": "2026-12-20",
       "week": "2026-W51",
@@ -75,7 +80,7 @@ window.INSIGHT_MANIFEST = {
   ],
   "map": {
     "file": "knowledge-map.json",
-    "map_date": "2026-12-20",
+    "map_date": "2026-12-27",
     "as_of": "2026-12-27",
     "clusters": 10,
     "named": 10

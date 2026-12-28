@@ -1,5 +1,5 @@
 window.CLUE_MANIFEST = {
-  "version": "cd66f543bf19",
+  "version": "25a557f0fbe9",
   "latest_date": "2026-12-27",
   "min_items": 4,
   "topics": [
@@ -15,8 +15,8 @@ window.CLUE_MANIFEST = {
       "papers": 7,
       "first_date": "2026-03-17",
       "last_date": "2026-12-23",
-      "summary_excerpt": "KV cache 走向清晰：3 月起「压小」与「复用」两路并行，TurboQuant 用 PolarQuant+QJL 无损失压缩最多省 6 倍内存，RelayCaching 复用",
-      "summary_date": "2026-12-21"
+      "summary_excerpt": "KV cache 治理主线清晰：3 月「压小」与「复用」并进，TurboQuant 以 PolarQuant+QJL 无损失压缩省最多 6 倍内存，RelayCaching 复用解",
+      "summary_date": "2026-12-28"
     },
     {
       "id": "weight-switch",
@@ -45,8 +45,8 @@ window.CLUE_MANIFEST = {
       "papers": 7,
       "first_date": "2026-03-16",
       "last_date": "2026-12-27",
-      "summary_excerpt": "量化从3月论文走到12月端侧落地，把低比特同时用作分发层与本地化手段。早期瓶颈在训练侧：矩阵算力提升约80倍而元素级归约仅数倍，MXNorm把归一化融进MXFP块尺度，同期Turb",
-      "summary_date": "2026-12-21"
+      "summary_excerpt": "关键变化是许可分化：低比特从分发格式升格为分发政策。3月归一化成训练侧瓶颈，MXNorm将其融入MXFP块尺度；10月DeepSeek直发FP8、11月Kimi K3.1 Pro以",
+      "summary_date": "2026-12-28"
     },
     {
       "id": "spec-decoding",
@@ -60,8 +60,8 @@ window.CLUE_MANIFEST = {
       "papers": 7,
       "first_date": "2026-03-16",
       "last_date": "2026-12-27",
-      "summary_excerpt": "脉络由「固定草稿模型不匹配目标分布」入手：3月 OnlineSPEC 把草稿适配化为在线学习，SpecForge 以生产级训练框架补高质量 drafter 的供应缺口（端到端最高 ",
-      "summary_date": "2026-12-21"
+      "summary_excerpt": "脉络从「固定草稿模型不匹配目标分布」入手：3月 OnlineSPEC 把草稿适配化为在线学习，SpecForge 以生产级训练框架补高质量 drafter 的供应缺口（端到端最高 ",
+      "summary_date": "2026-12-28"
     },
     {
       "id": "serving-sched",
@@ -75,8 +75,8 @@ window.CLUE_MANIFEST = {
       "papers": 3,
       "first_date": "2026-04-14",
       "last_date": "2026-12-23",
-      "summary_excerpt": "脉络沿着「拆分推理」展开：9 月起 Semianalysis 以「数据搬运」重框 MoE 推理，把瓶颈从算力移到存储、网络与调度，拆出 prefill/midfill/decode",
-      "summary_date": "2026-12-21"
+      "summary_excerpt": "脉络沿「拆分推理」继续展开并走向引擎对模型结构的精细调度：9 月起 Semianalysis 以「数据搬运」重框 MoE 推理，把瓶颈从算力移到存储、网络与调度，拆出 prefil",
+      "summary_date": "2026-12-28"
     },
     {
       "id": "robot-foundation-models",
@@ -90,8 +90,8 @@ window.CLUE_MANIFEST = {
       "papers": 15,
       "first_date": "2026-03-18",
       "last_date": "2026-12-27",
-      "summary_excerpt": "本轮脉络是从单一形态、面向任务的 VLA 策略，走向跨具身、同时预测视频与动作的通用基础模型，并在 12 月转向“动作原生”。早期靠神经符号 VLA 补效率、灵巧抓取数据集补数据；",
-      "summary_date": "2026-12-21"
+      "summary_excerpt": "脉络从单一形态、面向任务的 VLA 策略走向跨具身、同时预测视频与动作的通用基础模型，12 月再转向动作原生。9 月起开源爆发，宇树公开 6B 人形模型并连带约 2,500 小时真",
+      "summary_date": "2026-12-28"
     }
   ]
 };

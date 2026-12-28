@@ -875,23 +875,19 @@
     }
   ],
   "summary": {
-    "text": "量化从3月论文走到12月端侧落地，把低比特同时用作分发层与本地化手段。早期瓶颈在训练侧：矩阵算力提升约80倍而元素级归约仅数倍，MXNorm把归一化融进MXFP块尺度，同期TurboQuant用PolarQuant+QJL做3-bit无损失KV。9月起硬件铺路：Vera Rubin与TPUv7在FP8单位美元性能竞赛，RTX Spark用FP4堆出本地petaflop。开源以DeepSeek直发生产FP8为标志，把低比特当分发层——Kimi K3.1以MXFP4发放撑起2.8T，Hydra 1 Flash亦以GLM-5.3为基开放。另一主线是本地搬迁：int4+SSD塞35B MoE进24GB桌面、MedGemma 2经PTQ离线4-5GB；12月Muse Glimmer 1.5又以INT4/NVFP4加4-bit KV cache把1M上下文塞进单卡。一篇新论文用向量量化作探针发现潜伏推理模型码本塌缩后精度几乎不变，量化也成分析工具。瓶颈从训练归约移到部署容量与KV占用，稀疏化消不掉HBM配额；接下来值得验证4-bit KV在超长上下文下的精度能否稳住。",
+    "text": "关键变化是许可分化：低比特从分发格式升格为分发政策。3月归一化成训练侧瓶颈，MXNorm将其融入MXFP块尺度；10月DeepSeek直发FP8、11月Kimi K3.1 Pro以MXFP4撑起2.8T，低比特成开源分发默认；12月末GLM-5.4以MXFP8 780GB开放、Hy4.1 flash给INT4、Ling-3.3-flash以567GB FP8纯MIT分发，但GLM-5.4把审查收入门槛从10亿美元降至1亿，收紧商用。端侧下沉：Muse Glimmer以INT4/NVFP4+4-bit KV把1M上下文塞进单卡，LLM-jp-4.2 8B以1/4参数量反超33B旗舰。瓶颈从训练归约移到部署容量与KV占用；待验证4-bit KV在超长上下文下的精度，及许可收紧会否改变开源分发。",
     "branch_notes": {
-      "ptq": "SenseNova-Loop-9B 以4-bit权重+8-bit KV落地PTQ端侧，Hydra 1 Flash以GLM-5.3为基开放。",
-      "qat": "Kimi K3.1 Pro 以MXFP4、SenseNova U1.6 开源，趋向以压缩而非浮点原稿交付。",
-      "formats": "FP8/MXFP4/NVFP4 成开源MoE分发标配，硬件按单位美元低精度推理性能竞争。",
-      "kv-act": "TurboQuant 以3-bit无损失压KV(省6倍)；Muse Glimmer 1.5用4-bit KV cache托1M上下文。",
-      "edge": "int4+SSD流式、1-bit眼镜、GGUF/PTQ齐发力，12月落到30B稠密单卡与语音端侧。",
-      "_other": "向量量化作探针揭示潜伏推理模型码本塌缩后精度几乎不变，量化成为分析工具。"
+      "ptq": "Loop-9B以4-bit权重+8-bit KV端侧跑，Hydra 1 Flash基于GLM-5.3",
+      "qat": "K3.1 Pro以MXFP4、U1.6、Hy4.1 flash-INT4开源，趋向压缩交付。",
+      "formats": "FP8/MXFP4/MXFP8成旗舰分发标配；GLM-5.4设收入门槛、Ling纯MIT，许可分化。",
+      "kv-act": "TurboQuant 3-bit无损失压KV省6倍；Glimmer用4-bit KV托1M上下文。",
+      "edge": "int4+SSD、MedGemma 2离线4-5GB、30B稠密单卡1M上下文；8B反超33B旗舰。",
+      "_other": "向量量化探针揭示潜伏推理码本塌缩精度几乎不变；Hy4.1 flash以BF16+INT4开源。"
     },
     "milestones": [
       {
         "article_id": "2026-03-16-11",
         "note": "低精度训练新瓶颈归一化，MXNorm将其融入MXFP量化。"
-      },
-      {
-        "article_id": "2026-09-21-8",
-        "note": "int4+SSD把35B MoE塞进24GB桌面，量化开启本地部署。"
       },
       {
         "article_id": "2026-10-21-10",
@@ -902,12 +898,16 @@
         "note": "2.8T参数以MXFP4发放，量化撑起万亿级开源MoE。"
       },
       {
-        "article_id": "2026-12-08-5",
-        "note": "MedGemma 2经PTQ离线4-5GB，量化落地端侧医疗场景。"
+        "article_id": "2026-12-19-3",
+        "note": "30B稠密配INT4/NVFP4+4-bit KV，量化把1M上下文塞进单卡。"
       },
       {
-        "article_id": "2026-12-19-3",
-        "note": "30B稠密配INT4/NVFP4+4-bit KV cache，量化把1M上下文塞进单卡。"
+        "article_id": "2026-12-26-5",
+        "note": "GLM-5.4以MXFP8开放却设收入审查门槛，分发与许可分化。"
+      },
+      {
+        "article_id": "2026-12-27-4",
+        "note": "Ling-3.3-flash以567GB FP8纯MIT分发，低比特发布无门槛。"
       }
     ],
     "evidence": [
@@ -915,18 +915,6 @@
         "article_id": "2026-03-16-11",
         "title": "低精度张量运算优化：MXNorm 实现高效标准化操作",
         "date": "2026-03-16",
-        "kind": "paper"
-      },
-      {
-        "article_id": "2026-03-29-2",
-        "title": "Google TurboQuant 论文提出 PolarQuant + QJL 压缩",
-        "date": "2026-03-29",
-        "kind": "paper"
-      },
-      {
-        "article_id": "2026-09-21-8",
-        "title": "论文：Edge0——35B 稀疏 MoE\"住在 SSD 里\"，用训练好的预路由在普通 24GB 桌面跑出约 20 token/s",
-        "date": "2026-09-21",
         "kind": "paper"
       },
       {
@@ -942,28 +930,40 @@
         "kind": "news"
       },
       {
-        "article_id": "2026-12-08-5",
-        "title": "Google 将 MedGemma 2 医疗模型带到端侧，离线运行仅需 4–5GB 内存",
-        "date": "2026-12-08",
-        "kind": "news"
-      },
-      {
-        "article_id": "2026-12-18-13",
-        "title": "论文：潜在推理模型并未真正利用 token 连续性，量化塌缩后精度几乎不变",
-        "date": "2026-12-18",
-        "kind": "paper"
-      },
-      {
         "article_id": "2026-12-19-3",
         "title": "Meta 开源 Muse Glimmer 1.5：30B 密集多模态模型，单张消费级 GPU 可跑",
         "date": "2026-12-19",
         "kind": "news"
+      },
+      {
+        "article_id": "2026-12-26-5",
+        "title": "Z.ai 开放 GLM-5.4 权重并将许可安全审查门槛下调十倍",
+        "date": "2026-12-26",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-12-26-6",
+        "title": "腾讯开源 Hy4.1 Flash 权重：220B 总参数/12B 激活的 MoE，1M 上下文，自定义 Tencent Hy License",
+        "date": "2026-12-26",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-12-27-4",
+        "title": "Ant Group 旗下 inclusionAI 开源 Ling-3.3-flash：56B 活跃参数的 560B MoE，MIT 协议无转售门槛",
+        "date": "2026-12-27",
+        "kind": "news"
+      },
+      {
+        "article_id": "2026-12-27-3",
+        "title": "日本 NII 开源 LLM-jp-4.2 8B：问答型推理模型，约 1/4 参数量超过前代 33B 旗舰",
+        "date": "2026-12-27",
+        "kind": "news"
       }
     ],
-    "generated_at": "2026-12-21",
-    "covers_until": "2026-12-19",
-    "new_items_since": 7,
-    "stale": true
+    "generated_at": "2026-12-28",
+    "covers_until": "2026-12-27",
+    "new_items_since": 0,
+    "stale": false
   },
   "summary_problems": []
 }
