@@ -1,6 +1,6 @@
 window.CLUE_MANIFEST = {
-  "version": "25a557f0fbe9",
-  "latest_date": "2026-12-27",
+  "version": "3f4ccbbd133b",
+  "latest_date": "2026-12-28",
   "min_items": 4,
   "topics": [
     {
@@ -10,11 +10,11 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "ok",
-      "items": 21,
+      "items": 22,
       "news": 14,
-      "papers": 7,
+      "papers": 8,
       "first_date": "2026-03-17",
-      "last_date": "2026-12-23",
+      "last_date": "2026-12-28",
       "summary_excerpt": "KV cache 治理主线清晰：3 月「压小」与「复用」并进，TurboQuant 以 PolarQuant+QJL 无损失压缩省最多 6 倍内存，RelayCaching 复用解",
       "summary_date": "2026-12-28"
     },
@@ -40,11 +40,11 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "ok",
-      "items": 43,
-      "news": 36,
+      "items": 44,
+      "news": 37,
       "papers": 7,
       "first_date": "2026-03-16",
-      "last_date": "2026-12-27",
+      "last_date": "2026-12-28",
       "summary_excerpt": "关键变化是许可分化：低比特从分发格式升格为分发政策。3月归一化成训练侧瓶颈，MXNorm将其融入MXFP块尺度；10月DeepSeek直发FP8、11月Kimi K3.1 Pro以",
       "summary_date": "2026-12-28"
     },

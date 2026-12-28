@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-28",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 74,
+  "summary": "存在一处 high 级问题：2026-12-28-1 的政策事件 label 把 DeepMind「表示会同步修订」的计划写成已完成的修订。r1 指出的 funds、subsidiary_of、supplies、runs_on 等错误边多数已删除，但 2026-12-28-11 仍有证据不支持的 develops 边，担保被标为 contributes_to，并出现「承接负债」这类原文没有的说法；2026-12-28-2 的开源承诺表述 r1 未修复。",
+  "findings": [
+    {
+      "article_id": "2026-12-28-1",
+      "severity": "high",
+      "problem": "事件 2026-12-28-1 的 label「Google DeepMind 修订「生成式 AI 禁用使用政策」，明确禁止用模型降低广泛使用加密技术的安全性」把原文「DeepMind 表示会同步修订」的计划写成了已完成的修订。summary 保留了「表示会同步修订」，label 与 summary 互相矛盾，读者看到的标题是既成事实。",
+      "fix": "label 改为「Google DeepMind 表示将同步修订「生成式 AI 禁用使用政策」，拟明确禁止用模型降低广泛使用加密技术的安全性」，保持将来时与计划语气。"
+    },
+    {
+      "article_id": "2026-12-28-1",
+      "severity": "medium",
+      "problem": "事件 2026-12-28-1 的第二个事件 summary 写「此举与 12 月 2 日 NSA、CISA、ONCD 咨询……同源，系同批公告内容的一部分」。原文只把咨询与八家公司的迁移承诺作为背景叙述，并未说明政策修订属于同一批公告，「同源」「同批公告」是抽取代理的推断。",
+      "fix": "删除「同源」和「系同批公告内容的一部分」，改为「背景为 12 月 2 日 NSA、CISA、ONCD 敦促加快后量子迁移的咨询，以及 Google 与另外七家机构签署的迁移承诺」。"
+    },
+    {
+      "article_id": "2026-12-28-1",
+      "severity": "medium",
+      "problem": "事件 2026-12-28-1 第一个事件的 label「Google DeepMind 为最新 Gemini 模型的 Carbon 与 Neon 上线专用密码分析护栏」去掉了原文「将在……滚动上线」的将来时。护栏尚未全面上线，label 把计划写成了现状。",
+      "fix": "label 改为「Google DeepMind 将为最新 Gemini 模型 Carbon 与 Neon 滚动上线专用密码分析护栏」。"
+    },
+    {
+      "article_id": "2026-12-28-11",
+      "severity": "medium",
+      "problem": "关系 SB Energy --develops--> 俄亥俄数据中心项目（weight 0.6）。证据只写「SoftBank 的 5000 亿美元俄亥俄数据中心计划已暂停推进主体 SB Energy 的 IPO」，只说明 SB Energy 的 IPO 被暂停，并未说明 SB Energy 是该项目的开发方。r1 删除 subsidiary_of 后，这条边是新的无证据补边。",
+      "fix": "删除 SB Energy --develops--> 俄亥俄数据中心项目 这条边。SoftBank --develops--> 俄亥俄数据中心项目 的证据句「5000 亿美元俄亥俄数据中心计划」已足够支撑，保留即可。"
+    },
+    {
+      "article_id": "2026-12-28-11",
+      "severity": "medium",
+      "problem": "关系 NVIDIA --contributes_to--> 俄亥俄数据中心项目（weight 0.5）。原文是「条件性」「最高 1050 亿美元」的信贷担保，contributes_to 的语义是「贡献方→生态/项目」，读者会把它理解为英伟达向项目出了资或做了实质性贡献。r1 要求的 guarantees 或 credit_support 类型没有落实。",
+      "fix": "改为 NVIDIA --guarantees--> 俄亥俄数据中心项目，weight 不超过 0.5；summary 与 evidence 保留「条件性」「最高 1050 亿美元」的限定。"
+    },
+    {
+      "article_id": "2026-12-28-11",
+      "severity": "medium",
+      "problem": "事件 2026-12-28-11 第二个事件 label「TeraWulf 获得 Google 信用支持以承接 Anthropic 约 190 亿美元租约负债」中的「承接负债」原文没有。原文只说 Google 为 TeraWulf 背书的约 190 亿美元 Anthropic 租约提供信用支持，没有说 TeraWulf 承接任何负债。另外该事件在关系层没有任何边，Google 的信用支持这一核心融资结构在图里是断开的。",
+      "fix": "label 改为「Google 为 TeraWulf 背书的约 190 亿美元 Anthropic 租约提供信用支持」，删除「承接负债」。若要补边，只用原文明确的信用支持关系（Google 为该租约提供信用支持，类型 guarantees 或 credit_support，证据用同一句）；原文没有说明租约方向，不要建 leases_to。"
+    },
+    {
+      "article_id": "2026-12-28-12",
+      "severity": "medium",
+      "problem": "事件 2026-12-28-12 第二个事件的 label「Google DeepMind 为 Gemini 添加上限，OpenAI 与 Anthropic 此前亦有相关动作」把 OpenAI 和 Anthropic 放进同类护栏动作中。原文只说「继 OpenAI（推出 GPT-6.2 Cyber）、Anthropic 之后」，并未说明二者的动作是否同为密码分析护栏。summary 已经承认这一点，label 仍然保留了误导性的并列。",
+      "fix": "label 改为「Google DeepMind 为 Gemini 添加密码分析护栏；原文提及 OpenAI（GPT-6.2 Cyber）、Anthropic 的前序动作，未说明是否同类」。"
+    },
+    {
+      "article_id": "2026-12-28-2",
+      "severity": "medium",
+      "problem": "why_it_matters 写「开源承诺是否兑现、参数规模与许可细节仍待公布」。原文只说截至当日官方 Hugging Face 账户未发布 K3.2 权重，并未提及存在开源承诺。r1 已指出此问题，本轮未修复。",
+      "fix": "改为「截至当日官方 Hugging Face 账户未发布 K3.2 权重，开源计划、参数规模与许可细节尚未公布」。"
+    },
+    {
+      "article_id": "2026-12-28-2",
+      "severity": "low",
+      "problem": "Kimi 开放平台 在关系层没有任何边（r1 的 integrates 边已删除，但没有补 hosts 边），只作为事件参与者出现，平台与模型的关系在图中丢失。",
+      "fix": "新增关系 Kimi 开放平台 --hosts--> Kimi K3.2 Flash（weight 0.7），证据用「其模型 API 于 12 月 28 日正式上线 Kimi 开放平台」。"
+    },
+    {
+      "article_id": "2026-12-28-0",
+      "severity": "low",
+      "problem": "why_it_matters 写「8 层 32GB 取代 12 层成为当下主流需求」。原文是「部分工作负载已无需 12 层容量，8 层 32GB 成为当下主流需求形态」，「取代」把部分工作负载的变化夸大成整体替代。",
+      "fix": "改为「部分工作负载已无需 12 层容量，8 层 32GB 成为当下主流需求形态」。"
+    },
+    {
+      "article_id": "2026-12-28-5",
+      "severity": "low",
+      "problem": "why_it_matters 写「冲击电商以图找货等场景的既有接入成本」。原文只说图像搜索可覆盖电商以图找货、相似素材检索等场景并降低接入门槛，没有评估对既有成本的冲击，这是抽取代理的推断。",
+      "fix": "删除「冲击……既有接入成本」，改为「可覆盖电商以图找货、相似素材检索等场景，降低多模态检索的接入门槛」。"
+    },
+    {
+      "article_id": "2026-12-28-3",
+      "severity": "low",
+      "problem": "why_it_matters 写「标志 AI 编程的产品形态正从代码生成扩展到应用全生命周期托管」。原文没有这一判断，属于抽取代理的延伸，且篇幅与证据不成比例。",
+      "fix": "删除该判断，只保留原文的「云端 Agent 与云端托管正在成为『Agent 建站』的主流组合」。"
+    },
+    {
+      "article_id": "2026-12-28-8",
+      "severity": "low",
+      "problem": "论文的核心方法（在 LLM 生成的自然语言程序抽象层中搜索，再做迭代程序合成）没有作为实体出现，图中只有论文和三个 benchmark，方法本身无法被跨文章检索。",
+      "fix": "可新增方法实体（如「自然语言程序搜索」，type 用 method 或 tool），并建 Think in Language, Act in Code 论文 --part_of--> 该方法的边；若类型表中没有 method，可跳过，不强制新增。"
+    }
+  ],
+  "lessons": [
+    "融资、担保、背书类新闻中，条件性或最高额的信用支持用 guarantees 或 credit_support，不用 funds 或 contributes_to；保留「条件性」「最高」等限定，weight 不高于 0.5。",
+    "事件 label 中的动作词（修订、上线、承接、宣布等）必须与 evidence 中原文的动词与时态一致；原文为「将」「会」「计划」时，label 不得去掉这些词，也不得加入原文没有的动作（如承接负债）。",
+    "事件中陈述原因或评价时，公司官方解释写作「某公司称」，媒体或作者分析写作「文章认为」「分析认为」，不得把推断写成既成原因。"
+  ]
+}

@@ -10,25 +10,27 @@
   },
   "status": "ok",
   "stats": {
-    "items": 21,
+    "items": 22,
     "news": 14,
-    "papers": 7,
+    "papers": 8,
     "first_date": "2026-03-17",
-    "last_date": "2026-12-23",
+    "last_date": "2026-12-28",
     "months": {
       "2026-03": 3,
       "2026-08": 1,
       "2026-09": 5,
       "2026-10": 3,
       "2026-11": 4,
-      "2026-12": 5
+      "2026-12": 6
     }
   },
   "branches": [
     {
       "id": "paging",
       "title": "分页与显存池化",
-      "item_ids": []
+      "item_ids": [
+        "2026-12-28-10"
+      ]
     },
     {
       "id": "compression",
@@ -451,6 +453,23 @@
       "matched": [
         "Mooncake"
       ]
+    },
+    {
+      "article_id": "2026-12-28-10",
+      "date": "2026-12-28",
+      "title": "论文：DualGate——基于选择性 KV 缓存探测的推理模型早停",
+      "source": "arXiv",
+      "url": "https://papers.cool/arxiv/2612.41054",
+      "category": [
+        "论文"
+      ],
+      "kind": "paper",
+      "summary": "论文提出 DualGate 早停框架，用选择性键值（KV）缓存探测把「冗余检测」与「正确性预测」分离，在显著削减推理 token 开销的同时保持推理质量。",
+      "score": 4.5,
+      "branch": "paging",
+      "matched": [
+        "KV 缓存"
+      ]
     }
   ],
   "summary": {
@@ -539,8 +558,8 @@
     ],
     "generated_at": "2026-12-28",
     "covers_until": "2026-12-23",
-    "new_items_since": 0,
-    "stale": false
+    "new_items_since": 1,
+    "stale": true
   },
   "summary_problems": []
 }

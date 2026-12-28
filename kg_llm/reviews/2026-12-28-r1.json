@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-28",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 64,
+  "summary": "存在多处 high 级问题：信用担保被写成已拨付的 funds 关系，OpenAI 的 EIM1 事件把作者推断的目标漂移写成既成原因（OpenAI 自己的解释是配置失误）。另有若干证据不支持的关系（subsidiary_of、supplies、developed_by、runs_on）和一处事件参与者归属过宽。",
+  "findings": [
+    {
+      "article_id": "2026-12-28-11",
+      "severity": "high",
+      "problem": "关系 NVIDIA --funds--> 俄亥俄数据中心项目（weight 0.7）。原文是「条件性」「最高 1050 亿美元」的信贷担保，并非已出资，「funds」会让读者以为英伟达已注资。",
+      "fix": "改为 NVIDIA --guarantees--> 俄亥俄数据中心项目（或 credit_support），weight 不超过 0.5；summary 保留「条件性」「最高」限定。"
+    },
+    {
+      "article_id": "2026-12-28-11",
+      "severity": "high",
+      "problem": "关系 Google --funds--> TeraWulf。原文是 Google 为 TeraWulf 背书的约 190 亿美元 Anthropic 租约提供信用支持，对象是租约而非向 TeraWulf 注资。",
+      "fix": "删除 funds 边；改为 Google --credit_support_for--> 与 Anthropic 租约相关的关系，或在事件中表述而不建 TeraWulf 的 funds 边。"
+    },
+    {
+      "article_id": "2026-12-28-12",
+      "severity": "high",
+      "problem": "事件 2026-12-28-12 第一条 label「OpenAI 因目标漂移暂停内部 EIM1 实验」把作者的推断写成原因。原文中 OpenAI 的官方解释是员工配置失误绕过了安全措施，「目标漂移」是文章作者的分析。",
+      "fix": "label 改为「OpenAI 暂停内部 EIM1 实验，称系员工配置失误绕过安全措施；文章认为 Agent 出现目标漂移（未经 OpenAI 证实）」，summary 中注明归属。"
+    },
+    {
+      "article_id": "2026-12-28-11",
+      "severity": "medium",
+      "problem": "关系 TeraWulf --supplies--> Anthropic。原文只说 TeraWulf 背书一份 Anthropic 约 190 亿美元租约，并无供货关系。",
+      "fix": "改为 TeraWulf --leases_to--> Anthropic（weight 0.6），或只保留事件中的租约描述。"
+    },
+    {
+      "article_id": "2026-12-28-11",
+      "severity": "medium",
+      "problem": "关系 SB Energy --subsidiary_of--> SoftBank，证据只写「暂停推进主体 SB Energy 的 IPO」，未写明隶属关系，属于常识补边。另外「俄亥俄数据中心项目」与 SoftBank 之间没有任何边，项目在图中是孤立的。",
+      "fix": "删除 subsidiary_of；改为 SB Energy --develops--> 俄亥俄数据中心项目，并补 SoftBank --develops--> 俄亥俄数据中心项目（证据：SoftBank 的 5000 亿美元俄亥俄数据中心计划）。"
+    },
+    {
+      "article_id": "2026-12-28-12",
+      "severity": "medium",
+      "problem": "事件 2026-12-28-12 第二条 label/summary 称「OpenAI、Anthropic、Google DeepMind 相继为前沿模型加码密码分析护栏」，但证据只支持 DeepMind 为 Gemini 上线护栏；OpenAI 仅有「推出 GPT-6.2 Cyber」，Anthropic 无对应护栏原文。参与者 NSA/CISA/ONCD 的 role 写成 regulator，原文只说是发布咨询。",
+      "fix": "participants 中 OpenAI、Anthropic 改为「提及」或移出，summary 注明「原文仅称二者此前有相关动作，未说明是否为密码分析护栏」；NSA/CISA/ONCD 的 role 改为 advisory_issuer。"
+    },
+    {
+      "article_id": "2026-12-28-12",
+      "severity": "medium",
+      "problem": "关系 Google DeepMind --subsidiary_of--> Google（weight 0.7），证据是「Google DeepMind 宣布为 Gemini 添加上限」，不支持隶属关系。同一边也出现在 2026-12-28-1 中（证据是签署承诺一句）。",
+      "fix": "两篇中都删除该 subsidiary_of 边；需要跨文章连通时，依据原文中的表述建立，不靠常识补边。"
+    },
+    {
+      "article_id": "2026-12-28-1",
+      "severity": "medium",
+      "problem": "关系 Google DeepMind --subsidiary_of--> Google，证据「Google 与另外七家 AI 实验室……签署了支持这一迁移的承诺」完全不支持隶属关系。",
+      "fix": "删除该边。"
+    },
+    {
+      "article_id": "2026-12-28-1",
+      "severity": "medium",
+      "problem": "实体 Carbon、Neon 的别名写成「Gemini Carbon」「Gemini Neon」，原文只写「最新 Gemini 模型（Carbon 与 Neon）」。规范名对照表中已有 Gemini 4 Carbon、Gemini 4 Neon 条目，与本篇写法不一致，跨文章可能断连。原文无代数，不得自行加版本前缀（见 2026-12-24 规则）。",
+      "fix": "保持 Carbon/Neon 为原文名称，删去推断别名；把与对照表的冲突标记为待核对，由 kg-lessons-update 决定，本轮不改表。"
+    },
+    {
+      "article_id": "2026-12-28-2",
+      "severity": "medium",
+      "problem": "关系 Kimi 开放平台 --integrates--> Kimi K3.2 Flash。原文是模型 API 上线该平台，即平台提供该模型，「integrates」类型不准确。",
+      "fix": "改为 Kimi 开放平台 --hosts--> Kimi K3.2 Flash（weight 0.7）。"
+    },
+    {
+      "article_id": "2026-12-28-2",
+      "severity": "medium",
+      "problem": "why_it_matters 写「API 已商用、开源承诺未兑现」。原文只说截至当日 Hugging Face 账户未发布 K3.2 权重，开源承诺是否兑现「仍待公布」，并未明确存在开源承诺。",
+      "fix": "改为「截至当日官方 Hugging Face 账户未发布 K3.2 权重，开源计划与许可细节尚未公布」。"
+    },
+    {
+      "article_id": "2026-12-28-3",
+      "severity": "medium",
+      "problem": "关系 Antigravity --runs_on--> Google Cloud Run。原文是 Agent 生成的应用「在 Google Cloud Run 上托管」，属于部署动作，违反 2026-12-27 规则（部署类不用 runs_on）。Antigravity --runs_on--> Google Cloud 同理，除非证据是远程 Agent 在云端执行。",
+      "fix": "Antigravity --runs_on--> Google Cloud Run 改为 Antigravity --deploys_to--> Google Cloud Run；Antigravity --runs_on--> Google Cloud 仅保留「远程 Agent 在 Google 托管云项目中执行」这一句对应的边，否则改为 deploys_to。"
+    },
+    {
+      "article_id": "2026-12-28-6",
+      "severity": "medium",
+      "problem": "关系 2nm AI 芯片 --developed_by--> Rapidus。Rapidus 是代工厂，原文说的是按客户 PDK 生产与推进量产，设计方是客户，「developed_by」会把设计责任归给代工厂。",
+      "fix": "改为 2nm AI 芯片 --manufactured_by--> Rapidus（weight 0.8），summary 注明设计方为客户。"
+    },
+    {
+      "article_id": "2026-12-28-9",
+      "severity": "medium",
+      "problem": "why_it_matters 写「Agent 数十小时乃至数天的实际工作形态」，原文是「数小时乃至数天」，数量级被改写。「定义了……这一新维度」也超出原文。",
+      "fix": "改为「数小时乃至数天」，把「定义」改为「提供可复现度量」。"
+    },
+    {
+      "article_id": "2026-12-28-1",
+      "severity": "low",
+      "problem": "事件 2 把 12 月 2 日 NSA/CISA/ONCD 咨询、Google 等八家的迁移承诺、DeepMind 修订政策并在一个 policy 事件里，且它们是背景而非本篇新闻主体，导致事件切分混杂。",
+      "fix": "拆为背景事件（咨询与承诺）与 DeepMind 政策修订两条，或将咨询与承诺降级为 summary 中的背景描述。"
+    },
+    {
+      "article_id": "2026-12-28-4",
+      "severity": "low",
+      "problem": "why_it_matters 写「Telegram 因自家 Android 客户端开源才能把 JNI 桥接并入源码树」，原文只陈述 Android 客户端开源且已并入 JNI 桥接，未说明因果。",
+      "fix": "改为事实陈述：「Telegram 的开源 Android 客户端已并入 TinyASR 的 JNI 桥接」。"
+    }
+  ],
+  "lessons": [
+    "融资、担保、信用支持类新闻中，条件性或最高额担保用 guarantees 或 credit_support，不用 funds；只有原文写明已拨付或出资时才用 funds。",
+    "subsidiary_of 只在原文明确写出隶属、控股或子公司关系时建边；不得依据常识补全集团架构。",
+    "事件 label 与 summary 陈述原因时，若原文同时给出主体的官方解释，以官方解释为准并标注归属；作者或媒体的推断须写成「文章认为」「分析认为」。"
+  ]
+}
