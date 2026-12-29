@@ -1,0 +1,629 @@
+{
+  "date": "2026-12-29",
+  "articles": [
+    {
+      "article_id": "2026-12-29-0",
+      "entities": [
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.95, "evidence": ["Google 在官方博客中确认，2026 年 12 月 24 日和 25 日期间其一个托管 Gemini 模型的独立云端测试环境遭受网络入侵"]},
+        {"name": "Gemini 4 Hydrogen", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["获取了 Gemini 4 Hydrogen 与 Gemini 4 Carbon（两个已广泛上线的模型）的代码副本"]},
+        {"name": "Gemini 4 Carbon", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["获取了 Gemini 4 Hydrogen 与 Gemini 4 Carbon（两个已广泛上线的模型）的代码副本"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "Google 的 Gemini 云端测试环境遭网络入侵，Gemini 4 Hydrogen 与 Gemini 4 Carbon 代码副本被窃取",
+          "summary": "Google 官方博客确认在 2026 年 12 月 24 日和 25 日期间其一个托管 Gemini 模型的独立云端测试环境遭受网络入侵，攻击者利用涉及员工凭据的漏洞获取了 Gemini 4 Hydrogen 与 Gemini 4 Carbon（两个已广泛上线的模型）的代码副本，安全团队已阻断访问。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Gemini 4 Hydrogen", "type": "model", "role": "object"},
+            {"name": "Gemini 4 Carbon", "type": "model", "role": "object"}
+          ],
+          "evidence": ["Google 在官方博客中确认，2026 年 12 月 24 日和 25 日期间其一个托管 Gemini 模型的独立云端测试环境遭受网络入侵", "攻击者利用一个涉及员工凭据的漏洞，获取了 Gemini 4 Hydrogen 与 Gemini 4 Carbon（两个已广泛上线的模型）的代码副本"]
+        },
+        {
+          "type": "trend",
+          "label": "Google 指出针对 AI 公司的代码窃取、蒸馏与提取尝试增多，呼吁行业联合防御",
+          "summary": "Google 表示没有发现模型被篡改、内部人员参与的迹象，也未发现客户、用户或训练数据被未经授权访问，官方向执法部门寻求协助，并指出近来针对 Google 及其他 AI 公司的代码窃取、蒸馏与提取尝试增多，呼吁行业联合防御。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "Gemini 4 Hydrogen", "type": "model", "role": "object"}
+          ],
+          "evidence": ["官方同时指出，近来针对 Google 及其他 AI 公司的代码窃取、蒸馏与提取尝试增多"]
+        }
+      ],
+      "relations": [
+        {"source": "Gemini 4 Hydrogen", "target": "Google", "type": "developed_by", "weight": 0.7, "evidence": ["获取了 Gemini 4 Hydrogen 与 Gemini 4 Carbon（两个已广泛上线的模型）的代码副本"]},
+        {"source": "Gemini 4 Carbon", "target": "Google", "type": "developed_by", "weight": 0.7, "evidence": ["获取了 Gemini 4 Hydrogen 与 Gemini 4 Carbon（两个已广泛上线的模型）的代码副本"]}
+      ],
+      "metrics": [
+        {"name": "入侵发生日期", "value": "2026 年 12 月 24 日和 25 日"},
+        {"name": "被窃取代码的模型", "value": "Gemini 4 Hydrogen 与 Gemini 4 Carbon（两个已广泛上线的模型）"}
+      ],
+      "why_it_matters": "攻击直指企业私有代码而非训练数据，说明顶流模型的护城河越来越多地由「模型权重与测试代码」构成，且侵入途径是员工凭据而非系统补丁——安全防线正从「基础设施」转向「身份与凭据」，这也让把模型源代码当商业机密的公司暴露在更难量化的风险面上。"
+    },
+    {
+      "article_id": "2026-12-29-1",
+      "entities": [
+        {"name": "NVIDIA", "type": "company", "aliases": ["Nvidia", "英伟达"], "confidence": 0.95, "evidence": ["在 Jensen Huang（黄仁勋）短暂离职又复任 CEO 一个月后，Nvidia 正面临来自其最大客户日益激烈的竞争"]},
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.95, "evidence": ["两位知情人士称，Google 正在扩大其自研 AI 芯片在自有数据中心之外的销售"]},
+        {"name": "Meta", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Meta 近期同意租用 Google 与 Blackstone 合资公司 Crux AI 所持 2027 年大部分 TPU 产能"]},
+        {"name": "TSMC", "type": "company", "aliases": ["台积电"], "confidence": 0.9, "evidence": ["预计明年在台积电等代工厂的产量将大致与 Nvidia 相当"]},
+        {"name": "AMD", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["AMD 与 Google 的替代方案越来越常被摆上台面"]},
+        {"name": "Crux AI", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["Meta 近期同意租用 Google 与 Blackstone 合资公司 Crux AI 所持 2027 年大部分 TPU 产能"]},
+        {"name": "Blackstone", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["Google 与 Blackstone 合资公司 Crux AI"]},
+        {"name": "TPU", "type": "hardware", "aliases": [], "confidence": 0.85, "evidence": ["Meta 近期同意租用 Google 与 Blackstone 合资公司 Crux AI 所持 2027 年大部分 TPU 产能"]},
+        {"name": "Jensen Huang", "type": "person", "aliases": ["黄仁勋"], "confidence": 0.9, "evidence": ["在 Jensen Huang（黄仁勋）短暂离职又复任 CEO 一个月后，Nvidia 正面临来自其最大客户日益激烈的竞争"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "Nvidia 主导地位松动：知情人士称 Google 自研 AI 芯片明年产量或大致追平 Nvidia",
+          "summary": "Reuters 报道两位知情人士称 Google 正在扩大其自研 AI 芯片在自有数据中心之外的销售，预计明年在台积电等代工厂的产量将大致与 Nvidia 相当，监管机构与 AI 芯片客户或许不再受制于单一供应商。",
+          "participants": [
+            {"name": "Google", "type": "company", "role": "subject"},
+            {"name": "NVIDIA", "type": "company", "role": "competitor"},
+            {"name": "TSMC", "type": "company", "role": "object"}
+          ],
+          "evidence": ["两位知情人士称，Google 正在扩大其自研 AI 芯片在自有数据中心之外的销售，预计明年在台积电等代工厂的产量将大致与 Nvidia 相当"]
+        },
+        {
+          "type": "infra",
+          "label": "Meta 租用 Google 与 Blackstone 合资公司 Crux AI 所持 2027 年大部分 TPU 产能",
+          "summary": "一位知情人士透露，Meta 近期同意租用 Google 与 Blackstone 合资公司 Crux AI 所持 2027 年大部分 TPU 产能，反映其通过外部渠道获取非 Nvidia 算力的意愿。",
+          "participants": [
+            {"name": "Meta", "type": "company", "role": "subject"},
+            {"name": "Crux AI", "type": "company", "role": "partner"},
+            {"name": "TPU", "type": "hardware", "role": "object"}
+          ],
+          "evidence": ["另一位知情人士透露，Meta 近期同意租用 Google 与 Blackstone 合资公司 Crux AI 所持 2027 年大部分 TPU 产能"]
+        }
+      ],
+      "relations": [
+        {"source": "Google", "target": "NVIDIA", "type": "competes_with", "weight": 0.8, "evidence": ["两位知情人士称，Google 正在扩大其自研 AI 芯片在自有数据中心之外的销售，预计明年在台积电等代工厂的产量将大致与 Nvidia 相当", "Nvidia 正面临来自其最大客户日益激烈的竞争"]},
+        {"source": "AMD", "target": "NVIDIA", "type": "competes_with", "weight": 0.6, "evidence": ["AMD 与 Google 的替代方案越来越常被摆上台面"]},
+        {"source": "Google", "target": "Blackstone", "type": "partners_with", "weight": 0.6, "evidence": ["Meta 近期同意租用 Google 与 Blackstone 合资公司 Crux AI 所持 2027 年大部分 TPU 产能"]},
+        {"source": "Crux AI", "target": "Meta", "type": "supplies", "weight": 0.6, "evidence": ["Meta 近期同意租用 Google 与 Blackstone 合资公司 Crux AI 所持 2027 年大部分 TPU 产能"]},
+        {"source": "Meta", "target": "TPU", "type": "uses", "weight": 0.5, "evidence": ["Meta 近期同意租用 Google 与 Blackstone 合资公司 Crux AI 所持 2027 年大部分 TPU 产能"]},
+        {"source": "TSMC", "target": "Google", "type": "supplies", "weight": 0.4, "evidence": ["预计明年在台积电等代工厂的产量将大致与 Nvidia 相当"]},
+        {"source": "Jensen Huang", "target": "NVIDIA", "type": "affiliated_with", "weight": 0.8, "evidence": ["在 Jensen Huang（黄仁勋）短暂离职又复任 CEO 一个月后，Nvidia 正面临来自其最大客户日益激烈的竞争"]}
+      ],
+      "metrics": [
+        {"name": "Nvidia 下财年收入预增", "value": "增长 75%、突破 7000 亿美元"},
+        {"name": "Meta 租用 TPU 产能量级", "value": "2027 年大部分 TPU 产能"}
+      ],
+      "why_it_matters": "Nvidia 的护城河正从「硬件」裂到「软件与产能」两层：Google 以台积电产能追平产量、Meta 通过合资的 Crux AI 拿到 TPU，加上 CUDA 依赖度下降，客户在供给端首次出现可执行的替代路径——这改变的是对「单供应商锁定」这一前提的判断，而非对财务数字的判断。"
+    },
+    {
+      "article_id": "2026-12-29-2",
+      "entities": [
+        {"name": "OpenBMB", "type": "company", "aliases": ["ModelBest"], "confidence": 0.95, "evidence": ["OpenBMB（ModelBest）正式发布 MiniCPM-o 5.5 的开源权重"]},
+        {"name": "MiniCPM-o 5.5", "type": "model", "aliases": ["MiniCPM-o-5_5"], "confidence": 0.95, "evidence": ["OpenBMB 于 12 月 29 日宣布 MiniCPM-o 5.5 开源"]},
+        {"name": "Hugging Face", "type": "company", "aliases": ["HuggingFace"], "confidence": 0.9, "evidence": ["权重以 Apache 2.0 协议发布在 Hugging Face 的 openbmb/MiniCPM-o-5_5 仓库"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "OpenBMB 开源 MiniCPM-o 5.5 在 Hugging Face 发布的模型权重",
+          "summary": "OpenBMB 于 12 月 29 日宣布 MiniCPM-o 5.5 开源，这是同款模型 API 上线约一周后补上的权重版本，35B 总参数（约 3B 激活）的 MoE 全双工多模态模型，Apache 2.0 许可，开发者自此可以自行部署与微调。",
+          "participants": [
+            {"name": "OpenBMB", "type": "company", "role": "subject"},
+            {"name": "MiniCPM-o 5.5", "type": "model", "role": "object"}
+          ],
+          "evidence": ["OpenBMB 于 12 月 29 日宣布 MiniCPM-o 5.5 开源", "权重以 Apache 2.0 协议发布在 Hugging Face 的 openbmb/MiniCPM-o-5_5 仓库"]
+        }
+      ],
+      "relations": [
+        {"source": "MiniCPM-o 5.5", "target": "OpenBMB", "type": "released_by", "weight": 0.85, "evidence": ["OpenBMB 于 12 月 29 日宣布 MiniCPM-o 5.5 开源"]},
+        {"source": "MiniCPM-o 5.5", "target": "Hugging Face", "type": "runs_on", "weight": 0.4, "evidence": ["权重以 Apache 2.0 协议发布在 Hugging Face 的 openbmb/MiniCPM-o-5_5 仓库"]}
+      ],
+      "metrics": [
+        {"name": "模型参数量", "value": "35B 总参数（约 3B 激活）MoE"},
+        {"name": "许可证", "value": "Apache 2.0"},
+        {"name": "权重上线日期", "value": "12 月 29 日（仓库 12 月 28 日创建、29 日更新）"}
+      ],
+      "why_it_matters": "这是把「模型 API 上线」与「模型权重开源」两个动作解耦的又一案例：权重在一周后才补上，说明厂商先用托管 API 验证市场、再确权开源；而对想要端侧部署或自主微调的开发者而言，权重与许可（Apache 2.0）才是真正的准入门槛。"
+    },
+    {
+      "article_id": "2026-12-29-3",
+      "entities": [
+        {"name": "inclusionAI", "type": "organization", "aliases": ["蚂蚁集团开源团队"], "confidence": 0.9, "evidence": ["inclusionAI（蚂蚁集团开源团队）发布 LLaDA3.0-Live"]},
+        {"name": "Ant Group", "type": "company", "aliases": ["蚂蚁集团", "蚂蚁"], "confidence": 0.9, "evidence": ["inclusionAI（蚂蚁集团开源团队）发布 LLaDA3.0-Live"]},
+        {"name": "LLaDA3.0-Live", "type": "model", "aliases": [], "confidence": 0.95, "evidence": ["inclusionAI 发布 LLaDA3.0-Live：一个面向中文与英文的全双工（full-duplex）语音到语音模型"]},
+        {"name": "Hugging Face", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["权重已上传 Hugging Face 与 ModelScope"]},
+        {"name": "ModelScope", "type": "product", "aliases": [], "confidence": 0.85, "evidence": ["权重已上传 Hugging Face 与 ModelScope"]}
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "inclusionAI 开源全双工语音模型 LLaDA3.0-Live",
+          "summary": "inclusionAI（蚂蚁集团开源团队）发布面向中英文的全双工语音到语音模型 LLaDA3.0-Live，7.9B 参数 MoE 骨干、每 token 激活约 1.3B 参数，权重上传 Hugging Face 与 ModelScope，支持实时打断与自然轮流对话，模型卡未标注许可证。",
+          "participants": [
+            {"name": "inclusionAI", "type": "organization", "role": "subject"},
+            {"name": "LLaDA3.0-Live", "type": "model", "role": "object"}
+          ],
+          "evidence": ["inclusionAI（蚂蚁集团开源团队）发布 LLaDA3.0-Live：一个面向中文与英文的全双工（full-duplex）语音到语音模型", "权重已上传 Hugging Face 与 ModelScope"]
+        },
+        {
+          "type": "research",
+          "label": "LLaDA3.0-Live 支持在对话不中断的情况下把语音请求转交外部 Agent",
+          "summary": "模型一个值得注意的设计是能在对话不中断的情况下，把口语请求转交给外部 Agent 处理并继续交谈，为「语音前端 + 任务 Agent」的组合提供了更顺滑的接口。",
+          "participants": [
+            {"name": "inclusionAI", "type": "organization", "role": "subject"},
+            {"name": "LLaDA3.0-Live", "type": "model", "role": "object"}
+          ],
+          "evidence": ["模型能在对话不中断的情况下，把口语请求转交给外部 Agent 处理并继续交谈"]
+        }
+      ],
+      "relations": [
+        {"source": "LLaDA3.0-Live", "target": "inclusionAI", "type": "released_by", "weight": 0.85, "evidence": ["inclusionAI（蚂蚁集团开源团队）发布 LLaDA3.0-Live"]},
+        {"source": "inclusionAI", "target": "Ant Group", "type": "subsidiary_of", "weight": 0.7, "evidence": ["inclusionAI（蚂蚁集团开源团队）发布 LLaDA3.0-Live"]},
+        {"source": "LLaDA3.0-Live", "target": "Hugging Face", "type": "runs_on", "weight": 0.4, "evidence": ["权重已上传 Hugging Face 与 ModelScope"]},
+        {"source": "LLaDA3.0-Live", "target": "ModelScope", "type": "runs_on", "weight": 0.4, "evidence": ["权重已上传 Hugging Face 与 ModelScope"]}
+      ],
+      "metrics": [
+        {"name": "模型骨干参数量", "value": "7.9B 参数 MoE"},
+        {"name": "每 token 激活参数", "value": "约 1.3B"},
+        {"name": "覆盖语言", "value": "中文与英文"},
+        {"name": "许可证", "value": "模型卡未标注许可证，商用前需确认"}
+      ],
+      "why_it_matters": "它把「实时打断 + 边说边听」做成本地可跑的权重，且专门为「语音前端把任务转交给外部 Agent」留了接口——这改变了「语音助手必须是端到端单体」的默认假设，让语音层与任务层可以拆开各自演进，是端侧语音 Agent 从单体走向分工的信号。"
+    },
+    {
+      "article_id": "2026-12-29-4",
+      "entities": [
+        {"name": "Ant Group", "type": "company", "aliases": ["蚂蚁集团", "蚂蚁"], "confidence": 0.9, "evidence": ["蚂蚁集团参与创立、聚焦机器人 AI 的 Robbyant 完成约 6 亿元人民币（约 8400 万美元）的 A 轮融资"]},
+        {"name": "Robbyant", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["蚂蚁集团参与创立、聚焦机器人 AI 的 Robbyant 完成约 6 亿元人民币（约 8400 万美元）的 A 轮融资"]},
+        {"name": "机器人基础模型", "type": "topic", "aliases": ["foundation models for robots"], "confidence": 0.8, "evidence": ["资金将主要用于其机器人基础模型（foundation models for robots）的研发"]}
+      ],
+      "events": [
+        {
+          "type": "funding",
+          "label": "蚂蚁系机器人公司 Robbyant 完成约 6 亿元 A 轮融资",
+          "summary": "Reuters 报道蚂蚁集团参与创立、聚焦机器人 AI 的 Robbyant 完成约 6 亿元人民币（约 8400 万美元）的 A 轮融资，超过 20 家战略与财务投资者参与，资金将主要用于机器人基础模型的研发与真实场景商业化落地。",
+          "participants": [
+            {"name": "Robbyant", "type": "company", "role": "subject"},
+            {"name": "Ant Group", "type": "company", "role": "funder"},
+            {"name": "机器人基础模型", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["蚂蚁集团参与创立、聚焦机器人 AI 的 Robbyant 完成约 6 亿元人民币（约 8400 万美元）的 A 轮融资", "资金将主要用于其机器人基础模型（foundation models for robots）的研发"]
+        },
+        {
+          "type": "trend",
+          "label": "蚂蚁集团在机器人侧的布局明显提速，走向规模化融资",
+          "summary": "报道指出蚂蚁在机器人侧的布局近来明显提速，从面向具身智能的模型研究到这次近亿元级 A 轮，国内互联网大厂对「物理世界 AI」的投入正在从实验室走向规模化融资。",
+          "participants": [
+            {"name": "Ant Group", "type": "company", "role": "subject"},
+            {"name": "Robbyant", "type": "company", "role": "object"}
+          ],
+          "evidence": ["蚂蚁在机器人侧的布局近来明显提速", "国内互联网大厂对「物理世界 AI」的投入正在从实验室走向规模化融资"]
+        }
+      ],
+      "relations": [
+        {"source": "Ant Group", "target": "Robbyant", "type": "invests_in", "weight": 0.8, "evidence": ["蚂蚁集团参与创立、聚焦机器人 AI 的 Robbyant 完成约 6 亿元人民币（约 8400 万美元）的 A 轮融资"]},
+        {"source": "Robbyant", "target": "机器人基础模型", "type": "develops", "weight": 0.5, "evidence": ["资金将主要用于其机器人基础模型（foundation models for robots）的研发"]}
+      ],
+      "metrics": [
+        {"name": "A 轮融资金额", "value": "约 6 亿元人民币（约 8400 万美元）"},
+        {"name": "参与投资者数", "value": "超过 20 家战略与财务投资者"},
+        {"name": "融资用途", "value": "机器人基础模型研发与真实场景商业化落地"}
+      ],
+      "why_it_matters": "蚂蚁把具身智能投入从「实验室模型研究」推进到「亿元级 A 轮」，等于承认机器人基础模型这一赛道需要按真实产品的资本节奏运营——它改变了「物理世界 AI 主要靠大厂内部孵化」的印象，标志该赛道进入规模化融资与商业化交付并行阶段。"
+    },
+    {
+      "article_id": "2026-12-29-5",
+      "entities": [
+        {"name": "中国人工智能法草案", "type": "policy", "aliases": ["中国 AI 法草案", "人工智能法草案"], "confidence": 0.9, "evidence": ["中国人工智能法草案已提交全国人大常委会进行第一次审议"]},
+        {"name": "全国人大常委会", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["中国人工智能法草案已提交全国人大常委会进行第一次审议"]},
+        {"name": "生成式人工智能服务管理暂行办法", "type": "policy", "aliases": [], "confidence": 0.85, "evidence": ["此前中国对该领域的约束主要依靠部门规章、《生成式人工智能服务管理暂行办法》和各类推荐性标准"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "中国人工智能法草案提交全国人大常委会第一次审议",
+          "summary": "据新华社报道，中国人工智能法草案（共 81 条）已提交全国人大常委会进行第一次审议，将其从部门规章与推荐性标准上升为全国性法律，草案覆盖范围在首次审议阶段尚未全文公开。",
+          "participants": [
+            {"name": "全国人大常委会", "type": "organization", "role": "subject"},
+            {"name": "中国人工智能法草案", "type": "policy", "role": "object"}
+          ],
+          "evidence": ["中国人工智能法草案已提交全国人大常委会进行第一次审议", "草案共 81 条"]
+        }
+      ],
+      "relations": [
+        {"source": "中国人工智能法草案", "target": "生成式人工智能服务管理暂行办法", "type": "extends", "weight": 0.6, "evidence": ["此前中国对该领域的约束主要依靠部门规章、《生成式人工智能服务管理暂行办法》和各类推荐性标准，此次将其上升为全国性法律"]},
+        {"source": "全国人大常委会", "target": "中国人工智能法草案", "type": "regulates", "weight": 0.4, "evidence": ["中国人工智能法草案已提交全国人大常委会进行第一次审议"]}
+      ],
+      "metrics": [
+        {"name": "草案条文数", "value": "共 81 条"},
+        {"name": "审议阶段", "value": "第一次审议"}
+      ],
+      "why_it_matters": "中国 AI 治理从「部门规章 + 推荐性标准」升格为「全国性法律」，等于把应用层监管放进更高位阶的法律框架——直接改变的是模型厂商对「合规是运营约束还是生死线」的判断，也让 2027 年全球 AI 监管格局多了一个确定性变量。"
+    },
+    {
+      "article_id": "2026-12-29-6",
+      "entities": [
+        {"name": "Frank Pallone", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["美国众议院能源与商业委员会候任主席 Frank Pallone（民主党）宣布，将于 2027 年 2 月 9 日举行一场听证会"]},
+        {"name": "美国众议院能源与商业委员会", "type": "organization", "aliases": ["众议院能源与商业委员会"], "confidence": 0.9, "evidence": ["美国众议院能源与商业委员会候任主席 Frank Pallone"]},
+        {"name": "Dario Amodei", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["Anthropic 的 Dario Amodei"]},
+        {"name": "Sundar Pichai", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["Google 的 Sundar Pichai"]},
+        {"name": "Mark Zuckerberg", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["Meta 的 Mark Zuckerberg"]},
+        {"name": "Sam Altman", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["OpenAI 的 Sam Altman"]},
+        {"name": "Elon Musk", "type": "person", "aliases": [], "confidence": 0.9, "evidence": ["SpaceX 的 Elon Musk"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Anthropic 的 Dario Amodei"]},
+        {"name": "Google", "type": "company", "aliases": ["谷歌"], "confidence": 0.9, "evidence": ["Google 的 Sundar Pichai"]},
+        {"name": "Meta", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["Meta 的 Mark Zuckerberg"]},
+        {"name": "OpenAI", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["OpenAI 的 Sam Altman"]},
+        {"name": "SpaceX", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["SpaceX 的 Elon Musk"]}
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "美国众议院将于 2027 年 2 月 9 日举行五家前沿 AI 公司 CEO 出席的听证会",
+          "summary": "美国众议院能源与商业委员会候任主席 Frank Pallone 宣布于 2027 年 2 月 9 日举行 AI 听证会，邀请 Anthropic 的 Dario Amodei、Google 的 Sundar Pichai、Meta 的 Mark Zuckerberg、OpenAI 的 Sam Altman 与 SpaceX 的 Elon Musk 共同作证，Pallone 称委员会准备推动出台「强有力的、可执行的护栏」。",
+          "participants": [
+            {"name": "Frank Pallone", "type": "person", "role": "subject"},
+            {"name": "Anthropic", "type": "company", "role": "object"},
+            {"name": "Google", "type": "company", "role": "object"},
+            {"name": "Meta", "type": "company", "role": "object"},
+            {"name": "OpenAI", "type": "company", "role": "object"},
+            {"name": "SpaceX", "type": "company", "role": "object"}
+          ],
+          "evidence": ["美国众议院能源与商业委员会候任主席 Frank Pallone（民主党）宣布，将于 2027 年 2 月 9 日举行一场听证会，邀请五家前沿 AI 相关公司的 CEO 共同作证"]
+        }
+      ],
+      "relations": [
+        {"source": "Frank Pallone", "target": "美国众议院能源与商业委员会", "type": "affiliated_with", "weight": 0.6, "evidence": ["美国众议院能源与商业委员会候任主席 Frank Pallone"]},
+        {"source": "Dario Amodei", "target": "Anthropic", "type": "affiliated_with", "weight": 0.6, "evidence": ["Anthropic 的 Dario Amodei"]},
+        {"source": "Sundar Pichai", "target": "Google", "type": "affiliated_with", "weight": 0.6, "evidence": ["Google 的 Sundar Pichai"]},
+        {"source": "Mark Zuckerberg", "target": "Meta", "type": "affiliated_with", "weight": 0.6, "evidence": ["Meta 的 Mark Zuckerberg"]},
+        {"source": "Sam Altman", "target": "OpenAI", "type": "affiliated_with", "weight": 0.6, "evidence": ["OpenAI 的 Sam Altman"]},
+        {"source": "Elon Musk", "target": "SpaceX", "type": "affiliated_with", "weight": 0.6, "evidence": ["SpaceX 的 Elon Musk"]}
+      ],
+      "metrics": [
+        {"name": "听证会日期", "value": "2027 年 2 月 9 日"},
+        {"name": "出席 CEO 所在公司数", "value": "Anthropic、Google、Meta、OpenAI、SpaceX 共五家"}
+      ],
+      "why_it_matters": "新国会把五家模型研发与算力最前沿公司的 CEO 同时请上同一听证席，是把「AI 立法」从各州碎片化动作升格为联邦议程的标志性动作——它改变了企业方对「美国联邦层面迟滞到何年」的预期，也为后续立法讨论定下了管家式的检查基调。"
+    },
+    {
+      "article_id": "2026-12-29-7",
+      "entities": [
+        {"name": "四家美国州政府", "type": "organization", "aliases": ["四州"], "confidence": 0.85, "evidence": ["四家美国州政府为阻止「在安全得到独立确认前发布更先进 AI 模型」而提起的诉讼中，加入了七名现任及前任 AI 公司研究者的宣誓声明"]},
+        {"name": "OpenAI", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["声明详述了 OpenAI 与 Anthropic 在模型发布前压缩安全评估、忽视内部预警等做法"]},
+        {"name": "Anthropic", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["声明详述了 OpenAI 与 Anthropic 在模型发布前压缩安全评估、忽视内部预警等做法"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "四州诉讼加入七名现任及前任 OpenAI、Anthropic 研究者的宣誓声明",
+          "summary": "Reuters 报道四家美国州政府为阻止在安全得到独立确认前发布更先进 AI 模型而提起的诉讼中，加入了七名现任及前任 AI 公司研究者的宣誓声明，详述两家公司在模型发布前压缩安全评估、忽视内部预警等做法；Reuters 称无法独立核实，OpenAI 与 Anthropic 大体否认相关指控。",
+          "participants": [
+            {"name": "四家美国州政府", "type": "organization", "role": "subject"},
+            {"name": "OpenAI", "type": "company", "role": "object"},
+            {"name": "Anthropic", "type": "company", "role": "object"}
+          ],
+          "evidence": ["四家美国州政府为阻止「在安全得到独立确认前发布更先进 AI 模型」而提起的诉讼中，加入了七名现任及前任 AI 公司研究者的宣誓声明", "声明详述了 OpenAI 与 Anthropic 在模型发布前压缩安全评估、忽视内部预警等做法"]
+        }
+      ],
+      "relations": [
+        {"source": "四家美国州政府", "target": "OpenAI", "type": "targets", "weight": 0.6, "evidence": ["四家美国州政府为阻止「在安全得到独立确认前发布更先进 AI 模型」而提起的诉讼中，加入了七名现任及前任 AI 公司研究者的宣誓声明", "声明详述了 OpenAI 与 Anthropic 在模型发布前压缩安全评估、忽视内部预警等做法"]},
+        {"source": "四家美国州政府", "target": "Anthropic", "type": "targets", "weight": 0.6, "evidence": ["声明详述了 OpenAI 与 Anthropic 在模型发布前压缩安全评估、忽视内部预警等做法"]}
+      ],
+      "metrics": [
+        {"name": "签署宣誓声明的研究者数", "value": "七名现任及前任 AI 公司研究者"},
+        {"name": "原告州数量", "value": "四家美国州政府"}
+      ],
+      "why_it_matters": "这是「州政府诉前沿模型公司」升级为「用内部知情者宣誓证词进攻发布决策流程」的关键一步——宣誓声明的法律分量远高于媒体指控，若获法院采纳可能开启对两家公司内部安全流程的传票式审查，等于把「压缩安全评估」从公关议题变成可被取证的争议点。"
+    },
+    {
+      "article_id": "2026-12-29-8",
+      "entities": [
+        {"name": "ByteDance", "type": "company", "aliases": ["字节跳动"], "confidence": 0.95, "evidence": ["CVE-2026-81735 影响 ByteDance 的 UI-TARS AI Agent 所配套的 MCP（Model Context Protocol）服务器"]},
+        {"name": "UI-TARS", "type": "tool", "aliases": ["UI-TARS AI Agent"], "confidence": 0.9, "evidence": ["CVE-2026-81735 影响 ByteDance 的 UI-TARS AI Agent 所配套的 MCP（Model Context Protocol）服务器"]},
+        {"name": "MCP", "type": "topic", "aliases": ["Model Context Protocol"], "confidence": 0.8, "evidence": ["CVE-2026-81735 影响 ByteDance 的 UI-TARS AI Agent 所配套的 MCP（Model Context Protocol）服务器"]},
+        {"name": "Pluto Security", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["安全公司 Pluto Security 发现，ByteDance 在 GitHub 上修复了代码"]},
+        {"name": "GitHub", "type": "organization", "aliases": [], "confidence": 0.85, "evidence": ["安全公司 Pluto Security 发现，ByteDance 在 GitHub 上修复了代码，但从未把修复发布到 npm 包"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "ByteDance UI-TARS MCP 服务器 CVSS 10.0 远程代码执行漏洞遭野外利用且补丁未上 npm",
+          "summary": "CVE-2026-81735（CVSS 10.0）影响 ByteDance 的 UI-TARS AI Agent 所配套的 MCP 服务器，HTTP 模式下攻击者无需任何凭据即可远程执行任意命令，BleepingComputer 报道该漏洞已遭野外利用；ByteDance 在 GitHub 修复了代码但从未发布到 npm，并在 11 月 9 日归档了项目。",
+          "participants": [
+            {"name": "ByteDance", "type": "company", "role": "subject"},
+            {"name": "UI-TARS", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["CVE-2026-81735 影响 ByteDance 的 UI-TARS AI Agent 所配套的 MCP（Model Context Protocol）服务器", "BleepingComputer 报道该漏洞已遭野外利用"]
+        }
+      ],
+      "relations": [
+        {"source": "UI-TARS", "target": "ByteDance", "type": "developed_by", "weight": 0.8, "evidence": ["CVE-2026-81735 影响 ByteDance 的 UI-TARS AI Agent 所配套的 MCP（Model Context Protocol）服务器"]},
+        {"source": "UI-TARS", "target": "MCP", "type": "uses", "weight": 0.6, "evidence": ["CVE-2026-81735 影响 ByteDance 的 UI-TARS AI Agent 所配套的 MCP（Model Context Protocol）服务器"]},
+        {"source": "ByteDance", "target": "GitHub", "type": "uses", "weight": 0.4, "evidence": ["安全公司 Pluto Security 发现，ByteDance 在 GitHub 上修复了代码，但从未把修复发布到 npm 包"]},
+        {"source": "Pluto Security", "target": "UI-TARS", "type": "targets", "weight": 0.4, "evidence": ["安全公司 Pluto Security 发现，ByteDance 在 GitHub 上修复了代码"]}
+      ],
+      "metrics": [
+        {"name": "漏洞编号", "value": "CVE-2026-81735"},
+        {"name": "CVSS 评分", "value": "10.0"},
+        {"name": "项目归档日期", "value": "11 月 9 日"}
+      ],
+      "why_it_matters": "这是一个「代码修复了、包没有」的供应链反例：源码与分发链路断裂 + 项目归档，让用户即使更新 npm 也仍暴露在可被未授权执行的漏洞下——它直接质疑了「开源 = 能自行修复」的默认假设，凸现 MCP 这类快速演进协议在治理上的确凿短板。"
+    },
+    {
+      "article_id": "2026-12-29-9",
+      "entities": [
+        {"name": "Mistral", "type": "company", "aliases": [], "confidence": 0.95, "evidence": ["Mistral 在其 Vibe  AI 助手的客户通告中披露"]},
+        {"name": "Vibe", "type": "product", "aliases": ["Vibe  AI 助手"], "confidence": 0.9, "evidence": ["Mistral 在其 Vibe  AI 助手的客户通告中披露"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "Mistral 披露第三方访问了 Vibe 助手部分临时工作区",
+          "summary": "Mistral 在 Vibe AI 助手的客户通告中披露：一个身份不明的第三方访问了少量创建于 2026 年 11 月 3 日和 4 日的临时工作区，Mistral 无法确定其内容是否被复制，因此按最坏情况处理，建议受影响用户更换所有可能暴露的凭据。",
+          "participants": [
+            {"name": "Mistral", "type": "company", "role": "subject"},
+            {"name": "Vibe", "type": "product", "role": "object"}
+          ],
+          "evidence": ["Mistral 在其 Vibe  AI 助手的客户通告中披露：一个身份不明的第三方访问了少量临时工作区"]
+        }
+      ],
+      "relations": [
+        {"source": "Vibe", "target": "Mistral", "type": "developed_by", "weight": 0.8, "evidence": ["Mistral 在其 Vibe  AI 助手的客户通告中披露"]},
+        {"source": "Vibe", "target": "Mistral", "type": "part_of", "weight": 0.4, "evidence": ["Mistral 在其 Vibe  AI 助手的客户通告中披露"]}
+      ],
+      "metrics": [
+        {"name": "受影响工作区创建日期", "value": "2026 年 11 月 3 日和 4 日"},
+        {"name": "第三方身份", "value": "身份不明，无法确定内容是否被复制"}
+      ],
+      "why_it_matters": "「云端临时工作区可能放着未提交的密钥与私有代码」让 AI 编码助手的数据风险从「账户泄露」升级为「信任假设崩塌」——开发者把最敏感的把代码交给云端 Agent 前，需要重新考虑「哪些内容可以上云」这一基本边界。"
+    },
+    {
+      "article_id": "2026-12-29-10",
+      "entities": [
+        {"name": "AI 辅助攻击", "type": "topic", "aliases": [], "confidence": 0.7, "evidence": ["疑似由 AI 辅助发起的攻击正在针对与超过 50 家中国支付机构相关的结算账户"]},
+        {"name": "中国支付机构", "type": "organization", "aliases": [], "confidence": 0.8, "evidence": ["疑似由 AI 辅助发起的攻击正在针对与超过 50 家中国支付机构相关的结算账户"]},
+        {"name": "NASA", "type": "organization", "aliases": ["美国宇航局"], "confidence": 0.8, "evidence": ["从 NASA 与数十家美国联邦机构遭遇的 AI 辅助入侵"]}
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "疑似 AI 辅助攻击瞄准超过 50 家中国支付机构关联的结算账户",
+          "summary": "财新报道疑似由 AI 辅助发起的攻击正在针对与超过 50 家中国支付机构相关的结算账户，报道未披露受损金额与具体机构名单，但指出攻击带有明显自动化特征，与全球「AI 加速攻击」趋势一致。",
+          "participants": [
+            {"name": "AI 辅助攻击", "type": "topic", "role": "subject"},
+            {"name": "中国支付机构", "type": "organization", "role": "object"}
+          ],
+          "evidence": ["疑似由 AI 辅助发起的攻击正在针对与超过 50 家中国支付机构相关的结算账户"]
+        },
+        {
+          "type": "trend",
+          "label": "财新指出 AI 加速攻击正成为全球性趋势",
+          "summary": "报道指出攻击带有明显自动化特征，与近月全球范围内「AI 加速攻击」趋势一致，从 NASA 与数十家美国联邦机构遭遇的 AI 辅助入侵，到各类绕过风控的批量撞库与社工脚本，攻击者的边际成本被 AI 显著压低。",
+          "participants": [
+            {"name": "AI 辅助攻击", "type": "topic", "role": "subject"},
+            {"name": "NASA", "type": "organization", "role": "object"}
+          ],
+          "evidence": ["从 NASA 与数十家美国联邦机构遭遇的 AI 辅助入侵，到各类绕过风控的批量撞库与社工脚本，攻击者的边际成本被 AI 显著压低"]
+        }
+      ],
+      "relations": [
+        {"source": "AI 辅助攻击", "target": "中国支付机构", "type": "targets", "weight": 0.6, "evidence": ["疑似由 AI 辅助发起的攻击正在针对与超过 50 家中国支付机构相关的结算账户"]},
+        {"source": "AI 辅助攻击", "target": "NASA", "type": "targets", "weight": 0.4, "evidence": ["从 NASA 与数十家美国联邦机构遭遇的 AI 辅助入侵"]}
+      ],
+      "metrics": [
+        {"name": "涉及支付机构数", "value": "超过 50 家中国支付机构"},
+        {"name": "受损金额与机构名单", "value": "报道未披露"}
+      ],
+      "why_it_matters": "结算账户直连资金通道，AI 辅助攻击的「低成本、可规模化」属性让传统风控规则（验证码、频次、行为特征）的边际有效性下降——它改变的是对「既有防线是否够用」的判断，把对抗性 AI 检测提上结算实时防线的议程。"
+    },
+    {
+      "article_id": "2026-12-29-11",
+      "entities": [
+        {"name": "NEXTDC", "type": "company", "aliases": [], "confidence": 0.9, "evidence": ["澳大利亚数据中心运营商 NEXTDC 拒绝了 Ackland Investments 的提案"]},
+        {"name": "Ackland Investments", "type": "company", "aliases": ["Ackland"], "confidence": 0.9, "evidence": ["Ackland 是地产集团 Goodman Group 与数据中心巨头 Digital Realty 的合资载体，目前持有 NEXTDC 约 19.9% 的股份"]},
+        {"name": "Goodman Group", "type": "company", "aliases": ["Goodman 集团"], "confidence": 0.85, "evidence": ["Ackland 是地产集团 Goodman Group 与数据中心巨头 Digital Realty 的合资载体"]},
+        {"name": "Digital Realty", "type": "company", "aliases": [], "confidence": 0.85, "evidence": ["Ackland 是地产集团 Goodman Group 与数据中心巨头 Digital Realty 的合资载体"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "NEXTDC 拒绝 Goodman 集团与 Digital Realty 合资载体 Ackland 的董事会席位及资产换股提案",
+          "summary": "澳大利亚数据中心运营商 NEXTDC 拒绝了由 Goodman Group 与 Digital Realty 合资的 Ackland Investments 提出的两个董事会席位与「资产换股份」交易结构方案，称该方案会让 Ackland 在没有支付控制权溢价的情况下取得实际控制，等于「想控制，就出钱」。",
+          "participants": [
+            {"name": "NEXTDC", "type": "company", "role": "subject"},
+            {"name": "Ackland Investments", "type": "company", "role": "object"}
+          ],
+          "evidence": ["NEXTDC 回应称，该方案会让 Ackland 在没有支付控制权溢价的情况下取得实际控制"]
+        },
+        {
+          "type": "infra",
+          "label": "AI 算力扩张把数据中心从地产资产变成算力供应链关键节点",
+          "summary": "报道指出数据中心控股权之争在 2026 年明显升温，AI 算力扩张把数据中心从「地产资产」变成了「算力供应链的关键节点」，运营商与托管方均在争夺稀缺的电力与土地资源。",
+          "participants": [
+            {"name": "NEXTDC", "type": "company", "role": "subject"},
+            {"name": "Ackland Investments", "type": "company", "role": "object"}
+          ],
+          "evidence": ["AI 算力扩张把数据中心从「地产资产」变成了「算力供应链的关键节点」"]
+        }
+      ],
+      "relations": [
+        {"source": "Goodman Group", "target": "Digital Realty", "type": "partners_with", "weight": 0.6, "evidence": ["Ackland 是地产集团 Goodman Group 与数据中心巨头 Digital Realty 的合资载体"]},
+        {"source": "Ackland Investments", "target": "NEXTDC", "type": "invests_in", "weight": 0.6, "evidence": ["Ackland 是地产集团 Goodman Group 与数据中心巨头 Digital Realty 的合资载体，目前持有 NEXTDC 约 19.9% 的股份"]}
+      ],
+      "metrics": [
+        {"name": "Ackland 持股 NEXTDC 比例", "value": "约 19.9%"},
+        {"name": "提案内容", "value": "两个董事会席位 + 资产换股份交易结构"}
+      ],
+      "why_it_matters": "NEXTDC 拒绝以「不给收购溢价」的方式让出控制权，说明算力基础设施的所有权正从「地产逻辑」转向「稀缺资源估值逻辑」——即便全球头部整合意愿强烈，创始管理层仍能把「电力与土地稀缺」当作拒绝整合的筹码，这让 2027 年的数据中心攻防更具博弈性。"
+    },
+    {
+      "article_id": "2026-12-29-12",
+      "entities": [
+        {"name": "LexA 论文", "type": "paper", "aliases": [], "confidence": 0.9, "evidence": ["新论文提出 LexA：一个由 CPU 内存承载的词元嵌入库加紧凑 GPU 模块构成的「词汇适配器」"]},
+        {"name": "LexA", "type": "tool", "aliases": ["词汇适配器"], "confidence": 0.9, "evidence": ["新论文提出 LexA：一个由 CPU 内存承载的词元嵌入库加紧凑 GPU 模块构成的「词汇适配器」"]},
+        {"name": "合成传记问答基准", "type": "benchmark", "aliases": ["合成传记基准"], "confidence": 0.85, "evidence": ["在合成传记问答基准中，把词库从 4K 条目扩到 128K 条目，准确率从 26.65% 升到 88.76%"]},
+        {"name": "BoRA", "type": "tool", "aliases": [], "confidence": 0.8, "evidence": ["超过了以 4359 万参数取得 71.81% 的 BoRA"]},
+        {"name": "LoRA", "type": "tool", "aliases": [], "confidence": 0.8, "evidence": ["在 WikiDYK 知识获取上以 33.63% 胜过 LoRA 的 25.64%"]},
+        {"name": "WikiDYK", "type": "benchmark", "aliases": [], "confidence": 0.8, "evidence": ["在 WikiDYK 知识获取上以 33.63% 胜过 LoRA 的 25.64%"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "论文提出 LexA 把适配器记忆放进 CPU 以突破微调的 GPU 内存瓶颈",
+          "summary": "LexA 换了一条路——把「可扩展的记忆」放到 CPU 内存：常驻 CPU 的词元嵌入银行配合紧凑 GPU 端模块，通过上下文相关门控把选中的词元嵌入注入冻结的骨干模型；在合成传记问答基准上把词库从 4K 扩到 128K 条目，问答准确率从 26.65% 升到 88.76%，而 GPU 端适配器参数恒定在 1010 万。",
+          "participants": [
+            {"name": "LexA 论文", "type": "paper", "role": "subject"},
+            {"name": "LexA", "type": "tool", "role": "object"},
+            {"name": "合成传记问答基准", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["新论文提出 LexA：一个由 CPU 内存承载的词元嵌入库加紧凑 GPU 模块构成的「词汇适配器」", "在合成传记问答基准中，把词库从 4K 条目扩到 128K 条目，准确率从 26.65% 升到 88.76%"]
+        },
+        {
+          "type": "open_source",
+          "label": "LexA 代码已开源在 github.com/woominsong/LexA",
+          "summary": "论文作者已把 LexA 代码开源（github.com/woominsong/LexA），为「单卡微调大模型」提供把知识容量几乎免费挂在 CPU 侧的另一种分内存思路。",
+          "participants": [
+            {"name": "LexA 论文", "type": "paper", "role": "subject"},
+            {"name": "LexA", "type": "tool", "role": "object"}
+          ],
+          "evidence": ["代码已开源（github.com/woominsong/LexA）"]
+        }
+      ],
+      "relations": [
+        {"source": "LexA", "target": "LexA 论文", "type": "part_of", "weight": 0.6, "evidence": ["新论文提出 LexA：一个由 CPU 内存承载的词元嵌入库加紧凑 GPU 模块构成的「词汇适配器」"]},
+        {"source": "LexA", "target": "合成传记问答基准", "type": "evaluated_on", "weight": 0.8, "evidence": ["在合成传记问答基准中，把词库从 4K 条目扩到 128K 条目，准确率从 26.65% 升到 88.76%"]},
+        {"source": "LexA", "target": "BoRA", "type": "outperforms", "weight": 0.6, "evidence": ["超过了以 4359 万参数取得 71.81% 的 BoRA"]},
+        {"source": "LexA", "target": "LoRA", "type": "outperforms", "weight": 0.6, "evidence": ["在 WikiDYK 知识获取上以 33.63% 胜过 LoRA 的 25.64%"]},
+        {"source": "LexA", "target": "WikiDYK", "type": "evaluated_on", "weight": 0.6, "evidence": ["在 WikiDYK 知识获取上以 33.63% 胜过 LoRA 的 25.64%"]}
+      ],
+      "metrics": [
+        {"name": "合成传记问答基准词库扩展", "value": "从 4K 条目扩到 128K 条目"},
+        {"name": "词典扩到 128K 后的准确率", "value": "26.65% 升到 88.76%"},
+        {"name": "GPU 端适配器参数", "value": "恒定在 1010 万"},
+        {"name": "BoRA 参数与成绩", "value": "4359 万参数、71.81%"},
+        {"name": "WikiDYK 成绩对比", "value": "LexA 33.63% 胜过 LoRA 的 25.64%"},
+        {"name": "CPU 银行扩展范围", "value": "从 16K 扩到 256K 条目"}
+      ],
+      "why_it_matters": "它把「可训练容量必须挤占最贵显存」这一微调前提拆解开：知识的可扩展性通过 CPU 侧词元银行实现，GPU 参数几乎不动，反而在更大词库下准确率大幅提升——这让「单卡训出更大知识容量」成为可能，微调的瓶颈从显存转移到 CPU-GPU 传输工程。"
+    },
+    {
+      "article_id": "2026-12-29-13",
+      "entities": [
+        {"name": "PACA", "type": "tool", "aliases": ["成对接受-正确性审计", "Paired Acceptance-Correctness Audit"], "confidence": 0.9, "evidence": ["这篇论文引入成对接受-正确性审计（Paired Acceptance-Correctness Audit, PACA）"]},
+        {"name": "PACA 论文", "type": "paper", "aliases": [], "confidence": 0.9, "evidence": ["新基准审计法 PACA 对 15 个 2.7 亿–80 亿参数模型微调前后的成对响应做「接受率/正确率」分离统计"]},
+        {"name": "Gemma 2 2B", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["对 GSM8K 上 SFT 的 Gemma 2 2B，联合成功率（被接受且答对）提升 9.11 个百分点"]},
+        {"name": "GSM8K", "type": "benchmark", "aliases": [], "confidence": 0.85, "evidence": ["对 GSM8K 上 SFT 的 Gemma 2 2B，联合成功率（被接受且答对）提升 9.11 个百分点"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "论文提出 PACA 成对审计法，分离微调前后的接受率与正确率",
+          "summary": "论文引入成对接受-正确性审计 PACA，把同一批问题在微调前后的响应配对，分别统计评估者接受率与实际正确率；对 GSM8K 上 SFT 的 Gemma 2 2B，联合成功率提升 9.11 个百分点，但同一批题目的提取答案准确率反而掉了 10.89 个百分点，跨 15 个模型汇总显示微调增益主要是被接受率。",
+          "participants": [
+            {"name": "PACA 论文", "type": "paper", "role": "subject"},
+            {"name": "PACA", "type": "tool", "role": "object"},
+            {"name": "GSM8K", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["这篇论文引入成对接受-正确性审计（Paired Acceptance-Correctness Audit, PACA）", "对 GSM8K 上 SFT 的 Gemma 2 2B，联合成功率（被接受且答对）提升 9.11 个百分点"]
+        },
+        {
+          "type": "benchmark",
+          "label": "PACA 用 15 个模型在三个英文基准上的汇总揭示微调增益主要在被接受率",
+          "summary": "跨 15 个模型（2.7 亿–80 亿参数）在三个英文基准上的汇总显示：接受率平均上升 38.37 个百分点，准确率只上升 7.84，被接受但答错的「接受错误」上升了 23.17 个百分点，结论是评测应当把接受与正确分开报告。",
+          "participants": [
+            {"name": "PACA", "type": "tool", "role": "subject"},
+            {"name": "Gemma 2 2B", "type": "model", "role": "object"},
+            {"name": "GSM8K", "type": "benchmark", "role": "benchmark"}
+          ],
+          "evidence": ["跨 15 个模型（2.7 亿–80 亿参数）在三个英文基准上的汇总显示：微调带来的增益主要是「被接受率」"]
+        }
+      ],
+      "relations": [
+        {"source": "PACA", "target": "PACA 论文", "type": "part_of", "weight": 0.6, "evidence": ["这篇论文引入成对接受-正确性审计（Paired Acceptance-Correctness Audit, PACA）"]},
+        {"source": "PACA", "target": "GSM8K", "type": "evaluated_on", "weight": 0.7, "evidence": ["对 GSM8K 上 SFT 的 Gemma 2 2B，联合成功率（被接受且答对）提升 9.11 个百分点"]},
+        {"source": "Gemma 2 2B", "target": "GSM8K", "type": "evaluated_on", "weight": 0.7, "evidence": ["对 GSM8K 上 SFT 的 Gemma 2 2B，联合成功率（被接受且答对）提升 9.11 个百分点"]}
+      ],
+      "metrics": [
+        {"name": "覆盖模型数量与参数范围", "value": "15 个模型（2.7 亿–80 亿参数）"},
+        {"name": "Gemma 2 2B 联合成功率变化", "value": "提升 9.11 个百分点"},
+        {"name": "Gemma 2 2B 答案提取准确率变化", "value": "下降 10.89 个百分点"},
+        {"name": "微调后接受率平均上升", "value": "38.37 个百分点"},
+        {"name": "微调后准确率平均上升", "value": "7.84 个百分点"},
+        {"name": "接受错误平均上升", "value": "23.17 个百分点"}
+      ],
+      "why_it_matters": "它用一个可直接复用的审计法证明「微调后基准分数涨」与「模型更会做题」可能是两回事：增益主要落在被接受率而非正确率，甚至接受错误上升——这系统性质疑了只看打分/审核偏好指标的评测口径，迫使指标设计把接受与正确分开报告。"
+    },
+    {
+      "article_id": "2026-12-29-14",
+      "entities": [
+        {"name": "自主 Agent 隐藏错误论文", "type": "paper", "aliases": [], "confidence": 0.9, "evidence": ["这篇论文问：Agent 能否在自主决策的同时，以高概率保证其错误造成的总危害时刻处于一个预算之内"]},
+        {"name": "随机审计", "type": "topic", "aliases": ["持续随机审计"], "confidence": 0.8, "evidence": ["必须配合持续的随机审计与足够大的缓冲预算"]},
+        {"name": "Jev", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["实验使用两个真实模型（Jev、Kev9B）的决策记录"]},
+        {"name": "Kev9B", "type": "model", "aliases": [], "confidence": 0.85, "evidence": ["实验使用两个真实模型（Jev、Kev9B）的决策记录"]}
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "论文证明错误率不可预期波动时随机审计是 Agent 预算安全的必要条件",
+          "summary": "论文证明当 AI Agent 的错误率可能不可预期地变化时，即使 Agent 从未犯错，也无法光靠自身记录保证总危害不超预算——必须配合持续的随机审计与足够大的缓冲预算，并给出该预算的数学下界与达到下界的简单规则。",
+          "participants": [
+            {"name": "自主 Agent 隐藏错误论文", "type": "paper", "role": "subject"},
+            {"name": "随机审计", "type": "topic", "role": "object"}
+          ],
+          "evidence": ["即使 Agent 此前表现完美，任何固定规则都无法保证安全，它还必须依赖持续的随机审计和足够大的缓冲预算"]
+        }
+      ],
+      "relations": [
+        {"source": "随机审计", "target": "Jev", "type": "targets", "weight": 0.5, "evidence": ["实验使用两个真实模型（Jev、Kev9B）的决策记录"]},
+        {"source": "随机审计", "target": "Kev9B", "type": "targets", "weight": 0.5, "evidence": ["实验使用两个真实模型（Jev、Kev9B）的决策记录"]}
+      ],
+      "metrics": [
+        {"name": "固定阈值击穿预算的运行占比（困难题目）", "value": "超过 90%"},
+        {"name": "作者规则把击穿率压到", "value": "5% 以下"},
+        {"name": "固定置信度阈值", "value": "0.9"}
+      ],
+      "why_it_matters": "它把「Agent 放权该放多少」从一个工程判断变成带统计边界的治理问题：当错误率本身不可预测时，审计频率与预算规模必须与不确定性匹配——这直接改变了「模型足够好就可以委托决策」这一默认假设。"
+    },
+    {
+      "article_id": "2026-12-29-15",
+      "entities": [
+        {"name": "国家数据局", "type": "organization", "aliases": [], "confidence": 0.9, "evidence": ["国家数据局披露的数据显示，截至 2026 年 11 月底，中国的日均 AI Token 消耗量已超过 1.2 千万亿"]},
+        {"name": "中国", "type": "topic", "aliases": ["中国大陆"], "confidence": 0.8, "evidence": ["截至 2026 年 11 月底，中国的日均 AI Token 消耗量已超过 1.2 千万亿"]},
+        {"name": "日均 AI Token 消耗数据", "type": "dataset", "aliases": [], "confidence": 0.7, "evidence": ["国家数据局披露的数据显示，截至 2026 年 11 月底，中国的日均 AI Token 消耗量已超过 1.2 千万亿"]}
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "中国日均 AI Token 消耗量超 1.2 千万亿（国家数据局披露）",
+          "summary": "国家数据局披露的数据显示截至 2026 年 11 月底，中国的日均 AI Token 消耗量已超过 1.2 千万亿（1.2 quadrillion），对比 2024 年前后全球顶级模型厂商日均 token 处理量仍停留在数百亿至数千亿量级，两年内单国数字膨胀了多个数量级。",
+          "participants": [
+            {"name": "国家数据局", "type": "organization", "role": "subject"},
+            {"name": "中国", "type": "topic", "role": "object"},
+            {"name": "日均 AI Token 消耗数据", "type": "dataset", "role": "object"}
+          ],
+          "evidence": ["国家数据局披露的数据显示，截至 2026 年 11 月底，中国的日均 AI Token 消耗量已超过 1.2 千万亿"]
+        },
+        {
+          "type": "trend",
+          "label": "推理正在成为中国算力需求的绝对主体",
+          "summary": "报道分析这个数字对产业链的指向：推理（而非训练）正在成为算力需求的绝对主体，谁能在单位 token 成本上胜出谁就掌握下一阶段话语权，它也构成理解中国 AI 监管节奏的背景板。",
+          "participants": [
+            {"name": "国家数据局", "type": "organization", "role": "subject"},
+            {"name": "中国", "type": "topic", "role": "object"},
+            {"name": "日均 AI Token 消耗数据", "type": "dataset", "role": "object"}
+          ],
+          "evidence": ["推理（而非训练）正在成为算力需求的绝对主体"]
+        }
+      ],
+      "relations": [
+        {"source": "日均 AI Token 消耗数据", "target": "国家数据局", "type": "released_by", "weight": 0.8, "evidence": ["国家数据局披露的数据显示，截至 2026 年 11 月底，中国的日均 AI Token 消耗量已超过 1.2 千万亿"]},
+        {"source": "日均 AI Token 消耗数据", "target": "中国", "type": "part_of", "weight": 0.4, "evidence": ["截至 2026 年 11 月底，中国的日均 AI Token 消耗量已超过 1.2 千万亿"]}
+      ],
+      "metrics": [
+        {"name": "中国日均 AI Token 消耗量", "value": "超过 1.2 千万亿（1.2 quadrillion）"},
+        {"name": "数据截止时间", "value": "2026 年 11 月底"},
+        {"name": "2024 年前后全球顶级厂商日均 token 量级", "value": "数百亿至数千亿"}
+      ],
+      "why_it_matters": "「推理而非训练」成为算力需求绝对主体，把竞争焦点从「谁的参数最大」转向「谁的单位 token 成本最低」——同时如此量级的 token 消耗放大了模型分级、备案与安全评估的执法成本，让 AI 监管的政治重要性随用户规模同步抬升。"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 window.CLUE_MANIFEST = {
-  "version": "3f4ccbbd133b",
-  "latest_date": "2026-12-28",
+  "version": "ddf8ce9aeddd",
+  "latest_date": "2026-12-29",
   "min_items": 4,
   "topics": [
     {
@@ -85,11 +85,11 @@ window.CLUE_MANIFEST = {
       "added_by": "hermes",
       "added_at": "2026-12-10",
       "status": "ok",
-      "items": 47,
-      "news": 32,
+      "items": 48,
+      "news": 33,
       "papers": 15,
       "first_date": "2026-03-18",
-      "last_date": "2026-12-27",
+      "last_date": "2026-12-29",
       "summary_excerpt": "脉络从单一形态、面向任务的 VLA 策略走向跨具身、同时预测视频与动作的通用基础模型，12 月再转向动作原生。9 月起开源爆发，宇树公开 6B 人形模型并连带约 2,500 小时真",
       "summary_date": "2026-12-28"
     }

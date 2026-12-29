@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-29",
+  "round": 1,
+  "verdict": "accept",
+  "quality_score": 76,
+  "summary": "未发现会误导读者的 high 级错误：实体、数字与主要事实均能在原文找到依据。主要问题是中等级的关系语义错配（runs_on 用于发布平台、targets 用于非攻击关系、invests_in 与原文「参与创立」不符）、个别事件去掉了知情人士等归属词，以及论文与方法的重复实体。",
+  "findings": [
+    {
+      "article_id": "2026-12-29-1",
+      "severity": "medium",
+      "problem": "事件「Meta 租用 Google 与 Blackstone 合资公司 Crux AI 所持 2027 年大部分 TPU 产能」的 label 去掉了原文「一位知情人士透露」的归属，关系 Crux AI --supplies--> Meta 同样把匿名单一来源的交易写成既成事实。",
+      "fix": "把事件 label 改为「据一位知情人士透露，Meta 近期同意租用 Crux AI 所持 2027 年大部分 TPU 产能」，关系保留但 summary 中保留归属句。"
+    },
+    {
+      "article_id": "2026-12-29-1",
+      "severity": "medium",
+      "problem": "关系 Google --partners_with--> Blackstone 的证据只说明 Crux AI 是两者的合资公司，「合作」类型不准确，且图中没有 Crux AI 这一合资主体的所有关系。",
+      "fix": "新增 Google --co_owns--> Crux AI 与 Blackstone --co_owns--> Crux AI（或 owns_jv，若词表中有），删除 Google --partners_with--> Blackstone。"
+    },
+    {
+      "article_id": "2026-12-29-1",
+      "severity": "low",
+      "problem": "关系 AMD --competes_with--> NVIDIA 的证据「AMD 与 Google 的替代方案越来越常被摆上台面」只说明 AMD 与 Google 相关，并未直接支持 AMD 与 NVIDIA 竞争；权重 0.6 偏高。",
+      "fix": "保留关系但将权重降到 0.4，或补充原文中能直接支撑 AMD 与 Nvidia 竞争的句子作为证据。"
+    },
+    {
+      "article_id": "2026-12-29-2",
+      "severity": "medium",
+      "problem": "关系 MiniCPM-o 5.5 --runs_on--> Hugging Face 语义错误：Hugging Face 是权重发布与分发平台，不是模型运行环境。",
+      "fix": "把 runs_on 改为 published_on（或 hosted_on），并在 summary 中注明权重发布在 Hugging Face。"
+    },
+    {
+      "article_id": "2026-12-29-3",
+      "severity": "medium",
+      "problem": "关系 LLaDA3.0-Live --runs_on--> Hugging Face 与 --runs_on--> ModelScope 同样把权重分发平台写成运行环境；原文只说「权重已上传 Hugging Face 与 ModelScope」。",
+      "fix": "两条关系均改为 published_on（或 hosted_on）。"
+    },
+    {
+      "article_id": "2026-12-29-4",
+      "severity": "medium",
+      "problem": "关系 Ant Group --invests_in--> Robbyant 与事件参与方 Ant Group 的 role=funder 超出原文：原文只说蚂蚁「参与创立」Robbyant，并未写明蚂蚁在本轮 A 轮中出资。",
+      "fix": "关系改为 Ant Group --founded--> Robbyant（或 co_founded_by 反向表述，取词表中已有者）；事件中 Ant Group 的 role 由 funder 改为 co_founder 或 related_party；若要保留 invests_in，必须补入证据说明其在本轮出资。"
+    },
+    {
+      "article_id": "2026-12-29-5",
+      "severity": "medium",
+      "problem": "关系 全国人大常委会 --regulates--> 中国人工智能法草案 类型错配：常委会是审议主体，草案是被审议的文本，不是被监管对象。",
+      "fix": "改为 全国人大常委会 --reviews--> 中国人工智能法草案（若词表无 reviews，则用 submitted_to 的反向表述并在 evidence 中写明「提交全国人大常委会第一次审议」）。"
+    },
+    {
+      "article_id": "2026-12-29-6",
+      "severity": "medium",
+      "problem": "事件 label「美国众议院将于 2027 年 2 月 9 日举行五家前沿 AI 公司 CEO 出席的听证会」把委员会听证说成全院行动；原文主体是「美国众议院能源与商业委员会」，宣布人是候任主席 Frank Pallone。",
+      "fix": "label 改为「美国众议院能源与商业委员会将于 2027 年 2 月 9 日举行五家前沿 AI 公司 CEO 出席的听证会」，并在 participants 中加入该委员会作为 subject，Frank Pallone 作为 announcer。"
+    },
+    {
+      "article_id": "2026-12-29-8",
+      "severity": "medium",
+      "problem": "关系 Pluto Security --targets--> UI-TARS 类型错配：Pluto Security 是发现并报告漏洞的安全公司，并未「针对」UI-TARS；事件 participants 中也漏掉了 Pluto Security。",
+      "fix": "改为 Pluto Security --discovered--> CVE-2026-81735（或 reported_vulnerability_in --> UI-TARS），并把 Pluto Security 作为事件 participant，role 设为 discoverer。"
+    },
+    {
+      "article_id": "2026-12-29-9",
+      "severity": "low",
+      "problem": "Vibe 与 Mistral 之间有两条语义重复的关系（developed_by 与 part_of，权重 0.8 与 0.4），属于同一事实的重复；实体别名「Vibe  AI 助手」含双空格，规范化不干净。",
+      "fix": "只保留 Vibe --developed_by--> Mistral 一条；别名改为「Vibe AI 助手」（单空格）。"
+    },
+    {
+      "article_id": "2026-12-29-10",
+      "severity": "medium",
+      "problem": "「AI 辅助攻击」是泛化主题而非行为主体，却作为关系源使用 targets；「中国支付机构」是泛指类别而非具名主体；关系 AI 辅助攻击 --targets--> NASA 把背景段落中的 NASA 事件挂成本条新闻的边，且未带「疑似」限定。",
+      "fix": "删除 AI 辅助攻击 --targets--> NASA 这条边（NASA 只作为背景，不进入本篇图谱）；AI 辅助攻击 --targets--> 中国支付机构 的关系 summary 中补上「疑似、据财新报道」限定；若报道未给出具名机构，保留「中国支付机构」但标为 organization 泛指并降低 confidence。"
+    },
+    {
+      "article_id": "2026-12-29-11",
+      "severity": "low",
+      "problem": "事件「NEXTDC 拒绝 Ackland 提案」的类型标为 trend，但它是具体的公司治理事件；参与方缺少 Ackland 的母公司 Goodman Group 与 Digital Realty，而这两家正是提案方的实际决策者。",
+      "fix": "事件类型改为 governance（若词表无，则用 corporate）；把 Goodman Group 与 Digital Realty 作为事件 participants，role 设为 sponsor。"
+    },
+    {
+      "article_id": "2026-12-29-12",
+      "severity": "medium",
+      "problem": "关系 LexA --outperforms--> BoRA 没有说明在哪个基准上胜出：原文「超过了以 4359 万参数取得 71.81% 的 BoRA」紧跟在合成传记基准之后，但未明确指向该基准，证据不足以支撑这条边的基准归属。",
+      "fix": "在该关系的 evidence 中加入原文上下文，并在 summary 或关系属性中注明 benchmark；若无法确认基准，把该边的 weight 降到 0.3 并注明「基准未明确」。"
+    },
+    {
+      "article_id": "2026-12-29-12",
+      "severity": "low",
+      "problem": "同一方法存在两个实体「LexA 论文」(paper) 与「LexA」(tool)，并用 LexA --part_of--> LexA 论文 连接；方向与语义都反了：论文提出 LexA，LexA 不是论文的一部分。",
+      "fix": "保留 LexA 论文 --introduces--> LexA（或 proposes）这一方向；删除 LexA --part_of--> LexA 论文。"
+    },
+    {
+      "article_id": "2026-12-29-13",
+      "severity": "low",
+      "problem": "同一方法存在「PACA」(tool) 与「PACA 论文」(paper) 两个实体，并以 PACA --part_of--> PACA 论文 连接，语义与方向同上，属于重复实体。",
+      "fix": "保留 PACA 论文 --introduces--> PACA；删除 PACA --part_of--> PACA 论文。"
+    },
+    {
+      "article_id": "2026-12-29-14",
+      "severity": "medium",
+      "problem": "关系 随机审计 --targets--> Jev 与 随机审计 --targets--> Kev9B 类型不当：论文用两个模型的决策记录作为实验数据，关系应为数据集/模型的评测关系，而不是审计「针对」模型。",
+      "fix": "改为 自主 Agent 隐藏错误论文 --evaluated_on--> Jev 与 --evaluated_on--> Kev9B，并把 随机审计 保留为论文的核心机制（instrument 关系）。"
+    },
+    {
+      "article_id": "2026-12-29-15",
+      "severity": "low",
+      "problem": "实体「中国」类型为 topic，但它是国家/地理主体；事件 2「推理正在成为中国算力需求的绝对主体」是原文作者的产业解读，事件 label 未标注为报道分析。",
+      "fix": "实体「中国」类型改为 location（或 country，若词表有）；事件 2 的 summary 开头加「报道分析认为」。"
+    },
+    {
+      "article_id": "2026-12-29-0",
+      "severity": "low",
+      "problem": "关系 Gemini 4 Hydrogen --developed_by--> Google 与 Gemini 4 Carbon --developed_by--> Google 的证据只描述代码被窃取，并未直接写 Google 开发了它们；事件 2（trend）的 participants 漏掉了 Gemini 4 Carbon。",
+      "fix": "developed_by 关系的证据补充原文「Google 的一个托管 Gemini 模型」等能推出归属的句子；事件 2 的 participants 补上 Gemini 4 Carbon（role 设为 object）。"
+    },
+    {
+      "article_id": "2026-12-29-7",
+      "severity": "low",
+      "problem": "事件 label「四州诉讼加入七名现任及前任 OpenAI、Anthropic 研究者的宣誓声明」漏掉了诉讼目的（阻止在安全独立确认前发布新模型），读者无法理解该事件的实际诉求。",
+      "fix": "label 改为「四州诉讼为阻止未经独立安全确认的新模型发布，加入七名 OpenAI、Anthropic 研究者宣誓声明」。"
+    },
+    {
+      "article_id": "2026-12-29-2",
+      "severity": "low",
+      "problem": "Hugging Face 的别名在不同文章中不一致：本篇写作 HuggingFace，第 3 篇没有别名，跨文章可能无法合并。",
+      "fix": "统一规范名为 Hugging Face，别名统一列为 HuggingFace，并在第 3 篇同步补上该别名。"
+    }
+  ],
+  "lessons": [
+    "模型或工具的权重发布/分发平台（Hugging Face、ModelScope、GitHub、npm）使用 published_on 或 hosted_on，不要用 runs_on；runs_on 只用于推理或运行环境。",
+    "论文提出的方法只建一个实体，用「论文 --introduces--> 方法」连接；不要同时建「论文」与「方法」两个实体再用 part_of 连接。",
+    "匿名知情人士或单一来源的交易、租约、合作类报道，事件 label 必须保留「据知情人士」等归属词，关系证据必须包含归属句。"
+  ]
+}
