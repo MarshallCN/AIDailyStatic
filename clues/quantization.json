@@ -10,17 +10,17 @@
   },
   "status": "ok",
   "stats": {
-    "items": 44,
-    "news": 37,
+    "items": 46,
+    "news": 39,
     "papers": 7,
     "first_date": "2026-03-16",
-    "last_date": "2026-12-28",
+    "last_date": "2026-12-30",
     "months": {
       "2026-03": 3,
       "2026-09": 5,
       "2026-10": 7,
       "2026-11": 14,
-      "2026-12": 15
+      "2026-12": 17
     }
   },
   "branches": [
@@ -29,7 +29,8 @@
       "title": "训练后量化（PTQ / GPTQ / AWQ）",
       "item_ids": [
         "2026-11-17-9",
-        "2026-12-18-6"
+        "2026-12-18-6",
+        "2026-12-30-11"
       ]
     },
     {
@@ -65,7 +66,8 @@
         "2026-12-23-1",
         "2026-12-26-5",
         "2026-12-27-3",
-        "2026-12-27-4"
+        "2026-12-27-4",
+        "2026-12-30-13"
       ]
     },
     {
@@ -891,6 +893,44 @@
         "INT4",
         "量化模型"
       ]
+    },
+    {
+      "article_id": "2026-12-30-11",
+      "date": "2026-12-30",
+      "title": "OpenBMB开源MiniCPM-o 5.5全双工多模态智能体权重",
+      "source": "OpenBMB",
+      "url": "https://openmodelweights.com/news/minicpm-o-5-5-open-weights-full-duplex-20261229",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "OpenBMB发布MiniCPM-o 5.5的BF16与量化权重与代码，这是一款约35B(A3B)的全双工语音视频智能体，协议为Apache 2.0。",
+      "score": 5.5,
+      "branch": "ptq",
+      "matched": [
+        "AWQ",
+        "GGUF",
+        "GPTQ"
+      ]
+    },
+    {
+      "article_id": "2026-12-30-13",
+      "date": "2026-12-30",
+      "title": "Meta开源Muse Glimmer 1.5多模态模型，含NVFP4量化权重",
+      "source": "Meta",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+      "category": [
+        "开源"
+      ],
+      "kind": "news",
+      "summary": "Meta Superintelligence Labs发布Muse Glimmer 1.5，一个约29.6B参数的稠密多模态模型，Apache 2.0授权并附带NVFP4与INT4量化训练权重。",
+      "score": 11.5,
+      "branch": "formats",
+      "matched": [
+        "INT4",
+        "NVFP4",
+        "量化感知"
+      ]
     }
   ],
   "summary": {
@@ -981,7 +1021,7 @@
     ],
     "generated_at": "2026-12-28",
     "covers_until": "2026-12-27",
-    "new_items_since": 1,
+    "new_items_since": 3,
     "stale": true
   },
   "summary_problems": []

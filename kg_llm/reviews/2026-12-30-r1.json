@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-30",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 68,
+  "summary": "结构审计满分，但语义上有多处会误导读者的错误：2026-12-30-0 把政府分配写成「研发GPU」；2026-12-30-2 把纽约时报的2027年采购传闻写成既成事实的供货关系；2026-12-30-4 把尚未正式发布权重的Kimi K3.2 Flash写成开源权重登顶；2026-12-30-1 把「几天」改成「几小时」。另有大量分发渠道被写成runs_on、以及共现关系被写成extends等类型错用。",
+  "findings": [
+    {
+      "article_id": "2026-12-30-0",
+      "severity": "high",
+      "problem": "关系 「韩国科学技术信息通信部 --develops--> GPU」 错误。原文是采购、分配与租赁（已采购3.5万张，分配3.3万张），没有任何研发GPU的表述，读者会以为政府在造芯片。",
+      "fix": "删除该关系；若要保留，改为 type 「allocates」（分配对象为GPU），证据用 「明年共计划分配3.3万张（B200口径）先进GPU」。"
+    },
+    {
+      "article_id": "2026-12-30-0",
+      "severity": "low",
+      "problem": "实体 「GPU」（hardware）是泛称，却作为 uses、develops、part_of 的汇聚节点，无法指向具体主体，跨文章也无法连通到 Blackwell、MTT S6000 等具体型号。",
+      "fix": "删除 「GPU」 实体，把相关边直接连到 「政府GPU分配计划」（可新建 policy 类实体，名称取原文「国家AI加速落地的政府GPU分配计划」）或具体型号 B200、H200。"
+    },
+    {
+      "article_id": "2026-12-30-1",
+      "severity": "high",
+      "problem": "why_it_matters 写「发布节奏卡在美国新一轮出口管制生效之前几小时」。原文是 「just days before」，即生效前几天，不是几小时。时间尺度被改写，属于事实错误。",
+      "fix": "把「几小时」改为「数日」，并写成「在美国新一轮半导体出口管制于明年1月1日生效前数日发布」。"
+    },
+    {
+      "article_id": "2026-12-30-2",
+      "severity": "high",
+      "problem": "关系 「NVIDIA --supplies--> SpaceX」（weight 0.5）把纽约时报的传闻当成既成事实。原文是「SpaceX 2027年可能向英伟达采购约2500亿美元芯片，若属实……」，是计划性、未证实的表述，而且供货关系是 2027 年的事，今天并不成立。",
+      "fix": "删除该关系。如需保留，改为 type 「reportedly_plans_to_buy_from」，方向保持 SpaceX --> NVIDIA，weight 不超过 0.2，证据注明「纽约时报报道、未证实」。"
+    },
+    {
+      "article_id": "2026-12-30-2",
+      "severity": "medium",
+      "problem": "关系 「Epoch AI 数据中心排名 --evaluated_on--> Colossus 2」 方向反了。被评估的是 Colossus 2，排名是评估结果，读起来是「排名在 Colossus 2 上被评估」。",
+      "fix": "改为 「Colossus 2 --ranked_in--> Epoch AI 数据中心排名」（或 type 改为 evaluated_on 并把方向调成 Colossus 2 --> 排名），保留证据句不变。"
+    },
+    {
+      "article_id": "2026-12-30-2",
+      "severity": "medium",
+      "problem": "「SpaceX --uses--> Blackwell」（0.8）、「SpaceX --uses--> GB300」（0.7）以及 metric 「SpaceX运行Blackwell总数：超过120万张」把马斯克本人的说法当作已核实事实。原文明确写「120万张的运营总数主要来自马斯克本人说法，Epoch 估算仅覆盖部分楼栋、不可比」。event 标题有「马斯克称」，但关系和 metric 没有保留来源。",
+      "fix": "metric 名改为「马斯克称的运营总数」；两条 uses 关系的 weight 降到 0.5 以下，并在证据旁注明「马斯克在X上称」。"
+    },
+    {
+      "article_id": "2026-12-30-4",
+      "severity": "high",
+      "problem": "把 Kimi K3.2 Flash 写成「开源权重模型最高分」「开源榜登顶」，why_it_matters 也写「国产开源模型……登顶」。原文说明权重尚未正式发布，「一旦权重正式发布，该模型将成为该榜单的开源权重第一」，且完整参数和商用协议仍在分阶段开放。开源身份未确认，图谱却当作既定事实。",
+      "fix": "event 标题改为「Kimi K3.2 Flash在Agent Arena Index获1245分，Arena标注为开源权重最高（正式权重尚待发布）」；why_it_matters 去掉「开源模型登顶」的表述，改为「以API形式上线并宣称在Agent Arena获得最高开源分」。"
+    },
+    {
+      "article_id": "2026-12-30-4",
+      "severity": "medium",
+      "problem": "关系 「Kimi K3.2 Flash --runs_on--> 昇腾950DT」 把「针对…做了适配」写成了「运行于」。原文只说明适配，没有说明已在该芯片上部署或运行。",
+      "fix": "type 改为 「adapted_for」，方向不变，证据保持「并针对华为昇腾950DT、平头哥等芯片做了适配」。"
+    },
+    {
+      "article_id": "2026-12-30-5",
+      "severity": "medium",
+      "problem": "关系 「智能体改写权重论文 --extends--> 自我修改」 属于共现误判。原文只说「与近期多篇关于智能体自我修改、记忆注入的论文同属一个快速升温的方向」，并没有说这篇论文扩展了「自我修改」这一主题。",
+      "fix": "删除该关系。如果一定要表达归属，只能用 weight 0.2 以下的 related_trend 类型，并在证据中写明「同属快速升温方向，非扩展关系」。"
+    },
+    {
+      "article_id": "2026-12-30-5",
+      "severity": "low",
+      "problem": "关系 「智能体改写权重论文 --targets--> 训练数据污染」 的 targets 语义不通。论文是在分析「训练数据污染」这一风险面，并不是以它为攻击对象。",
+      "fix": "type 改为 「analyzes_risk」（或 addresses），保留方向与证据。"
+    },
+    {
+      "article_id": "2026-12-30-6",
+      "severity": "medium",
+      "problem": "关系 「PixelWorld --part_of--> PixelWorld 论文」 方向反了，读成「PixelWorld 是论文的一部分」。同时 「PixelWorld」（model）与 「PixelWorld 论文」（paper）被拆成两个节点，而原文中 PixelWorld 既是论文所提出的方法，也是论文本身。",
+      "fix": "改为 「PixelWorld 论文 --introduces--> PixelWorld」；若要保留双节点，在 PixelWorld 论文的 aliases 中注明「PixelWorld 论文」，并确认两者不重复计入 events。"
+    },
+    {
+      "article_id": "2026-12-30-6",
+      "severity": "low",
+      "problem": "关系 「Sphere-AI-Lab --subsidiary_of--> 香港中文大学」 使用了公司术语。原文只有「港中文Sphere-AI-Lab」，没有股权或子公司关系。",
+      "fix": "type 改为 「affiliated_with」。"
+    },
+    {
+      "article_id": "2026-12-30-8",
+      "severity": "low",
+      "problem": "why_it_matters 写「转向反间谍与反蒸馏」。原文提到的是「间谍目标」和「加大安全和反间谍投入」，「反蒸馏」是 Google 文章的用语，不属于 Reuters 这篇报道。",
+      "fix": "删去「与反蒸馏」，改为「转向反间谍投入」。"
+    },
+    {
+      "article_id": "2026-12-30-9",
+      "severity": "medium",
+      "problem": "why_it_matters 写「厂商首次在……之间明确让安全优先」。原文没有「首次」的表述，这是把未经证实的行业史写进了结论。",
+      "fix": "删去「首次」，改为「明确把安全监控置于ZDR承诺之上」。"
+    },
+    {
+      "article_id": "2026-12-30-9",
+      "severity": "medium",
+      "problem": "三条关系 「Claude Opus 5.6 --runs_on--> AWS / Google Cloud / Microsoft」 把接入渠道写成了运行平台。原文是「通过AWS Bedrock、Google Cloud和Microsoft Foundry接入」，即分发渠道。",
+      "fix": "三条关系的 type 改为 「distributed_via」；「Claude Code --uses--> Claude Opus 5.6」 同理，改为 「accessed_via」（方向 Claude Opus 5.6 --> Claude Code）。"
+    },
+    {
+      "article_id": "2026-12-30-10",
+      "severity": "medium",
+      "problem": "三条关系 「OpenAI --runs_on--> Microsoft / Amazon / Google」 把云伙伴分销写成了运行关系。原文是「通过Microsoft、Amazon与Google等云伙伴分销」。",
+      "fix": "type 改为 「distributed_via」。"
+    },
+    {
+      "article_id": "2026-12-30-10",
+      "severity": "low",
+      "problem": "why_it_matters 把叙事定性为「从订阅用户转向专用模型与广告」，原文并没有订阅用户的表述。原文同时提到「多名高管离职」和「部分投资者对1.25万亿美元估值持怀疑态度」，这些反方信息被省略，结论偏向单边。",
+      "fix": "删掉「订阅用户」；补充一句原文中的反方信息（投资者怀疑、高管离职），并把 OpenAI 的增长引擎表述改回原文的「专用模型、广告与自研芯片」。"
+    },
+    {
+      "article_id": "2026-12-30-11",
+      "severity": "medium",
+      "problem": "实体 「OpenBMB」 的 aliases 含 「ModelBest」，原文没有出现这个名字。这是凭外部知识添加的别名，会把两个主体合并到一起。",
+      "fix": "删除 aliases 中的 「ModelBest」；别名只保留原文出现过的写法。"
+    },
+    {
+      "article_id": "2026-12-30-11",
+      "severity": "low",
+      "problem": "event 「开发者演示MiniCPM-o 5.5在M4 iPad上的实时交互」 类型标为 research，但原文是12月23日北京活动上的产品演示，不是研究。",
+      "fix": "type 改为 「launch」（或 demo 类，若词表允许）。"
+    },
+    {
+      "article_id": "2026-12-30-12",
+      "severity": "low",
+      "problem": "关系 「Ling-3.3-flash --runs_on--> Hugging Face」 把权重托管写成了运行关系，与前面几条分发渠道的问题相同。",
+      "fix": "type 改为 「hosted_on」或 「distributed_via」。"
+    },
+    {
+      "article_id": "2026-12-30-13",
+      "severity": "medium",
+      "problem": "why_it_matters 把「开放权重后部署方自担安全责任」定性为「开源强模型安全治理结构性转折」。原文只说这是「开放权重+安全护栏说明」的通行做法，没有说是转折。结论超出了原文。",
+      "fix": "改为「与开放权重强模型发布的通行做法一致，安全护栏说明由部署方承担」，删去「结构性转折」的判断。"
+    }
+  ],
+  "lessons": [
+    "对「可能、计划、若属实、据报道」这类未证实的断言，不要用 supplies、funds、acquires 等确定性关系类型；要么不建边，要么用 reportedly_* 类型，并把 weight 压到 0.2 以下。",
+    "云平台、模型托管、应用商店等分发渠道用 distributed_via 或 hosted_on，不用 runs_on；芯片适配用 adapted_for；只有同一篇中共现或同属某趋势的实体之间不建 extends 或 targets 等关系。",
+    "别名只收录原文出现过的写法，不得凭外部知识补充母公司、品牌或旧名作为别名；政府或监管机构的分配、采购关系用 allocates 或 funds，不用 develops 或 produces。"
+  ]
+}

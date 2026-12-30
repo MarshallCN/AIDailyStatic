@@ -1,6 +1,6 @@
 window.CLUE_MANIFEST = {
-  "version": "ddf8ce9aeddd",
-  "latest_date": "2026-12-29",
+  "version": "6eba67f3e863",
+  "latest_date": "2026-12-30",
   "min_items": 4,
   "topics": [
     {
@@ -40,11 +40,11 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "ok",
-      "items": 44,
-      "news": 37,
+      "items": 46,
+      "news": 39,
       "papers": 7,
       "first_date": "2026-03-16",
-      "last_date": "2026-12-28",
+      "last_date": "2026-12-30",
       "summary_excerpt": "关键变化是许可分化：低比特从分发格式升格为分发政策。3月归一化成训练侧瓶颈，MXNorm将其融入MXFP块尺度；10月DeepSeek直发FP8、11月Kimi K3.1 Pro以",
       "summary_date": "2026-12-28"
     },
@@ -85,11 +85,11 @@ window.CLUE_MANIFEST = {
       "added_by": "hermes",
       "added_at": "2026-12-10",
       "status": "ok",
-      "items": 48,
-      "news": 33,
-      "papers": 15,
+      "items": 50,
+      "news": 34,
+      "papers": 16,
       "first_date": "2026-03-18",
-      "last_date": "2026-12-29",
+      "last_date": "2026-12-30",
       "summary_excerpt": "脉络从单一形态、面向任务的 VLA 策略走向跨具身、同时预测视频与动作的通用基础模型，12 月再转向动作原生。9 月起开源爆发，宇树公开 6B 人形模型并连带约 2,500 小时真",
       "summary_date": "2026-12-28"
     }

@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-30",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 70,
+  "summary": "结构指标全部达标，但语义层有一处高危关系和一处归因缺失：2026-12-30-9 的 Anthropic --restricts--> Day.ai 读成了厂商限制客户，与原文「Day.ai 作为客户反弹」相反；2026-12-30-2 把马斯克的自述「120万张Blackwell」以无归因的事实边写入图谱。另有若干关系类型用错（funds、contributes_to、subsidiary_of、evaluated_on、runs_on）和事件归属越界（10万卡集群归到 MTT S6000、NVIDIA 在 SpaceX 篇缺失）。",
+  "findings": [
+    {
+      "article_id": "2026-12-30-9",
+      "severity": "high",
+      "problem": "关系 \"Anthropic --restricts--> Day.ai\" 方向与语义都错。原文是 Day.ai 作为 CRM 类客户，因曾向客户承诺零留存而对 30 天留存政策反弹，Anthropic 并没有对 Day.ai 施加限制。读者会读成 Anthropic 限制了这家客户的访问。",
+      "fix": "删除 \"Anthropic --restricts--> Day.ai\"。改为 \"Day.ai --objected_to--> 30天数据留存政策\"（或 Day.ai --customer_of--> Anthropic 加上一条反弹事件的关系），证据使用「此政策在部分CRM类客户中（如Day.ai）引发反弹，因其曾向客户承诺零留存」。"
+    },
+    {
+      "article_id": "2026-12-30-2",
+      "severity": "high",
+      "problem": "120万张 Blackwell 是马斯克本人在 X 上的说法，原文明确写「采信上……主要来自马斯克本人说法」，且 Epoch 估算与其不可直接比较。但关系 \"SpaceX --uses--> Blackwell\"（0.4）和 \"SpaceX --uses--> GB300\"（0.4）以无归因的事实边呈现，指标「马斯克称的SpaceX运行Blackwell总数」之外也没有保留该限定，读者会把自述数字当成已核实事实。",
+      "fix": "保留归因：关系改为 \"Elon Musk --claims_deployed--> Blackwell\"（或在 SpaceX --uses--> Blackwell 的 evidence 旁加入「据马斯克称」并把 weight 降到 0.3 以下），事件 summary 补一句「未经独立核实，Epoch 估算仅覆盖 Colossus 2 部分楼栋，与马斯克口径不完全可比」。"
+    },
+    {
+      "article_id": "2026-12-30-0",
+      "severity": "medium",
+      "problem": "关系 \"韩国科学技术信息通信部 --funds--> 前沿AI\" 类型用错。原文描述的是 GPU 算力的分配方向（3.3万张 GPU 流向前沿AI、政府项目、产学研），不是资金投入。",
+      "fix": "将 funds 改为 allocates_to（或 allocated_to），source 保持「韩国科学技术信息通信部」，target 保持「前沿AI」，evidence 不变。"
+    },
+    {
+      "article_id": "2026-12-30-1",
+      "severity": "medium",
+      "problem": "事件 \"摩尔线程规划超10万张GPU互联集群\" 的 participants 把 MTT S6000 设为 object。原文只说公司介绍了支持256张互联的系统及「规划超10万张GPU互联集群的架构方向」，并未说该集群基于 MTT S6000。",
+      "fix": "从该事件的 participants 中删除 MTT S6000，或把其 role 改为仅在 summary 中提及；object 保留「摩尔线程」自身或新增「GPU互联集群」类 topic。"
+    },
+    {
+      "article_id": "2026-12-30-2",
+      "severity": "medium",
+      "problem": "NVIDIA 在本篇完全未被抽出。原文多处以英伟达为核心对象（Blackwell、GB300 的供应方，以及 NYT 报道的 2027 年约2500亿美元采购），这是本篇与「英伟达潜在最大客户」叙事的核心主体，也使它无法与 2026-12-30-1 的 NVIDIA 实体连通。",
+      "fix": "新增实体 NVIDIA（type company，aliases 英伟达、Nvidia，沿用 2026-12-30-1 的规范名），并新增关系 \"SpaceX --potential_customer_of--> NVIDIA\"（或用 negotiates_with），weight 0.3，evidence 使用「纽约时报报道SpaceX 2027年可能向英伟达采购约2500亿美元芯片」，并在 evidence 中保留「未证实」。"
+    },
+    {
+      "article_id": "2026-12-30-2",
+      "severity": "medium",
+      "problem": "关系 \"Colossus 2 --evaluated_on--> Epoch AI 数据中心排名\" 语义错误：数据中心不是被评测的对象，而是被排名列入。实体 \"Epoch AI 数据中心排名\" 被标为 benchmark，类型也不对，它是一份排名/数据集。",
+      "fix": "把该关系改为 \"Colossus 2 --listed_in--> Epoch AI 数据中心排名\"（或 ranked_in），把实体 \"Epoch AI 数据中心排名\" 的类型改为 dataset 或 report，并删除 evaluated_on 边。"
+    },
+    {
+      "article_id": "2026-12-30-5",
+      "severity": "medium",
+      "problem": "关系 \"智能体改写权重论文 --contributes_to--> 自我修改\"（0.3）的依据只是「与近期多篇论文同属一个快速升温的方向」，这是同领域并列，不是论文对该主题的贡献。",
+      "fix": "删除该关系；如需保留，改为 \"智能体改写权重论文 --addresses--> 自我修改\"，weight 调到 0.5 以下，并在 evidence 中明确论文主题就是智能体自我修改能力。"
+    },
+    {
+      "article_id": "2026-12-30-5",
+      "severity": "low",
+      "problem": "关系 \"智能体改写权重论文 --targets--> 训练数据污染\" 中 targets 一词暗示论文攻击或针对数据污染，原文是论文「探讨……覆盖……训练数据污染」这一风险面。",
+      "fix": "把 targets 改为 covers_risk 或 addresses，保持 source 与 target 不变。"
+    },
+    {
+      "article_id": "2026-12-30-8",
+      "severity": "medium",
+      "problem": "关系 \"针对头部AI实验室的定向攻击 --targets--> Mistral\" 的依据只有「此前 Mistral 测试环境的安全事件」，原文并未说明该事件与本次 Google、Anthropic 事件属于同一攻击活动。报道的「多发态势」是报道者的归纳，图谱却把 Mistral 归入同一攻击主体。",
+      "fix": "保留 Mistral 实体，但把 \"针对头部AI实验室的定向攻击 --targets--> Mistral\" 的 weight 降到 0.3 以下，并把 evidence 改为「此前Mistral测试环境的安全事件」，同时在事件 summary 补充「报道未确认 Mistral 事件与本次攻击是否同一活动」。"
+    },
+    {
+      "article_id": "2026-12-30-8",
+      "severity": "low",
+      "problem": "以「针对头部AI实验室的定向攻击」这一趋势概念作为关系的 source（subject），它不是可行动的主体，而是报道的归纳。图谱中它与 Google、Anthropic 的 targets 边在语义上是对的，但不便于跨文章检索。",
+      "fix": "保持该 topic 实体，但在 summary 中明确它是报道归纳的趋势；若后续再出现同类报道，统一使用同一个规范名。"
+    },
+    {
+      "article_id": "2026-12-30-10",
+      "severity": "medium",
+      "problem": "关系 \"OpenAI --partners_with--> Microsoft / Amazon / Google\"（三条，各 0.5）的依据是 FT 报道中「2027年增长引擎……并通过云伙伴分销」，这是计划性描述，却被写成已成立的合作关系。",
+      "fix": "把 partners_with 的 evidence 改为「计划通过Microsoft、Amazon与Google等云伙伴分销（2027年增长引擎）」，weight 降到 0.3 以下；或改用 planned_distribution_via 关系类型，避免读成既成合作。"
+    },
+    {
+      "article_id": "2026-12-30-12",
+      "severity": "medium",
+      "problem": "关系 \"inclusionAI --subsidiary_of--> Ant Group\" 比原文更强。原文只说「蚂蚁集团InclusionAI」，即 InclusionAI 是蚂蚁集团旗下的开源品牌，并未说明法律上的子公司关系。",
+      "fix": "把 subsidiary_of 改为 affiliated_with 或 brand_of，保持 source 与 target，evidence 不变。"
+    },
+    {
+      "article_id": "2026-12-30-13",
+      "severity": "medium",
+      "problem": "关系 \"Muse Glimmer 1.5 --runs_on--> Blackwell\" 超出了证据。原文只说「针对Blackwell GPU提供了ModelOpt检查点」，即做了优化，并未说明模型运行在 Blackwell 上这一部署关系。",
+      "fix": "把 runs_on 改为 optimized_for（或 has_checkpoint_for），weight 保持 0.5，evidence 不变。"
+    },
+    {
+      "article_id": "2026-12-30-0",
+      "severity": "low",
+      "problem": "关系 \"中小创业公司 --uses--> GPU\"（0.6）的 evidence 只写了自付费用下调，没有说明中小企业使用 GPU 这一事实，属于从费用条款推断使用关系。",
+      "fix": "把 evidence 补为原文「中小企业和初创公司的月度自付费用由H200每张40万韩元降至25万韩元……并引入低利用率GPU回收再分配机制」，或把 uses 改为 eligible_for_subsidy_on（weight 同步降低）。"
+    },
+    {
+      "article_id": "2026-12-30-6",
+      "severity": "low",
+      "problem": "同一研究在实体层被拆成两个：\"PixelWorld\"（type model）与 \"PixelWorld 论文\"（type paper）。原文「PixelWorld」是论文提出的方法名，不是一个可下载的模型，type model 不准确，也造成 developed_by 与 authored_by 重复。",
+      "fix": "把 \"PixelWorld\" 的 type 改为 method（或保留 paper 类型，并删除重复实体），并合并 developed_by 与 authored_by 的重复边。"
+    },
+    {
+      "article_id": "2026-12-30-1",
+      "severity": "low",
+      "problem": "DeepSeek、NVIDIA、Huawei 与 DeepSeek V4.1 Flash 的关系来自新闻背景段（一句「DeepSeek近期也表示……」），并非本篇摩尔线程的主角，却占用了 5 条关系，在图谱中会把本篇主线稀释为英伟达与华为的互动。",
+      "fix": "保留 DeepSeek 相关实体与关系，但将 weight 降到 0.4 以下，并在 summary 注明「背景提及」。"
+    },
+    {
+      "article_id": "2026-12-30-4",
+      "severity": "low",
+      "problem": "原文「针对华为昇腾950DT、平头哥等芯片做了适配」中的「平头哥」没有被抽为实体，遗漏了一个明确的适配对象。",
+      "fix": "新增实体 平头哥（type company，aliases T-Head），并新增关系 \"Kimi K3.2 Flash --adapted_for--> 平头哥\"（weight 0.4），evidence 使用原文句子。"
+    }
+  ],
+  "lessons": [
+    "关系类型必须对应原文明确表述的动作：资金投入用 invests_in 或 funds，算力/资源分配用 allocates_to，部署优化用 optimized_for，不要用 runs_on、funds 或 partners_with 去兜底。",
+    "厂商或个人自述的数字、官方宣称的成绩、计划中的合作，在事件 summary 与关系 evidence 中都必须保留归因词（如「据某某称」「计划」「未经独立核实」），并把 weight 降到 0.3 以下，不得写成无归因的既成事实边。",
+    "同领域并列、共同出现在同一趋势段落、或只是背景提及，不得建立 contributes_to、targets、partners_with 等实质关系边；只有原文明确写出主体与对象之间的作用关系时才建边。"
+  ]
+}
