@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-31",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 72,
+  "summary": "结构指标全部达标，但语义层有一处 high 级问题：2026-12-31-6 把 The Information 的未证实融资报道写成了有向事实边 Broadcom --funds--> Oracle，而原文明确称 Reuters 无法核实、三家公司未置评、两家披露均未点名对方。另有若干 medium 问题：证据句改写、把预测或自称当成既成事实、why_it_matters 中的推断被冠以「文章认为」。",
+  "findings": [
+    {
+      "article_id": "2026-12-31-6",
+      "severity": "high",
+      "problem": "关系 Broadcom --funds--> Oracle（weight 0.5）把据 The Information 报道的融资安排写成已确认事实。原文称 Reuters 无法独立核实该报道、三家公司均未置评，Oracle 与 Broadcom 的监管披露都没有点名对方或芯片，所以「Broadcom 是出资方」目前只有传闻支撑。event 2 中 Broadcom 的 role=object 也有同样问题。",
+      "fix": "删除 Broadcom --funds--> Oracle 这条边；若必须保留，type 改为 reported_funds_for 之类带限定的类型，weight 降到 0.3 以下，evidence 必须包含「据The Information报道」。event 2 的 Broadcom 角色改为「未点名的对手方（待证实）」。Jalapeño --developed_by--> OpenAI / Broadcom 的证据「OpenAI与Broadcom联合设计」来自原文，可以保留。"
+    },
+    {
+      "article_id": "2026-12-31-0",
+      "severity": "medium",
+      "problem": "关系 Gemini 4 Hydrogen --developed_by--> Google 与 Gemini 4 Carbon --developed_by--> Google 的 evidence 是「攻击者利用员工凭证漏洞侵入托管该模型的云测试环境」，这句只说明托管与入侵，并没有支撑「由 Google 开发」这一断言。",
+      "fix": "evidence 改用原文中点名两款模型并与谷歌相关的句子，例如「Financial Times援引知情人士报道，FBI正在调查12月24日至25日发生的Gemini 4 Hydrogen与Gemini 4 Carbon代码遭窃事件，谷歌正与FBI合作」。或者把 type 改为 hosted_by，并把 weight 降到 0.5 左右。"
+    },
+    {
+      "article_id": "2026-12-31-2",
+      "severity": "medium",
+      "problem": "实体 Grok 5（confidence 0.65）以正式产品名入图，并建立 Grok 5 --developed_by--> xAI。原文的表述是马斯克「称其为Grok 5是合理的」，名称本身由马斯克自定，且「Grok 5」这一命名没有官方确认。launch 事件的「向选定用户开放Grok 5 beta」同样只来自马斯克在 X 上的说法。图谱里仍然是 Grok 5 的 canonical name，会被后续文章当作既成事实引用。",
+      "fix": "实体 name 改为「新一代Grok模型（马斯克称为Grok 5）」，或保留 Grok 5 但在 aliases 注明「马斯克自称」并把 confidence 降到 0.5 以下；两个事件的 label 前加「马斯克称」。补充 Grok 5 --evaluated_on--> 特斯拉与SpaceX内部工程基准（新增实体，evidence 用原文「特斯拉与SpaceX的部分内部工程基准」），让该文章的关系数超过 1 条。"
+    },
+    {
+      "article_id": "2026-12-31-1",
+      "severity": "medium",
+      "problem": "实体「针对前沿AI实验室的入侵尝试」类型为 topic，但它是一个攻击事件而不是话题；把它作为 source 连向 Anthropic --targets--> 会让读者以为这是一个实体对象。",
+      "fix": "删除该实体，或把类型改为 event（或 attack），并将它放入 Anthropic 挫败入侵事件的 participants；relation 'targets' 改为 Anthropic 作为事件 object 的参与关系，不再作为图里的实体边。"
+    },
+    {
+      "article_id": "2026-12-31-11",
+      "severity": "medium",
+      "problem": "关系 TPC框架 --targets--> AI编程助手 的 evidence「让教师、导师、团队负责人等利益相关者把对过度依赖AI编程助手的担忧表达为威胁模型，并据此配置工具的保护干预」不在原文中，是抽取代理的改写，属于伪造证据。",
+      "fix": "evidence 替换为原文可逐字核对的句子，例如「让利益相关者定义威胁模型（知识威胁：程序员应保留哪些理解；实现威胁：哪些软件属性需要人类判断）」，或「针对AI编程助手的过度依赖问题」。关系本身可以保留。"
+    },
+    {
+      "article_id": "2026-12-31-12",
+      "severity": "medium",
+      "problem": "why_it_matters 写「文章认为，LAB: Contracts这类垂直合同基准开始影响企业采购决策，成本与垂直能力正成为分发生态的主筛选器」。原文没有这一论断，是抽取代理自己的推断，却被归到「文章认为」名下，造成归因错误。",
+      "fix": "删除「文章认为」的归因，改为「（抽取推断）」或删去该推断句。why_it_matters 只能陈述原文中出现过的观点，推断必须明确标注。"
+    },
+    {
+      "article_id": "2026-12-31-5",
+      "severity": "medium",
+      "problem": "实体「拟成立前沿AI公司」类型为 company，confidence 0.8，但该公司尚未成立（政府目标2027年7月才成立）。why_it_matters 中「政府只持股30%并要求私营财团按至少1:1反向配资，等于把大部分资金风险转给私营财团」以及与 OpenAI、Anthropic 资本开支的比较，都是推断，原文只说「投入规模与国际巨头年度资本开支相比仍属有限」。",
+      "fix": "实体类型改为 organization，name 写作「拟设前沿AI公司（尚未成立）」，aliases 保留「民间主导的前沿AI公司」。why_it_matters 中的风险转移判断标注为（抽取推断），不要写成文章观点。"
+    },
+    {
+      "article_id": "2026-12-31-5",
+      "severity": "low",
+      "problem": "遗漏两个关键治理条款：政府保有对合并、总部迁移与核心技术海外转移的否决权；最先进模型只走 API、不公开权重，经安全验证的中小模型才开源。这两点在原文 detail 中都有，且直接决定该政策的性质。",
+      "fix": "在 metrics 中新增「政府否决权：合并、总部迁移、核心技术海外转移」和「发布方式：最先进模型仅API，中小模型经安全验证后开源」。"
+    },
+    {
+      "article_id": "2026-12-31-3",
+      "severity": "low",
+      "problem": "relation Qwen-Audio-4-Live --outperforms--> GPT-Live-1.2 与 --outperforms--> SeedDuplex（weight 0.3）只有一个边，没有体现原文「6项基准中的5项」以及「阿里自报、未经独立复测」这两个限定，读者看到的是无条件超越。",
+      "fix": "relation 的 label 或 metric 改为「自报：6项全双工基准中5项胜出」；两条边的 evidence 保留原句，不要只保留后半句。"
+    },
+    {
+      "article_id": "2026-12-31-9",
+      "severity": "low",
+      "problem": "核心机制 SynapMem（每步 O(1) 快权重记忆、支撑小时级长程任务）在原文中是卖点，却没有作为实体或 metric 入图。why_it_matters 也依赖这一机制，图里却找不到它。",
+      "fix": "新增实体 SynapMem（type: tool 或 method，evidence 取自「SynapMem——用固定大小的快权重记忆压缩交互历史」），并建 AlphaBrain 2.0 --uses--> SynapMem 边。"
+    },
+    {
+      "article_id": "2026-12-31-10",
+      "severity": "low",
+      "problem": "只有 1 条关系（审计已报）。event 2 中 OrganicBench 的 role 为 benchmark，但它是被评测的对象，应为 subject。",
+      "fix": "新增实体「前沿闭源与开源模型」（type topic），并建 OrganicBench --evaluated_on--> 前沿闭源与开源模型，evidence 用原文「前沿闭源与开源模型在这些问题上均未取得有竞争力的成绩」。event 2 中 OrganicBench 的 role 改为 subject。"
+    },
+    {
+      "article_id": "2026-12-31-13",
+      "severity": "low",
+      "problem": "只有 1 条关系（审计已报）。中国实验室「将凭借华为芯片与廉价电力占据全球低端市场」是受访者预测，不是已发生的事实。若为了凑关系把它写成 Moonshot/DeepSeek --uses--> Huawei 之类的边，就会把预测写成事实。",
+      "fix": "不要为凑关系补预测性边。预测只保留在 event 的 label 与 metrics 中（例如「预测：中国实验室凭华为芯片占据低端市场（观点，非事实）」）。如需补边，只添加原文中的既成事实，例如 Flume Fabric 创始人（需先建实体）与其观点的关系。"
+    },
+    {
+      "article_id": "2026-12-31-7",
+      "severity": "low",
+      "problem": "why_it_matters 将加速倍数与成绩都说明为发布方自测，但 relations 中 LLaDA3.0-Air-Preview --evaluated_on--> AIME 2026 等四条边没有任何自报限定，读者会把它当作已验证的分数。",
+      "fix": "这四条边的 label 或 metric 加上「发布方模型卡自报」。"
+    }
+  ],
+  "lessons": [
+    "新闻中的商业关系（融资、供应、合作）若原文以「据报道」「据知情人士」「未经核实」转述，关系边必须同样降级：加限定 type 或 weight 不超过 0.3，证据带上「据报道」；双方均未点名对方时不得建有向边。",
+    "relation 与 event 的 evidence 必须是原文中可逐字检索到的句子，写入前先在原文中定位；不得用概括句或改写句充当证据，也不得用只支持主体、不支持断言的句子。",
+    "预测、计划、观点（如「预计」「拟」「被认为」「将」）不得建为已发生的关系边，只能写入 event label 或 metrics；厂商或当事人自称的对比与命名（如「自报」「马斯克称」）必须在 label 或 metric 中保留该限定。"
+  ]
+}

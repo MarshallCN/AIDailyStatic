@@ -1,6 +1,6 @@
 window.CLUE_MANIFEST = {
-  "version": "6eba67f3e863",
-  "latest_date": "2026-12-30",
+  "version": "1797284a51fd",
+  "latest_date": "2026-12-31",
   "min_items": 4,
   "topics": [
     {
@@ -55,11 +55,11 @@ window.CLUE_MANIFEST = {
       "added_by": "user",
       "added_at": "2026-12-11",
       "status": "ok",
-      "items": 15,
-      "news": 8,
+      "items": 16,
+      "news": 9,
       "papers": 7,
       "first_date": "2026-03-16",
-      "last_date": "2026-12-27",
+      "last_date": "2026-12-31",
       "summary_excerpt": "脉络从「固定草稿模型不匹配目标分布」入手：3月 OnlineSPEC 把草稿适配化为在线学习，SpecForge 以生产级训练框架补高质量 drafter 的供应缺口（端到端最高 ",
       "summary_date": "2026-12-28"
     },
@@ -85,11 +85,11 @@ window.CLUE_MANIFEST = {
       "added_by": "hermes",
       "added_at": "2026-12-10",
       "status": "ok",
-      "items": 50,
+      "items": 51,
       "news": 34,
-      "papers": 16,
+      "papers": 17,
       "first_date": "2026-03-18",
-      "last_date": "2026-12-30",
+      "last_date": "2026-12-31",
       "summary_excerpt": "脉络从单一形态、面向任务的 VLA 策略走向跨具身、同时预测视频与动作的通用基础模型，12 月再转向动作原生。9 月起开源爆发，宇树公开 6B 人形模型并连带约 2,500 小时真",
       "summary_date": "2026-12-28"
     }

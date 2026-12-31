@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-31",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 70,
+  "summary": "抽取的实体和事件基本覆盖了14篇新闻的主线，但有多处把未经证实的内容写成既成事实：第6篇 why_it_matters 把匿名单一来源的 Oracle-Broadcom-OpenAI 融资结构说成「结构真实」且「同一份协议」；第2、3、7、9、12篇中大量厂商自报或平台自测的 evaluated_on/outperforms 边被赋予 0.5-0.8 的高权重且证据无归属词；第13篇把受访者预测写成了 uses 边。另有若干证据句与关系类型不匹配、论文/基准双实体重复、以及 compared_with 等无原文依据的边。",
+  "findings": [
+    {
+      "article_id": "2026-12-31-6",
+      "severity": "high",
+      "problem": "why_it_matters 写「结构真实」，并称「把采购、融资与算力锁定叠进同一份供应商协议」。原文只有 The Information 匿名两名知情人士的报道，Reuters 无法独立核实，三家公司均未置评；Oracle 与 Broadcom 两份监管披露是两份分开的信贷文件，且都未点名对方或芯片。把两份分开的披露说成「同一份供应商协议」并断言结构为真，是把待证传闻写成既成事实。",
+      "fix": "将 why_it_matters 改为「据The Information报道，Oracle与Broadcom的两份监管披露数额一致，但均未点名对方或芯片，融资与回租结构归属尚待证实」；删除「同一份供应商协议」与「结构真实」。"
+    },
+    {
+      "article_id": "2026-12-31-6",
+      "severity": "medium",
+      "problem": "关系 Jalapeño --developed_by--> OpenAI（0.8）与 Jalapeño --developed_by--> Broadcom（0.8）的证据句来自匿名报道中的「联合设计」，证据未带「据知情人士/The Information」归属；OpenAI --partners_with--> Broadcom（0.6）属于兜底关系类型，原文没有写出合作类动作。另外 Oracle 作为核心参与者在 relations 中没有任何边。",
+      "fix": "三条芯片相关关系的证据加入归属句并把 weight 降到 0.3 以下；删除 partners_with 边（或改为 co_designed_with 并附归属）；为 Oracle 补一条原文能支撑的边，例如 Broadcom --funds--> Oracle，weight 不高于 0.5，证据写明「据报道」。"
+    },
+    {
+      "article_id": "2026-12-31-0",
+      "severity": "medium",
+      "problem": "why_it_matters 写「升级为FBI刑事调查与SEC财报事件」。原文是谷歌向SEC提交的重大网络安全事件披露（Form 8-K），不是财报事件。",
+      "fix": "改为「升级为FBI调查与SEC 8-K重大网络安全事件披露」，删除「财报」。"
+    },
+    {
+      "article_id": "2026-12-31-0",
+      "severity": "medium",
+      "problem": "关系 Gemini 4 Hydrogen --developed_by--> Google（0.7）与 Gemini 4 Carbon --developed_by--> Google（0.7）的证据是「谷歌正与FBI合作以确认责任人」，这句话不支持开发关系。",
+      "fix": "两条边的证据改为原文「谷歌在12月29日的博客与SEC Form 8-K中称…托管该模型的独立云测试环境」，或改用能被原文支撑的关系类型（如 hosted_by），并把 weight 与证据对齐。"
+    },
+    {
+      "article_id": "2026-12-31-2",
+      "severity": "medium",
+      "problem": "实体「Grok 5」confidence 0.95 并被当作既定产品名。原文是马斯克称「新一代Grok模型」，并说「因此称其为Grok 5是合理的」，同时xAI公开API目录中未列出Grok 5。命名本身是马斯克的主张，抽取把它当成确定事实。",
+      "fix": "将 Grok 5 的 confidence 降到0.7以下，aliases 中注明「新一代Grok模型（马斯克称）」；事件 label「马斯克向选定的少数用户开放Grok 5的beta试用」保留归属，并在 summary 中补充「命名由马斯克作出」。"
+    },
+    {
+      "article_id": "2026-12-31-2",
+      "severity": "medium",
+      "problem": "关系 Elon Musk --affiliated_with--> xAI（0.7）的证据只是「马斯克12月31日在X上表示」，原文没有写出马斯克与xAI的任职或从属关系。",
+      "fix": "删除该边；若要保留，证据必须是原文中明确写出马斯克任职或持股xAI的句子，否则不建边。"
+    },
+    {
+      "article_id": "2026-12-31-2",
+      "severity": "medium",
+      "problem": "关系 Grok 5 --evaluated_on--> 特斯拉与SpaceX内部工程基准（0.6）的证据是马斯克的个人表述，没有归属词；且该基准本身是未命名的「部分内部工程基准」，抽取为独立的 benchmark 实体并不稳妥。",
+      "fix": "删除该 benchmark 实体及对应边；若保留，边的 weight 不超过0.3，证据句前加「马斯克称」，实体名标注为未命名的内部工程基准。"
+    },
+    {
+      "article_id": "2026-12-31-3",
+      "severity": "medium",
+      "problem": "实体「Artificial Analysis克隆评测表」补充了「Artificial Analysis」归属，原文只写「克隆评测表上以1274 Elo居首」，没有说明该评测属于 Artificial Analysis。这属于无原文依据的归属补充。",
+      "fix": "将实体改名为「克隆评测表」，不带机构名；关系 Qwen-Audio-4-TTS --evaluated_on--> 克隆评测表 的证据保留原句。"
+    },
+    {
+      "article_id": "2026-12-31-3",
+      "severity": "medium",
+      "problem": "三条 developed_by --> Alibaba 的证据句都不支持「由阿里开发」：Live 的证据是定价句，ASR 的证据是语种数句，TTS 的证据是竞技场排名句。原文中真正支持该关系的句子是「阿里通义团队发布的Qwen-Audio-4是一组托管语音API模型」，抽取没有用它。",
+      "fix": "三条 developed_by 边的证据全部改为「阿里通义团队发布的Qwen-Audio-4是一组托管语音API模型」。"
+    },
+    {
+      "article_id": "2026-12-31-3",
+      "severity": "medium",
+      "problem": "Qwen-Audio-4-Live --outperforms--> GPT-Live-1.2 与 --> SeedDuplex（各0.5）的依据是阿里自报的「6项全双工基准中的5项」。按照现有规则，厂商自报的对比关系 weight 应不高于0.3；而且 outperforms 这一边表达不出「6项中的5项」，会让读者读成全面超越。",
+      "fix": "两条边 weight 降到0.3以下，证据保留「官方自报」与「6项中的5项」；或者删除这两条边，只保留事件 summary 中的归属描述。"
+    },
+    {
+      "article_id": "2026-12-31-4",
+      "severity": "medium",
+      "problem": "关系 Qwen-Image-3.5 --runs_on--> 阿里云百炼（0.5）的证据是「已通过QwenCloud与阿里云百炼开放」，这是托管分发，不是推理运行环境。现有规则要求托管或分发平台使用 hosted_on，而不是 runs_on。",
+      "fix": "将关系类型改为 hosted_on，weight 保持或降低。"
+    },
+    {
+      "article_id": "2026-12-31-5",
+      "severity": "medium",
+      "problem": "why_it_matters 写「等于用国家级实验室的名义把主权AI的大部分资金风险转嫁给财团」，并称结构意义大于金额。原文只说这是「被解读为」的观点，抽取把分析写成了事实判断。",
+      "fix": "改为「文章认为，政府只持股30%并要求财团按至少1:1配资，等于把资金风险更多转给私营财团」，并保留归属词。"
+    },
+    {
+      "article_id": "2026-12-31-5",
+      "severity": "low",
+      "problem": "Vera Rubin 在「配资」事件中被列为 role=object，但原文中它是竞标者必须证明可获取的算力门槛，不是被资助的对象；核心主体「拟成立的前沿AI公司」没有被抽为实体。",
+      "fix": "将 Vera Rubin 的参与者角色改为 requirement 或移出该事件；新增「拟成立的前沿AI公司」（type company 或 organization）实体，证据句取自「拟成立民间主导的前沿AI公司」。"
+    },
+    {
+      "article_id": "2026-12-31-7",
+      "severity": "medium",
+      "problem": "LLaDA3.0-Air-Preview --evaluated_on--> AIME 2026 / GPQA Diamond / OmniDocBench 1.5 / Terminal-Bench 2.1（各0.6，共4条）的证据是官方模型卡自报分数，证据句没有「官方自报」或「模型卡」的归属词，weight 也远高于自报数据应有的上限。",
+      "fix": "四条边证据加入「官方模型卡自报」，weight 降到0.3以下。"
+    },
+    {
+      "article_id": "2026-12-31-7",
+      "severity": "medium",
+      "problem": "inclusionAI --subsidiary_of--> Ant Group（0.6）的证据是文章标题式句子「Ant inclusionAI开源…」，它不能支持「子公司」这一从属类型；原文只有「蚂蚁集团InclusionAI」的表述。",
+      "fix": "改用原文「蚂蚁集团InclusionAI」作证据，关系类型改为 affiliated_with，weight 不高于0.6。"
+    },
+    {
+      "article_id": "2026-12-31-7",
+      "severity": "low",
+      "problem": "why_it_matters 写「首次以约125B的开源权重落地」，「首次」在原文中没有依据，原文只称其为「代表性」的扩散路线开源发布。",
+      "fix": "删除「首次」，改为「以约125B的开源权重落地」。"
+    },
+    {
+      "article_id": "2026-12-31-8",
+      "severity": "medium",
+      "problem": "关系 MIR --compared_with--> LLaDA系列（0.4）没有依据：原文只说「除蚂蚁LLaDA系列外的另一个可复现切入点」，并未比较两者的性能或特性。比较类关系只能用于原文明确比较的对象。另外「LLaDA系列」与第7篇的 LLaDA3.0-Air-Preview 未统一，跨文章无法连通。",
+      "fix": "删除 compared_with 边；将「LLaDA系列」与第7篇统一到同一规范名或补充 family 关系，证据取原文句。"
+    },
+    {
+      "article_id": "2026-12-31-9",
+      "severity": "medium",
+      "problem": "论文作为独立实体重复建模：「AlphaBrain 2.0 论文」（paper）与「AlphaBrain 2.0」（model）并存，违反现有规则（论文提出的方法只建一个实体）。关系 AlphaBrain 2.0 论文 --authored_by--> AI² Robotics 的证据只是「提交arXiv」，并不能证明作者关系。",
+      "fix": "删除 paper 实体及其 authored_by 边，保留 AlphaBrain 2.0 与 AI² Robotics 的 developed_by 关系；论文归属放入 AlphaBrain 2.0 的 metrics 或事件 summary。"
+    },
+    {
+      "article_id": "2026-12-31-9",
+      "severity": "medium",
+      "problem": "AlphaBrain 2.0 --evaluated_on--> RoboTwin 2.0（0.7）、RoboCasa365（0.6）、RoboDojo（0.6）、LIBERO（0.6）四条边的证据都是公司自报成绩，证据句没有「公司自报」归属，weight 也远高于自报数据应有的上限。",
+      "fix": "四条边证据加入「公司自报」，weight 降到0.3以下。"
+    },
+    {
+      "article_id": "2026-12-31-9",
+      "severity": "low",
+      "problem": "AlphaBrain 2.0 --runs_on--> AlphaBot 2（0.5）的证据是真机任务成功率，表达的是测试而不是运行环境；关系类型应为 evaluated_on 或 validated_on。另外「O(1)快权重记忆」是该文最主要卖点，却没有进入 metrics 或实体。",
+      "fix": "将该边改为 validated_on（或 evaluated_on），证据保持「真机AlphaBot 2任务平均成功率77.50%」原句；在 metrics 中补充「每步O(1)快权重记忆、小时级长程记忆（公司自报）」。"
+    },
+    {
+      "article_id": "2026-12-31-10",
+      "severity": "medium",
+      "problem": "论文作为独立实体重复建模：「OrganicBench 论文」（paper）与「OrganicBench」（benchmark）并存，违反现有规则（论文提出的方法只建一个实体）。两个实体的事件 participants 也互相重复。",
+      "fix": "合并为一个 OrganicBench（benchmark）实体，删除「OrganicBench 论文」实体及其 participant 引用。"
+    },
+    {
+      "article_id": "2026-12-31-10",
+      "severity": "low",
+      "problem": "OrganicBench --contributes_to--> AI化学家（0.4）的依据是论文「可用于衡量通向AI化学家的进展」，这是论文的愿景表述，不是 OrganicBench 对某个具体主体的作用关系。现有规则禁止把背景性或愿景性提及建成 contributes_to 边。",
+      "fix": "删除该边，把「AI化学家」保留在 why_it_matters 或事件 summary 中。"
+    },
+    {
+      "article_id": "2026-12-31-12",
+      "severity": "medium",
+      "problem": "Kimi K3.2 Flash --evaluated_on--> LAB: Contracts（0.8）的证据是 Fireworks 在自有平台上的实跑排名，证据句没有写出「Fireworks实测」归属，weight 远高于厂商或平台自测应有的上限。Kimi K3.2 Flash --outperforms--> Gemini 4 Carbon（0.7）仅基于单一平台实跑的单次成本与通过率，原文只写「性价比突出」，这不能构成全面超越。",
+      "fix": "evaluated_on 边证据加入「Fireworks在自有索引上实跑」，weight 降到0.3以下；outperforms 边删除或改为 compared_with 并把 weight 降到0.3以下，证据写明是成本与通过率的对比。"
+    },
+    {
+      "article_id": "2026-12-31-12",
+      "severity": "medium",
+      "problem": "why_it_matters 写「价格腰斩」，原文没有这一说法。原文给出的只是单次尝试成本1.02美元对Gemini 4 Carbon的4.68美元，以及τ³-Banking的0.20美元对0.95美元，且比较对象是不同模型，不是 Flash 相对前代的降价。「LAB: Contracts开始决定企业采购清单」同样超出原文。",
+      "fix": "删除「价格腰斩」，改为「单次尝试成本约为Gemini 4 Carbon的四分之一（Fireworks实测）」；删除关于采购清单的推断，或归因为「文章认为」。"
+    },
+    {
+      "article_id": "2026-12-31-12",
+      "severity": "low",
+      "problem": "Fireworks --integrates--> Kimi K3.2 Flash 使用了 integrates，但 Fireworks 实际是托管与分发 serverless 推理的平台。按现有规则，托管平台应使用 hosted_on。",
+      "fix": "将关系类型改为 hosted_on。"
+    },
+    {
+      "article_id": "2026-12-31-13",
+      "severity": "medium",
+      "problem": "四条 uses 边（Moonshot AI、DeepSeek、MiniMax、Zhipu AI --uses--> Huawei，各0.25）来自受访者的未来预测「被认为将凭借华为芯片与廉价电力占据全球低端市场」，不是既成的使用关系。同一趋势段落中并列出现的主体，不得建立实质关系边。",
+      "fix": "删除这四条 uses 边；事件 label「观点认为中国实验室将凭借华为芯片…」保留归属与将来时态即可。"
+    },
+    {
+      "article_id": "2026-12-31-1",
+      "severity": "low",
+      "problem": "why_it_matters 写「安全第一次被明确摆到与模型能力同级的公司优先级」，「第一次」没有原文依据；原文只是 Amodei 宣布 2027 年安全为最高优先事项。另外「谁抵抗住攻击、谁沦为牺牲品」之后的推论是抽取代理的解读，没有归因。",
+      "fix": "删除「第一次」，改为「Amodei 宣布 2027 年安全为最高优先事项」；把推论改为「文章认为」或删去。"
+    },
+    {
+      "article_id": "2026-12-31-11",
+      "severity": "low",
+      "problem": "why_it_matters 写「这是治理重心的结构性转移」，这是从一篇12人首次使用研究外推出的判断，超出原文的表述范围。",
+      "fix": "改为「论文提出，AI编程助手的保护配置可由教学或团队层面的利益相关者定义」，删去「结构性转移」。"
+    }
+  ],
+  "lessons": [
+    "为榜单、评测或数据集补充机构归属时，只能使用原文明确写出的机构名；原文只写「某榜单」或「某评测表」时，实体名不得自行补充机构。",
+    "affiliated_with 与 subsidiary_of 只在原文明确写出任职、持股或从属时建立；不要从名称前缀、同文出现或标题写法推断隶属关系。"
+  ]
+}

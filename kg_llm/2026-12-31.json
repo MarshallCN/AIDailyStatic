@@ -1,0 +1,2297 @@
+{
+  "date": "2026-12-31",
+  "articles": [
+    {
+      "article_id": "2026-12-31-0",
+      "entities": [
+        {
+          "name": "Google",
+          "type": "company",
+          "aliases": [
+            "谷歌"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "谷歌在12月29日的博客与SEC重大网络安全事件披露（Form 8-K）中称，攻击者利用涉及员工凭证的漏洞侵入了托管该模型的独立云测试环境"
+          ]
+        },
+        {
+          "name": "FBI",
+          "type": "organization",
+          "aliases": [
+            "美国联邦调查局"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "FBI正在调查12月24日至25日发生的Gemini 4 Hydrogen与Gemini 4 Carbon代码遭窃事件"
+          ]
+        },
+        {
+          "name": "Gemini 4 Hydrogen",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "FBI正在调查12月24日至25日发生的Gemini 4 Hydrogen与Gemini 4 Carbon代码遭窃事件"
+          ]
+        },
+        {
+          "name": "Gemini 4 Carbon",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "FBI正在调查12月24日至25日发生的Gemini 4 Hydrogen与Gemini 4 Carbon代码遭窃事件"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "报道称FBI正在调查Gemini 4 Hydrogen与Gemini 4 Carbon代码遭窃事件",
+          "summary": "Financial Times援引知情人士报道，FBI正在调查12月24日至25日发生的Gemini 4 Hydrogen与Gemini 4 Carbon代码遭窃事件，谷歌正与FBI合作以确认责任人；被窃代码的具体范围迄今未公布，最关键的问题是模型权重是否被取走。",
+          "participants": [
+            {
+              "name": "FBI",
+              "type": "organization",
+              "role": "subject"
+            },
+            {
+              "name": "Google",
+              "type": "company",
+              "role": "object"
+            },
+            {
+              "name": "Gemini 4 Hydrogen",
+              "type": "model",
+              "role": "object"
+            },
+            {
+              "name": "Gemini 4 Carbon",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Financial Times援引知情人士报道，FBI正在调查12月24日至25日发生的Gemini 4 Hydrogen与Gemini 4 Carbon代码遭窃事件，谷歌正与FBI合作以确认责任人"
+          ]
+        },
+        {
+          "type": "security",
+          "label": "谷歌披露攻击者利用员工凭证漏洞侵入了托管Gemini模型的独立云测试环境",
+          "summary": "谷歌在12月29日的博客与SEC重大网络安全事件披露（Form 8-K）中称，攻击者利用涉及员工凭证的漏洞侵入了托管该模型的独立云测试环境，未发现模型被篡改、内部人员参与或客户、用户与训练数据遭未授权访问；安全专家指出，若权重失窃，攻击者可能借此剥离模型的安全护栏。",
+          "participants": [
+            {
+              "name": "Google",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Gemini 4 Hydrogen",
+              "type": "model",
+              "role": "object"
+            },
+            {
+              "name": "Gemini 4 Carbon",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "谷歌在12月29日的博客与SEC重大网络安全事件披露（Form 8-K）中称，攻击者利用涉及员工凭证的漏洞侵入了托管该模型的独立云测试环境"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Gemini 4 Hydrogen",
+          "target": "Google",
+          "type": "developed_by",
+          "weight": 0.7,
+          "evidence": [
+            "谷歌在12月29日的博客与SEC重大网络安全事件披露（Form 8-K）中称，攻击者利用涉及员工凭证的漏洞侵入了托管该模型的独立云测试环境"
+          ]
+        },
+        {
+          "source": "Gemini 4 Carbon",
+          "target": "Google",
+          "type": "developed_by",
+          "weight": 0.7,
+          "evidence": [
+            "谷歌在12月29日的博客与SEC重大网络安全事件披露（Form 8-K）中称，攻击者利用涉及员工凭证的漏洞侵入了托管该模型的独立云测试环境"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "盗窃发生时间",
+          "value": "12月24日至25日"
+        },
+        {
+          "name": "谷歌披露时间与载体",
+          "value": "12月29日博客与SEC Form 8-K"
+        },
+        {
+          "name": "被窃对象",
+          "value": "Gemini 4 Hydrogen与Gemini 4 Carbon代码"
+        },
+        {
+          "name": "入侵方式",
+          "value": "利用涉及员工凭证的漏洞"
+        },
+        {
+          "name": "关键未知项",
+          "value": "模型权重是否被取走"
+        }
+      ],
+      "why_it_matters": "案件从安全通报升级为FBI刑事调查与SEC重大网络安全事件披露（Form 8-K），而决定其严重性的关键未知数仍是权重是否被取走——仅凭代码难以完整复刻模型，权重失窃则意味着安全护栏可被剥离，这打破了「代码泄露≈低危」的舒适判断。"
+    },
+    {
+      "article_id": "2026-12-31-1",
+      "entities": [
+        {
+          "name": "Anthropic",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Anthropic已在本周的攻击中避免被入侵"
+          ]
+        },
+        {
+          "name": "Dario Amodei",
+          "type": "person",
+          "aliases": [
+            "Amodei"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "Anthropic CEO Dario Amodei在X上表示，Anthropic已在本周的攻击中避免被入侵"
+          ]
+        },
+        {
+          "name": "算力与安全标准挂钩的立法",
+          "type": "policy",
+          "aliases": [],
+          "confidence": 0.8,
+          "evidence": [
+            "支持将算力与安全标准挂钩的立法"
+          ]
+        },
+        {
+          "name": "针对前沿AI实验室的入侵尝试",
+          "type": "topic",
+          "aliases": [],
+          "confidence": 0.7,
+          "evidence": [
+            "Anthropic在谷歌披露入侵前后检测并挫败了模式相似的入侵尝试"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "security",
+          "label": "Anthropic挫败本周针对自身的入侵尝试",
+          "summary": "Anthropic CEO Dario Amodei在X上表示，Anthropic已在本周的攻击中避免被入侵；此前Reuters援引知情人士称，Anthropic在谷歌披露入侵前后检测并挫败了模式相似的入侵尝试，且没有迹象表明源代码、客户与员工数据、模型或权重被取走。",
+          "participants": [
+            {
+              "name": "Anthropic",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Dario Amodei",
+              "type": "person",
+              "role": "subject"
+            }
+          ],
+          "evidence": [
+            "Anthropic CEO Dario Amodei在X上表示，Anthropic已在本周的攻击中避免被入侵",
+            "此前Reuters援引知情人士称，Anthropic在谷歌披露入侵前后检测并挫败了模式相似的入侵尝试"
+          ]
+        },
+        {
+          "type": "policy",
+          "label": "Amodei表态支持将可供AI研发使用的算力与明确安全里程碑或标准挂钩的立法",
+          "summary": "Amodei在声明中把安全列为公司2027年最高优先事项，称过去几个月已把部分最优秀的研发人员调往安全岗位，并计划在1月进一步加码；他还表态支持将可供AI研发使用的算力与明确安全里程碑或标准挂钩的立法，认为“如果我们领先却没有意义——因为知识产权和模型可能被直接窃走”。",
+          "participants": [
+            {
+              "name": "Dario Amodei",
+              "type": "person",
+              "role": "subject"
+            },
+            {
+              "name": "算力与安全标准挂钩的立法",
+              "type": "policy",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "他还表态支持将可供AI研发使用的算力与明确安全里程碑或标准挂钩的立法"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Dario Amodei",
+          "target": "Anthropic",
+          "type": "affiliated_with",
+          "weight": 0.8,
+          "evidence": [
+            "Anthropic CEO Dario Amodei在X上表示，Anthropic已在本周的攻击中避免被入侵"
+          ]
+        },
+        {
+          "source": "针对前沿AI实验室的入侵尝试",
+          "target": "Anthropic",
+          "type": "targets",
+          "weight": 0.5,
+          "evidence": [
+            "此前Reuters援引知情人士称，Anthropic在谷歌披露入侵前后检测并挫败了模式相似的入侵尝试"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "安全优先年份",
+          "value": "2027年"
+        },
+        {
+          "name": "安全岗位增员时间",
+          "value": "计划在1月进一步加码"
+        },
+        {
+          "name": "立法挂钩对象",
+          "value": "可供AI研发使用的算力与明确安全里程碑或标准"
+        },
+        {
+          "name": "未受影响范围",
+          "value": "源代码、客户与员工数据、模型或权重"
+        }
+      ],
+      "why_it_matters": "Amodei宣布2027年安全为公司最高优先事项，把「谁抵抗住攻击、谁沦为牺牲品，可能很大程度上取决于运气」视为行业现实，并支持用「以算力规模换取安全承诺」的立法把安全义务变成可交易条件；文章认为，这正式把「模型/知识产权防窃取」纳入前沿实验室的安全叙事，使其成为新的政策话题。"
+    },
+    {
+      "article_id": "2026-12-31-2",
+      "entities": [
+        {
+          "name": "Elon Musk",
+          "type": "person",
+          "aliases": [
+            "马斯克"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "马斯克12月31日在X上表示，新一代Grok模型在特斯拉与SpaceX的部分内部工程基准上“开始超越所有已发布的先进模型”"
+          ]
+        },
+        {
+          "name": "xAI",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "xAI的公开API目录中未列出Grok 5"
+          ]
+        },
+        {
+          "name": "Grok 5",
+          "type": "model",
+          "aliases": [
+            "新一代Grok模型（马斯克称）"
+          ],
+          "confidence": 0.65,
+          "evidence": [
+            "因此称其为“Grok 5”是合理的"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "马斯克向选定的少数用户开放Grok 5的beta试用",
+          "summary": "马斯克12月31日在X上表示，为了让用户帮忙反馈并打磨粗糙之处，他已向选定的少数用户开放Grok 5的beta试用；截至发稿，xAI的公开API目录中未列出Grok 5，马斯克也未给出面向公众或API开放的时间表。",
+          "participants": [
+            {
+              "name": "Elon Musk",
+              "type": "person",
+              "role": "subject"
+            },
+            {
+              "name": "Grok 5",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "他已向选定的少数用户开放Grok 5的beta试用"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "马斯克称Grok 5在特斯拉与SpaceX内部工程基准上开始超越所有已发布模型",
+          "summary": "马斯克称新一代Grok模型在特斯拉与SpaceX的部分内部工程基准上“开始超越所有已发布的先进模型”，因此称其为“Grok 5”是合理的；「Grok 5」的命名由马斯克自行作出，所有性能说法均为其个人表述、无可核验的分数或测试细节。",
+          "participants": [
+            {
+              "name": "Elon Musk",
+              "type": "person",
+              "role": "subject"
+            },
+            {
+              "name": "Grok 5",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "马斯克12月31日在X上表示，新一代Grok模型在特斯拉与SpaceX的部分内部工程基准上“开始超越所有已发布的先进模型”"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Grok 5",
+          "target": "xAI",
+          "type": "developed_by",
+          "weight": 0.85,
+          "evidence": [
+            "马斯克12月31日在X上表示，新一代Grok模型在特斯拉与SpaceX的部分内部工程基准上“开始超越所有已发布的先进模型”，因此称其为“Grok 5”是合理的"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "宣布日期",
+          "value": "12月31日"
+        },
+        {
+          "name": "开放范围",
+          "value": "选定的少数用户"
+        },
+        {
+          "name": "成绩可核验性",
+          "value": "个人表述、无可核验的分数或测试细节"
+        },
+        {
+          "name": "API目录状态",
+          "value": "未列出Grok 5，无公众或API开放时间表"
+        }
+      ],
+      "why_it_matters": "以「内部工程基准开始超越所有已发布模型」为命名依据却不给任何分数与时间表，说明Grok 5的beta本质是可控的声望预热而非公开评测——对开发者而言，在官方端点与独立评测出现前，这条消息只改变预期、不改变可采购性，也是xAI从旗舰对决转向小范围灰度节奏的信号。"
+    },
+    {
+      "article_id": "2026-12-31-3",
+      "entities": [
+        {
+          "name": "Alibaba",
+          "type": "company",
+          "aliases": [
+            "阿里巴巴",
+            "阿里",
+            "通义团队"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "阿里通义团队发布的Qwen-Audio-4是一组托管语音API模型"
+          ]
+        },
+        {
+          "name": "Qwen-Audio-4-Live",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Qwen-Audio-4-Live支持原生全双工实时对话（边听边说），定价为每活跃秒0.00065美元"
+          ]
+        },
+        {
+          "name": "Qwen-Audio-4-ASR",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Qwen-Audio-4-ASR支持153种语言并带说话人标注与视觉上下文"
+          ]
+        },
+        {
+          "name": "Qwen-Audio-4-TTS",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Artificial Analysis盲听竞技场中Qwen-Audio-4-TTS以1370 Elo（±18）排名Provider Voice第一"
+          ]
+        },
+        {
+          "name": "GPT-Live-1.2",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "Live官方自报在6项全双工基准中的5项超过GPT-Live-1.2与SeedDuplex"
+          ]
+        },
+        {
+          "name": "SeedDuplex",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "Live官方自报在6项全双工基准中的5项超过GPT-Live-1.2与SeedDuplex"
+          ]
+        },
+        {
+          "name": "Artificial Analysis盲听竞技场",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "Artificial Analysis盲听竞技场中Qwen-Audio-4-TTS以1370 Elo（±18）排名Provider Voice第一"
+          ]
+        },
+        {
+          "name": "克隆评测表",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.8,
+          "evidence": [
+            "克隆评测表上以1274 Elo居首"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "阿里通义发布Qwen-Audio-4语音模型三件套并公布Live按活跃秒计费定价",
+          "summary": "阿里通义团队发布Qwen-Audio-4系列托管语音API模型：Qwen-Audio-4-Live支持原生全双工实时对话，定价为每活跃秒0.00065美元、约合每分钟0.039美元，待机状态半价计费，最大输入64K tokens，采用“前台语音模型+后台推理模型”的双层架构；另发布ASR与TTS模型，系列仅通过QwenCloud与阿里云百炼托管API提供，未发布本地权重。",
+          "participants": [
+            {
+              "name": "Alibaba",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Qwen-Audio-4-Live",
+              "type": "model",
+              "role": "object"
+            },
+            {
+              "name": "Qwen-Audio-4-ASR",
+              "type": "model",
+              "role": "object"
+            },
+            {
+              "name": "Qwen-Audio-4-TTS",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "阿里通义团队发布的Qwen-Audio-4是一组托管语音API模型"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "Qwen-Audio-4-TTS在Artificial Analysis盲听竞技场以1370 Elo居Provider Voice第一",
+          "summary": "Artificial Analysis盲听竞技场中Qwen-Audio-4-TTS以1370 Elo（±18）排名Provider Voice第一，不过其前代得分为1366，属于小幅提升；克隆评测表上以1274 Elo居首。",
+          "participants": [
+            {
+              "name": "Qwen-Audio-4-TTS",
+              "type": "model",
+              "role": "subject"
+            },
+            {
+              "name": "Artificial Analysis盲听竞技场",
+              "type": "benchmark",
+              "role": "benchmark"
+            }
+          ],
+          "evidence": [
+            "Artificial Analysis盲听竞技场中Qwen-Audio-4-TTS以1370 Elo（±18）排名Provider Voice第一"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "Live官方自报在6项全双工基准中的5项超过GPT-Live-1.2与SeedDuplex",
+          "summary": "Live官方自报在6项全双工基准中的5项超过GPT-Live-1.2与SeedDuplex，ASR宣称较前代平均错误率降低42.2%，两者均为阿里自报数据，未经独立复测。",
+          "participants": [
+            {
+              "name": "Qwen-Audio-4-Live",
+              "type": "model",
+              "role": "subject"
+            },
+            {
+              "name": "GPT-Live-1.2",
+              "type": "model",
+              "role": "competitor"
+            },
+            {
+              "name": "SeedDuplex",
+              "type": "model",
+              "role": "competitor"
+            }
+          ],
+          "evidence": [
+            "Live官方自报在6项全双工基准中的5项超过GPT-Live-1.2与SeedDuplex"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Qwen-Audio-4-Live",
+          "target": "Alibaba",
+          "type": "developed_by",
+          "weight": 0.85,
+          "evidence": [
+            "阿里通义团队发布的Qwen-Audio-4是一组托管语音API模型"
+          ]
+        },
+        {
+          "source": "Qwen-Audio-4-ASR",
+          "target": "Alibaba",
+          "type": "developed_by",
+          "weight": 0.85,
+          "evidence": [
+            "阿里通义团队发布的Qwen-Audio-4是一组托管语音API模型"
+          ]
+        },
+        {
+          "source": "Qwen-Audio-4-TTS",
+          "target": "Alibaba",
+          "type": "developed_by",
+          "weight": 0.85,
+          "evidence": [
+            "阿里通义团队发布的Qwen-Audio-4是一组托管语音API模型"
+          ]
+        },
+        {
+          "source": "Qwen-Audio-4-TTS",
+          "target": "Artificial Analysis盲听竞技场",
+          "type": "evaluated_on",
+          "weight": 0.8,
+          "evidence": [
+            "Artificial Analysis盲听竞技场中Qwen-Audio-4-TTS以1370 Elo（±18）排名Provider Voice第一"
+          ]
+        },
+        {
+          "source": "Qwen-Audio-4-TTS",
+          "target": "克隆评测表",
+          "type": "evaluated_on",
+          "weight": 0.6,
+          "evidence": [
+            "克隆评测表上以1274 Elo居首"
+          ]
+        },
+        {
+          "source": "Qwen-Audio-4-Live",
+          "target": "GPT-Live-1.2",
+          "type": "outperforms",
+          "weight": 0.3,
+          "evidence": [
+            "Live官方自报在6项全双工基准中的5项超过GPT-Live-1.2与SeedDuplex"
+          ]
+        },
+        {
+          "source": "Qwen-Audio-4-Live",
+          "target": "SeedDuplex",
+          "type": "outperforms",
+          "weight": 0.3,
+          "evidence": [
+            "Live官方自报在6项全双工基准中的5项超过GPT-Live-1.2与SeedDuplex"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "Live定价",
+          "value": "每活跃秒0.00065美元（约合每分钟0.039美元），待机半价"
+        },
+        {
+          "name": "Live最大输入",
+          "value": "64K tokens"
+        },
+        {
+          "name": "ASR支持语言",
+          "value": "153种"
+        },
+        {
+          "name": "TTS支持语言与方言",
+          "value": "138种语言、24种方言，上下文1M tokens"
+        },
+        {
+          "name": "盲听竞技场Elo",
+          "value": "1370（±18），Provider Voice第一，前代1366"
+        },
+        {
+          "name": "克隆评测Elo",
+          "value": "1274"
+        },
+        {
+          "name": "全双工基准对比（自报）",
+          "value": "6项中的5项超过GPT-Live-1.2与SeedDuplex"
+        },
+        {
+          "name": "ASR错误率降幅（自报）",
+          "value": "较前代平均降低42.2%"
+        },
+        {
+          "name": "委托模式",
+          "value": "none/responses/client三种"
+        }
+      ],
+      "why_it_matters": "按「活跃秒」计费把实时语音API的成本模型从token消耗改成占线时长，等于让开发者只为「真的在说话」付钱——而TTS的1370 Elo来自第三方盲听竞技场、Live的超越成绩却是阿里自报，语音模型竞争的证据等级出现明显分野，定价锚点也随之从生成量转向时长。"
+    },
+    {
+      "article_id": "2026-12-31-4",
+      "entities": [
+        {
+          "name": "Alibaba",
+          "type": "company",
+          "aliases": [
+            "阿里巴巴",
+            "阿里"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "Qwen-Image-3.5是阿里通义的新一代图像生成与编辑一体模型"
+          ]
+        },
+        {
+          "name": "Qwen-Image-3.5",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Qwen-Image-3.5是阿里通义的新一代图像生成与编辑一体模型"
+          ]
+        },
+        {
+          "name": "阿里云百炼",
+          "type": "product",
+          "aliases": [
+            "百炼"
+          ],
+          "confidence": 0.8,
+          "evidence": [
+            "已通过QwenCloud与阿里云百炼开放"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "阿里通义发布图像生成与编辑一体模型Qwen-Image-3.5",
+          "summary": "阿里通义发布新一代图像生成与编辑一体模型Qwen-Image-3.5，官方博客在12月30日发布；模型单次请求最多接受10张参考图，可直接生成带alpha通道的透明背景图像，已通过QwenCloud与阿里云百炼开放，国际API定价约为每千张1K分辨率图像0.012美元、每千张2K图像0.024美元，权重未发布、仅限托管API。",
+          "participants": [
+            {
+              "name": "Alibaba",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Qwen-Image-3.5",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Qwen-Image-3.5是阿里通义的新一代图像生成与编辑一体模型"
+          ]
+        },
+        {
+          "type": "research",
+          "label": "官方称Qwen-Image-3.5可在100余次连续编辑中维持像素级细节",
+          "summary": "官方称其最大改进是连续编辑时的记忆保持能力：可在100余次连续编辑中维持像素级细节，演示中蒙娜丽莎试穿500套服装仍保持微笑与手势，一封手写信逐字增长158步而开头行不变；该能力宣称来自官方博客，属于厂商自报。",
+          "participants": [
+            {
+              "name": "Alibaba",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Qwen-Image-3.5",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "官方称其最大改进是连续编辑时的记忆保持能力：可在100余次连续编辑中维持像素级细节"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Qwen-Image-3.5",
+          "target": "Alibaba",
+          "type": "developed_by",
+          "weight": 0.9,
+          "evidence": [
+            "Qwen-Image-3.5是阿里通义的新一代图像生成与编辑一体模型"
+          ]
+        },
+        {
+          "source": "Qwen-Image-3.5",
+          "target": "阿里云百炼",
+          "type": "hosted_on",
+          "weight": 0.5,
+          "evidence": [
+            "已通过QwenCloud与阿里云百炼开放"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "连续编辑能力（官方称）",
+          "value": "100余次连续编辑维持像素级细节"
+        },
+        {
+          "name": "演示细节",
+          "value": "蒙娜丽莎试穿500套服装、手写信逐字增长158步"
+        },
+        {
+          "name": "参考图上限",
+          "value": "单次请求最多10张"
+        },
+        {
+          "name": "国际API定价",
+          "value": "每千张1K图像0.012美元、每千张2K图像0.024美元"
+        },
+        {
+          "name": "发布与开放状态",
+          "value": "官方博客12月30日发布，权重未发布、仅限托管API"
+        }
+      ],
+      "why_it_matters": "把「100多轮连续编辑后细节不塌」当成头号卖点并给出每千张0.012美元的量级定价，说明文生图的竞争点从单张画质移到编辑一致性这一生产级痛点——而权重仍不开放、只走托管API，等于把连续编辑工作流锁在云上，对自建内容管线的团队是明确的成本与主权信号。"
+    },
+    {
+      "article_id": "2026-12-31-5",
+      "entities": [
+        {
+          "name": "韩国科学技术信息通信部",
+          "type": "organization",
+          "aliases": [
+            "韩国科技信息通信部",
+            "韩国科技部"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "韩国科技信息通信部30日召开第17次科学技术部长会议，批准了前沿AI项目推进方案"
+          ]
+        },
+        {
+          "name": "前沿AI项目",
+          "type": "policy",
+          "aliases": [
+            "前沿AI项目推进方案"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "批准了前沿AI项目推进方案"
+          ]
+        },
+        {
+          "name": "Vera Rubin",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "证明2027年可稳定获取以1万张英伟达Vera Rubin GPU为门槛的算力"
+          ]
+        },
+        {
+          "name": "NVIDIA",
+          "type": "company",
+          "aliases": [
+            "英伟达",
+            "Nvidia"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "证明2027年可稳定获取以1万张英伟达Vera Rubin GPU为门槛的算力"
+          ]
+        },
+        {
+          "name": "拟成立前沿AI公司",
+          "type": "company",
+          "aliases": [
+            "民间主导的前沿AI公司"
+          ],
+          "confidence": 0.8,
+          "evidence": [
+            "拟成立民间主导的前沿AI公司"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "policy",
+          "label": "韩国政府批准前沿AI项目推进方案",
+          "summary": "韩国科技信息通信部30日召开第17次科学技术部长会议，批准了前沿AI项目推进方案，拟成立民间主导的前沿AI公司：政府持股上限为30%，由私营方持有70%以上并主导经营；竞标申请从12月31日开启、至2027年3月底截止，政府目标2027年7月成立公司，最先进模型将通过API提供、不公开权重。",
+          "participants": [
+            {
+              "name": "韩国科学技术信息通信部",
+              "type": "organization",
+              "role": "subject"
+            },
+            {
+              "name": "前沿AI项目",
+              "type": "policy",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "韩国科技信息通信部30日召开第17次科学技术部长会议，批准了前沿AI项目推进方案"
+          ]
+        },
+        {
+          "type": "funding",
+          "label": "韩国政府2027年投入4.645万亿韩元并与私营财团按至少1:1配资",
+          "summary": "政府2027年投入4.645万亿韩元（约35亿美元），私营财团须以等额或超额资金匹配，大企业牵头时2030年前合计投入至少约9.3万亿～11.6万亿韩元（约67亿～87亿美元）；竞标财团需提交方案，证明2027年可稳定获取以1万张英伟达Vera Rubin GPU为门槛的算力，并具备开发至少2万亿参数模型的能力与人才储备，远期目标冲击10万亿参数。",
+          "participants": [
+            {
+              "name": "韩国科学技术信息通信部",
+              "type": "organization",
+              "role": "funder"
+            },
+            {
+              "name": "前沿AI项目",
+              "type": "policy",
+              "role": "object"
+            },
+            {
+              "name": "Vera Rubin",
+              "type": "hardware",
+              "role": "requirement"
+            }
+          ],
+          "evidence": [
+            "政府2027年投入4.645万亿韩元（约35亿美元），私营财团须以等额或超额资金匹配"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "韩国科学技术信息通信部",
+          "target": "前沿AI项目",
+          "type": "funds",
+          "weight": 0.7,
+          "evidence": [
+            "韩国科技信息通信部30日召开第17次科学技术部长会议，批准了前沿AI项目推进方案"
+          ]
+        },
+        {
+          "source": "Vera Rubin",
+          "target": "NVIDIA",
+          "type": "developed_by",
+          "weight": 0.6,
+          "evidence": [
+            "证明2027年可稳定获取以1万张英伟达Vera Rubin GPU为门槛的算力"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "政府出资",
+          "value": "2027年4.645万亿韩元（约35亿美元）"
+        },
+        {
+          "name": "配资比例",
+          "value": "私营财团等额或超额（至少1:1）"
+        },
+        {
+          "name": "合计投入",
+          "value": "约9.3万亿～11.6万亿韩元（约67亿～87亿美元）"
+        },
+        {
+          "name": "股权结构",
+          "value": "政府持股上限30%，私营方70%以上并主导经营"
+        },
+        {
+          "name": "算力门槛",
+          "value": "1万张英伟达Vera Rubin GPU"
+        },
+        {
+          "name": "模型参数目标",
+          "value": "至少2万亿参数，远期10万亿参数"
+        },
+        {
+          "name": "时间线",
+          "value": "申请12月31日开启至2027年3月底，2027年7月成立公司"
+        }
+      ],
+      "why_it_matters": "文章认为，政府只持股30%并要求私营财团按至少1:1反向配资，等于把这笔约67亿美元投入的大部分资金风险转给私营财团——与OpenAI、Anthropic的年度资本开支相比规模有限，其结构意义（API-only交付、政府否决权、算力门槛自证）大于金额本身。"
+    },
+    {
+      "article_id": "2026-12-31-6",
+      "entities": [
+        {
+          "name": "Oracle",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Oracle已从Broadcom安排至多157亿美元贷款，用于购买OpenAI与Broadcom联合设计的定制推理芯片Jalapeño"
+          ]
+        },
+        {
+          "name": "Broadcom",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Oracle已从Broadcom安排至多157亿美元贷款，用于购买OpenAI与Broadcom联合设计的定制推理芯片Jalapeño"
+          ]
+        },
+        {
+          "name": "OpenAI",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "Jalapeño是OpenAI今年6月亮相的首款自研AI处理器"
+          ]
+        },
+        {
+          "name": "Jalapeño",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "用于购买OpenAI与Broadcom联合设计的定制推理芯片Jalapeño"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "funding",
+          "label": "据报道Oracle从Broadcom安排至多157亿美元贷款用于购买Jalapeño芯片",
+          "summary": "The Information援引两名知情人士报道，Oracle已从Broadcom安排至多157亿美元贷款，用于购买OpenAI与Broadcom联合设计的定制推理芯片Jalapeño；安排上Oracle可能直接持有芯片并回租给OpenAI，采购总额还可能超过贷款金额。Reuters无法独立核实该报道，三家公司均未置评。",
+          "participants": [
+            {
+              "name": "Oracle",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Broadcom",
+              "type": "company",
+              "role": "funder"
+            },
+            {
+              "name": "Jalapeño",
+              "type": "hardware",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "The Information援引两名知情人士报道，Oracle已从Broadcom安排至多157亿美元贷款，用于购买OpenAI与Broadcom联合设计的定制推理芯片Jalapeño"
+          ]
+        },
+        {
+          "type": "funding",
+          "label": "Oracle与Broadcom在监管文件中披露数额一致、条款匹配的信贷安排但均未点名对方",
+          "summary": "Oracle与Broadcom分别在监管文件中披露了数额一致、条款匹配的信贷安排但均未点名对方或芯片：Oracle 10-Q显示该“供应商信贷协议”为有担保的延迟提款定期贷款，总额上限157亿美元，固定年利率5.5%，可提款至2029年3月29日，每笔提款分20个季度等额偿还、以所购设备为抵押；截至11月30日尚无未偿还余额。",
+          "participants": [
+            {
+              "name": "Oracle",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Broadcom",
+              "type": "company",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "Oracle与Broadcom分别在监管文件中披露了数额一致、条款匹配的信贷安排但均未点名对方或芯片"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Jalapeño",
+          "target": "OpenAI",
+          "type": "developed_by",
+          "weight": 0.25,
+          "evidence": [
+            "用于购买OpenAI与Broadcom联合设计的定制推理芯片Jalapeño"
+          ]
+        },
+        {
+          "source": "Jalapeño",
+          "target": "Broadcom",
+          "type": "developed_by",
+          "weight": 0.25,
+          "evidence": [
+            "用于购买OpenAI与Broadcom联合设计的定制推理芯片Jalapeño"
+          ]
+        },
+        {
+          "source": "Broadcom",
+          "target": "Oracle",
+          "type": "funds",
+          "weight": 0.5,
+          "evidence": [
+            "Oracle已从Broadcom安排至多157亿美元贷款"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "贷款上限",
+          "value": "157亿美元"
+        },
+        {
+          "name": "贷款利率",
+          "value": "固定年利率5.5%"
+        },
+        {
+          "name": "提款期限",
+          "value": "可提款至2029年3月29日"
+        },
+        {
+          "name": "偿还安排",
+          "value": "每笔提款分20个季度等额偿还、以所购设备为抵押"
+        },
+        {
+          "name": "当前余额",
+          "value": "截至11月30日无未偿还余额"
+        },
+        {
+          "name": "Jalapeño背景",
+          "value": "今年6月亮相的首款自研AI处理器，定位推理"
+        }
+      ],
+      "why_it_matters": "据The Information报道，Oracle与Broadcom在各自监管披露中公布了数额一致、条款匹配的信贷安排，但均未点名对方或芯片，融资与回租结构归属尚待证实——定制芯片供应链开始用厂商融资撬动需求是值得跟踪的趋势，但目前证据不足以确证具体协议。"
+    },
+    {
+      "article_id": "2026-12-31-7",
+      "entities": [
+        {
+          "name": "inclusionAI",
+          "type": "organization",
+          "aliases": [
+            "蚂蚁集团InclusionAI",
+            "Ant inclusionAI"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "蚂蚁集团InclusionAI在Hugging Face发布LLaDA3.0-Air-Preview权重（MIT协议）"
+          ]
+        },
+        {
+          "name": "Ant Group",
+          "type": "company",
+          "aliases": [
+            "蚂蚁集团",
+            "蚂蚁",
+            "Ant"
+          ],
+          "confidence": 0.9,
+          "evidence": [
+            "蚂蚁集团InclusionAI在Hugging Face发布LLaDA3.0-Air-Preview权重（MIT协议）"
+          ]
+        },
+        {
+          "name": "LLaDA3.0-Air-Preview",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "inclusionAI发布LLaDA3.0-Air-Preview，模型卡标注约125B参数"
+          ]
+        },
+        {
+          "name": "Ling-3.2-Air",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "在Ling-3.2-Air基础上继续训练"
+          ]
+        },
+        {
+          "name": "SGLang",
+          "type": "tool",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "官方SGLang服务预设需4张支持BF16与FlashAttention-3的GPU"
+          ]
+        },
+        {
+          "name": "AIME 2026",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "同时给出AIME 2026 93.33、GPQA Diamond 86.11、OmniDocBench 1.5 90.82与Terminal-Bench 2.1 73.03等成绩"
+          ]
+        },
+        {
+          "name": "GPQA Diamond",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "同时给出AIME 2026 93.33、GPQA Diamond 86.11、OmniDocBench 1.5 90.82与Terminal-Bench 2.1 73.03等成绩"
+          ]
+        },
+        {
+          "name": "OmniDocBench 1.5",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "同时给出AIME 2026 93.33、GPQA Diamond 86.11、OmniDocBench 1.5 90.82与Terminal-Bench 2.1 73.03等成绩"
+          ]
+        },
+        {
+          "name": "Terminal-Bench 2.1",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "同时给出AIME 2026 93.33、GPQA Diamond 86.11、OmniDocBench 1.5 90.82与Terminal-Bench 2.1 73.03等成绩"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "inclusionAI开源LLaDA3.0-Air-Preview权重（MIT协议）",
+          "summary": "蚂蚁集团InclusionAI在Hugging Face发布LLaDA3.0-Air-Preview权重，模型卡标注约125B参数（124B总参/5.5B激活的MoE），在Ling-3.2-Air基础上继续训练，联合优化下一个token预测与掩码块重建；仓库约233 GiB，原生支持262,144 token上下文，可通过YaRN扩展到1M。",
+          "participants": [
+            {
+              "name": "inclusionAI",
+              "type": "organization",
+              "role": "subject"
+            },
+            {
+              "name": "Ant Group",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "LLaDA3.0-Air-Preview",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "蚂蚁集团InclusionAI在Hugging Face发布LLaDA3.0-Air-Preview权重（MIT协议）"
+          ]
+        },
+        {
+          "type": "research",
+          "label": "官方发布Self-Spec自投机解码并给出端到端加速数据",
+          "summary": "核心卖点是Self-Spec自投机解码：用块扩散（Block Diffusion）并行起草多个token，再用单次自回归（AR）验证，无需独立的草稿模型；官方对比同模型AR解码给出端到端加速：通用任务3.27×、智能体任务每模型步2.44×、视觉语言任务2.58×，加速数据为发布方在自有单请求测试中测得。",
+          "participants": [
+            {
+              "name": "inclusionAI",
+              "type": "organization",
+              "role": "subject"
+            },
+            {
+              "name": "LLaDA3.0-Air-Preview",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "核心卖点是Self-Spec自投机解码：用块扩散（Block Diffusion）并行起草多个token，再用单次自回归（AR）验证，无需独立的草稿模型"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "官方给出LLaDA3.0-Air-Preview在AIME 2026等基准上的成绩",
+          "summary": "官方同时给出AIME 2026 93.33、GPQA Diamond 86.11、OmniDocBench 1.5 90.82与Terminal-Bench 2.1 73.03等成绩，为发布方模型卡数据、未经第三方复现；加速数据与并发生产环境的表现未必一致。",
+          "participants": [
+            {
+              "name": "LLaDA3.0-Air-Preview",
+              "type": "model",
+              "role": "subject"
+            },
+            {
+              "name": "AIME 2026",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "GPQA Diamond",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "OmniDocBench 1.5",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "Terminal-Bench 2.1",
+              "type": "benchmark",
+              "role": "benchmark"
+            }
+          ],
+          "evidence": [
+            "同时给出AIME 2026 93.33、GPQA Diamond 86.11、OmniDocBench 1.5 90.82与Terminal-Bench 2.1 73.03等成绩"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "LLaDA3.0-Air-Preview",
+          "target": "inclusionAI",
+          "type": "released_by",
+          "weight": 0.85,
+          "evidence": [
+            "蚂蚁集团InclusionAI在Hugging Face发布LLaDA3.0-Air-Preview权重（MIT协议）"
+          ]
+        },
+        {
+          "source": "LLaDA3.0-Air-Preview",
+          "target": "Ling-3.2-Air",
+          "type": "built_on",
+          "weight": 0.6,
+          "evidence": [
+            "在Ling-3.2-Air基础上继续训练"
+          ]
+        },
+        {
+          "source": "inclusionAI",
+          "target": "Ant Group",
+          "type": "affiliated_with",
+          "weight": 0.5,
+          "evidence": [
+            "蚂蚁集团InclusionAI在Hugging Face发布LLaDA3.0-Air-Preview权重（MIT协议）"
+          ]
+        },
+        {
+          "source": "LLaDA3.0-Air-Preview",
+          "target": "SGLang",
+          "type": "runs_on",
+          "weight": 0.5,
+          "evidence": [
+            "官方SGLang服务预设需4张支持BF16与FlashAttention-3的GPU"
+          ]
+        },
+        {
+          "source": "LLaDA3.0-Air-Preview",
+          "target": "AIME 2026",
+          "type": "evaluated_on",
+          "weight": 0.3,
+          "evidence": [
+            "同时给出AIME 2026 93.33、GPQA Diamond 86.11、OmniDocBench 1.5 90.82与Terminal-Bench 2.1 73.03等成绩"
+          ]
+        },
+        {
+          "source": "LLaDA3.0-Air-Preview",
+          "target": "GPQA Diamond",
+          "type": "evaluated_on",
+          "weight": 0.3,
+          "evidence": [
+            "同时给出AIME 2026 93.33、GPQA Diamond 86.11、OmniDocBench 1.5 90.82与Terminal-Bench 2.1 73.03等成绩"
+          ]
+        },
+        {
+          "source": "LLaDA3.0-Air-Preview",
+          "target": "OmniDocBench 1.5",
+          "type": "evaluated_on",
+          "weight": 0.3,
+          "evidence": [
+            "同时给出AIME 2026 93.33、GPQA Diamond 86.11、OmniDocBench 1.5 90.82与Terminal-Bench 2.1 73.03等成绩"
+          ]
+        },
+        {
+          "source": "LLaDA3.0-Air-Preview",
+          "target": "Terminal-Bench 2.1",
+          "type": "evaluated_on",
+          "weight": 0.3,
+          "evidence": [
+            "同时给出AIME 2026 93.33、GPQA Diamond 86.11、OmniDocBench 1.5 90.82与Terminal-Bench 2.1 73.03等成绩"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "参数规模",
+          "value": "约125B参数（124B总参/5.5B激活的MoE）"
+        },
+        {
+          "name": "端到端加速（官方单请求自测）",
+          "value": "通用任务3.27×、智能体任务每模型步2.44×、视觉语言任务2.58×"
+        },
+        {
+          "name": "AIME 2026",
+          "value": "93.33"
+        },
+        {
+          "name": "GPQA Diamond",
+          "value": "86.11"
+        },
+        {
+          "name": "OmniDocBench 1.5",
+          "value": "90.82"
+        },
+        {
+          "name": "Terminal-Bench 2.1",
+          "value": "73.03"
+        },
+        {
+          "name": "仓库大小",
+          "value": "约233 GiB"
+        },
+        {
+          "name": "服务预设",
+          "value": "4张支持BF16与FlashAttention-3的GPU、单路并发"
+        },
+        {
+          "name": "上下文长度",
+          "value": "原生262,144 token，YaRN可扩至1M"
+        },
+        {
+          "name": "许可证",
+          "value": "MIT"
+        }
+      ],
+      "why_it_matters": "「块扩散并行起草+单次自回归验证」以约125B的开源权重落地，把扩散式语言模型从论文变成可自托管的候选，与同日Meta、Lablup的扩散系发布叠加——自回归已不是开源社区唯一主流训练范式，解码范式本身成为新的竞争变量，但加速与成绩都是发布方单请求自测，判断时须先打折扣。"
+    },
+    {
+      "article_id": "2026-12-31-8",
+      "entities": [
+        {
+          "name": "Lablup",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "韩国AI基础设施公司Lablup发布了MIR模型的研究预览"
+          ]
+        },
+        {
+          "name": "MIR",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "韩国AI基础设施公司Lablup发布了MIR模型的研究预览：11.86B参数的基础版与指令微调版检查点"
+          ]
+        },
+        {
+          "name": "MIR指令微调版",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.8,
+          "evidence": [
+            "11.86B参数的基础版与指令微调版检查点"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "open_source",
+          "label": "Lablup发布MIR扩散语言模型研究预览及推理代码（Apache 2.0权重）",
+          "summary": "韩国AI基础设施公司Lablup发布MIR模型的研究预览：11.86B参数的基础版与指令微调版检查点，以及配套推理代码，权重为Apache 2.0（需在Hugging Face上接受访问条件后获取）。",
+          "participants": [
+            {
+              "name": "Lablup",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "MIR",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "韩国AI基础设施公司Lablup发布了MIR模型的研究预览：11.86B参数的基础版与指令微调版检查点，以及配套推理代码，权重为Apache 2.0"
+          ]
+        },
+        {
+          "type": "research",
+          "label": "MIR支持在同一份权重上切换三种解码策略",
+          "summary": "其特色是同一份权重可按需切换三种解码策略：顺序逐个生成token、并行填充块、或以并行起草块+顺序验证的方式解码，让研究者在控制训练差异的前提下比较三种解码路线；官方报告的加速数据来自Lablup自己的单请求测试，未在并发负载下验证。",
+          "participants": [
+            {
+              "name": "Lablup",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "MIR",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "其特色是同一份权重可按需切换三种解码策略：顺序逐个生成token、并行填充块、或以并行起草块+顺序验证的方式解码"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "MIR",
+          "target": "Lablup",
+          "type": "released_by",
+          "weight": 0.85,
+          "evidence": [
+            "韩国AI基础设施公司Lablup发布了MIR模型的研究预览"
+          ]
+        },
+        {
+          "source": "MIR指令微调版",
+          "target": "MIR",
+          "type": "part_of",
+          "weight": 0.5,
+          "evidence": [
+            "发布了MIR模型的研究预览：11.86B参数的基础版与指令微调版检查点"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "参数",
+          "value": "11.86B"
+        },
+        {
+          "name": "许可证",
+          "value": "Apache 2.0"
+        },
+        {
+          "name": "检查点",
+          "value": "基础版与指令微调版"
+        },
+        {
+          "name": "解码策略",
+          "value": "顺序生成、并行填充、起草-验证三种"
+        },
+        {
+          "name": "加速数据来源",
+          "value": "Lablup单请求测试，未在并发负载下验证"
+        }
+      ],
+      "why_it_matters": "把「解码方式」从模型权重中解耦成可切换选项，等于给扩散LM研究提供了能控制变量做对照的实验平台——它与LLaDA等发布共同把「扩散 vs 自回归」从口号之争变成可复现的比较实验，这正是MIR区别于单纯刷榜发布的价值所在。"
+    },
+    {
+      "article_id": "2026-12-31-9",
+      "entities": [
+        {
+          "name": "AI² Robotics",
+          "type": "company",
+          "aliases": [
+            "智平方"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "AI² Robotics于12月28日将AlphaBrain 2.0论文提交arXiv（cs.RO），29日发布技术报告并宣布开源"
+          ]
+        },
+        {
+          "name": "AlphaBrain 2.0",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "AI² Robotics于12月28日将AlphaBrain 2.0论文提交arXiv（cs.RO），29日发布技术报告并宣布开源"
+          ]
+        },
+        {
+          "name": "RoboTwin 2.0",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "RoboTwin 2.0联合测评中仅用标准场景示范微调，50个任务各测100次"
+          ]
+        },
+        {
+          "name": "RoboCasa365",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.8,
+          "evidence": [
+            "截至12月23日在RoboCasa365（64.7%）与RoboDojo（46.8%/50.87分）等模拟榜单列第一"
+          ]
+        },
+        {
+          "name": "RoboDojo",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.8,
+          "evidence": [
+            "截至12月23日在RoboCasa365（64.7%）与RoboDojo（46.8%/50.87分）等模拟榜单列第一"
+          ]
+        },
+        {
+          "name": "LIBERO",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.8,
+          "evidence": [
+            "LIBERO 98.3%"
+          ]
+        },
+        {
+          "name": "AlphaBot 2",
+          "type": "hardware",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "真机AlphaBot 2任务平均成功率77.50%"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "AI² Robotics将AlphaBrain 2.0论文提交arXiv并发布技术报告、宣布开源",
+          "summary": "AI² Robotics于12月28日将AlphaBrain 2.0论文提交arXiv（cs.RO），29日发布技术报告并宣布开源；模型由视觉-语言骨干加几何感知的flow-matching动作专家构成，约4.8B参数，以80维统一动作空间适配超20种本体，GitHub与Hugging Face的代码与权重发布当时仍标注“即将上线”。",
+          "participants": [
+            {
+              "name": "AI² Robotics",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "AlphaBrain 2.0",
+              "type": "model",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "AI² Robotics于12月28日将AlphaBrain 2.0论文提交arXiv（cs.RO），29日发布技术报告并宣布开源"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "公司自报AlphaBrain 2.0在RoboTwin 2.0联合测评中平均成功率93.22%",
+          "summary": "公司自报成绩：RoboTwin 2.0联合测评中仅用标准场景示范微调，50个任务各测100次，标准场景94.92%、随机场景91.52%，平均93.22%；截至12月23日在RoboCasa365（64.7%）与RoboDojo（46.8%/50.87分）等模拟榜单列第一，LIBERO 98.3%，真机AlphaBot 2任务平均成功率77.50%，整体错误率较上一代下降40%，公司口径的模拟结果尚未经第三方独立复现。",
+          "participants": [
+            {
+              "name": "AlphaBrain 2.0",
+              "type": "model",
+              "role": "subject"
+            },
+            {
+              "name": "RoboTwin 2.0",
+              "type": "benchmark",
+              "role": "benchmark"
+            }
+          ],
+          "evidence": [
+            "公司自报成绩：RoboTwin 2.0联合测评中仅用标准场景示范微调，50个任务各测100次，标准场景94.92%、随机场景91.52%，平均93.22%"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "AlphaBrain 2.0",
+          "target": "AI² Robotics",
+          "type": "developed_by",
+          "weight": 0.85,
+          "evidence": [
+            "AI² Robotics于12月28日将AlphaBrain 2.0论文提交arXiv（cs.RO）"
+          ]
+        },
+        {
+          "source": "AlphaBrain 2.0",
+          "target": "RoboTwin 2.0",
+          "type": "evaluated_on",
+          "weight": 0.3,
+          "evidence": [
+            "RoboTwin 2.0联合测评中仅用标准场景示范微调，50个任务各测100次，标准场景94.92%、随机场景91.52%，平均93.22%"
+          ]
+        },
+        {
+          "source": "AlphaBrain 2.0",
+          "target": "RoboCasa365",
+          "type": "evaluated_on",
+          "weight": 0.3,
+          "evidence": [
+            "截至12月23日在RoboCasa365（64.7%）与RoboDojo（46.8%/50.87分）等模拟榜单列第一"
+          ]
+        },
+        {
+          "source": "AlphaBrain 2.0",
+          "target": "RoboDojo",
+          "type": "evaluated_on",
+          "weight": 0.3,
+          "evidence": [
+            "截至12月23日在RoboCasa365（64.7%）与RoboDojo（46.8%/50.87分）等模拟榜单列第一"
+          ]
+        },
+        {
+          "source": "AlphaBrain 2.0",
+          "target": "LIBERO",
+          "type": "evaluated_on",
+          "weight": 0.3,
+          "evidence": [
+            "LIBERO 98.3%"
+          ]
+        },
+        {
+          "source": "AlphaBrain 2.0",
+          "target": "AlphaBot 2",
+          "type": "evaluated_on",
+          "weight": 0.4,
+          "evidence": [
+            "真机AlphaBot 2任务平均成功率77.50%"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "参数",
+          "value": "约4.8B参数"
+        },
+        {
+          "name": "动作空间",
+          "value": "80维统一动作空间、适配超20种本体"
+        },
+        {
+          "name": "RoboTwin 2.0成绩（自报）",
+          "value": "标准场景94.92%、随机场景91.52%、平均93.22%（50任务各测100次）"
+        },
+        {
+          "name": "RoboCasa365",
+          "value": "64.7%"
+        },
+        {
+          "name": "RoboDojo",
+          "value": "46.8%/50.87分"
+        },
+        {
+          "name": "LIBERO",
+          "value": "98.3%"
+        },
+        {
+          "name": "AlphaBot 2真机成功率",
+          "value": "平均77.50%"
+        },
+        {
+          "name": "错误率降幅",
+          "value": "较上一代下降40%"
+        },
+        {
+          "name": "时间线",
+          "value": "12月28日提交arXiv、29日发布技术报告并于当日宣布开源"
+        },
+        {
+          "name": "记忆机制（公司自报）",
+          "value": "每步O(1)快权重记忆，支撑小时级长程任务记忆"
+        }
+      ],
+      "why_it_matters": "把「小时级记忆+O(1)快权重记忆」的架构卖点与真机成功率挂钩，说明具身基础模型的竞争维度从「多任务通用」扩展到「长程记忆」——但全部榜单成绩均为公司自报、代码权重仍标“即将上线”，这仍是候选级证据，验证责任压在第三方复现上。"
+    },
+    {
+      "article_id": "2026-12-31-10",
+      "entities": [
+        {
+          "name": "OrganicBench",
+          "type": "benchmark",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "论文提出OrganicBench，一个以真实有机化学为试验场的专家级多模态基准"
+          ]
+        },
+        {
+          "name": "已发表研究文献",
+          "type": "dataset",
+          "aliases": [],
+          "confidence": 0.8,
+          "evidence": [
+            "1200余道题目全部源于已发表研究文献"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "论文提出专家级多模态有机化学基准OrganicBench",
+          "summary": "论文提出OrganicBench，一个以真实有机化学为试验场的专家级多模态基准：1200余道题目全部源于已发表研究文献，输入形式覆盖结构图、SMILES字符串与分子图，任务包括预测反应产物、推断关键中间体、推理多步合成路线的反应机理。",
+          "participants": [
+            {
+              "name": "OrganicBench",
+              "type": "benchmark",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "论文提出OrganicBench，一个以真实有机化学为试验场的专家级多模态基准"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "评测显示主流前沿模型在OrganicBench上均未取得有竞争力的成绩",
+          "summary": "评测发现，前沿闭源与开源模型在这些问题上均未取得有竞争力的成绩，且失败模式高度一致；过程级分析显示错误分布在解题的多个阶段，暴露出“广泛化学知识”与“可靠复杂推理”之间的缺口。",
+          "participants": [
+            {
+              "name": "OrganicBench",
+              "type": "benchmark",
+              "role": "benchmark"
+            }
+          ],
+          "evidence": [
+            "评测发现，前沿闭源与开源模型在这些问题上均未取得有竞争力的成绩，且失败模式高度一致"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "OrganicBench",
+          "target": "已发表研究文献",
+          "type": "uses",
+          "weight": 0.5,
+          "evidence": [
+            "1200余道题目全部源于已发表研究文献"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "题目数量",
+          "value": "1200余道"
+        },
+        {
+          "name": "输入形式",
+          "value": "结构图、SMILES字符串与分子图"
+        },
+        {
+          "name": "任务类型",
+          "value": "预测反应产物、推断关键中间体、推理多步合成路线的反应机理"
+        },
+        {
+          "name": "评测结论",
+          "value": "前沿闭源与开源模型均未取得有竞争力的成绩"
+        }
+      ],
+      "why_it_matters": "给「AI化学家」装上一把可复现的度量尺：1200余道全部源自已发表文献的有机化学题让前沿模型集体失分且失败模式高度一致——它把化学智能的短板从「知识记忆」精确到「复杂推理」，为「Agent会解题但不会做科学」的论点提供了又一个实证基准。"
+    },
+    {
+      "article_id": "2026-12-31-11",
+      "entities": [
+        {
+          "name": "TPC框架",
+          "type": "tool",
+          "aliases": [
+            "威胁防护配置（TPC）框架"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "提出TPC框架——让利益相关者定义威胁模型（知识威胁：程序员应保留哪些理解；实现威胁：哪些软件属性需要人类判断），并将其与干预和响应机制关联"
+          ]
+        },
+        {
+          "name": "AI编程助手",
+          "type": "topic",
+          "aliases": [],
+          "confidence": 0.8,
+          "evidence": [
+            "论文针对AI编程助手的过度依赖问题"
+          ]
+        },
+        {
+          "name": "AI编码工具治理",
+          "type": "topic",
+          "aliases": [],
+          "confidence": 0.8,
+          "evidence": [
+            "这项工作把“AI编码工具治理”从厂商安全面板推进到组织层策略配置"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "research",
+          "label": "论文提出威胁防护配置（TPC）框架，让利益相关者配置AI编程助手的保护干预",
+          "summary": "论文针对AI编程助手的过度依赖问题：编程者倾向于“少费力完成任务”，而学习与软件质量等长期目标需要更多投入；作者通过问卷、协同设计与专家访谈的三阶段设计流程，提出TPC框架——让利益相关者定义威胁模型，并将其与干预和响应机制关联。",
+          "participants": [
+            {
+              "name": "TPC框架",
+              "type": "tool",
+              "role": "subject"
+            },
+            {
+              "name": "AI编程助手",
+              "type": "topic",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "提出TPC框架——让利益相关者定义威胁模型（知识威胁：程序员应保留哪些理解；实现威胁：哪些软件属性需要人类判断），并将其与干预和响应机制关联"
+          ]
+        },
+        {
+          "type": "research",
+          "label": "研究实现TPC工具包并在12名参与者的首次使用研究中验证",
+          "summary": "研究实现了一个用于编写和测试TPC的工具包，并在一项12名参与者的首次使用研究中验证了利益相关者能据此表达情境相关的保护措施；同时也暴露了规避与隐私等部署挑战。",
+          "participants": [
+            {
+              "name": "TPC框架",
+              "type": "tool",
+              "role": "subject"
+            },
+            {
+              "name": "AI编程助手",
+              "type": "topic",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "研究实现了一个用于编写和测试TPC的工具包，并在一项12名参与者的首次使用研究中验证了利益相关者能据此表达情境相关的保护措施"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "TPC框架",
+          "target": "AI编程助手",
+          "type": "targets",
+          "weight": 0.4,
+          "evidence": [
+            "让教师、导师、团队负责人等利益相关者把对过度依赖AI编程助手的担忧表达为威胁模型，并据此配置工具的保护干预"
+          ]
+        },
+        {
+          "source": "TPC框架",
+          "target": "AI编码工具治理",
+          "type": "contributes_to",
+          "weight": 0.5,
+          "evidence": [
+            "这项工作把“AI编码工具治理”从厂商安全面板推进到组织层策略配置"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "首次使用研究",
+          "value": "12名参与者"
+        },
+        {
+          "name": "设计流程",
+          "value": "问卷、协同设计与专家访谈三阶段"
+        },
+        {
+          "name": "威胁模型维度",
+          "value": "知识威胁与实现威胁"
+        }
+      ],
+      "why_it_matters": "论文提出，AI编程助手的保护配置可由教学或团队层面的利益相关者定义，把「过度依赖AI编程助手」从个体习惯问题重构成可由组织配置的威胁模型，给编码工具治理补上了「谁有权设定保护、保护什么」的制度接口，使风险管理从厂商安全面板下移到团队与组织层的策略配置。"
+    },
+    {
+      "article_id": "2026-12-31-12",
+      "entities": [
+        {
+          "name": "Kimi K3.2 Flash",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.95,
+          "evidence": [
+            "月之暗面首个Flash模型Kimi K3.2 Flash于12月底先后开放API与权重，现正式登陆Fireworks serverless"
+          ]
+        },
+        {
+          "name": "Moonshot AI",
+          "type": "company",
+          "aliases": [
+            "月之暗面",
+            "Kimi 团队"
+          ],
+          "confidence": 0.95,
+          "evidence": [
+            "月之暗面首个Flash模型Kimi K3.2 Flash于12月底先后开放API与权重"
+          ]
+        },
+        {
+          "name": "Fireworks",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "现正式登陆Fireworks serverless，支持1M token上下文、图像与文本混合输入与工具调用，并获得零数据留存（ZDR）认证"
+          ]
+        },
+        {
+          "name": "Kimi K3.1 Pro",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "Sierra的τ³-Banking排名第二、仅落后Kimi K3.1 Pro 0.9分（62.4%对63.3%）"
+          ]
+        },
+        {
+          "name": "Gemini 4 Carbon",
+          "type": "model",
+          "aliases": [],
+          "confidence": 0.9,
+          "evidence": [
+            "对比第二名Gemini 4 Carbon（14.0%全部通过、成本4.68美元）性价比突出"
+          ]
+        },
+        {
+          "name": "LAB: Contracts",
+          "type": "benchmark",
+          "aliases": [
+            "Harvey的LAB: Contracts"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "Harvey的LAB: Contracts（起草与修订合同）29个模型中排名第一"
+          ]
+        },
+        {
+          "name": "τ³-Banking",
+          "type": "benchmark",
+          "aliases": [
+            "Sierra的τ³-Banking"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "Sierra的τ³-Banking排名第二"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "launch",
+          "label": "月之暗面Kimi K3.2 Flash正式登陆Fireworks serverless并获零数据留存认证",
+          "summary": "月之暗面首个Flash模型Kimi K3.2 Flash于12月底先后开放API与权重，现正式登陆Fireworks serverless，支持1M token上下文、图像与文本混合输入与工具调用，并获得零数据留存（ZDR）认证，同时可在其Nexus产品中供Claude Code、Codex等工作流调用；定价为未缓存输入token每百万0.30美元、缓存输入0.006美元、输出1.20美元。",
+          "participants": [
+            {
+              "name": "Moonshot AI",
+              "type": "company",
+              "role": "subject"
+            },
+            {
+              "name": "Kimi K3.2 Flash",
+              "type": "model",
+              "role": "object"
+            },
+            {
+              "name": "Fireworks",
+              "type": "company",
+              "role": "partner"
+            }
+          ],
+          "evidence": [
+            "月之暗面首个Flash模型Kimi K3.2 Flash于12月底先后开放API与权重，现正式登陆Fireworks serverless",
+            "并获得零数据留存（ZDR）认证"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "Fireworks实跑显示Kimi K3.2 Flash在LAB: Contracts排名第一、成本为Gemini 4 Carbon约四分之一",
+          "summary": "Fireworks在自有Specialized Intelligence Index上对其做了一组实跑：Harvey的LAB: Contracts（起草与修订合同）29个模型中排名第一，通过率89.6%的单项检查，单次尝试成本1.02美元，对比第二名Gemini 4 Carbon（14.0%全部通过、成本4.68美元）性价比突出；五个官方发布基准的复测均值与月之暗面参考值相差均在0.6个百分点以内，数字出自Fireworks在自家平台上的12月29日实跑。",
+          "participants": [
+            {
+              "name": "Kimi K3.2 Flash",
+              "type": "model",
+              "role": "subject"
+            },
+            {
+              "name": "LAB: Contracts",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "Gemini 4 Carbon",
+              "type": "model",
+              "role": "competitor"
+            }
+          ],
+          "evidence": [
+            "Harvey的LAB: Contracts（起草与修订合同）29个模型中排名第一，通过率89.6%的单项检查，单次尝试成本1.02美元，对比第二名Gemini 4 Carbon（14.0%全部通过、成本4.68美元）性价比突出"
+          ]
+        },
+        {
+          "type": "benchmark",
+          "label": "Kimi K3.2 Flash在τ³-Banking排名第二、仅落后Kimi K3.1 Pro 0.9分",
+          "summary": "Sierra的τ³-Banking排名第二、仅落后Kimi K3.1 Pro 0.9分（62.4%对63.3%），单次成本0.20美元对0.95美元；九个基准上Flash比Kimi K3贵更少或得分更高。",
+          "participants": [
+            {
+              "name": "Kimi K3.2 Flash",
+              "type": "model",
+              "role": "subject"
+            },
+            {
+              "name": "τ³-Banking",
+              "type": "benchmark",
+              "role": "benchmark"
+            },
+            {
+              "name": "Kimi K3.1 Pro",
+              "type": "model",
+              "role": "competitor"
+            }
+          ],
+          "evidence": [
+            "Sierra的τ³-Banking排名第二、仅落后Kimi K3.1 Pro 0.9分（62.4%对63.3%），单次成本0.20美元对0.95美元"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "Moonshot AI",
+          "type": "developed_by",
+          "weight": 0.85,
+          "evidence": [
+            "月之暗面首个Flash模型Kimi K3.2 Flash于12月底先后开放API与权重"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "Fireworks",
+          "type": "hosted_on",
+          "weight": 0.5,
+          "evidence": [
+            "现正式登陆Fireworks serverless，支持1M token上下文、图像与文本混合输入与工具调用"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "LAB: Contracts",
+          "type": "evaluated_on",
+          "weight": 0.3,
+          "evidence": [
+            "Harvey的LAB: Contracts（起草与修订合同）29个模型中排名第一"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "Gemini 4 Carbon",
+          "type": "compared_with",
+          "weight": 0.3,
+          "evidence": [
+            "对比第二名Gemini 4 Carbon（14.0%全部通过、成本4.68美元）性价比突出"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "τ³-Banking",
+          "type": "evaluated_on",
+          "weight": 0.6,
+          "evidence": [
+            "Sierra的τ³-Banking排名第二、仅落后Kimi K3.1 Pro 0.9分（62.4%对63.3%）"
+          ]
+        },
+        {
+          "source": "Kimi K3.2 Flash",
+          "target": "Kimi K3.1 Pro",
+          "type": "compared_with",
+          "weight": 0.5,
+          "evidence": [
+            "仅落后Kimi K3.1 Pro 0.9分（62.4%对63.3%），单次成本0.20美元对0.95美元"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "上下文",
+          "value": "1M token"
+        },
+        {
+          "name": "定价",
+          "value": "未缓存输入每百万0.30美元、缓存输入0.006美元、输出1.20美元"
+        },
+        {
+          "name": "LAB: Contracts排名",
+          "value": "29个模型中第一"
+        },
+        {
+          "name": "LAB: Contracts通过率",
+          "value": "89.6%的单项检查"
+        },
+        {
+          "name": "单次尝试成本",
+          "value": "Kimi K3.2 Flash 1.02美元 vs Gemini 4 Carbon 4.68美元"
+        },
+        {
+          "name": "Gemini 4 Carbon全部通过率",
+          "value": "14.0%"
+        },
+        {
+          "name": "τ³-Banking得分",
+          "value": "62.4%对63.3%（落后Kimi K3.1 Pro 0.9分）"
+        },
+        {
+          "name": "τ³-Banking单次成本",
+          "value": "0.20美元对0.95美元"
+        },
+        {
+          "name": "复测差异",
+          "value": "五个官方基准复测均值与参考值相差均≤0.6个百分点（12月29日实跑）"
+        }
+      ],
+      "why_it_matters": "第三方推理平台Fireworks用自家索引实跑给「单次尝试成本约为Gemini 4 Carbon的四分之一+第一梯队分数」背书，等于把Flash类模型的验证从厂商自报迁移到平台实测；文章认为，LAB: Contracts这类垂直合同基准开始影响企业采购决策，成本与垂直能力正成为分发生态的主筛选器。"
+    },
+    {
+      "article_id": "2026-12-31-13",
+      "entities": [
+        {
+          "name": "Theory Ventures",
+          "type": "organization",
+          "aliases": [],
+          "confidence": 0.8,
+          "evidence": [
+            "Theory Ventures的Tunguz预测2027年GPU租赁价格翻倍"
+          ]
+        },
+        {
+          "name": "Tunguz",
+          "type": "person",
+          "aliases": [],
+          "confidence": 0.8,
+          "evidence": [
+            "Theory Ventures的Tunguz预测2027年GPU租赁价格翻倍、美国新数据中心许可或降至零并预计“企业AI主权”成为最热企业趋势"
+          ]
+        },
+        {
+          "name": "Moonshot AI",
+          "type": "company",
+          "aliases": [
+            "Moonshot"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "中国实验室（Moonshot、DeepSeek、MiniMax、Z.ai等）被认为将凭借华为芯片与廉价电力占据全球低端市场"
+          ]
+        },
+        {
+          "name": "DeepSeek",
+          "type": "company",
+          "aliases": [
+            "深度求索"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "中国实验室（Moonshot、DeepSeek、MiniMax、Z.ai等）被认为将凭借华为芯片与廉价电力占据全球低端市场"
+          ]
+        },
+        {
+          "name": "MiniMax",
+          "type": "company",
+          "aliases": [],
+          "confidence": 0.85,
+          "evidence": [
+            "中国实验室（Moonshot、DeepSeek、MiniMax、Z.ai等）被认为将凭借华为芯片与廉价电力占据全球低端市场"
+          ]
+        },
+        {
+          "name": "Zhipu AI",
+          "type": "company",
+          "aliases": [
+            "Z.ai",
+            "智谱"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "中国实验室（Moonshot、DeepSeek、MiniMax、Z.ai等）被认为将凭借华为芯片与廉价电力占据全球低端市场"
+          ]
+        },
+        {
+          "name": "Huawei",
+          "type": "company",
+          "aliases": [
+            "华为"
+          ],
+          "confidence": 0.85,
+          "evidence": [
+            "中国实验室（Moonshot、DeepSeek、MiniMax、Z.ai等）被认为将凭借华为芯片与廉价电力占据全球低端市场"
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "trend",
+          "label": "Tunguz预测2027年GPU租赁价格翻倍、美国新数据中心许可或降至零",
+          "summary": "TechCrunch对投资人、创始人与分析师的多方访谈勾勒2027年的核心张力：智能的使用端价格在不断下降，而基础设施的建设端成本在持续上升；Theory Ventures的Tunguz预测2027年GPU租赁价格翻倍、美国新数据中心许可或降至零，并预计“企业AI主权”成为最热企业趋势，也有观点认为对英伟达出口管制的收紧会释放GPU供应。",
+          "participants": [
+            {
+              "name": "Tunguz",
+              "type": "person",
+              "role": "subject"
+            },
+            {
+              "name": "Theory Ventures",
+              "type": "organization",
+              "role": "subject"
+            }
+          ],
+          "evidence": [
+            "Theory Ventures的Tunguz预测2027年GPU租赁价格翻倍、美国新数据中心许可或降至零并预计“企业AI主权”成为最热企业趋势"
+          ]
+        },
+        {
+          "type": "trend",
+          "label": "观点认为中国实验室将凭借华为芯片与廉价电力占据全球低端市场",
+          "summary": "多位受访者给出各自判断：Flume Fabric创始人把AI经济描述为“K型”——顶端闭源前沿模型支出继续攀升，底端开源权重模型快速崛起；中国实验室（Moonshot、DeepSeek、MiniMax、Z.ai等）被认为将凭借华为芯片与廉价电力占据全球低端市场，而美国实验室靠应用层与客户关系守住前沿；普遍预期新云公司会迎来整合洗牌。",
+          "participants": [
+            {
+              "name": "Moonshot AI",
+              "type": "company",
+              "role": "object"
+            },
+            {
+              "name": "DeepSeek",
+              "type": "company",
+              "role": "object"
+            },
+            {
+              "name": "MiniMax",
+              "type": "company",
+              "role": "object"
+            },
+            {
+              "name": "Zhipu AI",
+              "type": "company",
+              "role": "object"
+            },
+            {
+              "name": "Huawei",
+              "type": "company",
+              "role": "object"
+            }
+          ],
+          "evidence": [
+            "中国实验室（Moonshot、DeepSeek、MiniMax、Z.ai等）被认为将凭借华为芯片与廉价电力占据全球低端市场，而美国实验室靠应用层与客户关系守住前沿"
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "source": "Tunguz",
+          "target": "Theory Ventures",
+          "type": "affiliated_with",
+          "weight": 0.7,
+          "evidence": [
+            "Theory Ventures的Tunguz预测2027年GPU租赁价格翻倍"
+          ]
+        }
+      ],
+      "metrics": [
+        {
+          "name": "token消耗量增幅",
+          "value": "夏季以来激增约89%，总消费金额基本持平"
+        },
+        {
+          "name": "GPU租赁价格预测",
+          "value": "2027年翻倍"
+        },
+        {
+          "name": "美国新数据中心许可预测",
+          "value": "或降至零"
+        },
+        {
+          "name": "AI经济结构判断",
+          "value": "K型：顶端闭源前沿支出攀升、底端开源权重快速崛起"
+        }
+      ],
+      "why_it_matters": "「用起来更便宜、建起来更贵」叠加K型分化与「中国实验室拿华为芯片占低端、美国实验室守前沿」的分工预测——2027年AI竞争的判据正从模型能力转向成本结构、算力供给与融资纪律，但整组预测仍是观点集合而非既定事实，判断时应区分趋势信号与单点断言。"
+    }
+  ]
+}
