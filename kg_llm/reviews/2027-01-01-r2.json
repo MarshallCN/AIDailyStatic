@@ -1,0 +1,92 @@
+{
+  "date": "2027-01-01",
+  "round": 2,
+  "verdict": "revise",
+  "quality_score": 68,
+  "summary": "存在两处 high 级问题：2027-01-01-6 把 Grok 5 对 Claude Opus 5.6 的单项自测写成 outperforms 边，与同文独立指数 (Opus 5.6 为 65，高于 Grok 5 的 60) 相反；2027-01-01-9 把韩国媒体援引、双方未证实的投资计划写成 NVIDIA invests_in 三星电机的既成事实。另外审计器建议合并的 Gemini 3.8 Flash / Gemini 3.6 Flash 是两个不同模型，不应合并。",
+  "findings": [
+    {
+      "article_id": "2027-01-01-6",
+      "severity": "high",
+      "problem": "关系 Grok 5 --outperforms--> Claude Opus 5.6 (weight 0.4) 的依据只有公司自测的 TeslaBench 85.3% 对 82.7%，以及「公司称超过所有公开模型」这一自述。同一篇中独立评测 Artificial Analysis 智力指数 Opus 5.6 为 65、Grok 5 为 60，公司自测 HLE-Diamond 也是 Opus 5.6 (75.9%) 高于 Grok 5 (60.2%)。图谱会讲出与独立评测相反的结论。",
+      "fix": "删除 Grok 5 --outperforms--> Claude Opus 5.6 这条边。TeslaBench 结果已由 Grok 5 --evaluated_on--> TeslaBench 表达，保留即可；在该 metric 的 name 中注明「公司自测」。「超过所有公开模型」的自述不要转成关系。"
+    },
+    {
+      "article_id": "2027-01-01-9",
+      "severity": "high",
+      "problem": "关系 NVIDIA --invests_in--> Samsung Electro-Mechanics (weight 0.5) 把韩国经济日报援引的消息写成既成事实。原文明确写「双方均未正式证实投资金额」，合同「最早 2027 年 1 月签署」、量产 2029 年，都是计划性表述。事件 label 已加「据…援引」，关系却没有任何限定。",
+      "fix": "删除 invests_in 边，或改为带计划语义的关系（如 plans_to_invest_in），weight 降到 0.3 以下，evidence 必须保留「韩国经济日报援引消息称」。事件 label 和 why_it_matters 的「若属实」限定保持不变。"
+    },
+    {
+      "article_id": "2027-01-01-9",
+      "severity": "medium",
+      "problem": "关系 Samsung Electro-Mechanics --supplies--> NVIDIA (weight 0.25) 的第一条 evidence 是投资报道，不支持供应关系。可用的依据只有「NVIDIA 正借直接注资供应商来锁定 Rubin 与 Feynman 世代的产品封装」这一分析性表述，且未说明三星电机是 NVIDIA 的基板供应商。",
+      "fix": "删除第一条 evidence（投资报道），只保留供应商分析那一句作为依据；或者直接删除该边。不要因为投资报道推出供应关系。"
+    },
+    {
+      "article_id": "2027-01-01-11",
+      "severity": "medium",
+      "problem": "审计器报告的「疑似重复实体 Gemini 3.8 Flash / Gemini 3.6 Flash」是误报。两者是不同版本的独立模型，各自有不同的 API 费率和 developed_by 关系。若按审计提示合并，会丢失其中一个的价格与关系。",
+      "fix": "保留 Gemini 3.8 Flash 与 Gemini 3.6 Flash 两个独立实体，不做 aliases 合并，各自的 developed_by 边保持不变。审计器的该条提示可忽略。"
+    },
+    {
+      "article_id": "2027-01-01-0",
+      "severity": "medium",
+      "problem": "六条关系 RAISE Act --regulates--> Anthropic/Google/Meta/Microsoft/OpenAI/SpaceX 的 evidence 只有「州长办公室称 … 均已注册」。原文支持的是这些公司已注册到 DIGIT，并未说 RAISE Act 对其构成监管义务。关系类型与证据不匹配。",
+      "fix": "把六条 regulates 边改为 registered_with，target 改为 DIGIT (source 为各公司)；或者保留 regulates 但 evidence 要引用法案适用于年收入超过 5 亿美元大型开发者的原文。不要用注册新闻支撑「被监管」。"
+    },
+    {
+      "article_id": "2027-01-01-13",
+      "severity": "medium",
+      "problem": "关系 RAISE Act --regulates--> Anthropic (weight 0.4) 的 evidence 是「纽约 RAISE Act 让前沿模型事故上报成为法律义务」，没有提到 Anthropic，与 2027-01-01-0 中的同一条关系重复，且依据不支持。",
+      "fix": "删除该边。如需保留 Anthropic 与 RAISE Act 的关系，应沿用 2027-01-01-0 修正后的 registered_with 表达，并引用注册原文。"
+    },
+    {
+      "article_id": "2027-01-01-5",
+      "severity": "medium",
+      "problem": "关系 NVIDIA --invests_in--> River AI 与 AMD --invests_in--> River AI 把母公司写成投资方，但原文写的是「NVIDIA 与 AMD 的风险投资部门」。同一个 NVIDIA 实体代表的是母公司，这会把 VC 部门的投资归到母公司名下。另外关系 River-1-Base --outperforms--> DeepSeek-V4-Pro-Base 是公司自测结论，没有限定词。",
+      "fix": "invests_in 的 evidence 中补上「风险投资部门」说明，或者新建 NVIDIA Ventures / AMD Ventures 实体作为 source。outperforms 边的 weight 降到 0.3 以下，并在 relation 的 evidence 中注明「公司自测称」；或者删除该边，由 benchmark 事件承载。"
+    },
+    {
+      "article_id": "2027-01-01-1",
+      "severity": "medium",
+      "problem": "关系 Gemini 4 Hydrogen --hosted_on--> Google 与 Gemini 4 Carbon --hosted_on--> Google 不成立。原文说的是代码副本被复制，攻击者从 Google 的隔离云测试环境获取了代码，而不是 Google 托管这两个模型；evidence 中「托管 Gemini 模型的独立云测试环境」只是说明测试环境的用途。",
+      "fix": "把 hosted_on 改为表达失窃来源的关系（如 code_stolen_from），source 为 Gemini 4 Hydrogen/Carbon 的代码，target 为 Google；weight 保持 0.5，evidence 用「从托管 Gemini 模型的独立云测试环境中获取了代码」。"
+    },
+    {
+      "article_id": "2027-01-01-2",
+      "severity": "medium",
+      "problem": "关系 Anthropic --uses--> Sift (weight 0.4) 的类型选错了。原文的核心是 Anthropic 无意中把 Claude 标题数据分享给 Sift，Sift 并不需要这些数据。用 uses 会让读者理解为 Anthropic 在正常使用 Sift 的服务。",
+      "fix": "把类型改为 shares_data_with（或 discloses_to），source 为 Anthropic，target 为 Sift，evidence 保持原文「无意中…传给了反欺诈平台 Sift」。"
+    },
+    {
+      "article_id": "2027-01-01-12",
+      "severity": "medium",
+      "problem": "关系 BPEByte --hosted_on--> arXiv 不准确。arXiv 是论文发表的渠道，BPEByte 是模型，模型并不托管在 arXiv 上。",
+      "fix": "把关系类型改为 described_in（或 published_on），source 为 BPEByte，target 为 arXiv 论文；或者删除该边，因为 event 的 participants 已经包含 arXiv 作为 venue。"
+    },
+    {
+      "article_id": "2027-01-01-10",
+      "severity": "low",
+      "problem": "实体 SpaceX 与 2027-01-01-6 中的 SpaceX Super Intelligence (SpaceXSI) 是否同一主体在原文中未说明。关系 Starmind --developed_by--> SpaceX 的依据只是「继 SpaceX Starmind 之后」这一句，没有说明 Starmind 的开发方是哪个 SpaceX 实体。跨文章时这里容易被错误合并。",
+      "fix": "保留 SpaceX 作为独立实体，不与 SpaceX Super Intelligence 合并；在 Starmind 的 evidence 中引用原文「SpaceX Starmind」，避免推断其归属。"
+    },
+    {
+      "article_id": "2027-01-01-8",
+      "severity": "low",
+      "problem": "OpenMDW License 1.1 被标成 topic。它是许可证，类型选 topic 会让它和「开源权重安全」这类主题混在一起。",
+      "fix": "如果实体类型集合允许，改用 license 或 policy 类型；否则在 why_it_matters 之外不需要再改。"
+    },
+    {
+      "article_id": "2027-01-01-6",
+      "severity": "low",
+      "problem": "关系 Grok 5 --runs_on--> GB300 NVL72 的原文是「架构针对 GB300 NVL72 系统设计」，runs_on 表达的是部署运行，与设计针对性不完全相同。",
+      "fix": "把关系类型改为 designed_for，evidence 保持原文。"
+    }
+  ],
+  "lessons": [
+    "报道援引、计划或传闻性质的投资、合作、供应关系不得写成既成事实：使用带计划语义的关系类型或降低 weight，并在 evidence 中保留「据报道 / 援引 / 拟」等限定词。",
+    "厂商自测的基准结果只记为该厂商的 benchmark 结果（evaluated_on 加 metric 标注「自测」），不要生成泛化的 outperforms 关系；独立评测与自测结论冲突时不得生成 outperforms。",
+    "同一厂商的不同版本或系列（如 Gemini 3.8 Flash 与 Gemini 3.6 Flash）是不同实体，不得因审计器的重复提示而合并，只合并同一模型的别名。"
+  ]
+}

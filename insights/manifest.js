@@ -1,5 +1,5 @@
 window.INSIGHT_MANIFEST = {
-  "version": "04a7b4c6c782",
+  "version": "5772570b3b89",
   "latest_week": "2026-12-27",
   "weeks": [
     {
@@ -81,7 +81,7 @@ window.INSIGHT_MANIFEST = {
   "map": {
     "file": "knowledge-map.json",
     "map_date": "2026-12-27",
-    "as_of": "2026-12-31",
+    "as_of": "2027-01-01",
     "clusters": 10,
     "named": 10
   }

@@ -1,0 +1,104 @@
+{
+  "date": "2027-01-01",
+  "round": 1,
+  "verdict": "revise",
+  "quality_score": 70,
+  "summary": "结构完整，但有多处把未证实或他人推测写成既成事实：第 1 篇把安全界「可能」的推论写成「已泄露」并写进 why_it_matters；第 4 篇新增一条原文没有的 Karina Nguyen 与 Thoughtful Lab 隶属关系；第 9 篇投资未证实却未保留归属，且缺少核心的 NVIDIA 注资边。另有 RAISE Act 的关系类型用错（第 0、13 篇），以及第 13 篇把 Microsoft 涨价写成 API 涨价，与第 11 篇事实不符。",
+  "findings": [
+    {
+      "article_id": "2027-01-01-4",
+      "severity": "high",
+      "problem": "关系 Karina Nguyen --affiliated_with--> Thoughtful Lab（0.5）无原文支持。原文只说她是「创始设计师」并做了评论，没有写她属于 Thoughtful Lab。",
+      "fix": "删除该关系。若要保留 Karina Nguyen 实体，只作为评论人出现，不与 Thoughtful Lab 建边。"
+    },
+    {
+      "article_id": "2027-01-01-1",
+      "severity": "high",
+      "problem": "事件「Google 隔离云测试环境...」的 summary 写「代码泄露本身已泄露训练栈、推理细节与数据清洗逻辑」，why_it_matters 写「等于把蒸馏攻击与复现的蓝本交给攻击者」。原文是「安全界指出，代码泄露本身…可为蒸馏攻击或复现提供线索」，是安全界的推测，抽取把它改写成了已发生的事实。",
+      "fix": "summary 改为「安全界指出，代码泄露可能暴露训练栈、推理细节与数据清洗逻辑，并为蒸馏或复现提供线索」；why_it_matters 改为「代码而非权重的泄露仍可能暴露训练栈与推理细节，为蒸馏攻击或复现提供线索」。保留「据安全界」归属。"
+    },
+    {
+      "article_id": "2027-01-01-9",
+      "severity": "medium",
+      "problem": "投资本身未经证实（原文：双方均未正式证实投资金额，消息来自韩国经济日报援引），但 why_it_matters 写成「直接注资供应商表明 AI 芯片竞争已下沉到…供应链锁定」，把原文「被普遍解读为」的分析写成了确定结论。图谱里也没有 NVIDIA --invests_in--> 三星电机 这条核心边，只有一条证据不直接支持的 Samsung Electro-Mechanics --supplies--> NVIDIA（0.4）。",
+      "fix": "why_it_matters 加「据报道」，并把「表明」改为「若属实，则意味着」。新增 NVIDIA --invests_in--> Samsung Electro-Mechanics（weight 不高于 0.5，证据写「据韩国经济日报援引消息，NVIDIA 计划…投资约 9 万亿韩元」）。Samsung --supplies--> NVIDIA 的证据是注资动机句，不支持供货关系，删除或 weight 降到 0.3 以下并在证据中加「据报道」。"
+    },
+    {
+      "article_id": "2027-01-01-13",
+      "severity": "medium",
+      "problem": "事件「Google 与 Microsoft 同日不约而同上调 API 价格」沿用了原文 detail 的说法，但第 11 篇的事实是 Microsoft 上调的是 Copilot Credit 容量包价格，并非 API 费率。两篇在同一天的图谱因此口径不一致。原文自身的措辞有歧义，抽取应以第 11 篇的具体事实为准。",
+      "fix": "event label 与 summary 改为「Google 上调 Gemini Flash API 费率，Microsoft 上调 Copilot Credit 容量包价格」，participants 中 Microsoft 的对象改为 Copilot Credit（product）。"
+    },
+    {
+      "article_id": "2027-01-01-0",
+      "severity": "medium",
+      "problem": "关系 RAISE Act --developed_by--> 纽约州 类型错误。法律是由州立法与生效的，不是被「开发」的。同样的错误在 2027-01-01-13 中重复出现。",
+      "fix": "改为 RAISE Act --enacted_by--> 纽约州（若 schema 不支持 enacted_by，则用 issued_by，并在 lessons 对应规则里统一）。2027-01-01-13 的同一条关系做同样修改。"
+    },
+    {
+      "article_id": "2027-01-01-0",
+      "severity": "medium",
+      "problem": "why_it_matters 写「事故上报从自愿披露变成带百万美元罚则的法定强制义务」。原文没有说此前是自愿披露，「从自愿披露变成」是抽取自加的叙述。",
+      "fix": "改为「事故上报成为带百万美元罚则的法定强制义务，合规成本成为前沿模型厂商的硬约束」，删除「从自愿披露变成」。"
+    },
+    {
+      "article_id": "2027-01-01-0",
+      "severity": "low",
+      "problem": "RAISE Act --regulates--> 六家公司的证据只是「已注册」。注册说明这些公司在该法适用范围内，「regulates」是更强的推断。",
+      "fix": "把这六条边的关系改为 registered_with（若 schema 允许），或保留 regulates 但在 weight 上降到 0.4 以下，并在证据中写明「州长办公室称已注册」。"
+    },
+    {
+      "article_id": "2027-01-01-6",
+      "severity": "medium",
+      "problem": "关系 Grok 5 --outperforms--> Claude Opus 5.6（0.6）与事件「在 TeslaBench 上高于 Claude Opus 5.6」的依据是原文「公司称其在 SpaceX 与特斯拉真实工程基准上超过所有公开模型」，即公司自报数字。抽取没有保留「公司称」归属，读者会把它当成独立结论。",
+      "fix": "事件 label 改为「SpaceX Super Intelligence 称 Grok 5 在 TeslaBench 上得分 85.3%，高于 Claude Opus 5.6 的 82.7%」；outperforms 边 weight 降到 0.4 以下，证据句前加「公司称」。"
+    },
+    {
+      "article_id": "2027-01-01-5",
+      "severity": "low",
+      "problem": "metric「算力成本 约 750 万美元」去掉了原文的「估算」二字（原文：计算投入估算 750 万美元）。why_it_matters 里的「4 人、60 天、750 万美元训练」也以确定口吻重复了这一数字。",
+      "fix": "metric 值改为「估算约 750 万美元（公司口径）」；why_it_matters 里加「估算」或「据公司称」。"
+    },
+    {
+      "article_id": "2027-01-01-1",
+      "severity": "medium",
+      "problem": "关系 Gemini 4 Hydrogen --developed_by--> Google 与 Gemini 4 Carbon --developed_by--> Google（各 0.7）的证据是入侵经过句，它说的是 Google 托管这个云测试环境，而非 Google 开发了这两个模型。证据不支持断言。",
+      "fix": "若原文不能明确支持「Google 开发」，改为 hosted_by（Gemini 4 Hydrogen/Carbon 被托管在 Google 的独立云测试环境中），并把证据改为「从托管 Gemini 模型的独立云测试环境中获取了代码」。weight 对应降到 0.6 以下。"
+    },
+    {
+      "article_id": "2027-01-01-8",
+      "severity": "medium",
+      "problem": "OpenMDW License 1.1 被标为 type: policy。它是一种许可协议，不是政策或法规，类型错配。",
+      "fix": "类型改为 license；若 schema 不接受 license，则用 other，不用 policy。relation 中 complies_with 的语义同样应指向许可证实体。"
+    },
+    {
+      "article_id": "2027-01-01-6",
+      "severity": "low",
+      "problem": "实体「SpaceX Super Intelligence」（别名 SpaceXSI）与第 0、10 篇的「SpaceX」之间没有任何边，图谱无法判断二者关系。原文只称「马斯克的 AI 公司 SpaceXSI」，未明确隶属关系。",
+      "fix": "保持两者为独立实体、不要合并；若后续有原文明确的隶属表述，再补 SpaceX Super Intelligence --part_of--> SpaceX 并附原文证据。"
+    },
+    {
+      "article_id": "2027-01-01-11",
+      "severity": "low",
+      "problem": "事件「Google 将 Gemini 3.8 Flash 与 Gemini 3.6 Flash 的标准层 API 费率翻倍」只把 Gemini 3.8 Flash 列为 participant，没有 Gemini 3.6 Flash 实体和边。why_it_matters 里「宣告 AI 定价从免费获客转向成本回收」也把「被普遍视为定价正常化信号」的解读写成了结论。",
+      "fix": "新增 Gemini 3.6 Flash（model）实体及 developed_by Google 边，并把它加进事件 participants；why_it_matters 改为「被普遍视为…信号」。"
+    },
+    {
+      "article_id": "2027-01-01-12",
+      "severity": "low",
+      "problem": "事件「一篇 arXiv 论文提出 BPEByte」把 arXiv（预印本平台）列为 subject。论文是由作者提出的，arXiv 只是托管平台。",
+      "fix": "删除 arXiv 作为 participant 的 subject 角色，或改为 venue 角色；保留 BPEByte 为 object。"
+    },
+    {
+      "article_id": "2027-01-01-7",
+      "severity": "low",
+      "problem": "事件「Qwen-Audio-4-Live 登顶 ... TTS 双双第一」中，Qwen-Audio-4-ASR 被列为 subject，但原文没有给出 ASR 的任何评测结果，participant 角色与证据不符。",
+      "fix": "删除 Qwen-Audio-4-ASR 作为该事件的 participant，或在 summary 中补上原文支持的 ASR 事实。"
+    }
+  ],
+  "lessons": [
+    "融资、投资、合作等尚未证实的交易，事件 label、relation 与 why_it_matters 都必须保留「据报道」「援引消息」等归属，不得因下游分析而省略。",
+    "厂商或单一机构自报的基准胜负，用 outperforms 时 weight 不超过 0.5，证据句必须带「自测」或「公司称」等归属词。",
+    "法律或政策与机构的关系用 enacted_by 或 regulates，不用 developed_by；人物与机构之间的 affiliated_with 只在原文明确写出任职或隶属时使用。"
+  ]
+}
